@@ -1,0 +1,80 @@
+---
+kind: pipeline
+type: kubernetes
+name: slon-ui-shared-components
+
+steps:
+  - name: version
+    image: registry.taxi-beton.ua/drone-build-tag:latest
+    pull: always
+    commands:
+      - build-tags.sh
+
+  - name: build
+    image: node:20-alpine
+    commands:
+      - npm i -g pnpm
+      - pnpm install
+      - pnpm build
+
+  - name: test
+    image: node:20-alpine
+    commands:
+      - npm run test:unit
+
+  - name: release
+    image: plugins/docker
+    settings:
+      repo: registry.taxi-beton.ua/slon-ui-shared-components
+      dockerfile: ./Dockerfile
+      registry: registry.taxi-beton.ua
+      username:
+        from_secret: username
+      password:
+        from_secret: password
+
+  - name: deploy
+    image: registry.taxi-beton.ua/deploy-gitops:latest
+    pull: always
+    environment:
+      HELM_RELEASE: slon-ui-shared-components
+      HELM_CHART: frontend
+      HELM_VALUES_JSON:
+        from_secret: slon_ui_shared_components_values
+      GITOPS_REPO:
+        from_secret: gitops_repo
+      GITOPS_SSH_KEY:
+        from_secret: gitops_ssh_key
+      GITOPS_BRANCH: master
+      GITOPS_ENV: dev
+
+  - name: notify
+    image: registry.taxi-beton.ua/drone-telegram:latest
+    pull: always
+    settings:
+      message_file: frontend_message
+      token:
+        from_secret: telegram_token
+      to:
+        from_secret: telegram_to
+    when:
+      status: [ success, failure ]
+
+trigger:
+  branch:
+    - master
+  event:
+    - push
+
+---
+kind: secret
+name: username
+get:
+  path: registry
+  name: username
+---
+kind: secret
+name: password
+get:
+  path: registry
+  name: password
