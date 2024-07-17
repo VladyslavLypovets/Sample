@@ -1,14 +1,15 @@
 {
   "name": "slon-ui-shared-components",
-  "version": "0.0.10",
+  "version": "0.0.0",
   "description": "Slon UI module federation shared components",
   "author": "Dmytro Balytskyi <dmytro.balytskyi@gmail.com>",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5100 --strictPort",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "vite preview --port 5100 --strictPort",
+    "watch": "concurrently \"vite build --watch\" \"vite preview --port 5100 --strictPort\"",
     "test:unit": "vitest",
     "format": "prettier --write src/",
     "storybook": "storybook dev -p 6006",
@@ -25,6 +26,7 @@
   },
   "devDependencies": {
     "@chromatic-com/storybook": "1.4.0",
+    "@originjs/vite-plugin-federation": "^1.3.5",
     "@storybook/addon-essentials": "^8.1.2",
     "@storybook/addon-interactions": "^8.1.2",
     "@storybook/addon-links": "^8.1.2",
@@ -34,11 +36,13 @@
     "@storybook/vue3-vite": "^8.1.2",
     "@vitejs/plugin-vue": "^5.0.4",
     "@vue/test-utils": "^2.4.6",
+    "concurrently": "^8.2.2",
     "jsdom": "^24.0.0",
     "prettier": "^3.2.5",
     "sass": "^1.77.2",
     "storybook": "^8.1.2",
     "vite": "^5.2.11",
+    "vite-plugin-top-level-await": "^1.4.1",
     "vite-plugin-vuetify": "^2.0.3",
     "vitest": "^1.6.0"
   }
