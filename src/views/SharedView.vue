@@ -15,9 +15,7 @@ export default {
 
 <template>
   <v-container class="d-flex" fluid>
-    <!-- <div>Shared view from slon-ui-shared-components</div> -->
-
-    <v-card class="mx-auto" max-width="368" title="REMOTE SHARED CARD">
+    <v-card class="mx-auto" max-width="368" title="REMOTE SHAREDCARD">
       <v-card-item title="Сан Франциско">
         <template v-slot:subtitle>
           <v-icon class="me-1 pb-1" color="error" icon="mdi-alert" size="18"></v-icon>
