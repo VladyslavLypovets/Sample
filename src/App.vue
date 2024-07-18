@@ -11,6 +11,8 @@ function toggleTheme() {
   <v-app>
     <v-app-bar name="app-bar" app>
       <v-app-bar-title>Demo App</v-app-bar-title>
+      <v-btn :to="{ name: 'main' }">Main</v-btn>
+      <v-btn :to="{ name: 'shared' }">Shared</v-btn>
       <template v-slot:append>
         <v-btn-icon class="mr-2" icon="mdi-theme-light-dark" flat @click="toggleTheme" />
       </template>
