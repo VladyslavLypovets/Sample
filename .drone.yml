@@ -84,6 +84,17 @@ steps:
       - npm i -g pnpm
       - pnpm install
       - pnpm build-storybook
+  
+  - name: release
+    image: plugins/docker
+    settings:
+      repo: registry.taxi-beton.ua/storybook-slon-ui-shared-components
+      dockerfile: ./Dockerfile.story
+      registry: registry.taxi-beton.ua
+      username:
+        from_secret: username
+      password:
+        from_secret: password
 
 trigger:
   branch:
