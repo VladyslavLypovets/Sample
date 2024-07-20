@@ -101,7 +101,7 @@ steps:
     pull: always
     environment:
       HELM_RELEASE: storybook-slon-ui-shared-components
-      HELM_CHART: frontend
+      HELM_CHART: storybook
       HELM_VALUES_JSON:
         from_secret: storybook_slon_ui_shared_components_values
       GITOPS_REPO:
