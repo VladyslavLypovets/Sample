@@ -67,6 +67,31 @@ trigger:
     - push
 
 ---
+kind: pipeline
+type: kubernetes
+name: storybook-slon-ui-shared-components
+
+steps:
+  - name: version
+    image: registry.taxi-beton.ua/drone-build-tag:latest
+    pull: always
+    commands:
+      - build-tags.sh
+
+  - name: build
+    image: node:20-alpine
+    commands:
+      - npm i -g pnpm
+      - pnpm install
+      - pnpm build-storybook
+
+trigger:
+  branch:
+    - storybook
+  event:
+    - push
+
+---
 kind: secret
 name: username
 get:
