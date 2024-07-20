@@ -96,6 +96,21 @@ steps:
       password:
         from_secret: password
 
+  - name: deploy
+    image: registry.taxi-beton.ua/deploy-gitops:latest
+    pull: always
+    environment:
+      HELM_RELEASE: storybook-slon-ui-shared-components
+      HELM_CHART: frontend
+      HELM_VALUES_JSON:
+        from_secret: storybook_slon_ui_shared_components_values
+      GITOPS_REPO:
+        from_secret: gitops_repo
+      GITOPS_SSH_KEY:
+        from_secret: gitops_ssh_key
+      GITOPS_BRANCH: master
+      GITOPS_ENV: dev
+
 trigger:
   branch:
     - storybook
