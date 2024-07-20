@@ -67,6 +67,57 @@ trigger:
     - push
 
 ---
+kind: pipeline
+type: kubernetes
+name: storybook-slon-ui-shared-components
+
+steps:
+  - name: version
+    image: registry.taxi-beton.ua/drone-build-tag:latest
+    pull: always
+    commands:
+      - build-tags.sh
+
+  - name: build
+    image: node:20-alpine
+    commands:
+      - npm i -g pnpm
+      - pnpm install
+      - pnpm build-storybook
+  
+  - name: release
+    image: plugins/docker
+    settings:
+      repo: registry.taxi-beton.ua/storybook-slon-ui-shared-components
+      dockerfile: ./Dockerfile.story
+      registry: registry.taxi-beton.ua
+      username:
+        from_secret: username
+      password:
+        from_secret: password
+
+  - name: deploy
+    image: registry.taxi-beton.ua/deploy-gitops:latest
+    pull: always
+    environment:
+      HELM_RELEASE: storybook-slon-ui-shared-components
+      HELM_CHART: frontend
+      HELM_VALUES_JSON:
+        from_secret: storybook_slon_ui_shared_components_values
+      GITOPS_REPO:
+        from_secret: gitops_repo
+      GITOPS_SSH_KEY:
+        from_secret: gitops_ssh_key
+      GITOPS_BRANCH: master
+      GITOPS_ENV: dev
+
+trigger:
+  branch:
+    - storybook
+  event:
+    - push
+
+---
 kind: secret
 name: username
 get:
