@@ -67,3 +67,23 @@ export const Default = {
     'prefix': undefined
   }
 }
+
+export const Counter = {
+  name: 'Лічильник',
+  args: {
+    ...Default.args,
+    autofocus: true,
+    counter: true,
+    modelValue: "Підрахунок кількості символів"
+  }
+}
+
+export const Clearable = {
+  name: 'Очищення',
+  args: {
+    ...Default.args,
+    autofocus: true,
+    clearable: true,
+    modelValue: "Це повідомлення можна видалити"
+  }
+}
