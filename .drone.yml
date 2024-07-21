@@ -111,6 +111,18 @@ steps:
       GITOPS_BRANCH: master
       GITOPS_ENV: dev
 
+  - name: notify
+    image: registry.taxi-beton.ua/drone-telegram:latest
+    pull: always
+    settings:
+      message_file: storybook_message
+      token:
+        from_secret: telegram_token
+      to:
+        from_secret: telegram_to
+    when:
+      status: [ success, failure ]
+
 trigger:
   branch:
     - storybook
