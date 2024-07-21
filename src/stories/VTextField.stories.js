@@ -50,3 +50,30 @@ export const Default = {
     placeholder: ''
   }
 }
+
+export const IconPrefix = {
+  name: 'Іконка',
+  args: {
+    ...Default.args,
+    modelValue: "Поле з іконкою",
+    'prepend-icon': 'mdi-cog'
+  }
+}
+
+export const IconInnerPrefix = {
+  name: 'Іконка префікс',
+  args: {
+    ...Default.args,
+    modelValue: "Поле з іконкою",
+    'prepend-inner-icon': 'mdi-cog'
+  }
+}
+
+export const Clearable = {
+  name: 'Очищення',
+  args: {
+    ...Default.args,
+    clearable: true,
+    modelValue: "Тестова стрічка"
+  }
+}
