@@ -1,0 +1,123 @@
+<script setup>
+import { ref, computed, watch, onMounted } from 'vue'
+import { useDisplay } from 'vuetify'
+import { vMaska } from 'maska/vue'
+import { useElementHover } from '@vueuse/core'
+
+const model = defineModel()
+
+const props = defineProps({
+  label: {
+    type: String,
+    default: 'Телефон'
+  },
+  clipboard: {
+    type: Boolean,
+    default: true
+  },
+  clearable: {
+    type: Boolean,
+    default: true
+  },
+  width: {
+    type: String || Number
+  }
+})
+
+const emit = defineEmits(['click:clear'])
+
+const { mobile } = useDisplay()
+
+const maskedValue = ref('')
+const unmaskedValue = ref('')
+defineExpose({ unmaskedValue })
+
+const phoneField = ref()
+const isHovered = useElementHover(phoneField)
+
+watch(
+  model,
+  (newPhone, oldPhone) => {   
+    if (newPhone?.length == 13 && newPhone != oldPhone) {
+      maskedValue.value = newPhone
+    }
+  },
+  { immediate: true }
+)
+
+watch(unmaskedValue, (newPhone) => {
+  if (newPhone?.length == 10 && newPhone != model.value) {
+    model.value = `+38${newPhone}`
+    return
+  }
+
+  if (model.value != '') {
+    model.value = ''
+    maskedValue.value = ''
+  }
+})
+
+function pasteFromClipboard() {
+  navigator.clipboard.readText().then(text => {
+    maskedValue.value = text
+  })
+}
+
+function pasteCtrlV(event) {
+  maskedValue.value =  (event.clipboardData || window.clipboardData).getData('text')
+}
+
+function clearField() {
+  unmaskedValue.value = ''
+  emit('click:clear')
+}
+
+const fieldWidth = computed(() => {
+  if (props.clearable) {
+    return !props.width ? '20ch' : props.width
+  }
+
+  if (props.width) {
+    return props.width
+  }
+
+  return '17ch'
+})
+
+const isActive = ref(false)
+function setActive(value) {
+  if (!mobile.value) {
+    isActive.value = value
+  }
+}
+</script>
+
+<template>
+  <v-text-field
+    ref="phoneField"
+    class="s-phone-field"
+    v-model="maskedValue"
+    v-maska:unmaskedValue.unmasked="'+38 (###) ### ## ##'"
+    :label="props.label"
+    :width="fieldWidth"
+    @focus="setActive(true)"
+    @blur="setActive(false)"
+    @paste="pasteCtrlV"
+  >
+    <template v-if="props.clipboard && (mobile || isActive || isHovered)" #append-inner>
+      <v-icon v-if="unmaskedValue?.length == 10" @click="clearField">mdi-close</v-icon>
+      <v-icon v-else @click="pasteFromClipboard"> mdi-clipboard-arrow-down-outline </v-icon>
+    </template>
+  </v-text-field>
+</template>
+
+<style lang="scss">
+.s-phone-field {
+  .v-field__input {
+    padding-inline: unset;
+  }
+  .v-field__clearable {
+    margin-inline: unset;
+  }
+}
+</style>
