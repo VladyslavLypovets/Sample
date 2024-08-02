@@ -6,7 +6,7 @@ const toggle = ref(true)
 
 <template>
   <v-container class="d-flex" fluid>
-    <v-btn color="primary" icon="mdi-cog" variant="plain" rounded="0"></v-btn>
+    <!-- <v-btn color="primary" icon="mdi-cog" variant="plain" rounded="0"></v-btn>
     <v-btn-icon color="primary" icon="mdi-cog" flat />
     <v-btn color="primary" rounded="0">Тестова кнопка SLON24</v-btn>
 
@@ -90,7 +90,7 @@ const toggle = ref(true)
           </v-chip>
         </v-card-text>
       </template>
-    </v-card>
+    </v-card> -->
   </v-container>
 </template>
 
