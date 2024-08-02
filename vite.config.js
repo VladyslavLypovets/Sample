@@ -28,7 +28,8 @@ export default defineConfig({
       filename: 're.js',
       exposes: {
         './CallsHistoryWidget': './src/components/CallsHistoryWidget.vue',
-        './SharedView': './src/views/SharedView.vue'
+        './SharedView': './src/views/SharedView.vue',
+        './SPhoneField': './src/components/SPhoneField.vue'
       },
       shared: ['vue', 'vuetify']
     }),
