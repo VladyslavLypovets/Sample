@@ -36,7 +36,7 @@ const config = {
   },
   docs: {
     autodocs: 'tag',
-    defaultName: 'Документація',
+    defaultName: 'Documentation',
   }
 }
 
