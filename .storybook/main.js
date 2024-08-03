@@ -35,7 +35,8 @@ const config = {
     disableTelemetry: true
   },
   docs: {
-    autodocs: 'tag'
+    autodocs: 'tag',
+    defaultName: 'Документація',
   }
 }
 
