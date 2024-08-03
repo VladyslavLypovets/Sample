@@ -7,8 +7,8 @@ export default {
     width: {
       type: 'string'
     }
-  }
-  // tags: ['autodocs'],
+  },
+  tags: ['autodocs'],
 }
 
 export const Default = {
@@ -36,6 +36,7 @@ export const Default = {
   }
 }
 
+/** Вигляд без іконок та з мінімальною шириною */
 export const Short = {
   name: 'Компактний',
   args: {
