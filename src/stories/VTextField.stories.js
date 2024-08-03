@@ -15,7 +15,7 @@ export default {
     width: {
       type: 'string'
     }
-  }
+  },
   // tags: ['autodocs'],
 }
 
