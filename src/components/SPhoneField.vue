@@ -7,18 +7,22 @@ import { useElementHover } from '@vueuse/core'
 const model = defineModel()
 
 const props = defineProps({
+  /** Назва поля, по замовчуванню ТЕЛЕФОН */
   label: {
     type: String,
     default: 'Телефон'
   },
+  /** Відображати іконку для роботи з буфером обміну? */
   clipboard: {
     type: Boolean,
     default: true
   },
+  /** Відображати іконку очистки, коли поле повністю заповнене? */
   clearable: {
     type: Boolean,
     default: true
   },
+  /** Ширина поля бажано задавати в ch */
   width: {
     type: String || Number
   }
