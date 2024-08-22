@@ -77,6 +77,12 @@ type: kubernetes
 name: storybook-slon-ui-shared-components
 
 steps:
+  - name: check
+    image: registry.taxi-beton.ua/deploy-check-dockerfile
+    environment:
+      DOCKERFILE: Dockerfile.story
+      HASH: d1e200a8dd30a6df2494756fdd4b1a65966122f4856db05bfca24eb02f613e5f
+
   - name: version
     image: registry.taxi-beton.ua/drone-build-tag:latest
     pull: always
