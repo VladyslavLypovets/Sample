@@ -12,8 +12,8 @@
     "watch": "concurrently \"vite build --watch\" \"vite preview --port 5100 --strictPort\"",
     "test:unit": "vitest",
     "format": "prettier --write src/",
-    "storybook": "cross-env STORYBOOKBUILD=true storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "cross-env STORYBOOKBUILD=true storybook build",
     "patch": "yarn version --patch"
   },
   "dependencies": {
