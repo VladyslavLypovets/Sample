@@ -82,7 +82,7 @@ steps:
     pull: always
     environment:
       DOCKERFILE: Dockerfile.story
-      HASH: d1e200a8dd30a6df2494756fdd4b1a65966122f4856db05bfca24eb02f613e5f
+      HASH: d982b63cf78b5b663f4af6945fd958114f6d2f908e4896b89d6c89185b08b5de
 
   - name: version
     image: registry.taxi-beton.ua/drone-build-tag:latest
