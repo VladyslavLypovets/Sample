@@ -4,11 +4,16 @@ type: kubernetes
 name: slon-ui-shared-components
 
 steps:
+  - name: check
+    image: registry.taxi-beton.ua/deploy-check-dockerfile
+    environment:
+      HASH: 6028412903dafba37a6e68d7eddaabc09f7a919ae4fd611d225e357b3e673a17
+
   - name: version
     image: registry.taxi-beton.ua/drone-build-tag:latest
     pull: always
     commands:
-      - build-tags.sh
+      - build-tags.sh --development
 
   - name: build
     image: node:20-alpine
