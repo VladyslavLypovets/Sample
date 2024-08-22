@@ -153,3 +153,8 @@ name: password
 get:
   path: registry
   name: password
+---
+kind: signature
+hmac: 1b0e54e8e6d3ea876b2f677e0d2be2ba7b896ac9d1a3a5956df83e4c8ddff6ee
+
+...
