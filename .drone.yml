@@ -79,6 +79,7 @@ name: storybook-slon-ui-shared-components
 steps:
   - name: check
     image: registry.taxi-beton.ua/deploy-check-dockerfile
+    pull: always
     environment:
       DOCKERFILE: Dockerfile.story
       HASH: d1e200a8dd30a6df2494756fdd4b1a65966122f4856db05bfca24eb02f613e5f
