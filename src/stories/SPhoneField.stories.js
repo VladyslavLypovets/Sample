@@ -1,4 +1,4 @@
-import SPhoneField from "@/components/SPhoneField.vue";
+import SPhoneField from '@/components/SPhoneField.vue'
 
 export default {
   title: 'SLON BLUEPRINT/Form Inputs & Controls/SPhoneField',
@@ -8,7 +8,7 @@ export default {
       type: 'string'
     }
   },
-  tags: ['autodocs'],
+  tags: ['autodocs']
 }
 
 export const Default = {
@@ -32,7 +32,7 @@ export const Default = {
     clipboard: true,
     clearable: true,
     disabled: false,
-    readonly: false,
+    readonly: false
   }
 }
 
