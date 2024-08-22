@@ -107,6 +107,8 @@ const slonBlueprint = {
     },
 
     VToolbar: {
+      elevation: 8,
+      
       VBtn: {
         color: null
       }
