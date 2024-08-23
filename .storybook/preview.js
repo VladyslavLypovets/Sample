@@ -1,10 +1,4 @@
-import { setup } from '@storybook/vue3'
-import { registerPlugins } from '../src/plugins'
-import { withVuetifyTheme } from './withVuetifyThemeDecorator.js'
-
-setup((app) => {
-  registerPlugins(app)
-})
+import { withVuetify } from './withVuetify.js'
 
 const preview = {
   parameters: {
@@ -28,8 +22,8 @@ const preview = {
         dynamicTitle: true
       }
     }
-  }
+  },
+  decorators: [withVuetify]
 }
 
 export default preview
-export const decorators = [withVuetifyTheme]

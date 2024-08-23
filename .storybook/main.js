@@ -23,7 +23,7 @@ const config = {
   addons: [
     '@storybook/addon-essentials',
     //'@storybook/addon-interactions',
-    '@storybook/addon-links'
+    '@storybook/addon-links',
   ],
   framework: {
     name: '@storybook/vue3-vite',
@@ -35,7 +35,7 @@ const config = {
     disableTelemetry: true
   },
   docs: {
-    autodocs: 'tag',
+    autodocs: 'tag'
   }
 }
 
