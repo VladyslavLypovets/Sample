@@ -145,6 +145,11 @@ const slonBlueprint = {
         size: 24
       }
     },
+    VSwitch: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
+    }
   }
 }
 
