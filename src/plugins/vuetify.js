@@ -107,8 +107,6 @@ const slonBlueprint = {
     },
 
     VToolbar: {
-      elevation: 8,
-      
       VBtn: {
         color: null
       }
@@ -128,6 +126,15 @@ const slonBlueprint = {
       closeIcon: 'mdi-close',
       label: true,
       rounded: 0
+    },
+    VRating: {
+      activeColor: 'secondary',
+      color: 'grey-darken-1',
+      density: 'comfortable',
+      VIcon: {
+        class: '',
+        size: 24
+      }
     }
   }
 }
