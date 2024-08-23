@@ -135,7 +135,16 @@ const slonBlueprint = {
         class: '',
         size: 24
       }
-    }
+    },
+    VCheckbox: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
+      VIcon: {
+        class: '',
+        size: 24
+      }
+    },
   }
 }
 
