@@ -149,6 +149,15 @@ const slonBlueprint = {
       color: 'success',
       density: 'comfortable',
       hideDetails: true,
+    },
+    VRadio: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
+      VIcon: {
+        class: '',
+        size: 24
+      }
     }
   }
 }
