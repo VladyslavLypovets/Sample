@@ -158,6 +158,11 @@ const slonBlueprint = {
         class: '',
         size: 24
       }
+    },
+    VRadioGroup: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
     }
   }
 }
