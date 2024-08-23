@@ -1,0 +1,53 @@
+import { VCheckbox } from 'vuetify/lib/components/index.mjs'
+
+export default {
+  title: 'SLON BLUEPRINT/Form Inputs & Controls/VCheckbox',
+  component: VCheckbox
+}
+
+export const Default = {
+  render: (args) => ({
+    components: { VCheckbox },
+    setup() {
+      return { args }
+    },
+    template: `
+        <v-checkbox v-bind="args">
+        </v-checkbox>
+      `
+  }),
+  name: 'Вимкнений',
+  args: {
+    'model-value': false,
+    label: 'Вимкнений'
+  },
+}
+
+export const Checked = {
+  name: 'Увімкнений',
+  args: {
+    'model-value': true,
+    label: 'Увімкнений'
+  },
+  tags: ['autodocs'],
+}
+
+export const Disabled = {
+  name: 'Неактивний Вимкнений',
+  args: {
+    'model-value': false,
+    label: 'Неактивний Вимкнений',
+    disabled: true
+  },
+  tags: ['autodocs'],
+}
+
+export const Enabled = {
+  name: 'Неактивний Увімкнений',
+  args: {
+    'model-value': true,
+    label: 'Неактивний Увімкнений',
+    disabled: true
+  },
+  tags: ['autodocs'],
+}
