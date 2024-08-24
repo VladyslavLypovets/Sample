@@ -18,6 +18,7 @@ export const Default = {
   }),
   name: 'По замовчуванню',
   args: {
+    'model-value': 3,
     clearable: false,
     disabled: false,
     readonly: false,
@@ -28,6 +29,7 @@ export const Default = {
 export const Clearable = {
   name: 'Clearable',
   args: {
+    'model-value': 3,
     clearable: true,
   },
   tags: ['autodocs'],
@@ -36,6 +38,7 @@ export const Clearable = {
 export const Disabled = {
   name: 'Disabled',
   args: {
+    'model-value': 3,
     disabled: true,
   },
   tags: ['autodocs'],
@@ -44,6 +47,7 @@ export const Disabled = {
 export const Readonly = {
   name: 'Readonly',
   args: {
+    'model-value': 3,
     readonly: true,
   },
   tags: ['autodocs'],
@@ -52,6 +56,7 @@ export const Readonly = {
 export const HalfIcrements = {
   name: 'Half-Icrements',
   args: {
+    'model-value': 3.5,
     'half-increments': true
   },
   tags: ['autodocs'],
