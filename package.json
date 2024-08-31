@@ -43,6 +43,8 @@
     "prettier": "^3.3.3",
     "sass": "^1.77.8",
     "storybook": "^8.2.9",
+    "storybook-addon-vue-mdx": "^1.0.1",
+    "storybook-vue-addon": "^0.6.1",
     "vite": "^5.4.2",
     "vite-plugin-top-level-await": "^1.4.4",
     "vite-plugin-vuetify": "^2.0.4",
