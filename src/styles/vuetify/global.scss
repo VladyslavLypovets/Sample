@@ -18,8 +18,16 @@
   }
 }
 
-// Колір v-icon та v-btn однаковий по замовчуванню
-.slon-default-icon {
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)) !important;
-  opacity: unset !important;
+// Колір кнопок по замовчуванню
+.v-btn.v-theme--light:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
+  .v-icon {
+    color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+    opacity: unset !important;
+  }
+}
+.v-btn.v-theme--dark:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
+  .v-icon {
+    color: rgba(var(--v-theme-on-surface), 1);
+    opacity: unset !important;
+  }
 }
