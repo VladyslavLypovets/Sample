@@ -1,4 +1,5 @@
 import { withVuetify } from './withVuetify.js'
+import vuetify from '../src/plugins/vuetify.js'
 
 const preview = {
   parameters: {
@@ -20,6 +21,13 @@ const preview = {
         icon: 'circlehollow',
         items: ['light', 'dark'],
         dynamicTitle: true
+      }
+    }
+  },
+  globals: {
+    vueMdx: {
+      beforeVueAppMount(app) {
+        app.use(vuetify)
       }
     }
   },
