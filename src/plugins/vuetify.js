@@ -22,9 +22,9 @@ const slonBlueprint = {
     VBanner: {
       color: 'primary'
     },
-    VBtn: {
-      color: 'primary'
-    },
+    // VBtn: {
+    //   color: 'primary'
+    // },
     VCard: {
       rounded: 0
     },
@@ -36,6 +36,11 @@ const slonBlueprint = {
     },
     VTabs: {
       color: 'primary'
+    },
+    VTab: {
+      VIcon: {
+        size: 32
+      }
     },
     VAutocomplete: {
       VLabel: {
@@ -105,21 +110,17 @@ const slonBlueprint = {
       class: "pa-0",
       rounded: 0
     },
-
     VToolbar: {
       VBtn: {
         color: null
       }
     },
-
     VBtnIcon: {
-      class: 'slon-default-icon',
       icon: 'icon',
-      rounded: 0
-    },
-    VIcon: {
-      class: 'slon-default-icon',
-      size: 48
+      rounded: 0,
+      VIcon: {
+        size: 48
+      }
     },
     VChip: {
       class: 'text-lowercase ma-1',
@@ -133,7 +134,6 @@ const slonBlueprint = {
       density: 'comfortable',
       VIcon: {
         class: '',
-        size: 24
       }
     },
     VCheckbox: {
@@ -142,7 +142,6 @@ const slonBlueprint = {
       hideDetails: true,
       VIcon: {
         class: '',
-        size: 24
       }
     },
     VSwitch: {
@@ -156,7 +155,6 @@ const slonBlueprint = {
       hideDetails: true,
       VIcon: {
         class: '',
-        size: 24
       }
     },
     VRadioGroup: {
