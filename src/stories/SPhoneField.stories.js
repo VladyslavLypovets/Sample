@@ -51,5 +51,5 @@ export const Filled = {
   args: {
     ...Default.args,
     modelValue: '+380987775588'
-  }
+  },
 }
