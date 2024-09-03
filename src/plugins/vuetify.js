@@ -107,13 +107,16 @@ const slonBlueprint = {
       active: true
     },
     VList: {
-      class: "pa-0",
+      class: 'pa-0',
       rounded: 0
     },
     VToolbar: {
       VBtn: {
         color: null
       }
+    },
+    VTooltip: {
+      'open-delay': 3000
     },
     VBtnIcon: {
       icon: 'icon',
@@ -133,7 +136,7 @@ const slonBlueprint = {
       color: 'grey-darken-1',
       density: 'comfortable',
       VIcon: {
-        class: '',
+        class: ''
       }
     },
     VCheckbox: {
@@ -141,26 +144,26 @@ const slonBlueprint = {
       density: 'comfortable',
       hideDetails: true,
       VIcon: {
-        class: '',
+        class: ''
       }
     },
     VSwitch: {
       color: 'success',
       density: 'comfortable',
-      hideDetails: true,
+      hideDetails: true
     },
     VRadio: {
       color: 'success',
       density: 'comfortable',
       hideDetails: true,
       VIcon: {
-        class: '',
+        class: ''
       }
     },
     VRadioGroup: {
       color: 'success',
       density: 'comfortable',
-      hideDetails: true,
+      hideDetails: true
     }
   }
 }
