@@ -22,9 +22,6 @@ const slonBlueprint = {
     VBanner: {
       color: 'primary'
     },
-    // VBtn: {
-    //   color: 'primary'
-    // },
     VCard: {
       rounded: 0
     },
