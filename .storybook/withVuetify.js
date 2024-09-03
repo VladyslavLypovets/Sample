@@ -1,6 +1,7 @@
 import { setup } from '@storybook/vue3'
 import { defineComponent, ref, watchEffect } from 'vue'
 import vuetify from '../src/plugins/vuetify.js'
+import { VApp, VMain, VContainer } from 'vuetify/components'
 
 export const withVuetify = (Story, context) => {
   setup((app) => {
@@ -15,11 +16,13 @@ export const withVuetify = (Story, context) => {
   const WrappedComponent = Story(context)
 
   return defineComponent({
-    components: { WrappedComponent },
+    components: { WrappedComponent, 'v-app': VApp, 'v-main': VMain, 'v-container': VContainer },
     template: `
         <v-app>
           <v-main>
-            <wrapped-component />
+            <v-container fluid>
+              <wrapped-component />
+            </v-container>
           </v-main>
         </v-app>
       `
