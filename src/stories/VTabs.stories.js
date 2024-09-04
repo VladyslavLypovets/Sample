@@ -28,7 +28,7 @@ export const Default = {
   },
   parameters: {
     docs: { source: { code: VTabsDefaultCode, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'desktop' }
+    viewport: { defaultViewport: 'responsive' }
   }
 }
 
