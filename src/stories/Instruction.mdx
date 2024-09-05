@@ -1,0 +1,91 @@
+import { Meta } from '@storybook/blocks'
+
+<Meta title="Інструкція" />
+
+# Інструкція
+
+Додайте shared lib до вашої Module Federation конфігурації, відредагуйте **vite.config.js**
+
+Додайте у .env файл змінну, наприклад VITE_REMOTE_SHARED з адресою remote хосту.
+
+### Для prod середовища:
+
+VITE_REMOTE_SHARED=https://dev.taxi-beton.ua/shared/components/assets/re.js
+
+```js
+remotes: {
+  shared: env.VITE_REMOTE_SHARED
+},
+shared: ['vue', 'vuetify', '@apollo/client', '@vue/apollo-composable']
+```
+
+### Для dev середовища:
+
+VITE_REMOTE_SHARED=http://dev.taxi-beton.ua/shared/components/assets/re.js
+
+```js
+remotes: {
+  shared: env.VITE_REMOTE_SHARED
+},
+shared: ['vue', 'vuetify', '@apollo/client', '@vue/apollo-composable']
+```
+
+### Для dev середовища без доступу до мережі
+
+За необхідності дана бібліотека може бути завантажена у вигляді Docker образу та compose файлу, що дозволить використовувати її без доступу до мережі.
+Зверніться з даним запитом у чат розробників.
+
+# Slon Blueprint
+
+Для деяких компонентів бібліотеки Vuetify за допомогою Blueprint були задані інші параметри по замовчуванню, детальніше дивись [Blueprints](https://vuetifyjs.com/en/features/blueprints/)
+
+# Використання Module Federation components
+
+Для використання Module Federation компонента, спершу його необхідно імпортувати.
+
+### Static import
+
+```js
+import STab from 'shared/STab'
+```
+
+### Dynamic import
+
+```js
+import { defineAsyncComponent } from 'vue'
+
+const STab = defineAsyncComponent(() => import('shared/STab'))
+```
+
+### Dynamic import + обробка помилки та fallback
+
+```js
+import { defineAsyncComponent, h } from 'vue'
+import { VAlert } from 'vuetify/lib/components/index.mjs'
+
+const STab = defineAsyncComponent(() =>
+  import('shared/STab').catch((err) => {
+    console.error('Помилка імпорту shared/STab ', err)
+    return {
+      render() {
+        return h(VAlert, {
+          title: 'Сталася помилка',
+          text: 'Не вдалось завантажити компонент shared/STab',
+          maxWidth: 320,
+          closable: true
+        })
+      }
+    }
+  })
+)
+```
+
+# Розширення бібліотеки
+
+Якщо у вашому проекті було розроблено універсальний компонент, можливо доцільніше буде його винести у дану бібліотеку для повторного перевикористання.
+
+# Оновлення та помилки
+
+Якщо ви помітили помилку або маєте ідеї для покращення, пишіть у чат розробників.
+
+Гарної усім розробки.
