@@ -1,11 +1,74 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, inject } from 'vue'
+// import { VSnackbarQueue } from 'vuetify/labs/VSnackbarQueue'
+// import SSnackbar from '@/components/SSnackbar.vue'
+// import SSnackbarQueu from '@/components/SSnackbarQueu.vue'
+// import MultiLanguage from '@/components/MultiLanguage.vue'
 
-const toggle = ref(true)
+// const snackbar = ref(false)
+
+// const messages = ref([])
+
+// let count = 1
+// function sendMessage() {
+//   messages.value.push({
+//     //text: 'Тестове повідомлення ' + count,
+//     //timeout: 1000 * count,
+//     ua: "Тестове повідомлення Номер 1 Так Тестове повідомлення Номер 1 Так Тестове повідомлення Номер 1 Так Тестове повідомлення Номер 1 Так", 
+//     ru: "Тестовое сообщение",
+//     color: 'primary',
+//     lovercase: true,
+//     timeout: 100000
+//   })
+//   count++
+// }
+const notify = inject('notify')
+function sendMessage() {
+  notify({
+    ua: "Тестове повідомлення 1", 
+    ru: "Тестовое сообщение 1",
+    color: 'primary',
+    timeout: 100000,
+    lovercase: true,
+  })
+}
 </script>
 
 <template>
   <v-container class="d-flex flex-column" fluid>
+    <v-card width="320">
+      <v-card-text>
+        <v-btn @click="sendMessage()">Відобразити</v-btn>
+      </v-card-text>
+    </v-card>
+
+    <!-- <MultiLanguage ua="Тестове повідомлення" ru="Тестовое сообщение" color="primary" />
+    <SSnackbarQueu v-model="messages" /> -->
+
+    <!-- <v-snackbar-queue v-model="messages" closable>
+      <template #text="{ item }">
+        <div>{{ item.text }}</div>
+      </template>
+      <template #actions="{ item, props: { onClick: closeMessage } }">
+        <v-btn-icon icon="mdi-close" @click="closeMessage()" :color="item.color" flat />
+      </template>
+    </v-snackbar-queue> -->
+
+    <!-- <SSnackbar
+        v-model="snackbar"
+        text="Тестове повідомлення!!!"
+        color="warning"
+        :lowercase="true"
+      ></SSnackbar> -->
+
+    <!-- <v-snackbar v-model="snackbar" color="primary" multi-line>
+      Тестове повідомлення Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis
+      placeat suscipit facere ad hic culpa sed eveniet dicta, nam maxime quos iste impedit dolor
+      omnis, eaque numquam voluptate corrupti accusantium!
+      <template #actions>
+        <v-btn-icon icon="mdi-close" @click.stop="snackbar = false" color="primary" flat />
+      </template>
+    </v-snackbar> -->
 
     <!-- <v-card class="mx-4" width="400">
       <v-card-title class="ma-0 pa-0">
