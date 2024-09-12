@@ -2,12 +2,16 @@
 import { inject } from 'vue'
 
 const notify = inject('notify')
+
+function sendMessage() {
+  notify({
+    text: 'Тестове повідомлення',
+    color: 'primary'
+  })
+}
 </script>
 
 <template>
   <!-- Деякий код -->
-  <v-btn @click="notify({
-    text: "Тестове повідомлення",
-    color: "primary"
-  })">Надіслати</v-btn>
+  <v-btn @click="sendMessage()">Надіслати</v-btn>
 </template>
