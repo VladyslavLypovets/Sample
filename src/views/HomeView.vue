@@ -28,8 +28,8 @@ function sendMessage() {
     ua: "Тестове повідомлення 1", 
     ru: "Тестовое сообщение 1",
     color: 'primary',
-    timeout: 100000,
-    lovercase: true,
+    timeout: 4000,
+    lowercase: true,
   })
 }
 </script>
