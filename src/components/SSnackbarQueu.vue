@@ -37,7 +37,15 @@ const { mobile } = useDisplay()
       </template>
     </template>
     <template #actions="{ item, props: { onClick: closeMessage } }">
-      <v-btn-icon icon="mdi-close" @click="closeMessage()" :color="item.color" flat />
+      <v-btn
+        class="snackbar-btn"
+        icon="mdi-close"
+        @click="closeMessage()"
+        :color="item.color"
+        rounded="0"
+        size="32"
+        flat
+      />
     </template>
   </v-snackbar-queue>
 </template>
@@ -54,5 +62,13 @@ const { mobile } = useDisplay()
 
 .s-snackbar {
   width: 100vw !important;
+}
+
+.snackbar-btn {
+  .v-icon {
+    font-size: 32px;
+    color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+    opacity: unset !important;
+  }
 }
 </style>
