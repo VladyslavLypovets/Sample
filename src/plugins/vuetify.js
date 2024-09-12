@@ -161,6 +161,10 @@ const slonBlueprint = {
       color: 'success',
       density: 'comfortable',
       hideDetails: true
+    },
+    VSnackbar: {
+      rounded: 0,
+      timeout: 4000
     }
   }
 }

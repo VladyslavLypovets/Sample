@@ -23,20 +23,24 @@ export default defineConfig({
         configFile: 'src/styles/vuetify/settings.scss'
       }
     }),
-    !process.env.STORYBOOKBUILD && federation({
-      name: 'shared',
-      filename: 're.js',
-      exposes: {
-        './CallsHistoryWidget': './src/components/CallsHistoryWidget.vue',
-        './SharedView': './src/views/SharedView.vue',
-        './SPhoneField': './src/components/SPhoneField.vue'
-      },
-      shared: ['vue', 'vuetify']
-    }),
-    !process.env.STORYBOOKBUILD && topLevelAwait({
-      promiseExportName: '__tla',
-      promiseImportName: (i) => `__tla_${i}`
-    })
+    !process.env.STORYBOOKBUILD &&
+      federation({
+        name: 'shared',
+        filename: 're.js',
+        exposes: {
+          './CallsHistoryWidget': './src/components/CallsHistoryWidget.vue',
+          './SharedView': './src/views/SharedView.vue',
+          './SPhoneField': './src/components/SPhoneField.vue',
+          './SSnackbarQueu': './src/components/SSnackbarQueu.vue',
+          './MultiLanguage': './src/components/MultiLanguage.vue'
+        },
+        shared: ['vue', 'vuetify']
+      }),
+    !process.env.STORYBOOKBUILD &&
+      topLevelAwait({
+        promiseExportName: '__tla',
+        promiseImportName: (i) => `__tla_${i}`
+      })
   ],
   define: { 'process.env': {} },
   resolve: {
@@ -51,6 +55,15 @@ export default defineConfig({
     rollupOptions: {
       output: {
         minifyInternalExports: false
+      }
+    }
+  },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    server: {
+      deps: {
+        inline: ['vuetify']
       }
     }
   }
