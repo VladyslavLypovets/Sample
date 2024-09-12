@@ -44,7 +44,6 @@ const { mobile } = useDisplay()
         :color="item.color"
         rounded="0"
         size="32"
-        flat
       />
     </template>
   </v-snackbar-queue>
@@ -67,7 +66,7 @@ const { mobile } = useDisplay()
 .snackbar-btn {
   .v-icon {
     font-size: 32px;
-    color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+    color: #fff;
     opacity: unset !important;
   }
 }
