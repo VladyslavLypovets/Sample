@@ -1,0 +1,69 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as SSnackbarQueuStories from './SSnackbarQueu.stories.js'
+
+<Meta of={SSnackbarQueuStories} />
+
+# Інструкція
+
+Для початку використання переконайтесь, що в App.vue ініціалізовано функцію **notify**
+
+```html
+<script setup>
+  import { ref, provide } from 'vue'
+  import SSnackbarQueu from '@/components/SSnackbarQueu.vue'
+
+  const messages = ref([])
+  function notify(msg) {
+    messages.value.push(msg)
+  }
+  provide('notify', notify)
+</script>
+
+<template>
+  <v-app>
+    <v-main>
+      <router-view />
+      <SSnackbarQueu v-model="messages" />
+    </v-main>
+  </v-app>
+</template>
+```
+
+Перед використанням необхідно зробити inject функції **notify**
+
+```html
+<script setup>
+  import { inject  } from 'vue'
+
+  const notify = inject('notify')
+
+  // Просте повідомлення
+  function sendMessage({
+    text: "Тестове повідомлення",
+    color: 'primary',
+    timeout: 4000,
+    lowercase: false,
+  })
+
+  // Багатомовне повідомлення
+  function sendMultiMessage({
+    ua: "Тестове повідомлення",
+    ru: "Тестовое сообщение",
+    color: 'primary',
+    timeout: 4000,
+    lowercase: false,
+  })
+</script>
+
+<template>
+  <v-btn @click="sendMessage()">Надіслати просте повідомлення</v-btn>
+
+  <v-btn @click="sendMultiMessage()">Надіслати багатомовне повідомлення</v-btn>
+</template>
+```
+
+## Просте повідомлення
+<Canvas of={SSnackbarQueuStories.Default} />
+
+## Багатомовне повідомлення
+<Canvas of={SSnackbarQueuStories.MultiLanguage} />

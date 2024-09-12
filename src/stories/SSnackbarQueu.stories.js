@@ -1,0 +1,99 @@
+import { ref } from 'vue'
+import SSnackbarQueu from '@/components/SSnackbarQueu.vue'
+import NotifyDefault from './examples/Notify-default.vue?raw'
+import NotifyMultiLanguage from './examples/Notify-multi-language.vue?raw'
+import { VBtn } from 'vuetify/lib/components/index.mjs'
+
+export default {
+  title: 'SLON/Feedback/SSnackbarQueu',
+  component: SSnackbarQueu,
+  subcomponents: { VBtn }
+}
+
+export const Default = {
+  render: (args) => ({
+    components: { SSnackbarQueu, VBtn },
+    setup() {
+      const messages = ref([])
+
+      function sendMessage() {
+        messages.value.push({
+          text: args.text,
+          color: args.color,
+          timeout: args.timeout,
+          lowercase: args.lowercase
+        })
+      }
+
+      return { messages, sendMessage }
+    },
+    template: `
+        <VBtn @click="sendMessage">Надіслати</VBtn>
+        <SSnackbarQueu v-model="messages" />
+      `
+  }),
+  name: 'По замовчуванню',
+  args: {
+    text: 'Тестове повідомлення',
+    color: 'primary',
+    timeout: 4000,
+    lowercase: false
+  },
+  parameters: {
+    docs: { source: { code: NotifyDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const DefaultMobile = {
+  ...Default,
+  name: 'По замовчування мобільний',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}
+
+export const MultiLanguage = {
+  render: (args) => ({
+    components: { SSnackbarQueu, VBtn },
+    setup() {
+      const messages = ref([])
+
+      function sendMessage() {
+        messages.value.push({
+          ua: args.ua,
+          ru: args.ru,
+          color: args.color,
+          timeout: args.timeout,
+          lowercase: args.lowercase
+        })
+      }
+
+      return { messages, sendMessage }
+    },
+    template: `
+        <VBtn @click="sendMessage">Надіслати</VBtn>
+        <SSnackbarQueu v-model="messages" />
+      `
+  }),
+  name: 'Багатомовне',
+  args: {
+    ua: 'Тестове повідомлення',
+    ru: 'Тестовое сообщение',
+    color: 'primary',
+    timeout: 4000,
+    lowercase: false
+  },
+  parameters: {
+    docs: { source: { code: NotifyMultiLanguage, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const MultiLanguageMobile = {
+  ...MultiLanguage,
+  name: 'Багатомовне мобільний',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}

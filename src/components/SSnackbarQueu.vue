@@ -19,7 +19,7 @@ const { mobile } = useDisplay()
       <template v-if="item.ua && item.ru">
         <MultiLanguage
           :class="{
-            'text-lowercase': item.lovercase
+            'text-lowercase': item.lowercase
           }"
           :ua="item.ua"
           :ru="item.ru"
@@ -29,7 +29,7 @@ const { mobile } = useDisplay()
       <template v-else>
         <div
           :class="{
-            'text-lowercase': item.lovercase
+            'text-lowercase': item.lowercase
           }"
         >
           {{ item.text }}
