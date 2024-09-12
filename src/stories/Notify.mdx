@@ -10,7 +10,7 @@ import * as SSnackbarQueuStories from './SSnackbarQueu.stories.js'
 ```html
 <script setup>
   import { ref, provide } from 'vue'
-  import SSnackbarQueu from '@/components/SSnackbarQueu.vue'
+  import SSnackbarQueu from 'shared/SSnackbarQueu'
 
   const messages = ref([])
   function notify(msg) {
