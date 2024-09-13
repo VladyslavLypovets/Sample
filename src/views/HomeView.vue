@@ -29,6 +29,7 @@ function sendMessage() {
     ru: "Тестовое сообщение 1",
     color: 'primary',
     timeout: 4000,
+    width: 600,
     lowercase: true,
   })
 }

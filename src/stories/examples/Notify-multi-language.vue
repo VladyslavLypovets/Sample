@@ -7,7 +7,9 @@ function sendMessage() {
   notify({
     ua: 'Тестове повідомлення',
     ru: 'Тестовое сообщение',
-    color: 'primary'
+    color: 'primary',
+    lowercase: false,
+    width: 600
   })
 }
 </script>

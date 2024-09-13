@@ -21,7 +21,10 @@ export const Default = {
           text: args.text,
           color: args.color,
           timeout: args.timeout,
-          lowercase: args.lowercase
+          lowercase: args.lowercase,
+          width: args.width,
+          'min-width': args['min-width'],
+          'max-width': args['max-width']
         })
       }
 
@@ -37,7 +40,21 @@ export const Default = {
     text: 'Тестове повідомлення',
     color: 'primary',
     timeout: 4000,
-    lowercase: false
+    lowercase: false,
+    width: undefined,
+    'min-width': undefined,
+    'max-width': undefined
+  },
+  argTypes: {
+    width: {
+      type: 'number'
+    },
+    'min-width': {
+      type: 'number'
+    },
+    'max-width': {
+      type: 'number'
+    }
   },
   parameters: {
     docs: { source: { code: NotifyDefault, format: true, language: 'html' } },
@@ -55,7 +72,7 @@ export const DefaultMobile = {
 
 export const MultiLanguage = {
   render: (args) => ({
-    components: { SSnackbarQueu, VBtn },
+    components: { SSnackbarQueue, VBtn },
     setup() {
       const messages = ref([])
 
@@ -65,7 +82,10 @@ export const MultiLanguage = {
           ru: args.ru,
           color: args.color,
           timeout: args.timeout,
-          lowercase: args.lowercase
+          lowercase: args.lowercase,
+          width: args.width,
+          'min-width': args['min-width'],
+          'max-width': args['max-width']
         })
       }
 
@@ -73,7 +93,7 @@ export const MultiLanguage = {
     },
     template: `
         <VBtn @click="sendMessage">Надіслати</VBtn>
-        <SSnackbarQueu v-model="messages" />
+        <SSnackbarQueue v-model="messages" />
       `
   }),
   name: 'Багатомовне',
@@ -82,7 +102,21 @@ export const MultiLanguage = {
     ru: 'Тестовое сообщение',
     color: 'primary',
     timeout: 4000,
-    lowercase: false
+    lowercase: false,
+    width: undefined,
+    'min-width': undefined,
+    'max-width': undefined
+  },
+  argTypes: {
+    width: {
+      type: 'number'
+    },
+    'min-width': {
+      type: 'number'
+    },
+    'max-width': {
+      type: 'number'
+    }
   },
   parameters: {
     docs: { source: { code: NotifyMultiLanguage, format: true, language: 'html' } },

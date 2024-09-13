@@ -6,7 +6,9 @@ const notify = inject('notify')
 function sendMessage() {
   notify({
     text: 'Тестове повідомлення',
-    color: 'primary'
+    color: 'primary',
+    lowercase: false,
+    width: 600
   })
 }
 </script>

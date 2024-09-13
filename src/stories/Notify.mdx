@@ -29,7 +29,7 @@ import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
 </template>
 ```
 
-Перед використанням необхідно зробити inject функції **notify**
+Перед використанням необхідно зробити inject функції **notify**. Зверніть увагу, що аргументи функції notify сумісні з API компоненту [v-snackbar](https://vuetifyjs.com/en/api/v-snackbar/), а ми приводимо лише найпопулярніші.
 
 ```html
 <script setup>
@@ -43,6 +43,7 @@ import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
     color: 'primary',
     timeout: 4000,
     lowercase: false,
+    width: 600
   })
 
   // Багатомовне повідомлення
@@ -52,6 +53,7 @@ import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
     color: 'primary',
     timeout: 4000,
     lowercase: false,
+    width: 600
   })
 </script>
 
@@ -63,7 +65,9 @@ import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
 ```
 
 ## Просте повідомлення
+
 <Canvas of={SSnackbarQueueStories.Default} />
 
 ## Багатомовне повідомлення
+
 <Canvas of={SSnackbarQueueStories.MultiLanguage} />
