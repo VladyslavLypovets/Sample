@@ -1,7 +1,7 @@
 import { Meta, Canvas } from '@storybook/blocks'
-import * as SSnackbarQueuStories from './SSnackbarQueu.stories.js'
+import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
 
-<Meta of={SSnackbarQueuStories} />
+<Meta of={SSnackbarQueueStories} />
 
 # Інструкція
 
@@ -10,7 +10,7 @@ import * as SSnackbarQueuStories from './SSnackbarQueu.stories.js'
 ```html
 <script setup>
   import { ref, provide } from 'vue'
-  import SSnackbarQueu from 'shared/SSnackbarQueu'
+  import SSnackbarQueue from 'shared/SSnackbarQueue'
 
   const messages = ref([])
   function notify(msg) {
@@ -23,7 +23,7 @@ import * as SSnackbarQueuStories from './SSnackbarQueu.stories.js'
   <v-app>
     <v-main>
       <router-view />
-      <SSnackbarQueu v-model="messages" />
+      <SSnackbarQueue v-model="messages" />
     </v-main>
   </v-app>
 </template>
@@ -63,7 +63,7 @@ import * as SSnackbarQueuStories from './SSnackbarQueu.stories.js'
 ```
 
 ## Просте повідомлення
-<Canvas of={SSnackbarQueuStories.Default} />
+<Canvas of={SSnackbarQueueStories.Default} />
 
 ## Багатомовне повідомлення
-<Canvas of={SSnackbarQueuStories.MultiLanguage} />
+<Canvas of={SSnackbarQueueStories.MultiLanguage} />

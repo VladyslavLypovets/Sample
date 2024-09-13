@@ -1,7 +1,7 @@
 <script setup>
 import { ref, provide  } from 'vue'
 import { useTheme } from 'vuetify'
-import SSnackbarQueu from '@/components/SSnackbarQueu.vue'
+import SSnackbarQueue from '@/components/SSnackbarQueue.vue'
 
 const theme = useTheme()
 function toggleTheme() {
@@ -27,7 +27,7 @@ provide('notify', notify)
     </v-app-bar>
     <v-main>
       <router-view />
-      <SSnackbarQueu v-model="messages" />
+      <SSnackbarQueue v-model="messages" />
     </v-main>
   </v-app>
 </template>

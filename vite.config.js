@@ -31,7 +31,7 @@ export default defineConfig({
           './CallsHistoryWidget': './src/components/CallsHistoryWidget.vue',
           './SharedView': './src/views/SharedView.vue',
           './SPhoneField': './src/components/SPhoneField.vue',
-          './SSnackbarQueu': './src/components/SSnackbarQueu.vue',
+          './SSnackbarQueue': './src/components/SSnackbarQueue.vue',
           './MultiLanguage': './src/components/MultiLanguage.vue'
         },
         shared: ['vue', 'vuetify']

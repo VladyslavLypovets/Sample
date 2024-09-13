@@ -1,18 +1,18 @@
 import { ref } from 'vue'
-import SSnackbarQueu from '@/components/SSnackbarQueu.vue'
+import SSnackbarQueue from '@/components/SSnackbarQueue.vue'
 import NotifyDefault from './examples/Notify-default.vue?raw'
 import NotifyMultiLanguage from './examples/Notify-multi-language.vue?raw'
 import { VBtn } from 'vuetify/lib/components/index.mjs'
 
 export default {
-  title: 'SLON/Feedback/SSnackbarQueu',
-  component: SSnackbarQueu,
+  title: 'SLON/Feedback/SSnackbarQueue',
+  component: SSnackbarQueue,
   subcomponents: { VBtn }
 }
 
 export const Default = {
   render: (args) => ({
-    components: { SSnackbarQueu, VBtn },
+    components: { SSnackbarQueue, VBtn },
     setup() {
       const messages = ref([])
 
@@ -29,7 +29,7 @@ export const Default = {
     },
     template: `
         <VBtn @click="sendMessage">Надіслати</VBtn>
-        <SSnackbarQueu v-model="messages" />
+        <SSnackbarQueue v-model="messages" />
       `
   }),
   name: 'По замовчуванню',
