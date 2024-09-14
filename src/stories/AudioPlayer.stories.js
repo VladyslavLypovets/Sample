@@ -4,7 +4,7 @@ import { VBtn } from 'vuetify/lib/components/index.mjs'
 import { ref, useTemplateRef } from 'vue'
 
 export default {
-  title: 'SLON/AudioPlayer',
+  title: 'SLON/Сервіси/AudioPlayer',
   component: AudioPlayer,
   subcomponents: { VBtn }
 }
