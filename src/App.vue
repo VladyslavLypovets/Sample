@@ -1,7 +1,8 @@
 <script setup>
-import { ref, provide  } from 'vue'
+import { ref, provide, useTemplateRef } from 'vue'
 import { useTheme } from 'vuetify'
 import SSnackbarQueue from '@/components/SSnackbarQueue.vue'
+import AudioPlayer from './components/AudioPlayer.vue'
 
 const theme = useTheme()
 function toggleTheme() {
@@ -13,6 +14,12 @@ function notify(msg) {
   messages.value.push(msg)
 }
 provide('notify', notify)
+
+const audioPlayer = useTemplateRef('audio-player')
+function playAudio(url) {
+  audioPlayer.value.playAudio(url)
+}
+provide('playAudio', playAudio)
 </script>
 
 <template>
@@ -28,6 +35,7 @@ provide('notify', notify)
     <v-main>
       <router-view />
       <SSnackbarQueue v-model="messages" />
+      <AudioPlayer ref="audio-player" />
     </v-main>
   </v-app>
 </template>
