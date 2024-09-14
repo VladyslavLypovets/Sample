@@ -32,7 +32,8 @@ export default defineConfig({
           './SharedView': './src/views/SharedView.vue',
           './SPhoneField': './src/components/SPhoneField.vue',
           './SSnackbarQueue': './src/components/SSnackbarQueue.vue',
-          './MultiLanguage': './src/components/MultiLanguage.vue'
+          './MultiLanguage': './src/components/MultiLanguage.vue',
+          './AudioPlayer': './src/components/AudioPlayer.vue'
         },
         shared: ['vue', 'vuetify']
       }),
