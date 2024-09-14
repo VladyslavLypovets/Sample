@@ -1,0 +1,54 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as AudioPlayerStories from './AudioPlayer.stories.js'
+
+<Meta of={AudioPlayerStories} />
+
+# Інструкція
+
+Для початку використання переконайтесь, що в App.vue ініціалізовано функцію **playAudio**
+
+```html
+<script setup>
+  import { provide, useTemplateRef } from 'vue'
+  import AudioPlayer from 'shared/AudioPlayer'
+
+  const audioPlayer = useTemplateRef('audio-player')
+  function playAudio(url) {
+    audioPlayer.value.playAudio(url)
+  }
+  provide('playAudio', playAudio)
+</script>
+
+<template>
+  <v-app>
+    <v-main>
+      <router-view />
+      <AudioPlayer ref="audio-player" />
+    </v-main>
+  </v-app>
+</template>
+```
+
+Перед використанням необхідно зробити inject функції **playAudio**, яка приймає єдиний аргумент url типу string.
+
+```html
+<script setup>
+  import { ref, inject } from 'vue'
+
+  let playAudio = inject('playAudio')
+  function play() {
+    playAudio(
+      'https://files.ceenaija.com/wp-content/uploads/music/2022/07/Bobby_McFerrin_-_Dont_Worry_Be_Happy_CeeNaija.com_.mp3'
+    )
+  }
+</script>
+
+<template>
+  <!-- Певний код -->
+  <v-btn @click="play">Грати</v-btn>
+</template>
+```
+
+## Приклад
+
+<Canvas of={AudioPlayerStories.Default} />
