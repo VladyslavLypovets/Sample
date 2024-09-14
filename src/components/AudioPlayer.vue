@@ -94,12 +94,19 @@ function onDurationchange() {
 }
 
 let animationFrameId
-function seek(e) {
-  animationFrameId = requestAnimationFrame(() => {
-    var el = e.target.getBoundingClientRect()
-    var seekPos = (e.clientX - el.left) / el.width
+// function seek(e) {
+//   animationFrameId = requestAnimationFrame(() => {
+//     var el = e.target.getBoundingClientRect()
+//     var seekPos = (e.clientX - el.left) / el.width
 
-    audioPlayer.value.currentTime = audioPlayer.value.duration * seekPos
+//     audioPlayer.value.currentTime = audioPlayer.value.duration * seekPos
+//     play()
+//   })
+// }
+
+function seek(time) {
+  animationFrameId = requestAnimationFrame(() => {
+    audioPlayer.value.currentTime = time
     play()
   })
 }
@@ -143,15 +150,8 @@ const { mobile } = useDisplay()
           />
         </div>
         <div class="pt-4 px-4">
-          <v-progress-linear
-            color="primary"
-            :model-value="currentTime"
-            :max="duration"
-            height="36"
-            rounded="0"
-            @click="seek"
-            >{{ convertTimeHHMMSS(currentTime) }}</v-progress-linear
-          >
+          <v-slider rounded="0" track-size="36" thumb-size="0" tick-size="0" :model-value="currentTime" :max="duration" @update:modelValue="seek" tile />
+          <div class="text-center mt-n13 position-relative" style="z-index: 1; pointer-events: none;">{{ convertTimeHHMMSS(currentTime) }}</div>
         </div>
         <v-divider class="mt-6" />
         <div class="d-flex">
@@ -172,15 +172,7 @@ const { mobile } = useDisplay()
       </div>
       <div v-else class="d-flex justify-space-between align-center">
         <v-btn-icon :icon="isPlaying ? 'mdi-pause' : 'mdi-play'" @click="playToggle" flat />
-        <div class="pr-2">{{ convertTimeHHMMSS(currentTime) }}</div>
-        <v-progress-linear
-          color="primary"
-          :model-value="currentTime"
-          :max="duration"
-          height="28"
-          rounded="0"
-          @click="seek"
-        />
+        <v-slider rounded="0" track-size="36" thumb-size="0" tick-size="0" :model-value="currentTime" :label="convertTimeHHMMSS(currentTime)" :max="duration" @update:modelValue="seek" tile hide-details />
         <v-btn-icon icon="mdi-download" @click.stop="download" flat />
         <v-divider vertical />
         <div class="d-flex align-center">
