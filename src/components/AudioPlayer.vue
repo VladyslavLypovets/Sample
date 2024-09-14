@@ -1,5 +1,5 @@
 <script setup>
-import { ref, useTemplateRef, defineExpose, nextTick, watch, onUnmounted } from 'vue'
+import { ref, useTemplateRef, nextTick, watch, onUnmounted } from 'vue'
 import { useDisplay } from 'vuetify'
 
 defineExpose({
