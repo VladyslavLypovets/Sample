@@ -46,6 +46,8 @@ async function playAudio(src) {
       currentTime.value = parseInt(audioPlayer.value.currentTime)
     }, 500)
   }
+
+  window.addEventListener('keydown', keyboardShortcuts)
 }
 
 function playToggle() {
@@ -78,6 +80,7 @@ function close() {
   audioPlayer.value.currentTime = 0
   showPlayer.value = false
   clearTimer()
+  window.removeEventListener('keydown', keyboardShortcuts)
 }
 
 function volumeToggle() {
@@ -94,16 +97,6 @@ function onDurationchange() {
 }
 
 let animationFrameId
-// function seek(e) {
-//   animationFrameId = requestAnimationFrame(() => {
-//     var el = e.target.getBoundingClientRect()
-//     var seekPos = (e.clientX - el.left) / el.width
-
-//     audioPlayer.value.currentTime = audioPlayer.value.duration * seekPos
-//     play()
-//   })
-// }
-
 function seek(time) {
   animationFrameId = requestAnimationFrame(() => {
     audioPlayer.value.currentTime = time
@@ -119,6 +112,72 @@ function convertTimeHHMMSS(val) {
 function clearTimer() {
   clearInterval(timer)
   timer = undefined
+}
+
+function volumeUp() {
+  if (volume.value < 1) {
+    volume.value += 0.025
+  }
+}
+
+function volumeDown() {
+  if (volume.value > 0) {
+    volume.value -= 0.025
+  }
+}
+
+function seekForward() {
+  if (audioPlayer.value.currentTime + 5 < duration.value) {
+    audioPlayer.value.currentTime += 5
+  } else {
+    audioPlayer.value.currentTime = duration.value
+  }
+
+  if (!isPlaying.value) {
+    play()
+  }
+}
+
+function seekBackward() {
+  if (audioPlayer.value.currentTime - 5 > 0) {
+    audioPlayer.value.currentTime -= 5
+  } else {
+    audioPlayer.value.currentTime = 0
+  }
+
+  if (!isPlaying.value) {
+    play()
+  }
+}
+
+function keyboardShortcuts(e) {
+  switch (e.code) {
+    case 'Space':
+      playToggle()
+      break
+    case 'Escape':
+      close()
+      break
+    case 'Enter':
+      volumeToggle()
+      break
+    case 'ArrowUp':
+      volumeUp()
+      break
+    case 'ArrowDown':
+      volumeDown()
+      break
+    case 'ControlRight':
+      seekForward()
+      break
+    case 'ControlLeft':
+      seekBackward()
+      break
+  }
+}
+
+function onEnded() {
+  isPlaying.value = false
 }
 
 onUnmounted(() => {
@@ -150,8 +209,22 @@ const { mobile } = useDisplay()
           />
         </div>
         <div class="pt-4 px-4">
-          <v-slider rounded="0" track-size="36" thumb-size="0" tick-size="0" :model-value="currentTime" :max="duration" @update:modelValue="seek" tile />
-          <div class="text-center mt-n13 position-relative" style="z-index: 1; pointer-events: none;">{{ convertTimeHHMMSS(currentTime) }}</div>
+          <v-slider
+            rounded="0"
+            track-size="36"
+            thumb-size="0"
+            tick-size="0"
+            :model-value="currentTime"
+            :max="duration"
+            @update:modelValue="seek"
+            tile
+          />
+          <div
+            class="text-center mt-n13 position-relative"
+            style="z-index: 1; pointer-events: none"
+          >
+            {{ convertTimeHHMMSS(currentTime) }}
+          </div>
         </div>
         <v-divider class="mt-6" />
         <div class="d-flex">
@@ -172,7 +245,18 @@ const { mobile } = useDisplay()
       </div>
       <div v-else class="d-flex justify-space-between align-center">
         <v-btn-icon :icon="isPlaying ? 'mdi-pause' : 'mdi-play'" @click="playToggle" flat />
-        <v-slider rounded="0" track-size="36" thumb-size="0" tick-size="0" :model-value="currentTime" :label="convertTimeHHMMSS(currentTime)" :max="duration" @update:modelValue="seek" tile hide-details />
+        <v-slider
+          rounded="0"
+          track-size="36"
+          thumb-size="0"
+          tick-size="0"
+          :model-value="currentTime"
+          :label="convertTimeHHMMSS(currentTime)"
+          :max="duration"
+          @update:modelValue="seek"
+          tile
+          hide-details
+        />
         <v-btn-icon icon="mdi-download" @click.stop="download" flat />
         <v-divider vertical />
         <div class="d-flex align-center">
@@ -202,6 +286,7 @@ const { mobile } = useDisplay()
       preload="auto"
       style="display: none"
       @durationchange="onDurationchange"
+      @ended="onEnded"
     ></audio>
   </v-bottom-sheet>
 </template>
