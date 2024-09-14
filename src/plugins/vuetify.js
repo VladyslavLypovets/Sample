@@ -168,6 +168,11 @@ const slonBlueprint = {
     VSnackbar: {
       rounded: 0,
       timeout: 4000
+    },
+    VFab: {
+      color: 'primary',
+      size: 'large',
+      appear: true
     }
   }
 }
