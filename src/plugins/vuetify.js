@@ -211,6 +211,9 @@ export default createVuetify({
       }
     }
   },
+  display: {
+    mobileBreakpoint: 'md',
+  },
   locale: {
     locale: 'uk',
     messages: { ru, uk }
