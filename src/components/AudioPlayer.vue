@@ -189,7 +189,7 @@ const { mobile } = useDisplay()
 
 <template>
   <v-bottom-sheet id="audio-player" v-model="showPlayer" inset persistent>
-    <v-sheet :height="mobile ? 'auto' : 48">
+    <v-sheet :height="mobile ? 'auto' : 64">
       <div v-if="mobile">
         <div class="pa-4 d-flex align-center">
           <v-btn-icon
@@ -243,7 +243,7 @@ const { mobile } = useDisplay()
           >
         </div>
       </div>
-      <div v-else class="d-flex justify-space-between align-center">
+      <div v-else class="d-flex justify-space-between align-center pa-2">
         <v-btn-icon :icon="isPlaying ? 'mdi-pause' : 'mdi-play'" @click="playToggle" flat />
         <v-slider
           rounded="0"
@@ -258,7 +258,7 @@ const { mobile } = useDisplay()
           hide-details
         />
         <v-btn-icon icon="mdi-download" @click.stop="download" flat />
-        <v-divider vertical />
+        <v-divider class="mx-2" vertical />
         <div class="d-flex align-center">
           <v-btn-icon
             :icon="isMuted ? 'mdi-volume-off' : 'mdi-volume-high'"
@@ -276,7 +276,7 @@ const { mobile } = useDisplay()
             hide-details
           />
         </div>
-        <v-divider vertical />
+        <v-divider class="mx-2" vertical />
         <v-btn-icon icon="mdi-close" @click.stop="close" flat />
       </div>
     </v-sheet>
