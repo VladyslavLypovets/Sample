@@ -1,6 +1,6 @@
 <script setup>
 import { useDisplay } from 'vuetify'
-import MultiLanguage from '@/components/MultiLanguage.vue'
+import LanguageSwitch from '@/components/LanguageSwitch.vue'
 
 const model = defineModel()
 const { mobile } = useDisplay()
@@ -17,7 +17,7 @@ const { mobile } = useDisplay()
   >
     <template #text="{ item }">
       <template v-if="item.ua && item.ru">
-        <MultiLanguage
+        <LanguageSwitch
           :class="{
             'text-lowercase': item.lowercase
           }"

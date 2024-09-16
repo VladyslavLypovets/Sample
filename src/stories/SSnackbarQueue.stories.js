@@ -37,7 +37,7 @@ export const Default = {
   }),
   name: 'По замовчуванню',
   args: {
-    text: 'Тестове повідомлення',
+    text: 'Скопійовано до буферу обміну',
     color: 'primary',
     timeout: 4000,
     lowercase: false,
@@ -98,9 +98,9 @@ export const MultiLanguage = {
   }),
   name: 'Багатомовне',
   args: {
-    ua: 'Тестове повідомлення',
-    ru: 'Тестовое сообщение',
-    color: 'primary',
+    ua: 'Повідомлення українською мовою',
+    ru: 'Сообщение на русском языке',
+    color: 'warning',
     timeout: 4000,
     lowercase: false,
     width: undefined,
