@@ -19,6 +19,7 @@ let currentTime = ref(0)
 let volume = ref(0)
 watch(volume, (newVolume) => {
   audioPlayer.value.volume = newVolume
+  updateVolume(newVolume)
 })
 
 async function playAudio(src) {
@@ -31,6 +32,7 @@ async function playAudio(src) {
   audioPlayer.value.src = new URL(src)
   file.value = new URL(src)
 
+  audioPlayer.value.volume = loadVolume()
   volume.value = audioPlayer.value.volume
 
   if (isPlaying.value) {
@@ -48,6 +50,16 @@ async function playAudio(src) {
   }
 
   window.addEventListener('keydown', keyboardShortcuts)
+}
+
+function loadVolume() {
+  let volume = localStorage.getItem('volume')
+
+  return volume ?? 0.5 
+}
+
+function updateVolume(volume) {
+  localStorage.setItem('volume', volume)
 }
 
 function playToggle() {
