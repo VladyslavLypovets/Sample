@@ -5,7 +5,7 @@ import NotifyMultiLanguage from './examples/Notify-multi-language.vue?raw'
 import { VBtn } from 'vuetify/lib/components/index.mjs'
 
 export default {
-  title: 'SLON/Сервіси/SSnackbarQueue',
+  title: 'SLON/Сервіси/Notify',
   component: SSnackbarQueue,
   subcomponents: { VBtn }
 }
