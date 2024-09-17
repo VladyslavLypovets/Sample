@@ -1,16 +1,18 @@
 <script setup>
-import { ref, inject } from 'vue'
+import { inject } from 'vue'
 
 let playAudio = inject('playAudio')
 function start() {
-  playAudio('https://files.ceenaija.com/wp-content/uploads/music/2022/07/Bobby_McFerrin_-_Dont_Worry_Be_Happy_CeeNaija.com_.mp3')
+  playAudio(
+    'https://files.ceenaija.com/wp-content/uploads/music/2022/07/Bobby_McFerrin_-_Dont_Worry_Be_Happy_CeeNaija.com_.mp3'
+  )
 }
 </script>
 
 <template>
   <v-container class="d-flex flex-column" fluid>
     <v-btn width="200" @click="start">СТАРТ</v-btn>
-    
+
     <!-- <v-card class="mx-4" width="400">
       <v-card-title class="ma-0 pa-0">
         <v-list-item>
