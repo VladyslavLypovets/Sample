@@ -173,6 +173,9 @@ const slonBlueprint = {
       color: 'primary',
       size: 'large',
       appear: true
+    },
+    VBtn: {
+      rounded: 0
     }
   }
 }
