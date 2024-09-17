@@ -33,7 +33,9 @@ export default defineConfig({
           './SPhoneField': './src/components/SPhoneField.vue',
           './SSnackbarQueue': './src/components/SSnackbarQueue.vue',
           './LanguageSwitch': './src/components/LanguageSwitch.vue',
-          './AudioPlayer': './src/components/AudioPlayer.vue'
+          './AudioPlayer': './src/components/AudioPlayer.vue',
+          './VBtnFilled': './src/components/VBtnFilled.vue',
+          './VBtnDefault': './src/components/VBtnDefault.vue'
         },
         shared: ['vue', 'vuetify']
       }),
