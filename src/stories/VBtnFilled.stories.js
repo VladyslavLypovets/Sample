@@ -4,7 +4,7 @@ import VBtnFilledOnlyText from "./examples/VBtnFilled-only-text.vue?raw"
 import VBtnFilledIcon from "./examples/VBtnFilled-icon.vue?raw"
 
 export default {
-  title: 'SLON/Buttons/v-btn-filled',
+  title: 'SLON/BUTTONS/v-btn-filled',
   component: VBtnFilled
 }
 
@@ -16,14 +16,15 @@ export const IconText = {
     },
     template: `
       <v-btn-filled v-bind="args">{{args.default}}</v-btn-filled>
-      <v-btn-filled class="ml-2" :prependIcon="args.prependIcon" color="primary">{{args.default}}</v-btn-filled>
       <v-btn-filled class="ml-2" :prependIcon="args.prependIcon" color="success">{{args.default}}</v-btn-filled>
+      <v-btn-filled class="ml-2" :prependIcon="args.prependIcon" color="warning">{{args.default}}</v-btn-filled>
+      <v-btn-filled class="ml-2" :prependIcon="args.prependIcon" color="error">{{args.default}}</v-btn-filled>
     `
   }),
-  name: 'ICON & TEXT',
+  name: 'Текст та іконка',
   args: {
     default: 'Кнопка з іконкою',
-    color: '',
+    color: 'primary',
     prependIcon: 'mdi-account',
     iconSize: '24px',
     height: '',
@@ -47,14 +48,15 @@ export const OnlyText = {
     },
     template: `
       <v-btn-filled v-bind="args">{{args.default}}</v-btn-filled>
-      <v-btn-filled class="ml-2" color="primary">{{args.default}}</v-btn-filled>
       <v-btn-filled class="ml-2" color="success">{{args.default}}</v-btn-filled>
+      <v-btn-filled class="ml-2" color="warning">{{args.default}}</v-btn-filled>
+      <v-btn-filled class="ml-2" color="error">{{args.default}}</v-btn-filled>
     `
   }),
-  name: 'ONLY TEXT',
+  name: 'Текст',
   args: {
     default: 'Кнопка текстова',
-    color: '',
+    color: 'primary',
     height: '',
     minHeight: '',
     maxHeight: '',
@@ -76,13 +78,14 @@ export const OnlyIcon = {
     },
     template: `
       <v-btn-filled v-bind="args" />
-      <v-btn-filled class="ml-2" v-bind="args" color="primary" />
       <v-btn-filled class="ml-2" v-bind="args" color="success" />
+      <v-btn-filled class="ml-2" v-bind="args" color="warning" />
+      <v-btn-filled class="ml-2" v-bind="args" color="error" />
     `
   }),
-  name: 'ONLY ICON',
+  name: 'Іконка',
   args: {
-    color: '',
+    color: 'primary',
     icon: 'mdi-phone',
     iconSize: '24px',
     height: '',

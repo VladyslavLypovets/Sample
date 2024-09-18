@@ -4,6 +4,7 @@ import VBtnFilled from "shared/VBtnFilled"
 
 <template>
   <v-btn-filled icon="mdi-phone" />
-  <v-btn-filled icon="mdi-phone" color="primary" />
   <v-btn-filled icon="mdi-phone" color="success" />
+  <v-btn-filled icon="mdi-phone" color="warning" />
+  <v-btn-filled icon="mdi-phone" color="error" />
 </template>

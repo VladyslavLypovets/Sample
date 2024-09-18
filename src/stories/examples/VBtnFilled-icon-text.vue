@@ -4,6 +4,7 @@ import VBtnFilled from "shared/VBtnFilled"
 
 <template>
   <v-btn-filled prepend-icon="mdi-account">Кнопка з іконкою</v-btn-filled>
-  <v-btn-filled prepend-icon="mdi-account" color="primary">Кнопка з іконкою</v-btn-filled>
   <v-btn-filled prepend-icon="mdi-account" color="success">Кнопка з іконкою</v-btn-filled>
+  <v-btn-filled prepend-icon="mdi-account" color="warning">Кнопка з іконкою</v-btn-filled>
+  <v-btn-filled prepend-icon="mdi-account" color="error">Кнопка з іконкою</v-btn-filled>
 </template>
