@@ -116,7 +116,7 @@ const slonBlueprint = {
       }
     },
     VTooltip: {
-      openDelay: 3000,
+      openDelay: 3000
     },
     VBtnIcon: {
       icon: 'icon',
@@ -178,7 +178,12 @@ const slonBlueprint = {
       rounded: 0
     },
     VBtnToggle: {
-      rounded: 0
+      rounded: 0,
+      color: 'success',
+      variant: 'text',
+      VIcon: {
+        size: 32
+      }
     }
   }
 }
@@ -218,7 +223,7 @@ export default createVuetify({
     }
   },
   display: {
-    mobileBreakpoint: 'md',
+    mobileBreakpoint: 'md'
   },
   locale: {
     locale: 'uk',
