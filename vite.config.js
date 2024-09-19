@@ -35,7 +35,8 @@ export default defineConfig({
           './LanguageSwitch': './src/components/LanguageSwitch.vue',
           './AudioPlayer': './src/components/AudioPlayer.vue',
           './VBtnFilled': './src/components/VBtnFilled.vue',
-          './VBtnDefault': './src/components/VBtnDefault.vue'
+          './VBtnDefault': './src/components/VBtnDefault.vue',
+          './SBtn': './src/components/SBtn.vue',
         },
         shared: ['vue', 'vuetify']
       }),
