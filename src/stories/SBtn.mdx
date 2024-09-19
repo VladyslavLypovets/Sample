@@ -1,0 +1,46 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as SBtnStories from './SBtn.stories.js'
+
+<Meta of={SBtnStories} />
+
+# s-btn
+
+```js
+import SBtn from 'shared/SBtn'
+```
+
+## По замовчуванню текст та іконка
+
+<Canvas of={SBtnStories.DefaultIconText} />
+
+## По замовчуванню лише текст
+
+<Canvas of={SBtnStories.DefaultText} />
+
+## По замовчуванню лише іконка
+
+<Canvas of={SBtnStories.DefaultIcon} />
+
+## Filled текст та іконка
+
+<Canvas of={SBtnStories.FilledIconText} />
+
+## Filled лише текст
+
+<Canvas of={SBtnStories.FilledText} />
+
+## Filled лише іконка
+
+<Canvas of={SBtnStories.FilledIcon} />
+
+## Кнопка Action
+
+<Canvas of={SBtnStories.ActionBtn} />
+
+## Приклад Action auto-height
+
+<Canvas of={SBtnStories.ActionBtnAutoheight} />
+
+## Приклад Action tooltip
+
+<Canvas of={SBtnStories.ActionBtnTooltip} />
