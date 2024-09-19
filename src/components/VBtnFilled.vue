@@ -12,6 +12,10 @@ defineProps({
   icon: {
     type: String
   },
+  textSize: {
+    type: [String, Number],
+    default: 14
+  },
   iconSize: {
     type: [String, Number],
     default: 18
