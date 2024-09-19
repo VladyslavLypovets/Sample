@@ -176,6 +176,9 @@ const slonBlueprint = {
     },
     VBtn: {
       rounded: 0
+    },
+    VBtnToggle: {
+      rounded: 0
     }
   }
 }
