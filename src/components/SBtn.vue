@@ -1,7 +1,8 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 
-defineProps({
+const props = defineProps({
   filled: {
     type: Boolean,
     default: false
@@ -50,11 +51,15 @@ defineProps({
   },
   height: {
     type: [String, Number],
-    default: (props) => (props.action && !props.height ? 56 : undefined)
+    default: (props) => (props.action && !props.height ? 56 : 48)
   }
 })
 
 const isHover = ref(false)
+
+const fontSize = computed(() => {
+  return `font-size: ${convertToUnit(props.textSize)}`
+})
 </script>
 
 <template>
@@ -79,7 +84,9 @@ const isHover = ref(false)
       <v-icon class="v-btn__prepend" :size="iconSize">{{ prependIcon }}</v-icon>
     </slot>
     <v-icon v-if="icon" :size="iconSize">{{ icon }}</v-icon>
-    <slot />
+    <div :style="fontSize">
+      <slot />
+    </div>
   </v-btn>
   <v-btn
     v-else
@@ -100,6 +107,8 @@ const isHover = ref(false)
       <v-icon class="v-btn__prepend" :size="iconSize">{{ prependIcon }}</v-icon>
     </slot>
     <v-icon v-if="icon" :size="iconSize">{{ icon }}</v-icon>
-    <slot />
+    <div :style="fontSize">
+      <slot />
+    </div>
   </v-btn>
 </template>
