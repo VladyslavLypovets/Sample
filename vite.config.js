@@ -37,6 +37,7 @@ export default defineConfig({
           './VBtnFilled': './src/components/VBtnFilled.vue',
           './VBtnDefault': './src/components/VBtnDefault.vue',
           './SBtn': './src/components/SBtn.vue',
+          './SBtnGroup': './src/components/SBtnGroup.vue',
           './SForm': './src/components/SForm.vue',
         },
         shared: ['vue', 'vuetify']
