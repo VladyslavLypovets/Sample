@@ -1,5 +1,8 @@
 <script setup>
-import { inject } from 'vue'
+import { inject, ref } from 'vue'
+import SBtn from '@/components/SBtn.vue'
+import SBtnGroup from '@/components/SBtnGroup.vue'
+import SForm from '@/components/SForm.vue'
 
 let playAudio = inject('playAudio')
 function start() {
@@ -7,11 +10,74 @@ function start() {
     'https://files.ceenaija.com/wp-content/uploads/music/2022/07/Bobby_McFerrin_-_Dont_Worry_Be_Happy_CeeNaija.com_.mp3'
   )
 }
+
+const form = ref(false)
+const formVariant = ref('default')
 </script>
 
 <template>
   <v-container class="d-flex flex-column" fluid>
     <v-btn width="200" @click="start">СТАРТ</v-btn>
+
+    <v-select
+      v-model="formVariant"
+      label="Варіант форми"
+      :items="['default', 'submit', 'add', 'save', 'close', 'send', 'edit', 'confirm', 'warning']"
+    ></v-select>
+    <SForm v-model="form" title="Тестова форма" :variant="formVariant">
+      <template #activator="{ props }">
+        <v-btn v-bind="props" width="200">Перевірка форми</v-btn>
+      </template>
+      <v-text-field
+        label="Поле"
+        variant="underlined"
+        :rules="[
+          (v) => !!v || 'Name is required',
+          (v) => (v && v.length <= 10) || 'Name must be 10 characters or less'
+        ]"
+        ></v-text-field
+      >
+    </SForm>
+
+    <v-btn class="ma-2" width="200" @click="form = true">ТЕСТ</v-btn>
+
+    <!-- <s-btn-group class="ma-2" wdivided>
+      <s-btn>Тест1</s-btn>
+      <s-btn>Тест2</s-btn>
+      <s-btn>Тест3</s-btn>
+    </s-btn-group>
+
+    <s-btn-group class="ma-2" wadivided>
+      <s-btn>Тест1</s-btn>
+      <s-btn>Тест2</s-btn>
+      <s-btn>Тест3</s-btn>
+    </s-btn-group>
+
+    <s-btn-group class="ma-2" border wdivided>
+      <s-btn>Тест1</s-btn>
+      <s-btn>Тест2</s-btn>
+      <s-btn>Тест3</s-btn>
+    </s-btn-group>
+
+    <div class="d-flex">
+      <s-btn-group class="ma-2" vertical vdivided>
+        <s-btn icon="mdi-elephant" />
+        <s-btn icon="mdi-elephant" />
+        <s-btn icon="mdi-elephant" />
+      </s-btn-group>
+
+      <s-btn-group class="ma-2" vertical vadivided>
+        <s-btn icon="mdi-elephant" />
+        <s-btn icon="mdi-elephant" />
+        <s-btn icon="mdi-elephant" />
+      </s-btn-group>
+
+      <s-btn-group class="ma-2" vertical border vdivided>
+        <s-btn icon="mdi-elephant" />
+        <s-btn icon="mdi-elephant" />
+        <s-btn icon="mdi-elephant" />
+      </s-btn-group>
+    </div> -->
 
     <!-- <v-card class="mx-4" width="400">
       <v-card-title class="ma-0 pa-0">
