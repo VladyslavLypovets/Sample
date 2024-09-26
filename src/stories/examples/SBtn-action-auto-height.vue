@@ -10,19 +10,19 @@ import SBtn from 'shared/SBtn'
     color="rgba(var(--v-theme-surface), var(--v-high-emphasis-opacity))"
   >
     <v-divider vertical />
-    <s-btn icon="mdi-elephant" action>
+    <s-btn icon="mdi-elephant" action auto-height>
       <v-tooltip activator="parent">ПРИКЛАД TOOLTIP</v-tooltip>
     </s-btn>
     <v-divider vertical />
-    <s-btn icon="mdi-elephant" action>
+    <s-btn icon="mdi-elephant" action auto-height>
       <v-tooltip activator="parent">ПРИКЛАД TOOLTIP</v-tooltip>
     </s-btn>
     <v-divider vertical />
-    <s-btn icon="mdi-elephant" action>
+    <s-btn icon="mdi-elephant" action auto-height>
       <v-tooltip activator="parent">ПРИКЛАД TOOLTIP</v-tooltip>
     </s-btn>
     <v-divider vertical />
-    <s-btn class="mr-0" icon="mdi-elephant" action>
+    <s-btn class="mr-0" icon="mdi-elephant" action auto-height>
       <v-tooltip activator="parent">ПРИКЛАД TOOLTIP</v-tooltip>
     </s-btn>
   </v-toolbar>
