@@ -27,11 +27,12 @@ const props = defineProps({
   },
   iconSize: {
     type: [String, Number],
-    default: (props) => (props.icon && !props.iconSize ? 32 : undefined)
+    default: 32
+    // default: (props) => (props.icon && !props.iconSize ? 32 : 32)
   },
   textSize: {
     type: [String, Number],
-    default: 14
+    default: 16
   },
   minWidth: {
     type: [String, Number]
