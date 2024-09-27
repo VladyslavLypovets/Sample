@@ -34,8 +34,6 @@ export default defineConfig({
           './SSnackbarQueue': './src/components/SSnackbarQueue.vue',
           './LanguageSwitch': './src/components/LanguageSwitch.vue',
           './AudioPlayer': './src/components/AudioPlayer.vue',
-          './VBtnFilled': './src/components/VBtnFilled.vue',
-          './VBtnDefault': './src/components/VBtnDefault.vue',
           './SBtn': './src/components/SBtn.vue',
           './SBtnGroup': './src/components/SBtnGroup.vue',
           './SForm': './src/components/SForm.vue',
