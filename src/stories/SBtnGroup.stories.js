@@ -136,7 +136,7 @@ export const BorderHorizontal = {
       </div>
     `
   }),
-  name: 'BorderHorizontal',
+  name: 'Горизонтальний Border',
   args: {
     class: 'border-s border-e border-t border-b ma-2',
     vertical: false,
@@ -233,7 +233,7 @@ export const BorderVertical = {
       </div>
     `
   }),
-  name: 'BorderVertical',
+  name: 'Вертикальний Border',
   args: {
     class: 'border-s border-e border-t border-b ma-2',
     vertical: true,
