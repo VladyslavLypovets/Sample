@@ -17,6 +17,25 @@ const formVariant = ref('default')
 
 <template>
   <v-container class="d-flex flex-column" fluid>
+    
+    <!-- <v-card width="480">
+      <v-card-title class="pa-0 d-flex justify-space-between align-center">
+        <v-text-field class="ml-3" label="ДАТА" max-width="140" density="comfortable" hide-details></v-text-field>
+        <s-btn-group class="mr-0" wdivided>
+          <v-divider vertical />
+          <s-btn icon="mdi-cog" action />
+          <s-btn icon="mdi-phone" action />
+          <s-btn icon="mdi-account" action />
+        </s-btn-group>
+      </v-card-title>
+      <v-card-text class="pa-3">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto quasi quod laborum totam vel nemo autem earum accusamus beatae fuga, assumenda rem molestiae odit minus mollitia doloremque adipisci, sunt eligendi.
+        <v-text-field label="ТЕ" density="comfortable" error-messages="тестова помилка"></v-text-field>
+        <v-text-field label="DЕ" error-messages="тестова помилка"></v-text-field>
+        <v-text-field label="DЕ" density="compact" error-messages="тестова помилка"></v-text-field>
+      </v-card-text>
+    </v-card> -->
+
     <v-btn width="200" @click="start">СТАРТ</v-btn>
 
     <v-select
@@ -40,6 +59,9 @@ const formVariant = ref('default')
     </SForm>
 
     <v-btn class="ma-2" width="200" @click="form = true">ТЕСТ</v-btn>
+
+    <s-btn prepend-icon="mdi-cog" width="200">Тест</s-btn>
+
 
     <!-- <s-btn-group class="ma-2" wdivided>
       <s-btn>Тест1</s-btn>
