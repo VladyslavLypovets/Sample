@@ -82,7 +82,7 @@ function close() {
           <div>{{ title }}</div>
           <s-btn v-if="!hideCloseIcon" color="white" icon="mdi-close" @click.stop="close" />
         </v-card-title>
-        <v-card-text class="pa-3">
+        <v-card-text class="pa-3 overflow-y-auto s-form-body">
           <slot />
         </v-card-text>
         <v-card-actions class="ma-0 pa-0" v-if="!mobile">
@@ -418,6 +418,9 @@ function close() {
 .sform {
   .title {
     height: 60px;
+  }
+  .s-form-body {
+    scrollbar-width: thin;
   }
 }
 </style>
