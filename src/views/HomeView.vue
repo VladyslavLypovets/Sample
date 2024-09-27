@@ -17,6 +17,17 @@ const formVariant = ref('default')
 
 <template>
   <v-container class="d-flex flex-column" fluid>
+    <s-btn-group class="ma-4" horizontal-divided> 
+      <s-btn>Тестова</s-btn>
+      <s-btn>Тестова</s-btn>
+      <s-btn>Тестова</s-btn>
+    </s-btn-group>
+
+    <s-btn-group class="ma-4 border-s border-e border-t border-b" vertical vertical-divided > 
+      <s-btn>Тестова</s-btn>
+      <s-btn>Тестова</s-btn>
+      <s-btn>Тестова</s-btn>
+    </s-btn-group>
     
     <!-- <v-card width="480">
       <v-card-title class="pa-0 d-flex justify-space-between align-center">
@@ -38,7 +49,7 @@ const formVariant = ref('default')
 
     <v-btn width="200" @click="start">СТАРТ</v-btn>
 
-    <v-select
+    <!-- <v-select
       v-model="formVariant"
       label="Варіант форми"
       :items="['default', 'submit', 'add', 'save', 'close', 'send', 'edit', 'confirm', 'warning']"
@@ -60,7 +71,7 @@ const formVariant = ref('default')
 
     <v-btn class="ma-2" width="200" @click="form = true">ТЕСТ</v-btn>
 
-    <s-btn prepend-icon="mdi-cog" width="200">Тест</s-btn>
+    <s-btn prepend-icon="mdi-cog" width="200">Тест</s-btn> -->
 
 
     <!-- <s-btn-group class="ma-2" wdivided>
