@@ -17,8 +17,8 @@ defineProps({
     class="s-btn-group"
     :class="{
       'd-flex flex-column': vertical,
-      's-btn-group-wdivided': horizontalDivided,
-      's-btn-group-vdivided': verticalDivided
+      's-btn-group-wdivided': !vertical ? horizontalDivided : undefined,
+      's-btn-group-vdivided': vertical ? verticalDivided : undefined
     }"
   >
     <slot />
