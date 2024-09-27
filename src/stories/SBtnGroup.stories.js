@@ -15,9 +15,9 @@ export const Default = {
     },
     template: `
       <s-btn-group class="ma-2" v-bind="args"> 
-        <s-btn icon="mdi-calculator" />
-        <s-btn icon="mdi-submarine" />
-        <s-btn icon="mdi-cog" />
+        <s-btn icon="mdi-calculator" action />
+        <s-btn icon="mdi-submarine" action />
+        <s-btn icon="mdi-cog" action />
       </s-btn-group>
     `
   }),
@@ -56,11 +56,45 @@ export const Border = {
       return { args }
     },
     template: `
-      <s-btn-group v-bind="args"> 
-        <s-btn icon="mdi-calculator" />
-        <s-btn icon="mdi-submarine" />
-        <s-btn icon="mdi-cog" />
-      </s-btn-group>
+      <div class="d-flex flex-column">
+        <s-btn-group v-bind="args"> 
+          <s-btn icon="mdi-calculator" action />
+          <s-btn icon="mdi-submarine" action />
+          <s-btn icon="mdi-cog" action />
+        </s-btn-group>
+
+        <div class="mt-4 text-h5">Приклади border</div>
+
+        <s-btn-group class="border-thin ma-2" horizontal-divided> 
+          <s-btn icon="mdi-calculator" action />
+          <s-btn icon="mdi-submarine" action />
+          <s-btn icon="mdi-cog" action />
+        </s-btn-group>
+
+        <s-btn-group class="border-s ma-2" horizontal-divided> 
+          <s-btn icon="mdi-calculator" action />
+          <s-btn icon="mdi-submarine" action />
+          <s-btn icon="mdi-cog" action />
+        </s-btn-group>
+
+        <s-btn-group class="border-e ma-2" horizontal-divided> 
+          <s-btn icon="mdi-calculator" action />
+          <s-btn icon="mdi-submarine" action />
+          <s-btn icon="mdi-cog" action />
+        </s-btn-group>
+
+        <s-btn-group class="border-t ma-2" horizontal-divided> 
+          <s-btn icon="mdi-calculator" action />
+          <s-btn icon="mdi-submarine" action />
+          <s-btn icon="mdi-cog" action />
+        </s-btn-group>
+
+        <s-btn-group class="border-b ma-2" horizontal-divided> 
+          <s-btn icon="mdi-calculator" action />
+          <s-btn icon="mdi-submarine" action />
+          <s-btn icon="mdi-cog" action />
+        </s-btn-group>
+      </div>
     `
   }),
   name: 'Border',
