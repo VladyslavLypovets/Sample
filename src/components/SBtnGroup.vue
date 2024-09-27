@@ -3,20 +3,10 @@ defineProps({
   vertical: {
     type: Boolean
   },
-  border: {
-    type: [Boolean, Number, String],
-    default: 'border-thin'
-  },
-  vdivided: {
+  verticalDivided: {
     type: Boolean
   },
-  vadivided: {
-    type: Boolean
-  },
-  wdivided: {
-    type: Boolean
-  },
-  wadivided: {
+  horizontalDivided: {
     type: Boolean
   }
 })
@@ -27,12 +17,9 @@ defineProps({
     class="s-btn-group"
     :class="{
       'd-flex flex-column': vertical,
-      's-btn-group-wdivided': wdivided,
-      's-btn-group-wadivided': wadivided,
-      's-btn-group-vdivided': vdivided,
-      's-btn-group-vadivided': vadivided
+      's-btn-group-wdivided': horizontalDivided,
+      's-btn-group-vdivided': verticalDivided
     }"
-    :border="border"
   >
     <slot />
   </v-btn-group>
@@ -46,46 +33,17 @@ defineProps({
 </style>
 
 <style lang="scss">
-// wdivided
+// btn horizontal divided
 .s-btn-group-wdivided .v-btn:not(:last-child) {
   border-inline-end-width: thin;
   border-inline-end-style: solid;
   border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity));
 }
 
-// wadivided
-.s-btn-group-wadivided .v-btn:nth-child(n) {
-  border-inline-end-width: thin;
-  border-inline-end-style: solid;
-  border-inline-end-color: rgba(var(--v-border-color), var(--v-border-opacity));
-}
-
-.s-btn-group-wadivided .v-btn:first-child {
-  border-inline-start-width: thin;
-  border-inline-start-style: solid;
-  border-inline-start-color: rgba(var(--v-border-color), var(--v-border-opacity));
-}
-
-// vdivided
+// btn vertical divided
 .s-btn-group-vdivided .v-btn:not(:last-child) {
   border-bottom-width: thin;
   border-bottom-style: solid;
   border-bottom-color: rgba(var(--v-border-color), var(--v-border-opacity));
-}
-
-// vadivided
-.s-btn-group-vadivided .v-btn:nth-child(n) {
-  border-bottom-width: thin;
-  border-bottom-style: solid;
-  border-bottom-color: rgba(var(--v-border-color), var(--v-border-opacity));
-  border-top-width: thin;
-  border-top-style: solid;
-  border-top-color: rgba(var(--v-border-color), var(--v-border-opacity));
-}
-
-.s-btn-group-vadivided .v-btn:first-child {
-  border-top-width: thin;
-  border-top-style: solid;
-  border-top-color: rgba(var(--v-border-color), var(--v-border-opacity));
 }
 </style>
