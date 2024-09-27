@@ -54,7 +54,7 @@ const mobileBtnHeight = ref(60)
 
 async function submit() {
   const { valid } = await sform.value.validate()
-  console.log("submit valid=", valid)
+  console.log('submit valid=', valid)
 
   if (!valid) return
   close()
@@ -87,7 +87,7 @@ function close() {
         </v-card-text>
         <v-card-actions class="ma-0 pa-0" v-if="!mobile">
           <template v-if="variant == 'submit'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 :height="desktopBtnHeight"
@@ -101,7 +101,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'add'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 :height="desktopBtnHeight"
@@ -126,7 +126,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'save'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 :height="desktopBtnHeight"
@@ -151,7 +151,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'close'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 :height="desktopBtnHeight"
@@ -165,7 +165,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'send'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 :height="desktopBtnHeight"
@@ -190,7 +190,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'edit'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 color="success"
@@ -205,7 +205,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'confirm'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 :height="desktopBtnHeight"
@@ -230,7 +230,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'warning'">
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 color="warning"
@@ -245,7 +245,7 @@ function close() {
             </s-btn-group>
           </template>
           <template v-else>
-            <s-btn-group style="width: 100%" wdivided>
+            <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
                 type="submit"
                 color="success"
@@ -273,54 +273,138 @@ function close() {
         </v-card-actions>
         <v-card-actions class="ma-0 pa-0" v-else>
           <template v-if="variant == 'submit'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-check" icon-size="32" block />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-check"
+                icon-size="32"
+                block
+              />
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'add'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-plus" width="50%" icon-size="32" />
-              <s-btn :height="mobileBtnHeight" icon="mdi-close" width="50%" icon-size="32" @click.stop="close" />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-plus"
+                width="50%"
+                icon-size="32"
+              />
+              <s-btn
+                :height="mobileBtnHeight"
+                icon="mdi-close"
+                width="50%"
+                icon-size="32"
+                @click.stop="close"
+              />
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'save'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-content-save" width="50%" icon-size="32" />
-              <s-btn :height="mobileBtnHeight" icon="mdi-close" width="50%" icon-size="32" @click.stop="close" />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-content-save"
+                width="50%"
+                icon-size="32"
+              />
+              <s-btn
+                :height="mobileBtnHeight"
+                icon="mdi-close"
+                width="50%"
+                icon-size="32"
+                @click.stop="close"
+              />
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'close'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-close" icon-size="32" block />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-close"
+                icon-size="32"
+                block
+              />
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'send'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-send" width="50%" icon-size="32" />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-send"
+                width="50%"
+                icon-size="32"
+              />
 
-              <s-btn :height="mobileBtnHeight" icon="mdi-close" width="50%" icon-size="32" @click.stop="close" />
+              <s-btn
+                :height="mobileBtnHeight"
+                icon="mdi-close"
+                width="50%"
+                icon-size="32"
+                @click.stop="close"
+              />
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'edit'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-content-save" icon-size="32" block />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-content-save"
+                icon-size="32"
+                block
+              />
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'confirm'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-trash-can" width="50%" icon-size="32" />
-              <s-btn :height="mobileBtnHeight" icon="mdi-close" width="50%" icon-size="32" @click.stop="close" />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-trash-can"
+                width="50%"
+                icon-size="32"
+              />
+              <s-btn
+                :height="mobileBtnHeight"
+                icon="mdi-close"
+                width="50%"
+                icon-size="32"
+                @click.stop="close"
+              />
             </s-btn-group>
           </template>
           <template v-else-if="variant == 'warning'">
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" icon="mdi-check" icon-size="32" block />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-check"
+                icon-size="32"
+                block
+              />
             </s-btn-group>
           </template>
           <template v-else>
-            <s-btn-group style="width: 100%" wdivided vadivided>
-              <s-btn type="submit" :height="mobileBtnHeight" width="50%" icon="mdi-check" icon-size="32" />
-              <s-btn :height="mobileBtnHeight" width="50%" icon="mdi-close" icon-size="32" @click.stop="close" />
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                width="50%"
+                icon="mdi-check"
+                icon-size="32"
+              />
+              <s-btn
+                :height="mobileBtnHeight"
+                width="50%"
+                icon="mdi-close"
+                icon-size="32"
+                @click.stop="close"
+              />
             </s-btn-group>
           </template>
         </v-card-actions>
