@@ -6,6 +6,7 @@ import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { useDisplay } from 'vuetify'
 
 const model = defineModel()
+const emit = defineEmits(['submit', 'cancel'])
 
 defineProps({
   title: {
@@ -54,13 +55,14 @@ const mobileBtnHeight = ref(60)
 
 async function submit() {
   const { valid } = await sform.value.validate()
-  console.log('submit valid=', valid)
-
   if (!valid) return
+
+  emit('submit')
   close()
 }
 
 function close() {
+  emit('cancel')
   model.value = false
 }
 </script>
