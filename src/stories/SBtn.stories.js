@@ -28,7 +28,7 @@ export const DefaultIconText = {
       <s-btn class="ml-2" :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
     `
   }),
-  name: 'По замовчуванню текст та іконка',
+  name: 'Default текст та іконка',
   args: {
     default: 'Кнопка з іконкою',
     prependIcon: 'mdi-account'
@@ -52,7 +52,7 @@ export const DefaultText = {
       <s-btn class="ml-2" :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
     `
   }),
-  name: 'По замовчуванню текст',
+  name: 'Default текст',
   args: {
     default: 'Текстова кнопка'
   },
@@ -75,7 +75,7 @@ export const DefaultIcon = {
       <s-btn class="ml-2" :icon="args.icon" color="error">{{args.default}}</s-btn>
     `
   }),
-  name: 'По замовчуванню іконка',
+  name: 'Default іконка',
   args: {
     icon: 'mdi-phone'
   },
@@ -171,7 +171,7 @@ export const ActionBtn = {
       <s-btn class="ml-2" :icon="args.icon" color="error" action />
     `
   }),
-  name: 'Кнопка Action',
+  name: 'Action кнопка',
   args: {
     icon: 'mdi-elephant',
     action: true
