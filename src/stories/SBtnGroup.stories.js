@@ -63,37 +63,75 @@ export const Border = {
           <s-btn icon="mdi-cog" action />
         </s-btn-group>
 
-        <div class="mt-4 text-h5">Приклади border</div>
+        <div class="d-flex flex-column">
+          <div class="mt-4 text-h5">Приклади горизонтальні border</div>
 
-        <s-btn-group class="border-thin ma-2" horizontal-divided> 
-          <s-btn icon="mdi-calculator" action />
-          <s-btn icon="mdi-submarine" action />
-          <s-btn icon="mdi-cog" action />
-        </s-btn-group>
+          <s-btn-group class="border-thin ma-2" horizontal-divided> 
+            <s-btn icon="mdi-calculator" action />
+            <s-btn icon="mdi-submarine" action />
+            <s-btn icon="mdi-cog" action />
+          </s-btn-group>
 
-        <s-btn-group class="border-s ma-2" horizontal-divided> 
-          <s-btn icon="mdi-calculator" action />
-          <s-btn icon="mdi-submarine" action />
-          <s-btn icon="mdi-cog" action />
-        </s-btn-group>
+          <s-btn-group class="border-s ma-2" horizontal-divided> 
+            <s-btn icon="mdi-calculator" action />
+            <s-btn icon="mdi-submarine" action />
+            <s-btn icon="mdi-cog" action />
+          </s-btn-group>
 
-        <s-btn-group class="border-e ma-2" horizontal-divided> 
-          <s-btn icon="mdi-calculator" action />
-          <s-btn icon="mdi-submarine" action />
-          <s-btn icon="mdi-cog" action />
-        </s-btn-group>
+          <s-btn-group class="border-e ma-2" horizontal-divided> 
+            <s-btn icon="mdi-calculator" action />
+            <s-btn icon="mdi-submarine" action />
+            <s-btn icon="mdi-cog" action />
+          </s-btn-group>
 
-        <s-btn-group class="border-t ma-2" horizontal-divided> 
-          <s-btn icon="mdi-calculator" action />
-          <s-btn icon="mdi-submarine" action />
-          <s-btn icon="mdi-cog" action />
-        </s-btn-group>
+          <s-btn-group class="border-t ma-2" horizontal-divided> 
+            <s-btn icon="mdi-calculator" action />
+            <s-btn icon="mdi-submarine" action />
+            <s-btn icon="mdi-cog" action />
+          </s-btn-group>
 
-        <s-btn-group class="border-b ma-2" horizontal-divided> 
-          <s-btn icon="mdi-calculator" action />
-          <s-btn icon="mdi-submarine" action />
-          <s-btn icon="mdi-cog" action />
-        </s-btn-group>
+          <s-btn-group class="border-b ma-2" horizontal-divided> 
+            <s-btn icon="mdi-calculator" action />
+            <s-btn icon="mdi-submarine" action />
+            <s-btn icon="mdi-cog" action />
+          </s-btn-group>
+        </div>
+
+        <div>
+          <div class="mt-4 text-h5">Приклади вертикальні border</div>
+
+          <div class="d-flex">
+            <s-btn-group class="border-thin ma-2" vertical vertical-divided> 
+              <s-btn icon="mdi-calculator" action />
+              <s-btn icon="mdi-submarine" action />
+              <s-btn icon="mdi-cog" action />
+            </s-btn-group>
+
+            <s-btn-group class="border-s ma-2" vertical vertical-divided> 
+              <s-btn icon="mdi-calculator" action />
+              <s-btn icon="mdi-submarine" action />
+              <s-btn icon="mdi-cog" action />
+            </s-btn-group>
+
+            <s-btn-group class="border-e ma-2" vertical vertical-divided> 
+              <s-btn icon="mdi-calculator" action />
+              <s-btn icon="mdi-submarine" action />
+              <s-btn icon="mdi-cog" action />
+            </s-btn-group>
+
+            <s-btn-group class="border-t ma-2" vertical vertical-divided> 
+              <s-btn icon="mdi-calculator" action />
+              <s-btn icon="mdi-submarine" action />
+              <s-btn icon="mdi-cog" action />
+            </s-btn-group>
+
+            <s-btn-group class="border-b ma-2" vertical vertical-divided> 
+              <s-btn icon="mdi-calculator" action />
+              <s-btn icon="mdi-submarine" action />
+              <s-btn icon="mdi-cog" action />
+            </s-btn-group>
+          </div>  
+        </div>
       </div>
     `
   }),
