@@ -1,7 +1,7 @@
 import { VRating } from 'vuetify/lib/components/index.mjs'
 
 export default {
-  title: 'SLON BLUEPRINT/Feedback/VRating',
+  title: 'SLON/CONTROLS/VRating',
   component: VRating
 }
 

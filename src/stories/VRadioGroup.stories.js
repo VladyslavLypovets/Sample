@@ -1,7 +1,7 @@
 import { VRadioGroup, VRadio } from 'vuetify/lib/components/index.mjs'
 
 export default {
-  title: 'SLON BLUEPRINT/Form Inputs & Controls/VRadioGroup',
+  title: 'SLON/CONTROLS/VRadioGroup',
   component: VRadioGroup,
   subcomponents: VRadio,
   argTypes: {

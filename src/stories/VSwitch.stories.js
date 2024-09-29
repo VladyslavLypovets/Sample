@@ -1,7 +1,7 @@
 import { VSwitch } from 'vuetify/lib/components/index.mjs'
 
 export default {
-  title: 'SLON BLUEPRINT/Form Inputs & Controls/VSwitch',
+  title: 'SLON/CONTROLS/VSwitch',
   component: VSwitch
 }
 

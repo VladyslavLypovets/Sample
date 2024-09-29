@@ -1,7 +1,7 @@
 import LanguageSwitch from "@/components/LanguageSwitch.vue"
 
 export default {
-  title: 'SLON/LanguageSwitch',
+  title: 'SLON/CONTROLS/LanguageSwitch',
   component: LanguageSwitch,
 }
 

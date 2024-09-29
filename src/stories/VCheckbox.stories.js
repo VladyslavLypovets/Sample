@@ -1,7 +1,7 @@
 import { VCheckbox } from 'vuetify/lib/components/index.mjs'
 
 export default {
-  title: 'SLON BLUEPRINT/Form Inputs & Controls/VCheckbox',
+  title: 'SLON/CONTROLS/VCheckbox',
   component: VCheckbox
 }
 
