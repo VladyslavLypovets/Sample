@@ -13,11 +13,26 @@ function start() {
 
 const form = ref(false)
 const formVariant = ref('default')
+
+let confirmDialog = inject('confirmDialog')
+async function testConfirmDialog() {
+  let res = await confirmDialog({ title: 'Тест', message: 'Тестове повідомлення сервіс' })
+
+  console.log("Результат ", res)
+}
+
+async function testConfirmDialog2() {
+  let res = await confirmDialog({ })
+
+  console.log("Результат ", res)
+}
 </script>
 
 <template>
   <v-container class="d-flex flex-column" fluid>
-    <v-btn width="200" @click="start">СТАРТ</v-btn>
+    <v-btn class="ma-2" width="200" @click="start">СТАРТ</v-btn>
+    <v-btn class="ma-2" width="200" @click="testConfirmDialog">confirmDialog</v-btn>
+    <v-btn class="ma-2" width="200" @click="testConfirmDialog2">confirmDialog</v-btn>
 
     <v-select
       v-model="formVariant"
@@ -35,8 +50,7 @@ const formVariant = ref('default')
           (v) => !!v || 'Name is required',
           (v) => (v && v.length <= 10) || 'Name must be 10 characters or less'
         ]"
-        ></v-text-field
-      >
+      ></v-text-field>
     </SForm>
 
     <!-- <v-card width="480">
