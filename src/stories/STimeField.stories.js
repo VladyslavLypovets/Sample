@@ -18,7 +18,13 @@ export const Default = {
   }),
   name: 'Default',
   args: {
-    modelValue: ''
+    modelValue: undefined
+  },
+  argTypes: {
+    modelValue: {
+      type: "text",
+      control: 'text'
+    }
   },
   parameters: {
     viewport: { defaultViewport: 'responsive' }
