@@ -261,6 +261,20 @@ function close() {
               >
             </s-btn-group>
           </template>
+          <template v-else-if="variant == 'date'">
+            <s-btn-group style="width: 100%" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="desktopBtnHeight"
+                prepend-icon="mdi-calendar-check"
+                icon-size="32"
+                :textSize="20"
+                block
+                filled
+                >Обрати</s-btn
+              >
+            </s-btn-group>
+          </template>
           <template v-else>
             <s-btn-group style="width: 100%" horizontal-divided>
               <s-btn
@@ -412,6 +426,17 @@ function close() {
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-clock-outline"
+                icon-size="32"
+                block
+              />
+            </s-btn-group>
+          </template>
+          <template v-else-if="variant == 'date'">
+            <s-btn-group class="w-100 border-t" horizontal-divided>
+              <s-btn
+                type="submit"
+                :height="mobileBtnHeight"
+                icon="mdi-calendar-check"
                 icon-size="32"
                 block
               />

@@ -43,7 +43,7 @@ export const Default = {
     variant: {
       type: "enum",
       control: 'select',
-      options: ['default', 'submit', 'add', 'save', 'close', 'send', 'edit', 'confirm', 'warning']
+      options: ['default', 'submit', 'add', 'save', 'close', 'send', 'edit', 'confirm', 'warning', 'time', 'date']
     }
   },
   parameters: {
