@@ -34,6 +34,8 @@ watch(
       time.value = `${hours}:${minutes}`
     }
 
+    if (!value) return
+
     if (value?.length != 5) {
       console.error('STimeField передане вхідне значення v-model має бути типу Date або строка формату "23:00"')
       time.value = ''
