@@ -12,7 +12,6 @@ defineProps({
 
 const { mobile } = useDisplay()
 
-const selectedTime = ref()
 const selectDialog = ref(false)
 watch(selectDialog, (value) => {
   if (value && !model.value) {
@@ -111,6 +110,7 @@ function updateModelValue() {
           'h-100': !mobile,
           'mobile-wrap': mobile
         }"
+        style="padding-top: 192px;"
       >
         <div class="d-flex flex-column">
           <s-btn icon="mdi-chevron-up" width="100" @click="incrementHour" />
