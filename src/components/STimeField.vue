@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import STimePicker from './STimePicker.vue'
@@ -21,6 +21,27 @@ defineProps({
 
 const { mobile } = useDisplay()
 
+watch(
+  time,
+  (value) => {
+    if (value instanceof Date) {
+      let hours = value.getHours()
+      hours < 10 ? hours = `0${hours}` : hours
+
+      let minutes = value.getMinutes()
+      minutes < 10 ? minutes = `0${minutes}` : minutes
+
+      time.value = `${hours}:${minutes}`
+    }
+
+    if (value?.length != 5) {
+      console.error('STimeField передане вхідне значення v-model має бути типу Date або строка формату "23:00"')
+      time.value = ''
+    }
+  },
+  { immediate: true }
+)
+
 const timeField = ref()
 const isHovered = useElementHover(timeField)
 
@@ -38,7 +59,7 @@ function clearField() {
 }
 
 function test(activator) {
-  console.log("test click ", activator)
+  console.log('test click ', activator)
   if (time.value) return
   activator()
 }

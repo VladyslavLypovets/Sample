@@ -19,9 +19,22 @@ watch(selectDialog, (value) => {
     inputHour.value = currentDate.getHours() + 1 < 23 ? currentDate.getHours() + 1 : 0
     inputMinute.value = 0
     return
+  } else if (model.value instanceof Date) {
+    inputHour.value = model.value.getHours()
+    inputMinute.value = model.value.getMinutes()
+    return
   }
 
-  //if ()  
+  if (model.value?.length != 5) {
+    console.error('STimePicker передане вхідне значення v-model має бути типу Date або строка формату "23:00"')
+    inputHour.value = ''
+    inputMinute.value = ''
+    return
+  }
+
+  let time = model.value.split(':')
+  inputHour.value = parseInt(time[0])
+  inputMinute.value = parseInt(time[1])
 })
 
 const inputHour = ref()
@@ -41,7 +54,7 @@ function incrementHour() {
     return
   }
 
-  inputHour.value++  
+  inputHour.value++
 }
 
 function decrementHour() {
@@ -59,7 +72,7 @@ function incrementMinute() {
     return
   }
 
-  inputMinute.value++  
+  inputMinute.value++
 }
 
 function decrementMinute() {
@@ -70,7 +83,6 @@ function decrementMinute() {
 
   inputMinute.value--
 }
-
 
 // Output
 function genValue() {
@@ -110,7 +122,7 @@ function updateModelValue() {
           'h-100': !mobile,
           'mobile-wrap': mobile
         }"
-        style="padding-top: 192px;"
+        style="padding-top: 192px"
       >
         <div class="d-flex flex-column">
           <s-btn icon="mdi-chevron-up" width="100" @click="incrementHour" />
