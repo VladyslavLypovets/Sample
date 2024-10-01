@@ -38,6 +38,7 @@ export default defineConfig({
           './SBtnGroup': './src/components/SBtnGroup.vue',
           './SForm': './src/components/SForm.vue',
           './ConfirmDialog': './src/components/ConfirmDialog.vue',
+          './STimeField': './src/components/STimeField.vue',
         },
         shared: ['vue', 'vuetify']
       }),
