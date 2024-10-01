@@ -6,6 +6,7 @@ import STimePicker from './STimePicker.vue'
 
 const time = defineModel()
 defineProps({
+  class: String,
   allowedHours: [Function, Array],
   allowedMinutes: [Function, Array],
   disabled: {
@@ -66,7 +67,7 @@ function test(activator) {
     >
       <v-time-picker v-model="time" full-width></v-time-picker>
     </v-dialog> -->
-        <template v-if="mobile || isActive || isHovered" #append-inner>
+        <template v-if="mobile || isActive || isHovered || !time" #append-inner>
           <v-icon v-if="time != null" @click.stop="clearField">mdi-close</v-icon>
           <v-icon v-else>mdi-clock-outline</v-icon>
         </template>
