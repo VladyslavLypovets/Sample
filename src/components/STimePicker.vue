@@ -1,22 +1,141 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, computed } from 'vue'
+import { useDisplay } from 'vuetify'
 import SForm from './SForm.vue'
+import SBtn from './SBtn.vue'
 
 const model = defineModel()
 defineProps({
-
+  allowedHours: [Function, Array],
+  allowedMinutes: [Function, Array]
 })
 
+const { mobile } = useDisplay()
+
+const selectedTime = ref()
 const selectDialog = ref(false)
+watch(selectDialog, (value) => {
+  if (value && !model.value) {
+    let currentDate = new Date()
+    inputHour.value = currentDate.getHours() + 1 < 23 ? currentDate.getHours() + 1 : 0
+    inputMinute.value = 0
+    return
+  }
+
+  //if ()  
+})
+
+const inputHour = ref()
+const hour = computed(() => {
+  return inputHour.value < 10 ? `0${inputHour.value}` : inputHour.value
+})
+
+const inputMinute = ref()
+const minute = computed(() => {
+  return inputMinute.value < 10 ? `0${inputMinute.value}` : inputMinute.value
+})
+
+// Operation
+function incrementHour() {
+  if (inputHour.value == 23) {
+    inputHour.value = 0
+    return
+  }
+
+  inputHour.value++  
+}
+
+function decrementHour() {
+  if (inputHour.value == 0) {
+    inputHour.value = 23
+    return
+  }
+
+  inputHour.value--
+}
+
+function incrementMinute() {
+  if (inputMinute.value == 59) {
+    inputMinute.value = 0
+    return
+  }
+
+  inputMinute.value++  
+}
+
+function decrementMinute() {
+  if (inputMinute.value == 0) {
+    inputMinute.value = 59
+    return
+  }
+
+  inputMinute.value--
+}
+
+
+// Output
+function genValue() {
+  if (inputHour.value != null && inputMinute.value != null) {
+    return `${outputFormat(inputHour.value)}:${outputFormat(inputMinute.value)}`
+  }
+  return null
+}
+
+function outputFormat(digit) {
+  return digit < 10 ? `0${digit}` : digit
+}
+
+function updateModelValue() {
+  model.value = genValue()
+}
 </script>
 
 <template>
-  <s-form v-model="selectDialog" variant="time" title-off>
-    ТЕСТ
+  <s-form
+    v-model="selectDialog"
+    variant="time"
+    :width="!mobile ? 320 : 'w-100'"
+    height="320"
+    title-off
+    @submit="updateModelValue()"
+  >
+    <div
+      class="s-time-picker"
+      :class="{
+        'd-flex flex-column justify-end': mobile
+      }"
+    >
+      <div
+        class="d-flex justify-center align-center"
+        :class="{
+          'h-100': !mobile,
+          'mobile-wrap': mobile
+        }"
+      >
+        <div class="d-flex flex-column">
+          <s-btn icon="mdi-chevron-up" width="100" @click="incrementHour" />
+          <s-btn class="my-2" width="100" height="64" text-size="24">{{ hour }}</s-btn>
+          <s-btn icon="mdi-chevron-down" width="100" @click="decrementHour" />
+        </div>
+        <div class="mx-2 text-h5">:</div>
+        <div class="d-flex flex-column">
+          <s-btn icon="mdi-chevron-up" width="100" @click="incrementMinute" />
+          <s-btn class="my-2" width="100" height="64" text-size="24">{{ minute }}</s-btn>
+          <s-btn icon="mdi-chevron-down" width="100" @click="decrementMinute" />
+        </div>
+      </div>
+    </div>
   </s-form>
   <slot name="activator" :props="{ onClick: () => (selectDialog = true) }" />
 </template>
 
 <style lang="scss" scoped>
+.s-time-picker {
+  height: 100%;
 
+  .mobile-wrap {
+    height: 100%;
+    max-height: 464px;
+  }
+}
 </style>
