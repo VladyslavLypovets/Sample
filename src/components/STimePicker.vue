@@ -26,7 +26,9 @@ watch(selectDialog, (value) => {
   }
 
   if (model.value?.length != 5) {
-    console.error('STimePicker передане вхідне значення v-model має бути типу Date або строка формату "23:00"')
+    console.error(
+      'STimePicker передане вхідне значення v-model має бути типу Date або строка формату "23:00"'
+    )
     inputHour.value = ''
     inputMinute.value = ''
     return
@@ -84,6 +86,19 @@ function decrementMinute() {
   inputMinute.value--
 }
 
+// Режим вибору годин
+const hoursMode = ref(false)
+function changeHours(hour) {
+  inputHour.value = hour
+  hoursMode.value = false
+}
+
+const minutesMode = ref(false)
+function changeMinutes(minutes) {
+  inputMinute.value = minutes
+  minutesMode.value = false
+}
+
 // Output
 function genValue() {
   if (inputHour.value != null && inputMinute.value != null) {
@@ -122,21 +137,57 @@ function updateModelValue() {
           'h-100': !mobile,
           'mobile-wrap': mobile
         }"
-        style="padding-top: 192px"
+        :style="mobile ? 'padding-top: 192px' : ''"
       >
         <div class="d-flex flex-column">
           <s-btn icon="mdi-chevron-up" width="100" @click="incrementHour" />
-          <s-btn class="my-2" width="100" height="64" text-size="24">{{ hour }}</s-btn>
+          <s-btn class="my-2" width="100" height="64" text-size="24" @click="hoursMode = true">{{
+            hour
+          }}</s-btn>
           <s-btn icon="mdi-chevron-down" width="100" @click="decrementHour" />
         </div>
         <div class="mx-2 text-h5">:</div>
         <div class="d-flex flex-column">
           <s-btn icon="mdi-chevron-up" width="100" @click="incrementMinute" />
-          <s-btn class="my-2" width="100" height="64" text-size="24">{{ minute }}</s-btn>
+          <s-btn class="my-2" width="100" height="64" text-size="24" @click="minutesMode = true">{{
+            minute
+          }}</s-btn>
           <s-btn icon="mdi-chevron-down" width="100" @click="decrementMinute" />
         </div>
       </div>
     </div>
+  </s-form>
+  <s-form
+    v-if="hoursMode"
+    v-model="hoursMode"
+    variant="close"
+    :width="!mobile ? 320 : 'w-100'"
+    height="372"
+    title-off
+  >
+    <div class="h-100 d-flex align-end">
+      <div
+        class="d-flex flex-wrap justify-space-between flex-grow-0"
+        :class="{
+          'pb-10': mobile
+        }"
+      >
+        <s-btn width="74" @click="changeHours(0)">00</s-btn>
+        <s-btn v-for="hour in 23" width="74" @click="changeHours(hour)">{{
+          hour < 10 ? '0' + hour : hour
+        }}</s-btn>
+      </div>
+    </div>
+  </s-form>
+  <s-form
+    v-if="minutesMode"
+    v-model="minutesMode"
+    variant="close"
+    :width="!mobile ? 320 : 'w-100'"
+    height="320"
+    title-off
+  >
+    Вибір хвилини
   </s-form>
   <slot name="activator" :props="{ onClick: () => (selectDialog = true) }" />
 </template>
