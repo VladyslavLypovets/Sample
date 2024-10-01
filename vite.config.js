@@ -39,6 +39,7 @@ export default defineConfig({
           './SForm': './src/components/SForm.vue',
           './ConfirmDialog': './src/components/ConfirmDialog.vue',
           './STimeField': './src/components/STimeField.vue',
+          './STimePicker': './src/components/STimePicker.vue',
         },
         shared: ['vue', 'vuetify']
       }),
