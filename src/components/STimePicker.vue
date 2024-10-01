@@ -187,7 +187,19 @@ function updateModelValue() {
     height="320"
     title-off
   >
-    Вибір хвилини
+    <div class="h-100 d-flex align-end">
+      <div
+        class="w-100 d-flex flex-column justify-center align-center"
+        :class="{
+          'pb-10': mobile
+        }"
+      >
+        <s-btn class="my-2" width="74" @click="changeMinutes(0)">00</s-btn>
+        <s-btn class="my-2" width="74" @click="changeMinutes(15)">15</s-btn>
+        <s-btn class="my-2" width="74" @click="changeMinutes(30)">30</s-btn>
+        <s-btn class="my-2" width="74" @click="changeMinutes(45)">45</s-btn>
+      </div>
+    </div>
   </s-form>
   <slot name="activator" :props="{ onClick: () => (selectDialog = true) }" />
 </template>
