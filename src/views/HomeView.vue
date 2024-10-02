@@ -3,6 +3,9 @@ import { inject, ref } from 'vue'
 import SBtn from '@/components/SBtn.vue'
 import SBtnGroup from '@/components/SBtnGroup.vue'
 import SForm from '@/components/SForm.vue'
+import STimeField from '@/components/STimeField.vue'
+import STimePicker from '@/components/STimePicker.vue'
+import SDateField from '@/components/SDateField.vue'
 
 let playAudio = inject('playAudio')
 function start() {
@@ -18,19 +21,38 @@ let confirmDialog = inject('confirmDialog')
 async function testConfirmDialog() {
   let res = await confirmDialog({ title: 'Тест', message: 'Тестове повідомлення сервіс' })
 
-  console.log("Результат ", res)
+  console.log('Результат ', res)
 }
 
 async function testConfirmDialog2() {
-  let res = await confirmDialog({ })
+  let res = await confirmDialog({})
 
-  console.log("Результат ", res)
+  console.log('Результат ', res)
 }
+
+// s-time-picker
+const time1 = ref()
+const time2 = ref('01:23')
+
+const date1 = ref()
+const date2 = ref()
 </script>
 
 <template>
   <v-container class="d-flex flex-column" fluid>
-    <v-btn class="ma-2" width="200" @click="start">СТАРТ</v-btn>
+    <!-- <v-time-picker v-model="time"></v-time-picker>
+
+    <div>{{ time }}</div> -->
+
+    <s-time-field class="ma-2" v-model="time1" />
+    <s-time-field class="ma-2" v-model="time2" />
+
+    <s-date-field class="ma-2" v-model="date1"></s-date-field>
+    <s-date-field class="ma-2" v-model="date2"></s-date-field>
+
+    <!-- <v-date-picker></v-date-picker> -->
+
+    <!-- <v-btn class="ma-2" width="200" @click="start">СТАРТ</v-btn>
     <v-btn class="ma-2" width="200" @click="testConfirmDialog">confirmDialog</v-btn>
     <v-btn class="ma-2" width="200" @click="testConfirmDialog2">confirmDialog</v-btn>
 
@@ -51,7 +73,7 @@ async function testConfirmDialog2() {
           (v) => (v && v.length <= 10) || 'Name must be 10 characters or less'
         ]"
       ></v-text-field>
-    </SForm>
+    </SForm> -->
 
     <!-- <v-card width="480">
       <v-card-title class="pa-0 d-flex justify-space-between align-center">

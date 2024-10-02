@@ -16,7 +16,7 @@ defineProps({
   disabled: {
     type: Boolean,
     default: false
-  },
+  }
 })
 
 const { mobile } = useDisplay()
@@ -26,10 +26,10 @@ watch(
   (value) => {
     if (value instanceof Date) {
       let hours = value.getHours()
-      hours < 10 ? hours = `0${hours}` : hours
+      hours < 10 ? (hours = `0${hours}`) : hours
 
       let minutes = value.getMinutes()
-      minutes < 10 ? minutes = `0${minutes}` : minutes
+      minutes < 10 ? (minutes = `0${minutes}`) : minutes
 
       time.value = `${hours}:${minutes}`
     }
@@ -37,7 +37,9 @@ watch(
     if (!value) return
 
     if (value?.length != 5) {
-      console.error('STimeField передане вхідне значення v-model має бути типу Date або строка формату "23:00"')
+      console.error(
+        'STimeField передане вхідне значення v-model має бути типу Date або строка формату "23:00"'
+      )
       time.value = ''
     }
   },
