@@ -6,17 +6,17 @@ import STimePicker from './STimePicker.vue'
 
 const time = defineModel()
 defineProps({
-  class: String,
+  class: [String, Array, Object],
+  style: {
+    type: [String, Array, Object],
+    default: null
+  },
   allowedHours: [Function, Array],
   allowedMinutes: [Function, Array],
   disabled: {
     type: Boolean,
     default: false
   },
-  readonly: {
-    type: Boolean,
-    default: false
-  }
 })
 
 const { mobile } = useDisplay()
@@ -76,6 +76,7 @@ function activator(activator) {
         v-model="time"
         label="Час"
         width="8ch"
+        :disabled="disabled"
         readonly
         @click="activator(activatorFn)"
         @focus="setActive(true)"
