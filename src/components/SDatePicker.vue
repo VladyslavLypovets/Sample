@@ -12,7 +12,7 @@ const { mobile } = useDisplay()
 const selectDialog = ref(false)
 
 function updateModelValue() {
-  model.value = '02.10.2024'
+  //model.value = '02.10.2024'
 }
 </script>
 
@@ -21,12 +21,44 @@ function updateModelValue() {
     v-model="selectDialog"
     variant="date"
     :width="!mobile ? 320 : 'w-100'"
-    height="320"
+    card-text-class="ma-0 pa-0"
+    height="fit-content"
     title-off
     @submit="updateModelValue()"
   >
+    <div class="s-date-picker">
+      <v-date-picker
+        v-model="model"
+        color="primary"
+        width="100%"
+        height="'revert-layer'"
+        title=""
+        rounded="0"
+        :show-adjacent-months="false"
+      >
+      <template #header="{ header}"> 
+        <div class="d-flex justify-space-between align-center px-3 h-100 ">
+          {{ header }} 
+        <s-btn icon="mdi-calendar-star" color="fff"></s-btn>
+        </div>
+        
+      </template>
+    </v-date-picker>
+    </div>
   </s-form>
   <slot name="activator" :props="{ onClick: () => (selectDialog = true) }" />
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+.s-date-picker {
+  .v-picker-title {
+    display: none;
+  }
+  .v-picker__header {
+    height: 60px;
+  }
+  .v-date-picker-years {
+    height: 'revert-layer'!important;
+  }
+}
+</style>
