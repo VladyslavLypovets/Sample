@@ -10,9 +10,10 @@ defineProps({})
 const { mobile } = useDisplay()
 
 const selectDialog = ref(false)
+const date = ref()
 
 function updateModelValue() {
-  //model.value = '02.10.2024'
+  model.value = date.value
 }
 </script>
 
@@ -29,7 +30,7 @@ function updateModelValue() {
   >
     <div class="s-date-picker h-100 d-flex align-end">
       <v-date-picker
-        v-model="model"
+        v-model="date"
         color="primary"
         width="100%"
         height="'revert-layer'"
