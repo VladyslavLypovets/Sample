@@ -50,9 +50,6 @@ function updateModelValue() {
 </template>
 
 <style lang="scss">
-// .s-date-poicker-form {
-//   min-height: 464px;
-// }
 .s-date-picker {
   .v-picker-title {
     display: none;
