@@ -4,7 +4,7 @@ import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import SDatePicker from './SDatePicker.vue'
 
-const date = defineModel()
+const model = defineModel()
 defineProps({
   class: [String, Array, Object],
   style: {
@@ -19,10 +19,15 @@ defineProps({
 
 const { mobile } = useDisplay()
 
+const date = ref()
 watch(
   date,
   (value) => {
-    console.log('watch date value ', value)
+    value = value?.toLocaleString('uk-UA').substring(0, 10)
+
+    if (value) {
+      model.value = value
+    }
   },
   { immediate: true }
 )
@@ -39,6 +44,7 @@ function setActive(value) {
 
 function clearField() {
   if (date.value) {
+    model.value = null
     date.value = null
   }
 }
@@ -55,7 +61,7 @@ function activator(activator) {
       <v-text-field
         ref="dateField"
         class="s-date-field"
-        v-model="date"
+        v-model="model"
         label="Дата"
         width="12.2ch"
         :disabled="disabled"
