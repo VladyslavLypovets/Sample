@@ -171,11 +171,12 @@ function updateModelValue() {
       <div
         class="d-flex flex-wrap justify-space-between flex-grow-0"
         :class="{
-          'pb-10': mobile
+          'pb-5': mobile,
+          'h-100': !mobile
         }"
       >
-        <s-btn width="74" @click="changeHours(0)">00</s-btn>
-        <s-btn v-for="hour in 23" width="74" @click="changeHours(hour)">{{
+        <s-btn width="33%" @click="changeHours(0)">00</s-btn>
+        <s-btn v-for="hour in 23" width="33%" @click="changeHours(hour)">{{
           hour < 10 ? '0' + hour : hour
         }}</s-btn>
       </div>
@@ -194,7 +195,8 @@ function updateModelValue() {
       <div
         class="w-100 d-flex flex-column justify-center align-center"
         :class="{
-          'pb-10': mobile
+          'pb-5': mobile,
+          'h-100': !mobile
         }"
       >
         <s-btn class="my-2" width="74" @click="changeMinutes(0)">00</s-btn>
