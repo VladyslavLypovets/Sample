@@ -129,7 +129,7 @@ function updateModelValue() {
     <div
       class="s-time-picker"
       :class="{
-        'd-flex flex-column justify-end': mobile
+        'w-100 d-flex flex-column justify-end': mobile
       }"
     >
       <div
@@ -169,7 +169,7 @@ function updateModelValue() {
   >
     <div class="h-100 d-flex align-end">
       <div
-        class="d-flex flex-wrap justify-space-between flex-grow-0"
+        class="w-100 d-flex flex-wrap justify-space-between flex-grow-0"
         :class="{
           'pb-5': mobile,
           'h-100': !mobile
