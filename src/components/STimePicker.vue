@@ -199,10 +199,10 @@ function updateModelValue() {
           'h-100': !mobile
         }"
       >
-        <s-btn class="my-2" width="74" @click="changeMinutes(0)">00</s-btn>
-        <s-btn class="my-2" width="74" @click="changeMinutes(15)">15</s-btn>
-        <s-btn class="my-2" width="74" @click="changeMinutes(30)">30</s-btn>
-        <s-btn class="my-2" width="74" @click="changeMinutes(45)">45</s-btn>
+        <s-btn width="33%" @click="changeMinutes(0)">00</s-btn>
+        <s-btn width="33%" @click="changeMinutes(15)">15</s-btn>
+        <s-btn width="33%" @click="changeMinutes(30)">30</s-btn>
+        <s-btn width="33%" @click="changeMinutes(45)">45</s-btn>
       </div>
     </div>
   </s-form>
