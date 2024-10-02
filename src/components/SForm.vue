@@ -46,6 +46,9 @@ defineProps({
   height: {
     type: [String, Number],
     default: '520px'
+  },
+  cardTextClass: {
+    type: String
   }
 })
 
@@ -86,7 +89,10 @@ function close() {
           <div>{{ title }}</div>
           <s-btn v-if="!hideCloseIcon" color="white" icon="mdi-close" @click.stop="close" />
         </v-card-title>
-        <v-card-text class="pa-3 overflow-y-auto s-form-body">
+        <v-card-text
+          class="overflow-y-auto s-form-body"
+          :class="cardTextClass ? cardTextClass : 'pa-3'"
+        >
           <slot />
         </v-card-text>
         <v-card-actions class="ma-0 pa-0" v-if="!mobile">
