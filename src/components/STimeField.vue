@@ -61,8 +61,7 @@ function clearField() {
 }
 
 function activator(activator) {
-  console.log('test click ', activator)
-  if (time.value) return
+  //if (time.value) return
   activator()
 }
 </script>

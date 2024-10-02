@@ -50,7 +50,7 @@ function clearField() {
 }
 
 function activator(activator) {
-  if (date.value) return
+  //if (date.value) return
   activator()
 }
 </script>
