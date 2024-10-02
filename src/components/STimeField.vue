@@ -60,7 +60,7 @@ function clearField() {
   }
 }
 
-function test(activator) {
+function activator(activator) {
   console.log('test click ', activator)
   if (time.value) return
   activator()
@@ -77,19 +77,10 @@ function test(activator) {
         label="Час"
         width="8ch"
         readonly
-        @click="test(activatorFn)"
+        @click="activator(activatorFn)"
         @focus="setActive(true)"
         @blur="setActive(false)"
       >
-        <!-- <v-dialog
-      :close-on-content-click="false"
-      activator="parent"
-      transition="scale-transition"
-      :width="mobile ? undefined : 'auto'"
-      :fullscreen="mobile"
-    >
-      <v-time-picker v-model="time" full-width></v-time-picker>
-    </v-dialog> -->
         <template v-if="mobile || isActive || isHovered || !time" #append-inner>
           <v-icon v-if="time != null" @click.stop="clearField">mdi-close</v-icon>
           <v-icon v-else>mdi-clock-outline</v-icon>
