@@ -14,10 +14,18 @@ defineProps({
   disabled: {
     type: Boolean,
     default: false
-  },
+  }
 })
 
 const { mobile } = useDisplay()
+
+watch(
+  date,
+  (value) => {
+    console.log('watch date value ', value)
+  },
+  { immediate: true }
+)
 
 const dateField = ref()
 const isHovered = useElementHover(dateField)

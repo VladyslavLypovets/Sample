@@ -2,6 +2,7 @@
 import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import SForm from './SForm.vue'
+import SBtn from './SBtn.vue'
 
 const model = defineModel()
 defineProps({})
@@ -9,6 +10,10 @@ defineProps({})
 const { mobile } = useDisplay()
 
 const selectDialog = ref(false)
+
+function updateModelValue() {
+  model.value = 'тест'
+}
 </script>
 
 <template>
@@ -18,7 +23,9 @@ const selectDialog = ref(false)
     :width="!mobile ? 320 : 'w-100'"
     height="320"
     title-off
-  ></s-form>
+    @submit="updateModelValue()"
+  >
+  </s-form>
   <slot name="activator" :props="{ onClick: () => (selectDialog = true) }" />
 </template>
 
