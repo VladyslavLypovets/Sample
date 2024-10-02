@@ -34,7 +34,8 @@ defineProps({
         'edit',
         'confirm',
         'warning',
-        'time'
+        'time',
+        'date'
       ].includes(value)
     }
   },
