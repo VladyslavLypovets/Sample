@@ -26,24 +26,24 @@ function updateModelValue() {
     title-off
     @submit="updateModelValue()"
   >
-    <div class="s-date-picker">
+    <div class="s-date-picker h-100 d-flex align-end">
       <v-date-picker
         v-model="model"
         color="primary"
         width="100%"
         height="'revert-layer'"
+        max-height="404"
         title=""
         rounded="0"
         :show-adjacent-months="false"
       >
-      <template #header="{ header}"> 
-        <div class="d-flex justify-space-between align-center px-3 h-100 ">
-          {{ header }} 
-        <s-btn icon="mdi-calendar-star" color="fff"></s-btn>
-        </div>
-        
-      </template>
-    </v-date-picker>
+        <template #header="{ header }">
+          <div class="d-flex justify-space-between align-center px-3 h-100">
+            {{ header }}
+            <s-btn icon="mdi-calendar-star" color="fff"></s-btn>
+          </div>
+        </template>
+      </v-date-picker>
     </div>
   </s-form>
   <slot name="activator" :props="{ onClick: () => (selectDialog = true) }" />
@@ -58,7 +58,7 @@ function updateModelValue() {
     height: 60px;
   }
   .v-date-picker-years {
-    height: 'revert-layer'!important;
+    height: 'revert-layer' !important;
   }
 }
 </style>
