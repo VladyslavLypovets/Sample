@@ -40,6 +40,8 @@ export default defineConfig({
           './ConfirmDialog': './src/components/ConfirmDialog.vue',
           './STimeField': './src/components/STimeField.vue',
           './STimePicker': './src/components/STimePicker.vue',
+          './SDateField': './src/components/SDateField.vue',
+          './SDatePicker': './src/components/SDatePicker.vue',
         },
         shared: ['vue', 'vuetify']
       }),
