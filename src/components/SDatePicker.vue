@@ -1,0 +1,25 @@
+<script setup>
+import { ref, watch, computed } from 'vue'
+import { useDisplay } from 'vuetify'
+import SForm from './SForm.vue'
+
+const model = defineModel()
+defineProps({})
+
+const { mobile } = useDisplay()
+
+const selectDialog = ref(false)
+</script>
+
+<template>
+  <s-form
+    v-model="selectDialog"
+    variant="date"
+    :width="!mobile ? 320 : 'w-100'"
+    height="320"
+    title-off
+  ></s-form>
+  <slot name="activator" :props="{ onClick: () => (selectDialog = true) }" />
+</template>
+
+<style lang="scss" scoped></style>
