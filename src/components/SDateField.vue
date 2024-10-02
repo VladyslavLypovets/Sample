@@ -10,7 +10,11 @@ defineProps({
   style: {
     type: [String, Array, Object],
     default: null
-  }
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
 })
 
 const { mobile } = useDisplay()
@@ -46,6 +50,7 @@ function activator(activator) {
         v-model="date"
         label="Дата"
         width="12ch"
+        :disabled="disabled"
         readonly
         @click="activator(activatorFn)"
         @focus="setActive(true)"
