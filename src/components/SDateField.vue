@@ -63,7 +63,7 @@ function activator(activator) {
         class="s-date-field"
         v-model="model"
         label="Дата"
-        width="12.2ch"
+        width="12.4ch"
         :disabled="disabled"
         readonly
         @click="activator(activatorFn)"
