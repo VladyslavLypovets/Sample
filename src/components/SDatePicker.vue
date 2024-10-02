@@ -12,7 +12,7 @@ const { mobile } = useDisplay()
 const selectDialog = ref(false)
 
 function updateModelValue() {
-  model.value = 'тест'
+  model.value = '02.10.2024'
 }
 </script>
 
