@@ -22,6 +22,7 @@ function updateModelValue() {
     variant="date"
     :width="!mobile ? 320 : 'w-100'"
     card-text-class="ma-0 pa-0"
+    min-height="464px"
     height="fit-content"
     title-off
     @submit="updateModelValue()"
@@ -32,7 +33,6 @@ function updateModelValue() {
         color="primary"
         width="100%"
         height="'revert-layer'"
-        max-height="404"
         title=""
         rounded="0"
         :show-adjacent-months="false"
@@ -50,6 +50,9 @@ function updateModelValue() {
 </template>
 
 <style lang="scss">
+// .s-date-poicker-form {
+//   min-height: 464px;
+// }
 .s-date-picker {
   .v-picker-title {
     display: none;
@@ -59,6 +62,7 @@ function updateModelValue() {
   }
   .v-date-picker-years {
     height: 'revert-layer' !important;
-  }
+    scrollbar-width: thin;
+  }  
 }
 </style>
