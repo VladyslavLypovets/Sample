@@ -9,6 +9,11 @@ const model = defineModel()
 const emit = defineEmits(['submit', 'cancel'])
 
 defineProps({
+  class: [String, Array, Object],
+  style: {
+    type: [String, Array, Object],
+    default: null
+  },
   title: {
     type: String
   },
@@ -43,9 +48,15 @@ defineProps({
     type: [String, Number],
     default: '600px'
   },
+  minWidth: {
+    type: [String, Number],
+  },
   height: {
     type: [String, Number],
     default: '520px'
+  },
+  minHeight: {
+    type: [String, Number],
   },
   cardTextClass: {
     type: String
@@ -76,7 +87,9 @@ function close() {
   <v-dialog
     v-model="model"
     :width="width"
+    :min-width="minWidth"
     :height="mobile ? '100vh' : convertToUnit(height)"
+    :min-height="minHeight"
     :fullscreen="mobile"
     persistent
   >
