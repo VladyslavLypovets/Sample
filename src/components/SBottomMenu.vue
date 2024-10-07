@@ -66,6 +66,16 @@ function collapse() {
     background: gray;
     opacity: 1;
   }
+
+  .v-icon.v-theme--light {
+    color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+    opacity: unset !important;
+  }
+
+  .v-icon.v-theme--dark {
+    color: rgba(var(--v-theme-on-surface), 1);
+    opacity: unset !important;
+  }
 }
 
 .s-list {
