@@ -42,6 +42,7 @@ export default defineConfig({
           './STimePicker': './src/components/STimePicker.vue',
           './SDateField': './src/components/SDateField.vue',
           './SDatePicker': './src/components/SDatePicker.vue',
+          './SBottomMenu': './src/components/SBottomMenu.vue',
         },
         shared: ['vue', 'vuetify']
       }),
