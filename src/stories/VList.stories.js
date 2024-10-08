@@ -14,22 +14,22 @@ export const Simple = {
   render: (args) => ({
     components: { VCard, VList, VListItem, VListItemSubtitle },
     template: `
-      <div class="d-flex">
-        <v-card class="mx-2" width="120" height="fit-content">
+      <div class="d-flex flex-wrap">
+        <v-card class="ma-2" width="120" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-list-item>Тайтл 1</v-list-item>
             <v-list-item>Тайтл 2</v-list-item>
             <v-list-item>Тайтл 3</v-list-item>
           </v-list>
         </v-card>
-        <v-card class="mx-2" width="120" height="fit-content">
+        <v-card class="ma-2" width="120" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1" />
             <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2" />
             <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3" />
           </v-list>
         </v-card>
-        <v-card class="mx-2" width="160" height="fit-content">
+        <v-card class="ma-2" width="160" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1">
               <v-list-item-subtitle>Сабтайтл 1</v-list-item-subtitle>
@@ -352,8 +352,8 @@ export const Person = {
   render: (args) => ({
     components: { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio, VAvatar, VImg },
     template: `
-      <div class="d-flex">
-        <v-card class="mx-2" width="180" height="fit-content">
+      <div class="d-flex flex-wrap">
+        <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-list-item>
               <template #prepend>
@@ -382,7 +382,7 @@ export const Person = {
           </v-list>
         </v-card>
 
-        <v-card class="mx-2" width="200" height="fit-content">
+        <v-card class="ma-2" width="200" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-list-item>
               <template #prepend>
@@ -414,7 +414,7 @@ export const Person = {
           </v-list>
         </v-card>
 
-        <v-card class="mx-2" width="180" height="fit-content">
+        <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
               <template #prepend>
@@ -440,7 +440,7 @@ export const Person = {
           </v-list>
         </v-card>
 
-        <v-card class="mx-2" width="200" height="fit-content">
+        <v-card class="ma-2" width="200" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
               <template #prepend>
