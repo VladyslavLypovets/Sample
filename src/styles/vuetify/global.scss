@@ -39,6 +39,9 @@
 
 // Списки
 .s-list {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  
   .v-list-item:not(:last-child) {
     border-bottom-width: thin;
     border-bottom-style: solid;
