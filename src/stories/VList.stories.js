@@ -1,12 +1,13 @@
-import { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio } from 'vuetify/lib/components/index.mjs'
+import { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio, VAvatar, VImg } from 'vuetify/lib/components/index.mjs'
 import VListSimple from './examples/VList-simple.vue?raw'
 import VListIconSlots from './examples/VList-icon-slots.vue?raw'
 import VListControls from './examples/VList-controls.vue?raw'
+import VListPerson from './examples/VList-person.vue?raw'
 
 export default {
   title: 'SLON/MENUS & LISTS/v-list',
   component: VList,
-  subcomponents: { VCard, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio }
+  subcomponents: { VCard, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio, VAvatar, VImg }
 }
 
 export const Simple = {
@@ -343,6 +344,136 @@ export const Controls = {
   name: 'lists with controls',
   parameters: {
     docs: { source: { code: VListControls, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Person = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio, VAvatar, VImg },
+    template: `
+      <div class="d-flex">
+        <v-card class="mx-2" width="180" height="fit-content">
+          <v-list class="s-list text-uppercase">
+            <v-list-item>
+              <template #prepend>
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                </v-avatar>
+              </template>
+              Тайтл 1
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                </v-avatar>
+              </template>
+              Тайтл 2
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                </v-avatar>
+              </template>
+              Тайтл 3
+            </v-list-item>
+          </v-list>
+        </v-card>
+
+        <v-card class="mx-2" width="200" height="fit-content">
+          <v-list class="s-list text-uppercase">
+            <v-list-item>
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                </v-avatar>
+              </template>
+              Тайтл 1
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                </v-avatar>
+              </template>
+              Тайтл 2
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                </v-avatar>
+              </template>
+              Тайтл 3
+            </v-list-item>
+          </v-list>
+        </v-card>
+
+        <v-card class="mx-2" width="180" height="fit-content">
+          <v-list class="s-list">
+            <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
+              <template #prepend>
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                </v-avatar>
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
+              <template #prepend>
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                </v-avatar>
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
+              <template #prepend>
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                </v-avatar>
+              </template>
+            </v-list-item>
+          </v-list>
+        </v-card>
+
+        <v-card class="mx-2" width="200" height="fit-content">
+          <v-list class="s-list">
+            <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                </v-avatar>
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                </v-avatar>
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-avatar>
+                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                </v-avatar>
+              </template>
+            </v-list-item>
+          </v-list>
+        </v-card>
+      </div>
+    `
+  }),
+  name: 'person lists',
+  parameters: {
+    docs: { source: { code: VListPerson, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
