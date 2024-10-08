@@ -358,7 +358,7 @@ export const Person = {
             <v-list-item>
               <template #prepend>
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-lena.jpg"></v-img>
                 </v-avatar>
               </template>
               Тайтл 1
@@ -366,7 +366,7 @@ export const Person = {
             <v-list-item>
               <template #prepend>
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-vika.jpg"></v-img>
                 </v-avatar>
               </template>
               Тайтл 2
@@ -374,7 +374,7 @@ export const Person = {
             <v-list-item>
               <template #prepend>
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-alena.jpg"></v-img>
                 </v-avatar>
               </template>
               Тайтл 3
@@ -388,7 +388,7 @@ export const Person = {
               <template #prepend>
                 <v-switch class="mr-3" density="compact" />
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-lena.jpg"></v-img>
                 </v-avatar>
               </template>
               Тайтл 1
@@ -397,7 +397,7 @@ export const Person = {
               <template #prepend>
                 <v-switch class="mr-3" density="compact" />
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-vika.jpg"></v-img>
                 </v-avatar>
               </template>
               Тайтл 2
@@ -406,7 +406,7 @@ export const Person = {
               <template #prepend>
                 <v-switch class="mr-3" density="compact" />
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-alena.jpg"></v-img>
                 </v-avatar>
               </template>
               Тайтл 3
@@ -419,21 +419,21 @@ export const Person = {
             <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
               <template #prepend>
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-lena.jpg"></v-img>
                 </v-avatar>
               </template>
             </v-list-item>
             <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
               <template #prepend>
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-vika.jpg"></v-img>
                 </v-avatar>
               </template>
             </v-list-item>
             <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
               <template #prepend>
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-alena.jpg"></v-img>
                 </v-avatar>
               </template>
             </v-list-item>
@@ -446,7 +446,7 @@ export const Person = {
               <template #prepend>
                 <v-switch class="mr-3" density="compact" />
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-lena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-lena.jpg"></v-img>
                 </v-avatar>
               </template>
             </v-list-item>
@@ -454,7 +454,7 @@ export const Person = {
               <template #prepend>
                 <v-switch class="mr-3" density="compact" />
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-vika.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-vika.jpg"></v-img>
                 </v-avatar>
               </template>
             </v-list-item>
@@ -462,7 +462,7 @@ export const Person = {
               <template #prepend>
                 <v-switch class="mr-3" density="compact" />
                 <v-avatar>
-                  <v-img alt="Lena" src="/avatars/ava-alena.jpg"></v-img>
+                  <v-img alt="Lena" src="../avatars/ava-alena.jpg"></v-img>
                 </v-avatar>
               </template>
             </v-list-item>
