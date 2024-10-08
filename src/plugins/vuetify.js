@@ -108,6 +108,7 @@ const slonBlueprint = {
     },
     VList: {
       class: 'pa-0',
+      slim: true,
       rounded: 0
     },
     VToolbar: {
