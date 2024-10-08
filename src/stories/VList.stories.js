@@ -1,11 +1,12 @@
-import { VCard, VList, VListItem, VListItemSubtitle, VIcon } from 'vuetify/lib/components/index.mjs'
+import { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio } from 'vuetify/lib/components/index.mjs'
 import VListSimple from './examples/VList-simple.vue?raw'
 import VListIconSlots from './examples/VList-icon-slots.vue?raw'
+import VListControls from './examples/VList-controls.vue?raw'
 
 export default {
   title: 'SLON/MENUS & LISTS/v-list',
   component: VList,
-  subcomponents: { VCard, VListItem, VListItemSubtitle, VIcon }
+  subcomponents: { VCard, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio }
 }
 
 export const Simple = {
@@ -57,8 +58,8 @@ export const IconAndSlots = {
   render: (args) => ({
     components: { VCard, VList, VListItem, VListItemSubtitle, VIcon },
     template: `
-      <div class="d-flex">
-        <v-card class="mx-2" width="180" height="fit-content">
+      <div class="d-flex flex-wrap">
+        <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list text-uppercase" max-height="144">
             <v-list-item>
               <template #prepend>
@@ -87,7 +88,7 @@ export const IconAndSlots = {
           </v-list>
         </v-card>
 
-        <v-card class="mx-2" width="180" height="fit-content">
+        <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
               <template #prepend>
@@ -107,7 +108,7 @@ export const IconAndSlots = {
           </v-list>
         </v-card>
 
-        <v-card class="mx-2" width="170" height="fit-content">
+        <v-card class="ma-2" width="170" height="fit-content">
           <v-list class="s-list" max-height="144">
             <v-list-item title="Тайтл 1" append-icon="mdi-chevron-right">
               <template #prepend>
@@ -132,7 +133,7 @@ export const IconAndSlots = {
           </v-list>
         </v-card>
 
-        <v-card class="mx-2" width="170" height="fit-content">
+        <v-card class="ma-2" width="170" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1" append-icon="mdi-dots-vertical">
               <template #prepend>
@@ -152,7 +153,7 @@ export const IconAndSlots = {
           </v-list>
         </v-card>
 
-        <v-card class="mx-2" width="200" height="fit-content">
+        <v-card class="ma-2" width="200" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1" append-icon="mdi-dots-vertical">
               <template #prepend>
@@ -180,6 +181,168 @@ export const IconAndSlots = {
   name: 'list with icon & slots',
   parameters: {
     docs: { source: { code: VListIconSlots, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Controls = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio },
+    template: `
+      <div class="d-flex flex-wrap">
+        <v-card class="ma-2" width="180" height="fit-content">
+          <v-list class="s-list text-uppercase">
+            <v-list-item>
+              <template #prepend>
+                <v-switch density="compact" />
+              </template>
+              Тайтл 1
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-switch density="compact" />
+              </template>
+              Тайтл 2
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-switch density="compact" />
+              </template>
+              Тайтл 3
+            </v-list-item>
+          </v-list>
+        </v-card>
+
+        <v-card class="ma-2" width="180" height="fit-content">
+          <v-list class="s-list text-uppercase">
+            <v-radio-group>
+              <v-list-item>
+                <template #prepend>
+                  <v-radio value="1"></v-radio>
+                </template>
+                Тайтл 1
+              </v-list-item>
+              <v-list-item>
+                <template #prepend>
+                  <v-radio value="2"></v-radio>
+                </template>
+                Тайтл 2
+              </v-list-item>
+              <v-list-item>
+                <template #prepend>
+                  <v-radio value="3"></v-radio>
+                </template>
+                Тайтл 3
+              </v-list-item>
+            </v-radio-group>
+          </v-list>
+        </v-card>
+
+        <v-card class="ma-2" width="180" height="fit-content">
+          <v-list class="s-list text-uppercase">
+            <v-list-item>
+              <template #prepend>
+                <v-checkbox density="compact" />
+              </template>
+              Тайтл 1
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-checkbox density="compact" />
+              </template>
+              Тайтл 2
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-checkbox density="compact" />
+              </template>
+              Тайтл 3
+            </v-list-item>
+          </v-list>
+        </v-card>
+
+        <v-card class="ma-2" width="180" height="fit-content">
+          <v-list class="s-list">
+            <v-list-item title="Тайтл 1">
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 2">
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 3">
+              <template #prepend>
+                <v-switch class="mr-3" density="compact" />
+                <v-icon class="opacity-100" size="32" color="error">mdi-numeric-3-box-outline</v-icon>
+              </template>
+            </v-list-item>
+          </v-list>
+        </v-card>
+
+        <v-card class="ma-2" width="180" height="fit-content">
+          <v-list class="s-list">
+            <v-radio-group>
+              <v-list-item title="Тайтл 1">
+                <template #prepend>
+                  <v-radio value="1"></v-radio>
+                  <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
+                </template>
+              </v-list-item>
+              <v-list-item title="Тайтл 2">
+                <template #prepend>
+                  <v-radio value="2"></v-radio>
+                  <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
+                </template>
+              </v-list-item>
+              <v-list-item title="Тайтл 3">
+                <template #prepend>
+                  <v-radio value="3"></v-radio>
+                  <v-icon class="opacity-100" size="32" color="error">mdi-numeric-3-box-outline</v-icon>
+                </template>
+              </v-list-item>
+            </v-radio-group>
+          </v-list>
+        </v-card>
+
+        <v-card class="ma-2" width="210" height="fit-content">
+          <v-list class="s-list" max-height="144">
+            <v-list-item title="Тайтл 1" append-icon="mdi-dots-vertical">
+              <template #prepend>
+                <v-icon size="32">mdi-drag-vertical</v-icon>
+                <v-switch class="ml-3" density="compact" />
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 2" append-icon="mdi-dots-vertical">
+              <template #prepend>
+                <v-icon size="32">mdi-drag-vertical</v-icon>
+                <v-switch class="ml-3" density="compact" />
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 3" append-icon="mdi-dots-vertical">
+              <template #prepend>
+                <v-icon size="32">mdi-drag-vertical</v-icon>
+                <v-switch class="ml-3" density="compact" />
+              </template>
+            </v-list-item>
+            <v-list-item title="Тайтл 4" append-icon="mdi-dots-vertical">
+              <template #prepend>
+                <v-icon size="32">mdi-drag-vertical</v-icon>
+                <v-switch class="ml-3" density="compact" />
+              </template>
+            </v-list-item>
+          </v-list>
+        </v-card>
+      </div>
+    `
+  }),
+  name: 'lists with controls',
+  parameters: {
+    docs: { source: { code: VListControls, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
