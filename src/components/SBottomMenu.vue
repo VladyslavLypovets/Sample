@@ -77,12 +77,4 @@ function collapse() {
     opacity: unset !important;
   }
 }
-
-.s-list {
-  .v-list-item:not(:last-child) {
-    border-bottom-width: thin;
-    border-bottom-style: solid;
-    border-bottom-color: rgba(var(--v-border-color), var(--v-border-opacity));
-  }
-}
 </style>
