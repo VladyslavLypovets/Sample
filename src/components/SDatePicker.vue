@@ -5,7 +5,7 @@ import SForm from './SForm.vue'
 import SBtn from './SBtn.vue'
 import SBottomMenu from './SBottomMenu.vue'
 import { format } from 'date-fns'
-import { uk } from 'date-fns/locale'
+import { uk, ru } from 'date-fns/locale'
 
 const model = defineModel()
 const props = defineProps({
@@ -161,8 +161,13 @@ const headerDate = computed(() => {
                   v-for="quick in quickMenuItems()"
                   :key="quick.id"
                   @click="() => setDate(quick.handler())"
-                  >{{ quick.title }}</v-list-item
-                >
+                  >{{ quick.title }}
+                  <v-tooltip activator="parent"
+                    ><span class="text-uppercase">{{
+                      format(quick.handler(), 'dd.MM.yyyy, LLLL', { locale: ru })
+                    }}</span></v-tooltip
+                  >
+                </v-list-item>
               </s-bottom-menu>
             </template>
             <template v-else>
@@ -175,8 +180,13 @@ const headerDate = computed(() => {
                     v-for="quick in quickMenuItems()"
                     :key="quick.id"
                     @click="() => setDate(quick.handler())"
-                    >{{ quick.title }}</v-list-item
-                  >
+                    >{{ quick.title }}
+                    <v-tooltip activator="parent"
+                      ><span class="text-uppercase">{{
+                        format(quick.handler(), 'dd.MM.yyyy, LLLL', { locale: ru })
+                      }}</span></v-tooltip
+                    >
+                  </v-list-item>
                 </v-list>
               </v-menu>
             </template>
