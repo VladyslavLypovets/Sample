@@ -14,6 +14,55 @@ defineProps({
   disabled: {
     type: Boolean,
     default: false
+  },
+  quickDates: {
+    type: Array,
+    default: () => [],
+    validator(value) {
+      return value.every((v) =>
+        [
+          'day-before-yesterday',
+          'yesterday',
+          'today',
+          'tomorrow',
+          'day-after-tomorrow',
+          'day-after-after-tomorrow',
+          'in-week',
+          'in-two-weeks',
+          'in-three-weeks',
+          'in-month',
+          'in-two-months',
+          'in-year',
+
+          //
+          'today-and-tomorrow',
+          'yesterday-and-today',
+          'yesterday-to-tomorrow',
+          'next-two-days',
+          'next-week',
+          'next-two-weeks',
+          'next-thirty-days',
+          'last-two-days',
+          'last-week',
+          'last-two-weeks',
+          'last-month',
+          'last-two-months',
+          'last-three-months',
+          'last-six-months',
+          'last-year',
+
+          //
+          'previous-two-days',
+          'previous-week',
+          'previous-two-weeks',
+          'previous-month',
+          'previous-two-months',
+          'previous-three-months',
+          'previous-six-months',
+          'previous-year'
+        ].includes(v)
+      )
+    }
   }
 })
 
@@ -56,7 +105,7 @@ function activator(activator) {
 </script>
 
 <template>
-  <s-date-picker v-model="date">
+  <s-date-picker v-model="date" :quickDates="quickDates">
     <template #activator="{ props: { onClick: activatorFn } }">
       <v-text-field
         ref="dateField"
