@@ -6,7 +6,7 @@ import SBtn from './SBtn.vue'
 import SBottomMenu from './SBottomMenu.vue'
 
 const model = defineModel()
-defineProps({
+const props = defineProps({
   quickDates: {
     type: Array,
     default: () => [],
@@ -107,6 +107,10 @@ const standartQuickMenu = [
 function setDate(selectedDate) {
   date.value = selectedDate
 }
+
+const isQuickBtn = computed(() => {
+  return props.quickDates.length
+})
 </script>
 
 <template>
@@ -138,17 +142,15 @@ function setDate(selectedDate) {
             <template v-if="mobile">
               <s-bottom-menu>
                 <template #activator="{ props }">
-                  <s-btn v-bind="props" icon="mdi-calendar-star" color="fff" />
+                  <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
-                <v-list-item> Тест </v-list-item>
-                <v-list-item> Тест </v-list-item>
-                <v-list-item> Тест </v-list-item>
+                <v-list-item v-for="quick in standartQuickMenu" :key="quick.id" @click="() => setDate(quick.handler())">{{ quick.title }}</v-list-item>
               </s-bottom-menu>
             </template>
             <template v-else>
               <v-menu location="end">
                 <template #activator="{ props }">
-                  <s-btn v-bind="props" icon="mdi-calendar-star" color="fff" />
+                  <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
                 <v-list class="s-list">
                   <v-list-item v-for="quick in standartQuickMenu " :key="quick.id" @click="() => setDate(quick.handler())">{{ quick.title }}</v-list-item>
