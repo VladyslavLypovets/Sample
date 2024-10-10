@@ -51,13 +51,13 @@ function collapse() {
   <v-bottom-sheet ref="content-el" class="s-bottom-menu" v-model="model" persistent>
     <v-list ref="s-bottom-menu" class="s-list cursor-pointer" slim>
       <slot />
-      <v-list-item class="d-flex justify-center" height="60px" @click.stop="collapse()">
-        <v-icon v-if="submenu" size="32">mdi-arrow-left</v-icon>
-        <v-icon v-else size="32">mdi-backburger</v-icon>
-      </v-list-item>
     </v-list>
+    <v-btn class="border-t" height="60px" block @click.stop="collapse()" flat>
+      <v-icon v-if="submenu" size="32">mdi-arrow-left</v-icon>
+      <v-icon v-else size="32">mdi-backburger</v-icon>
+    </v-btn>
   </v-bottom-sheet>
-  <slot name="activator" :props="{ onClick: () => collapse() }" />
+  <slot name="activator" :props="{ onClick: () => (model = true) }" />
 </template>
 
 <style lang="scss">
@@ -65,6 +65,11 @@ function collapse() {
   .v-overlay__scrim {
     background: gray;
     opacity: 1;
+  }
+
+  .v-overlay__content {
+    max-height: 100%;
+    margin: unset;
   }
 
   .v-icon.v-theme--light {
