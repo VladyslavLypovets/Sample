@@ -111,6 +111,12 @@ function setDate(selectedDate) {
 const isQuickBtn = computed(() => {
   return props.quickDates.length
 })
+
+function quickMenuItems() {
+  if (isQuickBtn.value) {
+    return standartQuickMenu.filter((v) => props.quickDates.includes(v.id))
+  }
+}
 </script>
 
 <template>
@@ -144,7 +150,12 @@ const isQuickBtn = computed(() => {
                 <template #activator="{ props }">
                   <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
-                <v-list-item v-for="quick in standartQuickMenu" :key="quick.id" @click="() => setDate(quick.handler())">{{ quick.title }}</v-list-item>
+                <v-list-item
+                  v-for="quick in quickMenuItems()"
+                  :key="quick.id"
+                  @click="() => setDate(quick.handler())"
+                  >{{ quick.title }}</v-list-item
+                >
               </s-bottom-menu>
             </template>
             <template v-else>
@@ -153,7 +164,12 @@ const isQuickBtn = computed(() => {
                   <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
                 <v-list class="s-list">
-                  <v-list-item v-for="quick in standartQuickMenu " :key="quick.id" @click="() => setDate(quick.handler())">{{ quick.title }}</v-list-item>
+                  <v-list-item
+                    v-for="quick in quickMenuItems()"
+                    :key="quick.id"
+                    @click="() => setDate(quick.handler())"
+                    >{{ quick.title }}</v-list-item
+                  >
                 </v-list>
               </v-menu>
             </template>
