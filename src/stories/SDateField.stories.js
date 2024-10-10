@@ -1,4 +1,4 @@
-import SDateField from "@/components/SDateField.vue";
+import SDateField from '@/components/SDateField.vue'
 
 export default {
   title: 'SLON/INPUTS/s-date-field',
@@ -18,12 +18,43 @@ export const Default = {
   }),
   name: 'Default',
   args: {
-    modelValue: undefined
+    modelValue: undefined,
+    quickDates: [
+      'day-before-yesterday',
+      'yesterday',
+      'today',
+      'tomorrow',
+      'day-after-tomorrow',
+      'day-after-after-tomorrow',
+      'in-week',
+      'in-two-weeks',
+      'in-three-weeks',
+      'in-month',
+      'in-two-months',
+      'in-year'
+    ]
   },
   argTypes: {
     modelValue: {
-      type: "text",
+      type: 'text',
       control: 'text'
+    },
+    quickDates: {
+      control: 'multi-select',
+      options: [
+        'day-before-yesterday',
+        'yesterday',
+        'today',
+        'tomorrow',
+        'day-after-tomorrow',
+        'day-after-after-tomorrow',
+        'in-week',
+        'in-two-weeks',
+        'in-three-weeks',
+        'in-month',
+        'in-two-months',
+        'in-year'
+      ]
     }
   },
   parameters: {
