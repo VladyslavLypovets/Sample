@@ -1,19 +1,111 @@
 <script setup>
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, useTemplateRef } from 'vue'
 import { useDisplay } from 'vuetify'
 import SForm from './SForm.vue'
 import SBtn from './SBtn.vue'
+import SBottomMenu from './SBottomMenu.vue'
 
 const model = defineModel()
-defineProps({})
+defineProps({
+  quickDates: {
+    type: Array,
+    default: () => [],
+    validator(value) {
+      return value.every((v) =>
+        [
+          'day-before-yesterday',
+          'yesterday',
+          'today',
+          'tomorrow',
+          'day-after-tomorrow',
+          'day-after-after-tomorrow',
+          'in-week',
+          'in-two-weeks',
+          'in-three-weeks',
+          'in-month',
+          'in-two-months',
+          'in-year',
+
+          //
+          'today-and-tomorrow',
+          'yesterday-and-today',
+          'yesterday-to-tomorrow',
+          'next-two-days',
+          'next-week',
+          'next-two-weeks',
+          'next-thirty-days',
+          'last-two-days',
+          'last-week',
+          'last-two-weeks',
+          'last-month',
+          'last-two-months',
+          'last-three-months',
+          'last-six-months',
+          'last-year',
+
+          //
+          'previous-two-days',
+          'previous-week',
+          'previous-two-weeks',
+          'previous-month',
+          'previous-two-months',
+          'previous-three-months',
+          'previous-six-months',
+          'previous-year'
+        ].includes(v)
+      )
+    }
+  },
+  multiple: Boolean,
+  range: Boolean
+})
 
 const { mobile } = useDisplay()
+
+const datePicker = useTemplateRef('datePicker')
 
 const selectDialog = ref(false)
 const date = ref()
 
 function updateModelValue() {
   model.value = date.value
+}
+
+const getDateWithOffset = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return date
+}
+
+const standartQuickMenu = [
+  { title: 'Позавчора', id: 'day-before-yesterday', handler: () => getDateWithOffset(-2) },
+  { title: 'Вчора', id: 'yesterday', handler: () => getDateWithOffset(-1) },
+  { title: 'Сьогодні', id: 'today', handler: () => new Date() },
+  { title: 'Завтра', id: 'tomorrow', handler: () => getDateWithOffset(1) },
+  { title: 'Післязавтра', id: 'day-after-tomorrow', handler: () => getDateWithOffset(2) },
+  { title: 'Через пару днів', id: 'day-after-after-tomorrow', handler: () => getDateWithOffset(3) },
+  { title: 'Через неділю', id: 'in-week', handler: () => getDateWithOffset(7) },
+  { title: 'Через 2 неділі', id: 'in-two-weeks', handler: () => getDateWithOffset(14) },
+  { title: 'Через 3 неділі', id: 'in-three-weeks', handler: () => getDateWithOffset(21) },
+  { title: 'Через місяць', id: 'in-month', handler: () => getDateWithOffset(4 * 7) },
+  { title: 'Через пару місяців', id: 'in-two-months', handler: () => getDateWithOffset(2 * 4 * 7) },
+  {
+    title: 'В наступному році',
+    id: 'in-year',
+    handler: () => {
+      const now = new Date()
+      const date = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate())
+      if (date.getDate() !== now.getDate()) {
+        date.setMonth(date.getMonth() - 1)
+        date.setDate(new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate())
+      }
+      return date
+    }
+  }
+]
+
+function setDate(selectedDate) {
+  date.value = selectedDate
 }
 </script>
 
@@ -30,6 +122,7 @@ function updateModelValue() {
   >
     <div class="s-date-picker h-100 d-flex align-end">
       <v-date-picker
+        ref="datePicker"
         v-model="date"
         color="primary"
         width="100%"
@@ -41,7 +134,27 @@ function updateModelValue() {
         <template #header="{ header }">
           <div class="d-flex justify-space-between align-center px-3 h-100">
             {{ header }}
-            <s-btn icon="mdi-calendar-star" color="fff"></s-btn>
+
+            <template v-if="mobile">
+              <s-bottom-menu>
+                <template #activator="{ props }">
+                  <s-btn v-bind="props" icon="mdi-calendar-star" color="fff" />
+                </template>
+                <v-list-item> Тест </v-list-item>
+                <v-list-item> Тест </v-list-item>
+                <v-list-item> Тест </v-list-item>
+              </s-bottom-menu>
+            </template>
+            <template v-else>
+              <v-menu location="end">
+                <template #activator="{ props }">
+                  <s-btn v-bind="props" icon="mdi-calendar-star" color="fff" />
+                </template>
+                <v-list class="s-list">
+                  <v-list-item v-for="quick in standartQuickMenu " :key="quick.id" @click="() => setDate(quick.handler())">{{ quick.title }}</v-list-item>
+                </v-list>
+              </v-menu>
+            </template>
           </div>
         </template>
       </v-date-picker>
@@ -61,6 +174,11 @@ function updateModelValue() {
   .v-date-picker-years {
     height: 'revert-layer' !important;
     scrollbar-width: thin;
-  }  
+  }
+  .v-date-picker-years__content .v-btn,
+  .v-date-picker-months__content .v-btn {
+    border-radius: 0;
+    width: auto;
+  }
 }
 </style>
