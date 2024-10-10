@@ -14,19 +14,19 @@ export const Default = {
     template: `
       <s-btn id="menu" width="200" filled>Вложене меню
         <v-menu activator="#menu">
-          <v-list class="s-list">
+          <v-list class="s-list cursor-pointer">
             <v-list-item title="ТЕКСТ" append-icon="mdi-chevron-right">
               <template #prepend>
                 <v-icon size="32">mdi-format-text</v-icon>
               </template>
               <v-menu activator="parent" open-on-click submenu>
-                <v-list class="s-list">
+                <v-list class="s-list cursor-pointer">
                   <v-list-item title="ТАЙТЛ" append-icon="mdi-chevron-right">
                     <template #prepend>
                       <v-icon size="32">mdi-minus</v-icon>
                     </template>
                     <v-menu activator="parent" open-on-click submenu>
-                      <v-list class="s-list">
+                      <v-list class="s-list cursor-pointer">
                         <v-list-item title="ТАЙТЛ 1" />
                         <v-list-item title="ТАЙТЛ 2" />
                         <v-list-item title="ТАЙТЛ 3" />
@@ -38,7 +38,7 @@ export const Default = {
                       <v-icon size="32">mdi-text-short</v-icon>
                     </template>
                     <v-menu activator="parent" width="200" open-on-click submenu>
-                      <v-list class="s-list">
+                      <v-list class="s-list cursor-pointer">
                         <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                           <template #prepend>
                             <v-switch class="mr-3" density="compact" @click.stop="" />
@@ -62,7 +62,7 @@ export const Default = {
                       <v-icon size="32">mdi-toggle-switch-off-outline</v-icon>
                     </template>
                     <v-menu activator="parent" width="160" open-on-click submenu>
-                      <v-list class="s-list">
+                      <v-list class="s-list cursor-pointer">
                         <v-list-item title="ТАЙТЛ 1">
                           <template #prepend>
                             <v-switch class="mr-3" density="compact" @click.stop="" />
@@ -89,13 +89,13 @@ export const Default = {
                 <v-icon size="32">mdi-emoticon-cool-outline</v-icon>
               </template>
               <v-menu activator="parent" open-on-click submenu>
-                <v-list class="s-list">
+                <v-list class="s-list cursor-pointer">
                   <v-list-item title="ТАЙТЛ" append-icon="mdi-chevron-right">
                     <template #prepend>
                       <v-icon size="32">mdi-minus</v-icon>
                     </template>
                     <v-menu activator="parent" open-on-click submenu>
-                      <v-list class="s-list">
+                      <v-list class="s-list cursor-pointer">
                         <v-list-item title="ТАЙТЛ 1">
                           <template #prepend>
                             <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
@@ -121,7 +121,7 @@ export const Default = {
                       <v-icon size="32">mdi-text-short</v-icon>
                     </template>
                     <v-menu activator="parent" width="200" open-on-click submenu>
-                      <v-list class="s-list">
+                      <v-list class="s-list cursor-pointer">
                         <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                           <template #prepend>
                             <v-switch class="mr-3" density="compact" @click.stop="" />
@@ -150,7 +150,7 @@ export const Default = {
                       <v-icon size="32">mdi-toggle-switch-off-outline</v-icon>
                     </template>
                     <v-menu activator="parent" open-on-click submenu>
-                      <v-list class="s-list">
+                      <v-list class="s-list cursor-pointer">
                         <v-list-item title="ТАЙТЛ 1">
                           <template #prepend>
                             <v-switch class="mr-3" density="compact" @click.stop="" />
