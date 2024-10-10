@@ -151,6 +151,7 @@ function quickMenuItems() {
                   <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
                 <v-list-item
+                  class="text-uppercase"
                   v-for="quick in quickMenuItems()"
                   :key="quick.id"
                   @click="() => setDate(quick.handler())"
@@ -163,7 +164,7 @@ function quickMenuItems() {
                 <template #activator="{ props }">
                   <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
-                <v-list class="s-list">
+                <v-list class="s-list text-uppercase">
                   <v-list-item
                     v-for="quick in quickMenuItems()"
                     :key="quick.id"
