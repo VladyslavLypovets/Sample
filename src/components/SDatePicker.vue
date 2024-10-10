@@ -4,6 +4,8 @@ import { useDisplay } from 'vuetify'
 import SForm from './SForm.vue'
 import SBtn from './SBtn.vue'
 import SBottomMenu from './SBottomMenu.vue'
+import { format } from 'date-fns'
+import { uk } from 'date-fns/locale'
 
 const model = defineModel()
 const props = defineProps({
@@ -117,6 +119,10 @@ function quickMenuItems() {
     return standartQuickMenu.filter((v) => props.quickDates.includes(v.id))
   }
 }
+
+const headerDate = computed(() => {
+  return date.value ? format(date.value, "d MMMM yyyy, EEEEEE", { locale: uk }) : 'ОБЕРІТЬ ДАТУ'
+})
 </script>
 
 <template>
@@ -141,9 +147,9 @@ function quickMenuItems() {
         rounded="0"
         :show-adjacent-months="false"
       >
-        <template #header="{ header }">
-          <div class="d-flex justify-space-between align-center px-3 h-100">
-            {{ header }}
+        <template #header>
+          <div class="d-flex justify-space-between align-center px-3 h-100 text-uppercase">
+            {{ headerDate }}
 
             <template v-if="mobile">
               <s-bottom-menu>
