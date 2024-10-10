@@ -121,7 +121,7 @@ function quickMenuItems() {
 }
 
 const headerDate = computed(() => {
-  return date.value ? format(date.value, "d MMMM yyyy, EEEEEE", { locale: uk }) : 'ОБЕРІТЬ ДАТУ'
+  return date.value ? format(date.value, 'd MMMM yyyy, EEEEEE', { locale: uk }) : 'ОБЕРІТЬ ДАТУ'
 })
 </script>
 
@@ -190,6 +190,9 @@ const headerDate = computed(() => {
 
 <style lang="scss">
 .s-date-picker {
+  button {
+    border-radius: 0 !important;
+  }
   .v-picker-title {
     display: none;
   }
