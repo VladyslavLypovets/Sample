@@ -20,6 +20,7 @@
     "@fontsource/roboto-condensed": "^5.1.0",
     "@mdi/font": "^7.4.47",
     "@vueuse/core": "^10.11.1",
+    "date-fns": "^4.1.0",
     "maska": "^3.0.2",
     "pinia": "^2.2.2",
     "vue": "^3.5.5",
