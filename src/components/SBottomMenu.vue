@@ -49,7 +49,7 @@ function collapse() {
 
 <template>
   <v-bottom-sheet ref="content-el" class="s-bottom-menu" v-model="model" persistent>
-    <v-list ref="s-bottom-menu" class="s-list" slim>
+    <v-list ref="s-bottom-menu" class="s-list cursor-pointer" slim>
       <slot />
       <v-list-item class="d-flex justify-center" height="60px" @click.stop="collapse()">
         <v-icon v-if="submenu" size="32">mdi-arrow-left</v-icon>
