@@ -160,7 +160,7 @@ watch(model, (newVal, oldValue) => {
           <div class="d-flex justify-space-between align-center px-3 h-100 text-uppercase">
             <v-tooltip location="top" :disabled="!date">
               <template #activator="{ props }">
-                <div v-bind="props" class="text-h5">
+                <div v-bind="props" class="text-h6">
                   {{ headerDate }}
                 </div>
               </template>
