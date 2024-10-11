@@ -123,6 +123,15 @@ function quickMenuItems() {
 const headerDate = computed(() => {
   return date.value ? format(date.value, 'd MMMM yyyy, EEEEEE', { locale: uk }) : 'ОБЕРІТЬ ДАТУ'
 })
+const tooltip = computed(() => {
+  return date.value ? format(date.value, 'dd.MM.yyyy, LLLL', { locale: ru }) : ''
+})
+
+watch(model, (newVal, oldValue) => {
+  if (newVal == null) {
+    date.value = null
+  }
+})
 </script>
 
 <template>
@@ -149,8 +158,14 @@ const headerDate = computed(() => {
       >
         <template #header>
           <div class="d-flex justify-space-between align-center px-3 h-100 text-uppercase">
-            {{ headerDate }}
-
+            <v-tooltip location="top" :disabled="!date">
+              <template #activator="{ props }">
+                <div v-bind="props" class="text-h5">
+                  {{ headerDate }}
+                </div>
+              </template>
+              <span class="text-uppercase">{{ tooltip }}</span></v-tooltip
+            >
             <template v-if="mobile">
               <s-bottom-menu>
                 <template #activator="{ props }">
@@ -162,11 +177,6 @@ const headerDate = computed(() => {
                   :key="quick.id"
                   @click="() => setDate(quick.handler())"
                   >{{ quick.title }}
-                  <v-tooltip activator="parent"
-                    ><span class="text-uppercase">{{
-                      format(quick.handler(), 'dd.MM.yyyy, LLLL', { locale: ru })
-                    }}</span></v-tooltip
-                  >
                 </v-list-item>
               </s-bottom-menu>
             </template>
@@ -181,11 +191,6 @@ const headerDate = computed(() => {
                     :key="quick.id"
                     @click="() => setDate(quick.handler())"
                     >{{ quick.title }}
-                    <v-tooltip activator="parent"
-                      ><span class="text-uppercase">{{
-                        format(quick.handler(), 'dd.MM.yyyy, LLLL', { locale: ru })
-                      }}</span></v-tooltip
-                    >
                   </v-list-item>
                 </v-list>
               </v-menu>
