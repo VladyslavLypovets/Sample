@@ -78,7 +78,11 @@ const getDateWithOffset = (offset) => {
   return date
 }
 
-const standartQuickMenu = [
+const getDaysInMonth = (date) => {
+  return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()
+}
+
+const standardQuickMenu = [
   { title: 'Позавчора', id: 'day-before-yesterday', handler: () => getDateWithOffset(-2) },
   { title: 'Вчора', id: 'yesterday', handler: () => getDateWithOffset(-1) },
   { title: 'Сьогодні', id: 'today', handler: () => new Date() },
@@ -105,6 +109,180 @@ const standartQuickMenu = [
   }
 ]
 
+const standardMultipleQuickMenu = [
+  { title: 'Вчора', id: 'yesterday', handler: () => getDateWithOffset(-1) },
+  { title: 'Сьогодні', id: 'today', handler: () => new Date() },
+  { title: 'Завтра', id: 'tomorrow', handler: () => getDateWithOffset(1) },
+  {
+    title: 'Суміжні дні',
+    submenu: [
+      {
+        title: 'Сьогодні та завтра',
+        id: 'today-and-tomorrow',
+        handler: () => [new Date(), getDateWithOffset(1)]
+      },
+      {
+        title: 'Вчора та сьогодні',
+        id: 'yesterday-and-today',
+        handler: () => [getDateWithOffset(-1), new Date()]
+      },
+      {
+        title: 'Вчора, сьогодні та завтра',
+        id: 'yesterday-to-tomorrow',
+        handler: () => [getDateWithOffset(-1), new Date(), getDateWithOffset(1)]
+      }
+    ]
+  },
+  {
+    title: 'Наступні дні',
+    submenu: [
+      {
+        title: 'Наступні 2 дні',
+        id: 'next-two-days',
+        handler: () => [getDateWithOffset(1), getDateWithOffset(2)]
+      },
+      {
+        title: 'Наступні 7 днів',
+        id: 'next-week',
+        handler: () => [getDateWithOffset(1), getDateWithOffset(7)]
+      },
+      {
+        title: 'Наступні 14 днів',
+        id: 'next-two-weeks',
+        handler: () => [getDateWithOffset(1), getDateWithOffset(14)]
+      },
+      {
+        title: 'Наступні 30 днів',
+        id: 'next-thirty-days',
+        handler: () => [getDateWithOffset(1), getDateWithOffset(30)]
+      }
+    ]
+  },
+  {
+    title: 'Останні дні',
+    submenu: [
+      {
+        title: 'Останні 2 дні',
+        id: 'last-two-days',
+        handler: () => [getDateWithOffset(-1), new Date()]
+      },
+      {
+        title: 'Останні 7 днів',
+        id: 'last-week',
+        handler: () => [getDateWithOffset(-6), new Date()]
+      },
+      {
+        title: 'Останні 14 днів',
+        id: 'last-two-weeks',
+        handler: () => [getDateWithOffset(-13), new Date()]
+      },
+      {
+        title: 'Останній місяць',
+        id: 'last-month',
+        handler: () => [getDateWithOffset(-29), new Date()]
+      },
+      {
+        title: 'Останні 2 місяці',
+        id: 'last-two-months',
+        handler: () => [getDateWithOffset(-59), new Date()]
+      },
+      {
+        title: 'Останні 3 місяці',
+        id: 'last-three-months',
+        handler: () => [getDateWithOffset(-89), new Date()]
+      },
+      {
+        title: 'Останні півроку',
+        id: 'last-six-months',
+        handler: () => [getDateWithOffset(-179), new Date()]
+      },
+      {
+        title: 'Останній рік',
+        id: 'last-year',
+        handler: () => [getDateWithOffset(-364), new Date()]
+      }
+    ]
+  },
+  {
+    title: 'Попередні дні',
+    submenu: [
+      {
+        title: 'Попередні 2 дні',
+        id: 'previous-two-days',
+        handler: () => [getDateWithOffset(-2), getDateWithOffset(-1)]
+      },
+      {
+        title: 'Попередній тиждень',
+        id: 'previous-week',
+        handler: () => {
+          const k = new Date().getDay() || 7
+          return [getDateWithOffset(-k - 6), getDateWithOffset(-k)]
+        }
+      },
+      {
+        title: 'Попередні 2 тижні',
+        id: 'previous-two-weeks',
+        handler: () => {
+          const k = new Date().getDay() || 7
+          return [getDateWithOffset(-k - 13), getDateWithOffset(-k)]
+        }
+      },
+      {
+        title: 'Попередній місяць',
+        id: 'previous-month',
+        handler: () => {
+          const start = new Date(new Date().setMonth(new Date().getMonth() - 1))
+          start.setDate(1)
+          const end = new Date(start)
+          end.setDate(getDaysInMonth(end))
+          return [start, end]
+        }
+      },
+      {
+        title: 'Попередні 2 місяці',
+        id: 'previous-two-months',
+        handler: () => {
+          const start = new Date(new Date().setMonth(new Date().getMonth() - 2))
+          start.setDate(1)
+          const end = new Date(new Date().setMonth(new Date().getMonth() - 1))
+          end.setDate(getDaysInMonth(end))
+          return [start, end]
+        }
+      },
+      {
+        title: 'Попередні 3 місяці',
+        id: 'previous-three-months',
+        handler: () => {
+          const start = new Date(new Date().setMonth(new Date().getMonth() - 3))
+          start.setDate(1)
+          const end = new Date(new Date().setMonth(new Date().getMonth() - 1))
+          end.setDate(getDaysInMonth(end))
+          return [start, end]
+        }
+      },
+      {
+        title: 'Попередні півроку',
+        id: 'previous-six-months',
+        handler: () => {
+          const start = new Date(new Date().setMonth(new Date().getMonth() - 6))
+          start.setDate(1)
+          const end = new Date(new Date().setMonth(new Date().getMonth() - 1))
+          end.setDate(getDaysInMonth(end))
+          return [start, end]
+        }
+      },
+      {
+        title: 'Попередній рік',
+        id: 'previous-year',
+        handler: () => {
+          const lastYear = new Date().getFullYear() - 1
+          return [new Date(`${lastYear}-01-01`), new Date(`${lastYear}-12-31`)]
+        }
+      }
+    ]
+  }
+]
+
 function setDate(selectedDate) {
   date.value = selectedDate
 }
@@ -115,7 +293,18 @@ const isQuickBtn = computed(() => {
 
 function quickMenuItems() {
   if (isQuickBtn.value) {
-    return standartQuickMenu.filter((v) => props.quickDates.includes(v.id))
+    return standardQuickMenu.filter((v) => props.quickDates.includes(v.id))
+  }
+}
+
+function quickMultipleMenuItems() {
+  if (isQuickBtn.value) {
+    return standardMultipleQuickMenu.filter((v) => {
+      if (v?.submenu) {
+        return v.submenu.filter((vv) => props.quickDates.includes(vv.id))
+      }
+      return props.quickDates.includes(v.id)
+    })
   }
 }
 
@@ -124,7 +313,11 @@ const headerDate = computed(() => {
     let startDate = date.value[0]
     let endDate = date.value[date.value.length - 1]
 
-    return format(startDate, 'd.LL.yyyy', { locale: uk }) + ' – ' + format(endDate, 'd.LL.yyyy', { locale: uk })
+    return (
+      format(startDate, 'd.LL.yyyy', { locale: uk }) +
+      ' – ' +
+      format(endDate, 'd.LL.yyyy', { locale: uk })
+    )
   }
   if (date.value instanceof Date || date.value?.length == 1) {
     return format(date.value, 'd MMMM yyyy, EEEEEE', { locale: uk })
@@ -133,7 +326,7 @@ const headerDate = computed(() => {
   if (date.value?.length) {
     return `${date.value?.length} ДН.`
   }
-  
+
   return 'ОБЕРІТЬ ДАТУ'
 })
 const tooltip = computed(() => {
@@ -141,7 +334,11 @@ const tooltip = computed(() => {
     let startDate = date.value[0]
     let endDate = date.value[date.value.length - 1]
 
-    return format(startDate, 'd MMMM yyyy', { locale: ru }) + ' – ' + format(endDate, 'd MMMM yyyy', { locale: ru })
+    return (
+      format(startDate, 'd MMMM yyyy', { locale: ru }) +
+      ' – ' +
+      format(endDate, 'd MMMM yyyy', { locale: ru })
+    )
   }
 
   if (date.value instanceof Date || date.value?.length == 1) {
@@ -155,6 +352,33 @@ watch(model, (newVal, oldValue) => {
     date.value = null
   }
 })
+
+function getDateRange(startDate, endDate) {
+  const dateArray = []
+  let currentDate = new Date(startDate)
+
+  // Перетворюємо дату на кінець дня для коректного обчислення
+  const end = new Date(endDate)
+  end.setHours(23, 59, 59, 999)
+
+  while (currentDate <= end) {
+    dateArray.push(new Date(currentDate))
+    currentDate.setDate(currentDate.getDate() + 1) // Зсуваємо на один день вперед
+  }
+
+  return dateArray
+}
+watch(
+  date,
+  (val) => {
+    if (val?.length == 2 && props.multiple == 'range') {
+      let start = val[0]
+      let end = val[1]
+      date.value = getDateRange(start, end)
+    }
+  },
+  { flush: 'post' }
+)
 </script>
 
 <template>
@@ -195,13 +419,35 @@ watch(model, (newVal, oldValue) => {
                 <template #activator="{ props }">
                   <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
-                <v-list-item
-                  class="text-uppercase"
-                  v-for="quick in quickMenuItems()"
-                  :key="quick.id"
-                  @click="() => setDate(quick.handler())"
-                  >{{ quick.title }}
-                </v-list-item>
+                <template v-if="multiple">
+                  <template v-for="quick in quickMultipleMenuItems()">
+                    <v-list-item
+                      v-if="!quick?.submenu"
+                      :key="quick.id"
+                      @click="() => setDate(quick.handler())"
+                      >{{ quick.title }}</v-list-item
+                    >
+                    <v-list-item v-else :title="quick.title" append-icon="mdi-chevron-right">
+                      <s-bottom-menu activator="parent" submenu>
+                        <v-list-item
+                          v-for="item in quick.submenu"
+                          :key="item.id"
+                          @click="() => setDate(item.handler())"
+                          >{{ item.title }}</v-list-item
+                        >
+                      </s-bottom-menu>
+                    </v-list-item>
+                  </template>
+                </template>
+                <template v-else>
+                  <v-list-item
+                    class="text-uppercase"
+                    v-for="quick in quickMenuItems()"
+                    :key="quick.id"
+                    @click="() => setDate(quick.handler())"
+                    >{{ quick.title }}
+                  </v-list-item>
+                </template>
               </s-bottom-menu>
             </template>
             <template v-else>
@@ -209,13 +455,37 @@ watch(model, (newVal, oldValue) => {
                 <template #activator="{ props }">
                   <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
-                <v-list class="s-list text-uppercase">
-                  <v-list-item
-                    v-for="quick in quickMenuItems()"
-                    :key="quick.id"
-                    @click="() => setDate(quick.handler())"
-                    >{{ quick.title }}
-                  </v-list-item>
+                <v-list class="s-list cursor-pointer text-uppercase">
+                  <template v-if="multiple">
+                    <template v-for="quick in quickMultipleMenuItems()">
+                      <v-list-item
+                        v-if="!quick?.submenu"
+                        :key="quick.id"
+                        @click="() => setDate(quick.handler())"
+                        >{{ quick.title }}</v-list-item
+                      >
+                      <v-list-item v-else :title="quick.title" append-icon="mdi-chevron-right">
+                        <v-menu activator="parent" width="200" open-on-click submenu>
+                          <v-list class="s-list cursor-pointer text-uppercase">
+                            <v-list-item
+                              v-for="item in quick.submenu"
+                              :key="item.id"
+                              @click="() => setDate(item.handler())"
+                              >{{ item.title }}</v-list-item
+                            >
+                          </v-list>
+                        </v-menu>
+                      </v-list-item>
+                    </template>
+                  </template>
+                  <template v-else>
+                    <v-list-item
+                      v-for="quick in quickMenuItems()"
+                      :key="quick.id"
+                      @click="() => setDate(quick.handler())"
+                      >{{ quick.title }}
+                    </v-list-item>
+                  </template>
                 </v-list>
               </v-menu>
             </template>
