@@ -58,8 +58,7 @@ const props = defineProps({
       )
     }
   },
-  multiple: Boolean,
-  range: Boolean
+  multiple: [Number, Boolean, String]
 })
 
 const { mobile } = useDisplay()
@@ -121,10 +120,34 @@ function quickMenuItems() {
 }
 
 const headerDate = computed(() => {
-  return date.value ? format(date.value, 'd MMMM yyyy, EEEEEE', { locale: uk }) : 'ОБЕРІТЬ ДАТУ'
+  if (props.multiple == 'range' && date.value?.length >= 2) {
+    let startDate = date.value[0]
+    let endDate = date.value[date.value.length - 1]
+
+    return format(startDate, 'd.LL.yyyy', { locale: uk }) + ' – ' + format(endDate, 'd.LL.yyyy', { locale: uk })
+  }
+  if (date.value instanceof Date || date.value?.length == 1) {
+    return format(date.value, 'd MMMM yyyy, EEEEEE', { locale: uk })
+  }
+
+  if (date.value?.length) {
+    return `${date.value?.length} ДН.`
+  }
+  
+  return 'ОБЕРІТЬ ДАТУ'
 })
 const tooltip = computed(() => {
-  return date.value ? format(date.value, 'dd.MM.yyyy, LLLL', { locale: ru }) : ''
+  if (props.multiple == 'range' && date.value?.length >= 2) {
+    let startDate = date.value[0]
+    let endDate = date.value[date.value.length - 1]
+
+    return format(startDate, 'd MMMM yyyy', { locale: ru }) + ' – ' + format(endDate, 'd MMMM yyyy', { locale: ru })
+  }
+
+  if (date.value instanceof Date || date.value?.length == 1) {
+    return format(date.value, 'dd.MM.yyyy, LLLL', { locale: ru })
+  }
+  return ''
 })
 
 watch(model, (newVal, oldValue) => {
@@ -155,10 +178,11 @@ watch(model, (newVal, oldValue) => {
         title=""
         rounded="0"
         :show-adjacent-months="false"
+        :multiple="multiple"
       >
         <template #header>
           <div class="d-flex justify-space-between align-center px-3 h-100 text-uppercase">
-            <v-tooltip location="top" :disabled="!date">
+            <v-tooltip location="top" :disabled="!date || props.multiple == true">
               <template #activator="{ props }">
                 <div v-bind="props" class="text-h6">
                   {{ headerDate }}
