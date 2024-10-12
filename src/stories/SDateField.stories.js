@@ -72,19 +72,165 @@ export const Mobile = {
 export const Multiple = {
   ...Default,
   args: {
+    modelValue: undefined,
+    quickDates: [
+      'yesterday',
+      'today',
+      'tomorrow',
+      'today-and-tomorrow',
+      'yesterday-and-today',
+      'yesterday-to-tomorrow',
+      'next-two-days',
+      'next-week',
+      'next-two-weeks',
+      'next-thirty-days',
+      'last-two-days',
+      'last-week',
+      'last-two-weeks',
+      'last-month',
+      'last-two-months',
+      'last-three-months',
+      'last-six-months',
+      'last-year',
+      'previous-two-days',
+      'previous-week',
+      'previous-two-weeks',
+      'previous-month',
+      'previous-two-months',
+      'previous-three-months',
+      'previous-six-months',
+      'previous-year'
+    ],
     multiple: true
+  },
+  argTypes: {
+    modelValue: {
+      type: 'text',
+      control: 'text'
+    },
+    quickDates: {
+      control: 'multi-select',
+      options: [
+        'yesterday',
+        'today',
+        'tomorrow',
+        'today-and-tomorrow',
+        'yesterday-and-today',
+        'yesterday-to-tomorrow',
+        'next-two-days',
+        'next-week',
+        'next-two-weeks',
+        'next-thirty-days',
+        'last-two-days',
+        'last-week',
+        'last-two-weeks',
+        'last-month',
+        'last-two-months',
+        'last-three-months',
+        'last-six-months',
+        'last-year',
+        'previous-two-days',
+        'previous-week',
+        'previous-two-weeks',
+        'previous-month',
+        'previous-two-months',
+        'previous-three-months',
+        'previous-six-months',
+        'previous-year'
+      ]
+    }
   },
   parameters: {
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
+export const MultipleMobile = {
+  ...Multiple,
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}
+
 export const Range = {
   ...Default,
   args: {
+    modelValue: undefined,
+    quickDates: [
+      'yesterday',
+      'today',
+      'tomorrow',
+      'today-and-tomorrow',
+      'yesterday-and-today',
+      'yesterday-to-tomorrow',
+      'next-two-days',
+      'next-week',
+      'next-two-weeks',
+      'next-thirty-days',
+      'last-two-days',
+      'last-week',
+      'last-two-weeks',
+      'last-month',
+      'last-two-months',
+      'last-three-months',
+      'last-six-months',
+      'last-year',
+      'previous-two-days',
+      'previous-week',
+      'previous-two-weeks',
+      'previous-month',
+      'previous-two-months',
+      'previous-three-months',
+      'previous-six-months',
+      'previous-year'
+    ],
     multiple: 'range'
+  },
+  argTypes: {
+    modelValue: {
+      type: 'text',
+      control: 'text'
+    },
+    quickDates: {
+      control: 'multi-select',
+      options: [
+        'yesterday',
+        'today',
+        'tomorrow',
+        'today-and-tomorrow',
+        'yesterday-and-today',
+        'yesterday-to-tomorrow',
+        'next-two-days',
+        'next-week',
+        'next-two-weeks',
+        'next-thirty-days',
+        'last-two-days',
+        'last-week',
+        'last-two-weeks',
+        'last-month',
+        'last-two-months',
+        'last-three-months',
+        'last-six-months',
+        'last-year',
+        'previous-two-days',
+        'previous-week',
+        'previous-two-weeks',
+        'previous-month',
+        'previous-two-months',
+        'previous-three-months',
+        'previous-six-months',
+        'previous-year'
+      ]
+    }
   },
   parameters: {
     viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const RangeMobile = {
+  ...Range,
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
   }
 }
