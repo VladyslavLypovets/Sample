@@ -147,7 +147,7 @@ const fieldWidth = computed(() => {
         ref="dateField"
         class="s-date-field"
         v-model="model"
-        label="Дата"
+        :label="multiple ? 'Дати' : 'Дата'"
         :width="fieldWidth"
         :disabled="disabled"
         :suffix="fieldSufix"
