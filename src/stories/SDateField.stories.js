@@ -68,3 +68,23 @@ export const Mobile = {
     viewport: { defaultViewport: 'mobile1' }
   }
 }
+
+export const Multiple = {
+  ...Default,
+  args: {
+    multiple: true
+  },
+  parameters: {
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Range = {
+  ...Default,
+  args: {
+    multiple: 'range'
+  },
+  parameters: {
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
