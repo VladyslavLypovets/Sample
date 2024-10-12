@@ -1,11 +1,13 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import SDatePicker from './SDatePicker.vue'
+import { format } from 'date-fns'
+import { uk, ru } from 'date-fns/locale'
 
 const model = defineModel()
-defineProps({
+const props = defineProps({
   class: [String, Array, Object],
   style: {
     type: [String, Array, Object],
@@ -63,7 +65,8 @@ defineProps({
         ].includes(v)
       )
     }
-  }
+  },
+  multiple: [Number, Boolean, String]
 })
 
 const { mobile } = useDisplay()
@@ -72,6 +75,19 @@ const date = ref()
 watch(
   date,
   (value) => {
+    if (props.multiple == 'range' && Array.isArray(value)) {
+      let startDate = value[0]
+      let endDate = value[value.length - 1]
+
+      model.value = format(startDate, 'd.LL.yyyy', { locale: uk }) + ' – ' + format(endDate, 'd.LL.yyyy', { locale: uk })
+      return 
+    }
+
+    if (Array.isArray(value)) {
+      model.value = value.length
+      return
+    }
+
     value = value?.toLocaleString('uk-UA').substring(0, 10)
 
     if (value) {
@@ -102,18 +118,39 @@ function activator(activator) {
   //if (date.value) return
   activator()
 }
+
+const fieldIcon = computed(() => {
+  if (props.multiple == 'range') {
+    return 'mdi-calendar-range'
+  }
+
+  if (props.multiple) {
+    return 'mdi-calendar-multiselect'
+  }
+  return 'mdi-calendar'
+})
+
+const fieldSufix = computed(() => {
+  if (props.multiple == 'range') return undefined
+  return Array.isArray(date.value) ? 'дн' : undefined
+})
+
+const fieldWidth = computed(() => {
+  return props.multiple == 'range' ? '24ch' : '12.6ch'
+})
 </script>
 
 <template>
-  <s-date-picker v-model="date" :quickDates="quickDates">
+  <s-date-picker v-model="date" :quickDates="quickDates" :multiple="multiple">
     <template #activator="{ props: { onClick: activatorFn } }">
       <v-text-field
         ref="dateField"
         class="s-date-field"
         v-model="model"
         label="Дата"
-        width="12.6ch"
+        :width="fieldWidth"
         :disabled="disabled"
+        :suffix="fieldSufix"
         readonly
         @click="activator(activatorFn)"
         @focus="setActive(true)"
@@ -121,7 +158,7 @@ function activator(activator) {
       >
         <template v-if="mobile || isActive || isHovered || !date" #append-inner>
           <v-icon v-if="date != null" @click.stop="clearField">mdi-close</v-icon>
-          <v-icon v-else>mdi-calendar</v-icon>
+          <v-icon v-else>{{ fieldIcon }}</v-icon>
         </template>
       </v-text-field>
     </template>
