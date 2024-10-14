@@ -415,18 +415,19 @@ function getDateRange(startDate, endDate) {
                 <template v-if="multiple">
                   <template v-for="quick in quickMultipleMenuItems()">
                     <v-list-item
+                      class="text-uppercase"
                       v-if="!quick?.submenu"
                       :key="quick.id"
                       @click="() => setDate(quick.handler())"
                       >{{ quick.title }}</v-list-item
                     >
-                    <v-list-item v-else :title="quick.title" append-icon="mdi-chevron-right">
+                    <v-list-item v-else :title="quick.title.toUpperCase()" append-icon="mdi-chevron-right">
                       <s-bottom-menu activator="parent" submenu>
                         <v-list-item
                           v-for="item in quick.submenu"
                           :key="item.id"
                           @click="() => setDate(item.handler())"
-                          >{{ item.title }}</v-list-item
+                          >{{ item.title.toUpperCase() }}</v-list-item
                         >
                       </s-bottom-menu>
                     </v-list-item>
@@ -455,9 +456,9 @@ function getDateRange(startDate, endDate) {
                         v-if="!quick?.submenu"
                         :key="quick.id"
                         @click="() => setDate(quick.handler())"
-                        >{{ quick.title }}</v-list-item
+                        >{{ quick.title.toUpperCase() }}</v-list-item
                       >
-                      <v-list-item v-else :title="quick.title" append-icon="mdi-chevron-right">
+                      <v-list-item v-else :title="quick.title.toUpperCase()" append-icon="mdi-chevron-right">
                         <v-menu activator="parent" width="200" open-on-click submenu>
                           <v-list class="s-list cursor-pointer text-uppercase">
                             <v-list-item
