@@ -282,8 +282,13 @@ const standardMultipleQuickMenu = [
 ]
 
 function setDate(selectedDate) {
-  let range = getDateRange(selectedDate[0], selectedDate[1])
-  date.value = range
+  if (selectedDate?.length == 2) {
+    let range = getDateRange(selectedDate[0], selectedDate[1])
+    date.value = range
+    return
+  }
+  
+  date.value = selectedDate
 }
 
 const isQuickBtn = computed(() => {
