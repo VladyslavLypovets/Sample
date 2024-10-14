@@ -63,8 +63,6 @@ const props = defineProps({
 
 const { mobile } = useDisplay()
 
-const datePicker = useTemplateRef('datePicker')
-
 const selectDialog = ref(false)
 const date = ref()
 
@@ -284,7 +282,8 @@ const standardMultipleQuickMenu = [
 ]
 
 function setDate(selectedDate) {
-  date.value = selectedDate
+  let range = getDateRange(selectedDate[0], selectedDate[1])
+  date.value = range
 }
 
 const isQuickBtn = computed(() => {
@@ -357,28 +356,18 @@ function getDateRange(startDate, endDate) {
   const dateArray = []
   let currentDate = new Date(startDate)
 
-  // Перетворюємо дату на кінець дня для коректного обчислення
+  // Приводимо кінцеву дату до початку наступного дня
   const end = new Date(endDate)
-  end.setHours(23, 59, 59, 999)
+  end.setHours(23, 59, 59, 999) // Кінець дня
 
   while (currentDate <= end) {
     dateArray.push(new Date(currentDate))
     currentDate.setDate(currentDate.getDate() + 1) // Зсуваємо на один день вперед
+    currentDate.setHours(0, 0, 0, 0) // Скидаємо час до початку наступного дня
   }
 
   return dateArray
 }
-watch(
-  date,
-  (val) => {
-    if (val?.length == 2 && props.multiple == 'range') {
-      let start = val[0]
-      let end = val[1]
-      date.value = getDateRange(start, end)
-    }
-  },
-  { flush: 'post' }
-)
 </script>
 
 <template>
@@ -394,7 +383,6 @@ watch(
   >
     <div class="s-date-picker h-100 d-flex align-end">
       <v-date-picker
-        ref="datePicker"
         v-model="date"
         color="primary"
         width="100%"
