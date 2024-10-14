@@ -86,8 +86,8 @@ function close() {
 <template>
   <v-dialog
     v-model="model"
-    :width="width"
-    :min-width="minWidth"
+    :width="mobile ? '' : width"
+    :min-width="mobile ? '' : minWidth"
     :height="mobile ? '100vh' : convertToUnit(height)"
     :min-height="minHeight"
     :fullscreen="mobile"
