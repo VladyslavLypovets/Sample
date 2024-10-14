@@ -1,13 +1,39 @@
-import { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio, VAvatar, VImg } from 'vuetify/lib/components/index.mjs'
+import {
+  VCard,
+  VList,
+  VListItem,
+  VListItemSubtitle,
+  VIcon,
+  VSwitch,
+  VCheckbox,
+  VRadioGroup,
+  VRadio,
+  VAvatar,
+  VImg
+} from 'vuetify/lib/components/index.mjs'
+import SForm from '@/components/SForm.vue'
+import SBtn from '@/components/SBtn.vue'
 import VListSimple from './examples/VList-simple.vue?raw'
 import VListIconSlots from './examples/VList-icon-slots.vue?raw'
 import VListControls from './examples/VList-controls.vue?raw'
 import VListPerson from './examples/VList-person.vue?raw'
+import VListForm from './examples/VList-form.vue?raw'
 
 export default {
   title: 'SLON/MENUS & LISTS/v-list',
   component: VList,
-  subcomponents: { VCard, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio, VAvatar, VImg }
+  subcomponents: {
+    VCard,
+    VListItem,
+    VListItemSubtitle,
+    VIcon,
+    VSwitch,
+    VCheckbox,
+    VRadioGroup,
+    VRadio,
+    VAvatar,
+    VImg
+  }
 }
 
 export const Simple = {
@@ -188,7 +214,17 @@ export const IconAndSlots = {
 
 export const Controls = {
   render: (args) => ({
-    components: { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio },
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio
+    },
     template: `
       <div class="d-flex flex-wrap">
         <v-card class="ma-2" width="180" height="fit-content">
@@ -350,7 +386,19 @@ export const Controls = {
 
 export const Person = {
   render: (args) => ({
-    components: { VCard, VList, VListItem, VListItemSubtitle, VIcon, VSwitch, VCheckbox, VRadioGroup, VRadio, VAvatar, VImg },
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio,
+      VAvatar,
+      VImg
+    },
     template: `
       <div class="d-flex flex-wrap">
         <v-card class="ma-2" width="180" height="fit-content">
@@ -474,6 +522,82 @@ export const Person = {
   name: 'person lists',
   parameters: {
     docs: { source: { code: VListPerson, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const ListInForms = {
+  render: (args) => ({
+    components: { SForm, SBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
+    template: `
+      <s-form title="ТАЙТЛ" cardTextClass="pa-0" width="220" height="266" variant="close">
+        <template #activator="{ props }">
+          <s-btn v-bind="props" width="220">Форма Switch</s-btn>
+        </template>
+
+        <v-list class="s-list cursor-pointer">
+          <v-list-item title="ТАЙТЛ 1">
+            <template #prepend>
+              <v-switch class="mr-3" density="compact" @click.stop="" />
+            </template>
+          </v-list-item>
+          <v-list-item title="ТАЙТЛ 2">
+            <template #prepend>
+              <v-switch class="mr-3" density="compact" @click.stop="" />
+            </template>
+          </v-list-item>
+          <v-list-item title="ТАЙТЛ 3">
+            <template #prepend>
+              <v-switch class="mr-3" density="compact" @click.stop="" />
+            </template>
+          </v-list-item>
+          <v-list-item title="ТАЙТЛ 4">
+            <template #prepend>
+              <v-switch class="mr-3" density="compact" @click.stop="" />
+            </template>
+          </v-list-item>
+        </v-list>
+      </s-form>
+
+      <s-form title="ТАЙТЛ" cardTextClass="pa-0" width="220" height="262" variant="edit">
+        <template #activator="{ props }">
+          <s-btn v-bind="props" width="220">Форма Radio</s-btn>
+        </template>
+
+        <v-list class="s-list cursor-pointer">
+          <v-radio-group>
+            <v-list-item>
+              <template #prepend>
+                <v-radio value="1" />
+              </template>
+              Тайтл 1
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-radio value="2" />
+              </template>
+              Тайтл 2
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-radio value="3" />
+              </template>
+              Тайтл 3
+            </v-list-item>
+            <v-list-item>
+              <template #prepend>
+                <v-radio value="4" />
+              </template>
+              Тайтл 4
+            </v-list-item>
+          </v-radio-group>
+        </v-list>
+      </s-form>
+    `
+  }),
+  name: 'list in forms',
+  parameters: {
+    docs: { source: { code: VListForm, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
