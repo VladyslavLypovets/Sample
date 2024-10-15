@@ -3,6 +3,39 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 export function useVirtualKeyboard() {
   // Перевірка підтримки virtualKeyboard
   if (!('virtualKeyboard' in navigator)) {
+    const x = ref(0)
+    const y = ref(0)
+    const width = ref(window.innerWidth)
+    const height = ref(window.innerHeight)
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
+    const visible = ref(false)
+
+    if (isIos) {
+      const handleResize = () => {
+        // Визначаємо, що клавіатура активна, якщо висота вікна змінилася
+        visible.value = window.innerHeight < height.value
+        height.value = window.innerHeight
+        width.value = window.innerWidth
+      }
+
+      onMounted(() => {
+        window.addEventListener('resize', handleResize)
+        handleResize()
+      })
+
+      onUnmounted(() => {
+        window.removeEventListener('resize', handleResize)
+      })
+
+      return {
+        x,
+        y,
+        width,
+        height,
+        visible
+      }
+    }
+
     return {}
   }
 
