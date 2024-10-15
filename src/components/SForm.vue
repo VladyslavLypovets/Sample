@@ -4,6 +4,7 @@ import SBtnGroup from './SBtnGroup.vue'
 import SBtn from './SBtn.vue'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { useDisplay } from 'vuetify'
+import { useVirtualKeyboard } from '@/composables/useVirtualKeyboard'
 
 const model = defineModel()
 const emit = defineEmits(['submit', 'cancel'])
@@ -49,14 +50,14 @@ defineProps({
     default: '600px'
   },
   minWidth: {
-    type: [String, Number],
+    type: [String, Number]
   },
   height: {
     type: [String, Number],
     default: '520px'
   },
   minHeight: {
-    type: [String, Number],
+    type: [String, Number]
   },
   cardTextClass: {
     type: String
@@ -81,6 +82,8 @@ function close() {
   emit('cancel')
   model.value = false
 }
+
+const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVirtualKeyboard()
 </script>
 
 <template>
@@ -322,7 +325,13 @@ function close() {
             </s-btn-group>
           </template>
         </v-card-actions>
-        <v-card-actions class="ma-0 pa-0" v-else>
+        <v-card-actions
+          v-else
+          class="ma-0 pa-0"
+          :style="
+            virtualKeyboardVisible ? `position: absolute; bottom: ${virtualKeyboardHeight}px;` : ''
+          "
+        >
           <template v-if="variant == 'submit'">
             <s-btn-group class="w-100 border-t" horizontal-divided>
               <s-btn
