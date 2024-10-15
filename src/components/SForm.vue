@@ -329,7 +329,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           v-else
           class="ma-0 pa-0"
           :style="
-            virtualKeyboardVisible ? `position: absolute; bottom: ${virtualKeyboardHeight}px;` : ''
+            virtualKeyboardVisible ? `margin-bottom: ${virtualKeyboardHeight ?? 0 + 60}px;` : ''
           "
         >
           <template v-if="variant == 'submit'">
