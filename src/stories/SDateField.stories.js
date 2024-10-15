@@ -1,4 +1,7 @@
 import SDateField from '@/components/SDateField.vue'
+import SDateFieldDefault from './examples/SDateField-default.vue?raw'
+import SDateFieldMultiple from './examples/SDateField-multiple.vue?raw'
+import SDateFieldRange from './examples/SDateField-range.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-date-field',
@@ -58,6 +61,7 @@ export const Default = {
     }
   },
   parameters: {
+    docs: { source: { code: SDateFieldDefault, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -141,6 +145,7 @@ export const Multiple = {
     }
   },
   parameters: {
+    docs: { source: { code: SDateFieldMultiple, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -224,6 +229,7 @@ export const Range = {
     }
   },
   parameters: {
+    docs: { source: { code: SDateFieldRange, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
