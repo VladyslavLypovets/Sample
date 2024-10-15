@@ -3,7 +3,7 @@ import STab from '@/components/STab.vue'
 import VTabsDefaultCode from './examples/VTabs-default.vue?raw'
 
 export default {
-  title: 'SLON BLUEPRINT/Navigations/VTabs',
+  title: 'SLON/NAVIGATIONS/VTabs',
   component: VTabs,
   subcomponents: { STab }
 }
