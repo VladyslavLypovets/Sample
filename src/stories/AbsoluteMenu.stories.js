@@ -1,32 +1,48 @@
-import { VMenu, VIcon, VList, VListItem, VContainer } from 'vuetify/lib/components/index.mjs'
+import { VMenu, VIcon, VList, VListItem, VContainer, VCard } from 'vuetify/lib/components/index.mjs'
 import AbsoluteMenuExample from './examples/AbsoluteMenu-example.vue?raw'
 import { ref } from 'vue'
 
 export default {
   title: 'SLON/MENUS & LISTS/absolute-menu',
   component: VMenu,
-  subcomponents: { VContainer, VIcon, VList, VListItem }
+  subcomponents: { VContainer, VCard, VIcon, VList, VListItem }
 }
 
 export const Default = {
   render: (args) => ({
-    components: { VMenu, VContainer, VIcon, VList, VListItem },
+    components: { VMenu, VContainer, VCard, VIcon, VList, VListItem },
     setup() {
       const menu = ref(false)
       const x = ref(0)
       const y = ref(0)
 
-      function openContextMenu(event) {
+      function openAbsoluteMenu(event) {
         x.value = event.clientX
         y.value = event.clientY
         menu.value = true
       }
 
-      return { menu, x, y, openContextMenu }
+      return { menu, x, y, openAbsoluteMenu }
     },
     template: `
-      <v-container class="bg-grey-darken-2 h-screen w-100" fluid @contextmenu.prevent="openContextMenu">
-        Клікни правою
+      <v-container fluid>
+        <v-card width="240">
+          <v-list class="s-list cursor-pointer">
+            <v-list-item @click="openAbsoluteMenu">
+              <template #prepend>
+                <v-icon size="32">mdi-mouse-left-click-outline</v-icon>
+              </template>
+              Клікни лівою</v-list-item
+            >
+            <v-list-item @contextmenu.prevent="openAbsoluteMenu">
+              <template #prepend>
+                <v-icon size="32">mdi-mouse-right-click-outline</v-icon>
+              </template>
+              Клікни правою</v-list-item
+            >
+          </v-list>
+        </v-card>
+
         <v-menu v-model="menu" :target="[x, y]">
           <v-card width="160">
             <v-list class="s-list cursor-pointer text-uppercase">
