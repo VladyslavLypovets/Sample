@@ -87,7 +87,7 @@ const slonBlueprint = {
     },
     VTextField: {
       VIcon: {
-        size: 32
+        size: 24
       },
       VLabel: {
         class: 'text-uppercase'
