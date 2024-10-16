@@ -10,18 +10,21 @@ export default {
 export const Default = {
   render: (args) => ({
     components: { VTextField, VCard, VCardText, VHover, VIcon },
+    setup() {
+      return { args }
+    },
     template: `
       <div class="d-flex flex-wrap">
         <v-card class="ma-2" title="ІКОНКИ" width="320">
           <v-card-text>
-            <v-text-field label="Без іконок"></v-text-field>
-            <v-text-field label="Зовнішня іконка" prepend-icon="mdi-alpha-a-box"></v-text-field>
-            <v-text-field label="Внутрішня іконка" prepend-inner-icon="mdi-alpha-b-box"></v-text-field>
-            <v-text-field label="Внутрішня іконка" append-inner-icon="mdi-alpha-c-box"></v-text-field>
-            <v-text-field label="Внутрішня іконка" append-icon="mdi-alpha-d-box"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Без іконок"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Зовнішня іконка" prepend-icon="mdi-alpha-a-box"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Внутрішня іконка" prepend-inner-icon="mdi-alpha-b-box"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Внутрішня іконка" append-inner-icon="mdi-alpha-c-box"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Внутрішня іконка" append-icon="mdi-alpha-d-box"></v-text-field>
             <v-hover>
               <template v-slot:default="{ isHovering, props }">
-                <v-text-field v-bind="props">
+                <v-text-field v-model="args.modelValue" v-bind="props">
                   <template #label>
                     ІКОНКИ У LABEL
                     <template v-if="isHovering">
@@ -39,16 +42,19 @@ export const Default = {
         <v-card class="ma-2" title="СТАН" width="320">
           <v-card-text>
             <v-text-field
+              v-model="args.modelValue"
               label="Очищуване"
               prepend-inner-icon="mdi-alpha-b-box"
               clearable
             ></v-text-field>
             <v-text-field
+              v-model="args.modelValue"
               label="Лише читання"
               prepend-inner-icon="mdi-alpha-b-box"
               readonly
             ></v-text-field>
             <v-text-field
+              v-model="args.modelValue"
               label="Неактивне"
               prepend-inner-icon="mdi-alpha-b-box"
               disabled
@@ -58,11 +64,11 @@ export const Default = {
 
         <v-card class="ma-2" title="ПРИМІТКИ" width="320">
           <v-card-text>
-            <v-text-field label="Підкажчик" placeholder="Плейсхолдер"></v-text-field>
-            <v-text-field label="Префікс" prefix="логін"></v-text-field>
-            <v-text-field label="Суфікс" suffix="@ukr.net"></v-text-field>
-            <v-text-field label="Підказка" hint="Оберіть місто"></v-text-field>
-            <v-text-field label="Постійна підказка" hint="Оберіть місто" persistent-hint></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Підкажчик" placeholder="Плейсхолдер"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Префікс" prefix="логін"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Суфікс" suffix="@ukr.net"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Підказка" hint="Оберіть місто"></v-text-field>
+            <v-text-field v-model="args.modelValue" label="Постійна підказка" hint="Оберіть місто" persistent-hint></v-text-field>
           </v-card-text>
         </v-card>
       </div>
@@ -70,7 +76,7 @@ export const Default = {
   }),
   name: 'По замовчуванню',
   args: {
-    modelValue: '',
+    modelValue: 'Київ',
     label: 'Поле вводу',
     color: 'primary',
     'max-width': 320,
