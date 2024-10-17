@@ -36,3 +36,30 @@ export const Default = {
     viewport: { defaultViewport: 'responsive' }
   }
 }
+
+export const Chips = {
+  render: (args) => ({
+    components: { VSelect, VIcon },
+    setup() {
+      const items= ref(['Київ', 'Одеса', 'Дніпро', 'Харків', 'Кам\'янець-Подільський', 'Херсон', 'Чернігі', 'Чернівці', 'Запоріжжя'])
+
+      return { args, items }
+    },
+    template: `
+      <div class="d-flex flex-column">
+        <v-select v-model="args.modelValue" class="ma-2 two-rows" item-color="success" label="Чіпи макс 2 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
+        <v-select v-model="args.modelValue" class="ma-2 three-rows" item-color="success" label="Чіпи макс 3 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
+        <v-select v-model="args.modelValue" class="ma-2 four-rows" item-color="success" label="Чіпи макс 4 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
+        <v-select v-model="args.modelValue" class="ma-2 five-rows" item-color="success" label="Чіпи макс 5 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
+      </div>
+    `
+  }),
+  name: 'chips',
+  args: {
+    modelValue: ['Київ', 'Одеса', 'Дніпро', 'Харків', 'Кам\'янець-Подільський', 'Херсон', 'Чернігі', 'Чернівці', 'Запоріжжя']
+  },
+  parameters: {
+    //docs: { source: { code: VSelectDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
