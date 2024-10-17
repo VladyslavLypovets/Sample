@@ -4,7 +4,7 @@ import VTextFieldDefault from './examples/VTextField-default.vue?raw'
 export default {
   title: 'SLON/INPUTS/v-text-field',
   component: VTextField,
-  //subcomponents: { VCard, VCardText, VHover, VIcon },
+  subcomponents: { VCard, VCardText, VHover, VIcon }
 }
 
 export const Default = {
