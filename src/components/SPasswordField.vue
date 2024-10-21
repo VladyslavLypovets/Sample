@@ -9,10 +9,6 @@
 </template>
 
 <script setup>
-defineOptions({
-  name: 'SPasswordField'
-})
-
 import { ref } from 'vue'
 
 const inputType = ref('password')
