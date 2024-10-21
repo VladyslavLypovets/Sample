@@ -13,7 +13,6 @@ function clear() {
 <template>
   <v-text-field
     v-model="model"
-    v-bind="$props"
     label="Пошук"
     minlength="2"
     maxlength="20"
