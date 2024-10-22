@@ -13,6 +13,14 @@ const props = defineProps({
     validator(value, props) {
       return ['x-small', 'default'].includes(value)
     }
+  },
+  draggable: {
+    type: Boolean,
+    default: true
+  },
+  filter: {
+    type: Boolean,
+    default: true
   }
 })
 
@@ -25,6 +33,8 @@ const selected = computed(() => {
 })
 
 function updateChips(selected, chip) {
+  if (!props.filter) return
+
   var el = model.value.find((v) => v.id == chip.id)
   if (el) {
     el.selected = selected.value
@@ -37,11 +47,11 @@ function deleteChip(chip) {
 </script>
 
 <template>
-  <v-chip-group :model-value="selected" selected-class="text-warning" multiple column>
-    <VueDraggable v-model="model" :animation="150">
+  <v-chip-group :model-value="selected" :selected-class="filter ? 'text-warning' : ''" multiple column>
+    <VueDraggable v-model="model" ghostClass="chip-ghost" :disabled="!draggable" :animation="150">
       <v-chip
         v-for="chip in model"
-        :filter="chip.selected"
+        :filter="filter ? chip.selected : false"
         filter-icon="mdi-alert-outline"
         close-icon="mdi-close"
         :key="chip.id"
@@ -66,5 +76,11 @@ function deleteChip(chip) {
 <style lang="scss" scoped>
 .s-chip {
   max-width: 20ch;
+}
+</style>
+
+<style lang="scss">
+.chip-ghost {
+  opacity: 1!important;
 }
 </style>
