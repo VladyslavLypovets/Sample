@@ -2,11 +2,6 @@
 // .v-chip {
 //   border-left: 4px solid rgb(var(--v-theme-primary))!important;
 // }
-// .v-chip.v-chip--size-x-small .v-chip__filter {
-//   margin-top: 3px;
-//   margin-inline-start: -4px;
-//   margin-inline-end: 4px;
-// }
 
 // Конфігруація маски, виділяємо знайдений фрагмент
 .v-combobox__mask,
@@ -30,6 +25,7 @@
     opacity: unset !important;
   }
 }
+
 .v-btn.v-theme--dark:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
   .v-icon {
     color: rgba(var(--v-theme-on-surface), 1);
@@ -45,40 +41,44 @@
 
 .v-text-field {
   .v-input__prepend {
-    margin-inline-end: 8px!important;
+    margin-inline-end: 8px !important;
   }
+
   .v-input__append {
-    margin-inline-start: 8px!important;
+    margin-inline-start: 8px !important;
   }
 }
 
 .two-rows {
   .v-field__input {
-    row-gap: 0px!important;
+    row-gap: 0px !important;
     max-height: 90px;
     overflow-y: auto;
     scrollbar-width: thin;
   }
 }
+
 .three-rows {
   .v-field__input {
-    row-gap: 0px!important;
+    row-gap: 0px !important;
     max-height: 124px;
     overflow-y: auto;
     scrollbar-width: thin;
   }
 }
+
 .four-rows {
   .v-field__input {
-    row-gap: 0px!important;
+    row-gap: 0px !important;
     max-height: 160px;
     overflow-y: auto;
     scrollbar-width: thin;
   }
 }
+
 .five-rows {
   .v-field__input {
-    row-gap: 0px!important;
+    row-gap: 0px !important;
     max-height: 194px;
     overflow-y: auto;
     scrollbar-width: thin;
@@ -90,14 +90,28 @@
 .s-list {
   overflow-y: auto;
   scrollbar-width: thin;
-  
+
   .v-list-group__items {
     --indent-padding: 0px;
   }
-  
+
   .v-list-item:not(:last-child) {
     border-bottom-width: thin;
     border-bottom-style: solid;
     border-bottom-color: rgba(var(--v-border-color), var(--v-border-opacity));
   }
+}
+
+// Іконки колір по замовчуванню
+.v-icon:not([class*="text-"]):not([class*="v-theme--dark"]) {
+  opacity: var(--v-medium-emphasis-opacity);
+}
+
+.v-input__prepend>.v-icon[class*="v-theme--dark"],
+.v-input__append>.v-icon[class*="v-theme--dark"] {
+  opacity: 1;
+}
+
+.v-icon[class*="text-"] {
+  opacity: 1;
 }
