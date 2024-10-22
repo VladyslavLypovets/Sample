@@ -107,11 +107,9 @@
   opacity: var(--v-medium-emphasis-opacity);
 }
 
+.v-btn__prepend.v-icon:not([class*="v-theme--dark"]),
 .v-input__prepend>.v-icon[class*="v-theme--dark"],
-.v-input__append>.v-icon[class*="v-theme--dark"] {
-  opacity: 1;
-}
-
+.v-input__append>.v-icon[class*="v-theme--dark"],
 .v-icon[class*="text-"] {
   opacity: 1;
 }
