@@ -64,6 +64,7 @@ function deleteChip(chip) {
         :closable="closable"
         :size="size"
         :density="size == 'default' ? 'default' : 'comfortable'"
+        :ripple="false"
         @group:selected="updateChips($event, chip)"
         @click:close.stop="deleteChip(chip)"
       >
