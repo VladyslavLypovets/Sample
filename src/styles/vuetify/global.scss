@@ -103,12 +103,14 @@
 }
 
 // Іконки колір по замовчуванню
-.v-icon:not([class*="text-"]):not([class*="v-theme--dark"]):not([class*="mdi-alert-outline"]) {
+.v-icon:not([class*="text-"]):not([class*="v-theme--dark"]) {
   opacity: var(--v-medium-emphasis-opacity);
 }
 
+.v-btn__content>.v-icon,
+.v-btn__prepend>.v-icon:not([class*="v-theme--dark"]),
+.v-btn__append>.v-icon:not([class*="v-theme--dark"]),
 .v-chip__close>.v-icon:not([class*="text-"]),
-.v-btn__prepend.v-icon:not([class*="v-theme--dark"]),
 .v-chip__filter>.v-icon[class*="v-theme--dark"],
 .v-input__prepend>.v-icon[class*="v-theme--dark"],
 .v-input__append>.v-icon[class*="v-theme--dark"],
