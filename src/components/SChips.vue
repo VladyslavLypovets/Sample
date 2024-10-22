@@ -25,7 +25,7 @@ const props = defineProps({
 })
 
 const selected = computed(() => {
-  return model.value?.map(v => {
+  return model.value?.map((v) => {
     if (v.selected) {
       return v.id
     }
@@ -47,12 +47,18 @@ function deleteChip(chip) {
 </script>
 
 <template>
-  <v-chip-group :model-value="selected" :selected-class="filter ? 'text-warning' : ''" multiple column>
+  <v-chip-group
+    class="s-chips"
+    :model-value="selected"
+    :selected-class="filter ? 'text-warning' : ''"
+    multiple
+    column
+  >
     <VueDraggable v-model="model" ghostClass="chip-ghost" :disabled="!draggable" :animation="150">
       <v-chip
         v-for="chip in model"
-        :filter="filter ? chip.selected : false"
-        filter-icon="mdi-alert-outline"
+        :filter="filter && size == 'default' ? chip.selected : false"
+        :filter-icon="size == 'default' ? 'mdi-alert-outline' : ''"
         close-icon="mdi-close"
         :key="chip.id"
         :closable="closable"
@@ -65,7 +71,8 @@ function deleteChip(chip) {
         <v-tooltip
           v-if="chip.title.length > 20"
           activator="parent"
-          open-delay="500"
+          open-delay="1000"
+          location="top"
           :text="chip.title"
         />
       </v-chip>
@@ -77,10 +84,8 @@ function deleteChip(chip) {
 .s-chip {
   max-width: 20ch;
 }
-</style>
 
-<style lang="scss">
 .chip-ghost {
-  opacity: 1!important;
+  opacity: 1 !important;
 }
 </style>
