@@ -127,10 +127,9 @@ const slonBlueprint = {
       }
     },
     VChip: {
-      class: 'text-lowercase ma-1',
+      class: 'text-lowercase',
       closeIcon: 'mdi-close',
       label: true,
-      rounded: 0
     },
     VRating: {
       activeColor: 'secondary',
