@@ -59,8 +59,10 @@ export const Default = {
         selected: true
       },
     ],
+    size: 'default',
     closable: true,
-    size: 'default'
+    draggable: true,
+    filter: true
   },
   argTypes: {
     size: {
