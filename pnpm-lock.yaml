@@ -5167,7 +5167,7 @@ snapshots:
       '@parcel/watcher': 2.4.1
       chokidar: 4.0.1
       immutable: 4.3.6
-      source-map-js: 1.2.0
+      source-map-js: 1.2.1
 
   saxes@6.0.0:
     dependencies:
