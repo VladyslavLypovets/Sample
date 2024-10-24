@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { useDisplay } from 'vuetify'
 import { VueDraggable } from 'vue-draggable-plus'
 
 const model = defineModel()
@@ -21,9 +22,13 @@ const props = defineProps({
   filter: {
     type: Boolean,
     default: true
+  },
+  readonly: {
+    type: Boolean
   }
 })
 
+const { mobile } = useDisplay()
 const selected = computed(() => {
   return model.value?.map((v) => {
     if (v.selected) {
@@ -33,7 +38,7 @@ const selected = computed(() => {
 })
 
 function updateChips(selected, chip) {
-  if (!props.filter) return
+  if (props.readonly || !props.filter) return
 
   var el = model.value.find((v) => v.id == chip.id)
   if (el) {
@@ -51,17 +56,24 @@ function deleteChip(chip) {
     class="s-chips"
     :model-value="selected"
     :selected-class="filter ? 'text-warning' : ''"
+    :mobile="mobile"
     multiple
     column
   >
-    <VueDraggable v-model="model" ghostClass="chip-ghost" :disabled="!draggable" :animation="150" :delay="500">
+    <VueDraggable
+      v-model="model"
+      ghostClass="chip-ghost"
+      :disabled="!draggable"
+      :animation="150"
+      :delay="500"
+    >
       <v-chip
         v-for="chip in model"
         :filter="filter && size == 'default' ? chip.selected : false"
         :filter-icon="size == 'default' ? 'mdi-alert-outline' : ''"
         close-icon="mdi-close"
         :key="chip.id"
-        :closable="closable"
+        :closable="readonly ? false : closable"
         :size="size"
         :density="size == 'default' ? 'default' : 'comfortable'"
         :ripple="false"
