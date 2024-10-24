@@ -54,7 +54,7 @@ function deleteChip(chip) {
     multiple
     column
   >
-    <VueDraggable v-model="model" ghostClass="chip-ghost" :disabled="!draggable" :animation="150">
+    <VueDraggable v-model="model" ghostClass="chip-ghost" :disabled="!draggable" :animation="150" :delay="500">
       <v-chip
         v-for="chip in model"
         :filter="filter && size == 'default' ? chip.selected : false"
