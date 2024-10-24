@@ -62,6 +62,7 @@ export const Default = {
     size: 'default',
     closable: true,
     draggable: true,
+    readonly: false,
     filter: true
   },
   argTypes: {
