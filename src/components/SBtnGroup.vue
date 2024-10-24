@@ -33,6 +33,12 @@ defineProps({
 </style>
 
 <style lang="scss">
+.s-btn-group {
+  .v-icon {
+    opacity: 100!important;
+  }
+}
+
 // btn horizontal divided
 .s-btn-group-wdivided .v-btn:not(:last-child) {
   border-inline-end-width: thin;
