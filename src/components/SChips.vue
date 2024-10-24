@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useDisplay } from 'vuetify'
 import { VueDraggable } from 'vue-draggable-plus'
 
@@ -30,23 +30,22 @@ const props = defineProps({
 
 const { mobile } = useDisplay()
 const isDraggable = ref(false)
+const sel = reactive([])
 
-const selected = computed(() => {
-  return model.value?.map((v) => {
-    if (v.selected) {
-      return v.id
+onMounted(() => {
+  model.value?.forEach((el, index) => {
+    if (el.selected) {
+      sel.push(index)
     }
   })
 })
 
-function updateChips(selected, chip) {
-  if (props.readonly || !props.filter) return
-
-  let el = model.value.find((v) => v.id === chip.id)
-  console.log("el ", el)
-  if (el) {
-    el.selected = selected.value
+function updateChip(index) {
+  if (model.value[index].selected) {
+    model.value[index].selected = false
+    return
   }
+  model.value[index].selected = true
 }
 
 function deleteChip(chip) {
@@ -56,10 +55,12 @@ function deleteChip(chip) {
 
 <template>
   <v-chip-group
+    ref="chip-group"
     class="s-chips"
-    :model-value="selected"
+    :model-value="sel"
     :selected-class="filter ? 'text-warning' : ''"
     :mobile="mobile"
+    :disabled="readonly"
     multiple
     column
   >
@@ -73,8 +74,11 @@ function deleteChip(chip) {
       @end="isDraggable = false"
     >
       <v-chip
-        v-for="chip in model"
-        :filter="filter && size == 'default' ? chip.selected : false"
+        v-for="(chip, chipIndex) in model"
+        :class="{
+          's-chip-readonly': props.readonly
+        }"
+        :filter="filter && size == 'default'"
         :filter-icon="size == 'default' ? 'mdi-alert-outline' : ''"
         close-icon="mdi-close"
         :key="chip.id"
@@ -82,8 +86,8 @@ function deleteChip(chip) {
         :size="size"
         :density="size == 'default' ? 'default' : 'comfortable'"
         :ripple="false"
-        draggable
-        @group:selected="updateChips($event, chip)"
+        :draggable="draggable"
+        @click="updateChip(chipIndex)"
         @click:close.stop="deleteChip(chip)"
       >
         <span class="s-chip text-truncate">{{ chip.title }}</span>
@@ -107,5 +111,11 @@ function deleteChip(chip) {
 
 .chip-ghost {
   opacity: 1 !important;
+}
+</style>
+
+<style lang="scss">
+.s-chip-readonly {
+  opacity: 100!important;
 }
 </style>
