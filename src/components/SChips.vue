@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import { VueDraggable } from 'vue-draggable-plus'
 
@@ -29,6 +29,8 @@ const props = defineProps({
 })
 
 const { mobile } = useDisplay()
+const isDraggable = ref(false)
+
 const selected = computed(() => {
   return model.value?.map((v) => {
     if (v.selected) {
@@ -40,7 +42,8 @@ const selected = computed(() => {
 function updateChips(selected, chip) {
   if (props.readonly || !props.filter) return
 
-  var el = model.value.find((v) => v.id == chip.id)
+  let el = model.value.find((v) => v.id === chip.id)
+  console.log("el ", el)
   if (el) {
     el.selected = selected.value
   }
@@ -66,6 +69,8 @@ function deleteChip(chip) {
       :disabled="!draggable"
       :animation="150"
       :delay="500"
+      @start="isDraggable = true"
+      @end="isDraggable = false"
     >
       <v-chip
         v-for="chip in model"
@@ -77,6 +82,7 @@ function deleteChip(chip) {
         :size="size"
         :density="size == 'default' ? 'default' : 'comfortable'"
         :ripple="false"
+        draggable
         @group:selected="updateChips($event, chip)"
         @click:close.stop="deleteChip(chip)"
       >
@@ -87,6 +93,7 @@ function deleteChip(chip) {
           open-delay="1000"
           location="top"
           :text="chip.title"
+          :disabled="isDraggable"
         />
       </v-chip>
     </VueDraggable>
