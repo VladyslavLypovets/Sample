@@ -102,7 +102,7 @@ function clearFiltered() {
 const filterMenu = ref(false)
 function showFilterMenu() {
   if (!props.filtersMenu?.length) return
-  
+
   filterMenu.value = !filterMenu.value
 }
 
@@ -126,7 +126,12 @@ function applyFilter(text) {
       <v-icon @click="showFilterMenu">{{ props.prependIcon }} </v-icon>
       <v-menu v-model="filterMenu" target="parent">
         <v-list class="s-list">
-          <v-list-item v-for="filter in props.filtersMenu" :key="filter" @click="applyFilter(filter)">{{ filter }}</v-list-item>
+          <v-list-item
+            v-for="filter in props.filtersMenu"
+            :key="filter"
+            @click="applyFilter(filter)"
+            >{{ filter }}</v-list-item
+          >
         </v-list>
       </v-menu>
     </template>
@@ -145,7 +150,7 @@ function applyFilter(text) {
     >
       <v-list select-strategy="independent" selectable>
         <v-list-item
-          v-for="item in filteredItems || items"
+          v-for="item in filteredItems.length ? filteredItems : items"
           :key="item.id"
           @click="selectItem(item)"
         >
