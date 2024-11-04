@@ -9,6 +9,10 @@ const props = defineProps({
     type: Array,
     required: true
   },
+  closable: {
+    type: Boolean,
+    default: true
+  },
   prependIcon: {
     type: String
   },
@@ -121,7 +125,7 @@ function applyFilter(text) {
     @update:modelValue="filter"
     @keyup.enter="handleEnter"
   >
-    <s-chips v-model="selected" :force="!mobile"></s-chips>
+    <s-chips v-model="selected" :force="!mobile" :closable="props.closable"></s-chips>
     <template v-if="prependIcon" #prepend-inner>
       <v-icon @click="showFilterMenu">{{ props.prependIcon }} </v-icon>
       <v-menu v-model="filterMenu" target="parent">
