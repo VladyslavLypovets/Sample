@@ -52,6 +52,7 @@ export const Default = {
       { title: 'Пастила', tags: ['солодощі', 'білий'], selected: false, id: 30 },
       { title: 'Пряник', tags: ['солодощі', 'коричневий'], selected: false, id: 31 }
     ],
+    closable: true,
     filtersMenu: ['овочі', 'фрукти', 'солодощі'],
     maxWidth: '60ch'
   },
