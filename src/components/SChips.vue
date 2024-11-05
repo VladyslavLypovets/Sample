@@ -149,4 +149,10 @@ function comparator(a, b) {
 .s-chips.v-chip-group {
   padding: unset !important;
 }
+
+.s-chips {
+  span.v-chip {
+    margin: 2px;
+  }
+}
 </style>
