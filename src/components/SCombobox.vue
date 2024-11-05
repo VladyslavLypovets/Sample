@@ -149,7 +149,7 @@ function applyFilter(text) {
       v-model="menu"
       target="parent"
       :close-on-content-click="false"
-      max-height="310"
+      max-height="192"
       content-class="v-combobox__content"
     >
       <v-list select-strategy="independent" selectable>
