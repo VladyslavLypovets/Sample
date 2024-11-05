@@ -104,10 +104,16 @@ function clearFiltered() {
 }
 
 const filterMenu = ref(false)
-function showFilterMenu() {
+const menuPosition = ref([])
+function showFilterMenu(e) {
   if (!props.filtersMenu?.length) return
 
+  menuPosition.value.length = 0
+  menuPosition.value.push(e.clientX)
+  menuPosition.value.push(e.clientY)
+
   filterMenu.value = !filterMenu.value
+  
 }
 
 function applyFilter(text) {
@@ -130,7 +136,7 @@ function applyFilter(text) {
     <s-chips v-model="selected" :force="!mobile" :closable="props.closable"></s-chips>
     <template v-if="prependIcon" #prepend-inner>
       <v-icon @click="showFilterMenu">{{ props.prependIcon }} </v-icon>
-      <v-menu v-model="filterMenu" target="parent">
+      <v-menu v-model="filterMenu" :target="menuPosition">
         <v-list class="s-list">
           <v-list-item
             v-for="filter in props.filtersMenu"
@@ -175,9 +181,9 @@ function applyFilter(text) {
 
 <style lang="scss">
 .s-combobox {
-  .v-field__prepend-inner, 
+  .v-field__prepend-inner,
   .v-field__append-inner {
-    align-items: center!important;
+    align-items: center !important;
   }
 
   .v-field__input {
