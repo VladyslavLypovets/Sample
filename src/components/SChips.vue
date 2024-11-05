@@ -92,7 +92,7 @@ function comparator(a, b) {
       ghostClass="chip-ghost"
       :disabled="!props.draggable"
       :animation="150"
-      :delay="500"
+      :delay="150"
       :forceFallback="props.force"
       @start="isDraggable = true"
       @end="isDraggable = false"
