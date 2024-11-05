@@ -46,6 +46,8 @@ const selected = ref([])
 function selectItem(item) {
   console.log('selectItem ', item)
 
+  clearFiltered()
+
   const index = selected.value.findIndex((v) => v.id == item.id)
   if (index == -1) {
     selected.value.push(item)
@@ -53,6 +55,8 @@ function selectItem(item) {
   }
 
   selected.value.splice(index, 1)
+
+  
 }
 
 watch(
@@ -121,7 +125,7 @@ function applyFilter(text) {
 }
 
 function highlightResult(text) {
-  const queryText = query.value.toLowerCase()
+  const queryText = query.value?.toLowerCase()
   const lowerText = text.toLowerCase()
 
   if (lowerText.includes(queryText)) {
