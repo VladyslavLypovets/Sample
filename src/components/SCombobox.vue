@@ -162,7 +162,7 @@ function applyFilter(text) {
     >
       <v-list select-strategy="independent" selectable>
         <v-list-item
-          v-for="item in filteredItems.length ? filteredItems : items"
+          v-for="item in query ? filteredItems : items"
           :key="item.id"
           @click="selectItem(item)"
         >
@@ -188,6 +188,10 @@ function applyFilter(text) {
 
   .v-field__input {
     min-height: 50px;
+  }
+
+  .v-chip {
+    max-height: 24px;
   }
 }
 </style>
