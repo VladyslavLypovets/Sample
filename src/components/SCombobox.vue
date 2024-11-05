@@ -122,6 +122,7 @@ function applyFilter(text) {
     :width="props.width"
     :min-width="props.minWidth"
     :max-width="props.maxWidth"
+    density="comfortable"
     @update:modelValue="filter"
     @keyup.enter="handleEnter"
   >
