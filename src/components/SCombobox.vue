@@ -113,12 +113,26 @@ function showFilterMenu(e) {
   menuPosition.value.push(e.clientY)
 
   filterMenu.value = !filterMenu.value
-  
 }
 
 function applyFilter(text) {
   query.value = text
   filter(text)
+}
+
+function highlightResult(text) {
+  const queryText = query.value.toLowerCase()
+  const lowerText = text.toLowerCase()
+
+  if (lowerText.includes(queryText)) {
+    const highlightedText = text.replace(
+      new RegExp(`(${queryText})`, 'gi'),
+      '<span class="v-combobox__mask">$1</span>'
+    )
+    return highlightedText
+  }
+
+  return `<span class="v-combobox__unmask">${text}</span>`
 }
 </script>
 
@@ -160,24 +174,36 @@ function applyFilter(text) {
       max-height="192"
       content-class="v-combobox__content"
     >
-      <v-list select-strategy="independent" selectable>
+      <v-list class="ma-0" color="success" select-strategy="independent" selectable>
         <v-list-item
           v-for="item in query ? filteredItems : items"
           :key="item.id"
+          :active="isSelected(item)"
+          :height="48"
           @click="selectItem(item)"
         >
-          <v-checkbox-btn
+          <v-checkbox
             color="success"
             defaults-target="parent"
             :model-value="isSelected(item)"
-            :label="item.title"
             :ripple="false"
-          />
+            he
+          >
+            <template #label>
+              <div class="title-color" v-html="highlightResult(item.title)"></div>
+            </template>
+          </v-checkbox>
         </v-list-item>
       </v-list>
     </v-menu>
   </v-text-field>
 </template>
+
+<style lang="scss" scoped>
+.title-color {
+  color: rgba(var(--v-theme-on-background), var(--v-high-emphasis-opacity));
+}
+</style>
 
 <style lang="scss">
 .s-combobox {
