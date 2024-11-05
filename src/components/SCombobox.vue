@@ -118,6 +118,7 @@ function applyFilter(text) {
 
 <template>
   <v-text-field
+    class="s-combobox"
     v-model="query"
     :width="props.width"
     :min-width="props.minWidth"
@@ -172,4 +173,15 @@ function applyFilter(text) {
   </v-text-field>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+.s-combobox {
+  .v-field__prepend-inner, 
+  .v-field__append-inner {
+    align-items: center!important;
+  }
+
+  .v-field__input {
+    min-height: 50px;
+  }
+}
+</style>
