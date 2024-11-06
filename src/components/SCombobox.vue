@@ -144,9 +144,8 @@ onMounted(() => {
 
   if (slideContent) {
     const innerDiv = slideContent.querySelector('div')
-    console.log('innerDiv ', innerDiv)
-    console.log('input ', input)
     if (innerDiv && input) {
+      innerDiv.classList.add('s-field__input')
       innerDiv.appendChild(input)
     }
   }
@@ -241,19 +240,38 @@ onMounted(() => {
     max-height: 24px;
   }
 
-  .v-slide-group__content {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center; /* Вирівнює елементи по центру вертикально */
-  }
+  // .v-slide-group__content {
+  //   display: flex;
+  //   flex-wrap: wrap;
+  //   align-items: center; /* Вирівнює елементи по центру вертикально */
+  // }
 
   .v-slide-group__content input {
-    flex: 1;
-    min-width: 40px;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: inherit;
+    flex: 1 1;
+    //min-width: 50px;
+    // border: none;
+    // outline: none;
+    // background: transparent;
+    // font-size: inherit;
+  }
+
+  // .v-field__input {
+  //   row-gap: unset;
+  //   column-gap: unset;
+  //   min-height: unset;
+  //   padding-inline: unset;
+  // }
+  .s-field__input {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2px;
+    align-items: center;
+    min-width: 100px;
+    position: relative;
+    width: 100%;
+  }
+  .v-slide-group {
+    width: 100%;
   }
 }
 
