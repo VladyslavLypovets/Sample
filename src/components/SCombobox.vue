@@ -55,8 +55,6 @@ function selectItem(item) {
   }
 
   selected.value.splice(index, 1)
-
-  
 }
 
 watch(
@@ -152,6 +150,7 @@ function highlightResult(text) {
     @keyup.enter="handleEnter"
   >
     <s-chips v-model="selected" :force="!mobile" :closable="props.closable"></s-chips>
+
     <template v-if="prependIcon" #prepend-inner>
       <v-icon @click="showFilterMenu">{{ props.prependIcon }} </v-icon>
       <v-menu v-model="filterMenu" :target="menuPosition">
@@ -165,6 +164,7 @@ function highlightResult(text) {
         </v-list>
       </v-menu>
     </template>
+
     <template #append-inner>
       <div @click="toggleMenu">
         <v-icon v-show="!menu">mdi-menu-down</v-icon>
@@ -172,6 +172,7 @@ function highlightResult(text) {
       </div>
     </template>
     <v-menu
+      class="s-combobox-filter"
       v-model="menu"
       target="parent"
       :close-on-content-click="false"
@@ -222,6 +223,12 @@ function highlightResult(text) {
 
   .v-chip {
     max-height: 24px;
+  }
+}
+
+.s-combobox-filter {
+  .v-label {
+    opacity: unset;
   }
 }
 </style>
