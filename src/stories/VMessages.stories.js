@@ -1,4 +1,5 @@
 import { VTextField } from "vuetify/lib/components/index.mjs"
+import VMessagesDefault from "./examples/VMessages-default.vue?raw"
 
 export default {
   title: 'SLON/INPUTS/v-messages',
@@ -30,6 +31,7 @@ export const Default = {
   }),
   name: 'Варіанти',
   parameters: {
+    docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

@@ -1,9 +1,9 @@
 import STimeField from '@/components/STimeField.vue'
+import STimeFieldExample from './examples/STimeField.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-time-field',
   component: STimeField
-  //subcomponents: { SBtn, VTextField }
 }
 
 export const Default = {
@@ -22,11 +22,12 @@ export const Default = {
   },
   argTypes: {
     modelValue: {
-      type: "text",
+      type: 'text',
       control: 'text'
     }
   },
   parameters: {
+    docs: { source: { code: STimeFieldExample, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

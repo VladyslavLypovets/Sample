@@ -43,6 +43,9 @@ export default defineConfig({
           './SDateField': './src/components/SDateField.vue',
           './SDatePicker': './src/components/SDatePicker.vue',
           './SBottomMenu': './src/components/SBottomMenu.vue',
+          './SSearchField': './src/components/SSearchField.vue',
+          './SPasswordField': './src/components/SPasswordField.vue',
+          './SEmailField': './src/components/SEmailField.vue',
         },
         shared: ['vue', 'vuetify']
       }),
