@@ -19,6 +19,10 @@ const props = defineProps({
   filtersMenu: {
     type: Array
   },
+  rows: {
+    type: [Number, String],
+    validator: v => !isNaN(parseFloat(v))
+  },
   width: {
     type: [String, Number]
   },
@@ -146,6 +150,9 @@ onMounted(() => {
     const innerDiv = slideContent.querySelector('div')
     if (innerDiv && input) {
       innerDiv.classList.add('s-field__input')
+      if (props?.rows) {
+        innerDiv.style = `max-height: ${props.rows * 28}px;`
+      }
       innerDiv.appendChild(input)
     }
   }
@@ -269,6 +276,8 @@ onMounted(() => {
     min-width: 100px;
     position: relative;
     width: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
   .v-slide-group {
     width: 100%;
