@@ -53,6 +53,7 @@ export const Default = {
       { title: 'Пряник', tags: ['солодощі', 'коричневий'], selected: false, id: 31 }
     ],
     closable: true,
+    rows: 2,
     filtersMenu: ['овочі', 'фрукти', 'солодощі'],
     maxWidth: '60ch'
   },
