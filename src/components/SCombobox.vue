@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, useTemplateRef, onMounted } from 'vue'
 import { useDisplay } from 'vuetify'
 import SChips from './SChips.vue'
 
@@ -136,10 +136,26 @@ function highlightResult(text) {
 
   return `<span class="v-combobox__unmask">${text}</span>`
 }
+
+const combobox = useTemplateRef('combobox')
+onMounted(() => {
+  const slideContent = combobox.value?.$el.querySelector('.v-slide-group__content')
+  const input = combobox.value?.$el.querySelector('input')
+
+  if (slideContent) {
+    const innerDiv = slideContent.querySelector('div')
+    console.log('innerDiv ', innerDiv)
+    console.log('input ', input)
+    if (innerDiv && input) {
+      innerDiv.appendChild(input)
+    }
+  }
+})
 </script>
 
 <template>
   <v-text-field
+    ref="combobox"
     class="s-combobox"
     v-model="query"
     :width="props.width"
@@ -223,6 +239,21 @@ function highlightResult(text) {
 
   .v-chip {
     max-height: 24px;
+  }
+
+  .v-slide-group__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center; /* Вирівнює елементи по центру вертикально */
+  }
+
+  .v-slide-group__content input {
+    flex: 1;
+    min-width: 40px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: inherit;
   }
 }
 
