@@ -32,3 +32,11 @@ export const Default = {
     viewport: { defaultViewport: 'responsive' }
   }
 }
+
+export const DefaultMobile = {
+  ...Default,
+  name: 'Приклад мобільний',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}
