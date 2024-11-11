@@ -41,7 +41,7 @@ const isHovered = useElementHover(phoneField)
 
 watch(
   model,
-  (newPhone, oldPhone) => {   
+  (newPhone, oldPhone) => {
     if (newPhone?.length == 13 && newPhone != oldPhone) {
       maskedValue.value = newPhone
     }
@@ -62,13 +62,13 @@ watch(unmaskedValue, (newPhone) => {
 })
 
 function pasteFromClipboard() {
-  navigator.clipboard.readText().then(text => {
+  navigator.clipboard.readText().then((text) => {
     maskedValue.value = text
   })
 }
 
 function pasteCtrlV(event) {
-  maskedValue.value =  (event.clipboardData || window.clipboardData).getData('text')
+  maskedValue.value = (event.clipboardData || window.clipboardData).getData('text')
 }
 
 function clearField() {
@@ -104,13 +104,20 @@ function setActive(value) {
     v-maska:unmaskedValue.unmasked="'+38 (###) ### ## ##'"
     :label="props.label"
     :width="fieldWidth"
+    :max-width="fieldWidth"
     @focus="setActive(true)"
     @blur="setActive(false)"
     @paste="pasteCtrlV"
   >
-    <template v-if="props.clipboard && (mobile || isActive || isHovered)" #append-inner>
-      <v-icon v-if="unmaskedValue?.length == 10" @click="clearField">mdi-close</v-icon>
-      <v-icon v-else @click="pasteFromClipboard"> mdi-clipboard-arrow-down-outline </v-icon>
+    <template v-if="$slots['prepend-inner']" #prepend-inner>
+      <slot name="prepend-inner" />
+    </template>
+    
+    <template v-if="mobile || isActive || isHovered" #append-inner>
+      <v-icon v-if="props.clearable && unmaskedValue?.length == 10" @click="clearField">mdi-close</v-icon>
+      <v-icon v-else-if="props.clipboard" @click="pasteFromClipboard">
+        mdi-clipboard-arrow-down-outline
+      </v-icon>
     </template>
   </v-text-field>
 </template>
