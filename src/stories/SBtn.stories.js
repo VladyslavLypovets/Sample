@@ -23,11 +23,12 @@ export const DefaultIconText = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-      <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="primary">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
+        <s-btn v-bind="args">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="primary">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
+      </div>
     `
   }),
   name: 'Default (text & icon)',
@@ -49,11 +50,12 @@ export const DefaultText = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-      <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="primary">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
+        <s-btn v-bind="args">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="primary">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
+      </div>
     `
   }),
   name: 'Default (text)',
@@ -74,11 +76,12 @@ export const DefaultIcon = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-      <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn :icon="args.icon" color="primary">{{args.default}}</s-btn>
-      <s-btn :icon="args.icon" color="success">{{args.default}}</s-btn>
-      <s-btn :icon="args.icon" color="warning">{{args.default}}</s-btn>
-      <s-btn :icon="args.icon" color="error">{{args.default}}</s-btn>
+        <s-btn v-bind="args">{{args.default}}</s-btn>
+        <s-btn :icon="args.icon" color="primary">{{args.default}}</s-btn>
+        <s-btn :icon="args.icon" color="success">{{args.default}}</s-btn>
+        <s-btn :icon="args.icon" color="warning">{{args.default}}</s-btn>
+        <s-btn :icon="args.icon" color="error">{{args.default}}</s-btn>
+      </div>
     `
   }),
   name: 'Default (icon)',
@@ -99,11 +102,11 @@ export const FilledIconText = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-      <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
-
+        <s-btn v-bind="args">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
+      </div>
     `
   }),
   name: 'Filled (text & icon)',
@@ -126,10 +129,11 @@ export const FilledText = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-      <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
-      <s-btn :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
+        <s-btn v-bind="args">{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
+        <s-btn :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
+      </div>
     `
   }),
   name: 'Filled (text)',
@@ -151,10 +155,11 @@ export const FilledIcon = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-      <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn :icon="args.icon" color="success" filled>{{args.default}}</s-btn>
-      <s-btn :icon="args.icon" color="warning" filled>{{args.default}}</s-btn>
-      <s-btn :icon="args.icon" color="error" filled>{{args.default}}</s-btn>
+        <s-btn v-bind="args">{{args.default}}</s-btn>
+        <s-btn :icon="args.icon" color="success" filled>{{args.default}}</s-btn>
+        <s-btn :icon="args.icon" color="warning" filled>{{args.default}}</s-btn>
+        <s-btn :icon="args.icon" color="error" filled>{{args.default}}</s-btn>
+      </div>
     `
   }),
   name: 'Filled (icon)',
