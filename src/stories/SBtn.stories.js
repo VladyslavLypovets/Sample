@@ -22,16 +22,18 @@ export const DefaultIconText = {
       return { args }
     },
     template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
       <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="primary">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
     `
   }),
-  name: 'Default текст та іконка',
+  name: 'Default (text & icon)',
   args: {
     default: 'Кнопка з іконкою',
-    prependIcon: 'mdi-account'
+    prependIcon: 'mdi-elephant'
   },
   parameters: {
     docs: { source: { code: SBtnDefaultIconText, format: true, language: 'html' } },
@@ -46,13 +48,15 @@ export const DefaultText = {
       return { args }
     },
     template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
       <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="primary">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="success">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="warning">{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="error">{{args.default}}</s-btn>
     `
   }),
-  name: 'Default текст',
+  name: 'Default (text)',
   args: {
     default: 'Текстова кнопка'
   },
@@ -69,15 +73,17 @@ export const DefaultIcon = {
       return { args }
     },
     template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
       <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :icon="args.icon" color="success">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :icon="args.icon" color="warning">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :icon="args.icon" color="error">{{args.default}}</s-btn>
+      <s-btn :icon="args.icon" color="primary">{{args.default}}</s-btn>
+      <s-btn :icon="args.icon" color="success">{{args.default}}</s-btn>
+      <s-btn :icon="args.icon" color="warning">{{args.default}}</s-btn>
+      <s-btn :icon="args.icon" color="error">{{args.default}}</s-btn>
     `
   }),
-  name: 'Default іконка',
+  name: 'Default (icon)',
   args: {
-    icon: 'mdi-phone'
+    icon: 'mdi-elephant'
   },
   parameters: {
     docs: { source: { code: SBtnDefaultIcon, format: true, language: 'html' } },
@@ -92,16 +98,18 @@ export const FilledIconText = {
       return { args }
     },
     template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
       <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
+
     `
   }),
-  name: 'Filled текст та іконка',
+  name: 'Filled (text & icon)',
   args: {
     default: 'Кнопка з іконкою',
-    prependIcon: 'mdi-account',
+    prependIcon: 'mdi-elephant',
     filled: true
   },
   parameters: {
@@ -117,13 +125,14 @@ export const FilledText = {
       return { args }
     },
     template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
       <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
-      <s-btn class="ml-2" :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="success" filled>{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="warning" filled>{{args.default}}</s-btn>
+      <s-btn :prependIcon="args.prependIcon" color="error" filled>{{args.default}}</s-btn>
     `
   }),
-  name: 'Filled текст',
+  name: 'Filled (text)',
   args: {
     default: 'Кнопка текстова',
     filled: true
@@ -141,15 +150,16 @@ export const FilledIcon = {
       return { args }
     },
     template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
       <s-btn v-bind="args">{{args.default}}</s-btn>
-      <s-btn class="ml-2" :icon="args.icon" color="success" filled>{{args.default}}</s-btn>
-      <s-btn class="ml-2" :icon="args.icon" color="warning" filled>{{args.default}}</s-btn>
-      <s-btn class="ml-2" :icon="args.icon" color="error" filled>{{args.default}}</s-btn>
+      <s-btn :icon="args.icon" color="success" filled>{{args.default}}</s-btn>
+      <s-btn :icon="args.icon" color="warning" filled>{{args.default}}</s-btn>
+      <s-btn :icon="args.icon" color="error" filled>{{args.default}}</s-btn>
     `
   }),
-  name: 'Filled іконка',
+  name: 'Filled (icon)',
   args: {
-    icon: 'mdi-phone',
+    icon: 'mdi-elephant',
     filled: true
   },
   parameters: {
