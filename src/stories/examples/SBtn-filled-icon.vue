@@ -4,7 +4,6 @@ import SBtn from 'shared/SBtn'
 
 <template>
   <s-btn icon="mdi-phone" filled />
-  <s-btn class="ml-2" icon="mdi-phone" color="primary" filled />
   <s-btn class="ml-2" icon="mdi-phone" color="success" filled />
   <s-btn class="ml-2" icon="mdi-phone" color="warning" filled />
   <s-btn class="ml-2" icon="mdi-phone" color="error" filled />
