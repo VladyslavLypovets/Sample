@@ -3,7 +3,7 @@ import STab from '@/components/STab.vue'
 </script>
 
 <template>
-  <Stories title="SLON/NAVIGATIONS/STab" :component="STab">
+  <Stories title="SLON/NAVIGATION/STab" :component="STab">
     <Story title="Default">
       <STab icon="mdi-cog">Тестовий таб</STab>
     </Story>
