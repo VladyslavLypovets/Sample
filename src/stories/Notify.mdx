@@ -1,7 +1,19 @@
 import { Meta, Canvas } from '@storybook/blocks'
 import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
 
-<Meta of={SSnackbarQueueStories} />
+
+<Meta name='Docs' of={SSnackbarQueueStories} />
+
+# notify (сповіщення)
+Сервіс призначений для забезпечення швидкого і зручного способу відображення сповіщень користувачам. <br />
+Він дозволяє інтерактивно комунікувати з користувачами, інформуючи їх про різні події, статуси чи дії у застосунку. <br />
+
+Має десктопний та мобільний варіант відображення. Також є можливість відображення сповіщень у декількох мовах. <br />
+Основний елемент інтерфейсу для сповіщень – v-snackbar. <br />
+
+Додаткова документація: <br />
+[snackbars ](https://vuetifyjs.com/en/components/snackbars) <br />
+[v-snackbar api ](https://vuetifyjs.com/en/api/v-snackbar/)
 
 # Інструкція
 
@@ -39,18 +51,18 @@ import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
 
   // Просте повідомлення
   function sendMessage({
-    text: "Тестове повідомлення",
+    text: "Текстове повідомлення",
     color: 'primary',
     timeout: 4000,
-    lowercase: false,
-    width: 600
+    lowercase: true,
+    width: 400
   })
 
   // Багатомовне повідомлення
   function sendMultiMessage({
-    ua: "Тестове повідомлення",
-    ru: "Тестовое сообщение",
-    color: 'primary',
+    ua: "Повідомлення українською мовою",
+    ru: "Сообщение на русском языке",
+    color: 'warning',
     timeout: 4000,
     lowercase: false,
     width: 600

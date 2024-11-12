@@ -5,9 +5,9 @@ const notify = inject('notify')
 
 function sendMessage() {
   notify({
-    ua: 'Тестове повідомлення',
-    ru: 'Тестовое сообщение',
-    color: 'primary',
+    ua: 'Повідомлення українською мовою',
+    ru: 'Сообщение на русском языке',
+    color: 'warning',
     lowercase: false,
     width: 600
   })

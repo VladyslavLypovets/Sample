@@ -35,12 +35,12 @@ export const Default = {
         <SSnackbarQueue v-model="messages" />
       `
   }),
-  name: 'По замовчуванню',
+  name: 'Default',
   args: {
-    text: 'Скопійовано до буферу обміну',
+    text: 'Текстове повідомлення',
     color: 'primary',
     timeout: 4000,
-    lowercase: false,
+    lowercase: true,
     width: undefined,
     'min-width': undefined,
     'max-width': undefined
@@ -64,7 +64,7 @@ export const Default = {
 
 export const DefaultMobile = {
   ...Default,
-  name: 'По замовчування мобільний',
+  name: 'Default Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   }
@@ -96,7 +96,7 @@ export const MultiLanguage = {
         <SSnackbarQueue v-model="messages" />
       `
   }),
-  name: 'Багатомовне',
+  name: 'MultiMessage',
   args: {
     ua: 'Повідомлення українською мовою',
     ru: 'Сообщение на русском языке',
@@ -126,7 +126,7 @@ export const MultiLanguage = {
 
 export const MultiLanguageMobile = {
   ...MultiLanguage,
-  name: 'Багатомовне мобільний',
+  name: 'MultiMessage Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   }

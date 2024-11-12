@@ -5,10 +5,10 @@ const notify = inject('notify')
 
 function sendMessage() {
   notify({
-    text: 'Тестове повідомлення',
+    text: 'Текстове повідомлення',
     color: 'primary',
-    lowercase: false,
-    width: 600
+    lowercase: true,
+    width: 400
   })
 }
 </script>
