@@ -26,7 +26,7 @@ export const Default = {
         <AudioPlayer ref="audio-player" />
       `
   }),
-  name: 'По замовчуванню',
+  name: 'Default',
   args: {
     url: 'https://files.ceenaija.com/wp-content/uploads/music/2022/07/Bobby_McFerrin_-_Dont_Worry_Be_Happy_CeeNaija.com_.mp3',
     
@@ -39,7 +39,7 @@ export const Default = {
 
 export const DefaultMobile = {
   ...Default,
-  name: 'По замовчування мобільний',
+  name: 'Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   }
