@@ -25,10 +25,10 @@ export const Default = {
       <ConfirmDialog ref="confirm-dialog" />
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Default',
   args: {
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені, що хочете видалити номер?',
+    message: 'Ви впевнені, що хочете видалити це?',
     width: 600,
     height: 'auto'
   },

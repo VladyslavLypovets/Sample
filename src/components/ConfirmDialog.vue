@@ -45,6 +45,7 @@ function clear() {
   <s-form
     v-model="confirmDialog"
     variant="confirm"
+    cardTextClass="text-uppercase"
     :title="confirmParams?.title"
     :width="confirmParams?.width"
     :height="confirmParams?.height"

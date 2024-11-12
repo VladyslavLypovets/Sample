@@ -4,9 +4,9 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
 <Meta of={ConfirmDialogStories} />
 
 # confirmDialog (діалог підвердження)
-Сервіс, який використовується для відображення модального діалогу підтвердження. 
-Визивається перед виконанням важливих та незворотних дій (видалення).
-Як обгортку в ньому використовуємо s-form.
+Сервіс, який використовується для відображення модального діалогу підтвердження. <br />
+Визивається перед виконанням важливих та незворотних дій (видалення). <br />
+Як обгортку в ньому використовуємо s-form. <br />
 Має десктопний та мобільний варіант відображення.
 
 # Інструкція
@@ -47,7 +47,7 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
   async function confirmDelete() {
     let confirm = await confirmDialog({
       title: 'Підтвердіть видалення',
-      message: 'Ви впевнені, що хочете видалити номер?',
+      message: 'Ви впевнені, що хочете видалити це?',
       width: 600,
       height: 'auto'
     })
