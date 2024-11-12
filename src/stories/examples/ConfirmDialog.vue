@@ -7,7 +7,7 @@ let confirmDialog = inject('confirmDialog')
 async function confirmDelete() {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені, що хочете видалити номер?',
+    message: 'Ви впевнені, що хочете видалити це?',
     width: 600,
     height: 'auto'
   })
