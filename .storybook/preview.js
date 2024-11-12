@@ -26,6 +26,11 @@ const preview = {
         ...MINIMAL_VIEWPORTS
       },
       defaultViewport: DEFAULT_VIEWPORT
+    },
+    options: {
+      storySort: {
+        order: ['SLON', ['OVERVIEW', 'STYLES', 'SERVICES', 'BUTTONS', 'INPUTS', 'PICKERS', 'WRAPPERS', 'MENUS & LISTS', 'NAVIGATION', 'CONTROLS', 'DISPLAY', 'EXAMPLES', 'FUNCTIONS']]
+      }
     }
   },
   globalTypes: {
