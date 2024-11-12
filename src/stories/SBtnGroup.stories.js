@@ -58,21 +58,7 @@ export const BorderHorizontal = {
     },
     template: `
       <div class="d-flex flex-column">
-        <s-btn-group v-bind="args"> 
-          <s-btn icon="mdi-calculator" action>
-            <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
-          </s-btn>
-          <s-btn icon="mdi-submarine" action>
-            <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
-          </s-btn>
-          <s-btn icon="mdi-cog" action>
-            <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
-          </s-btn>
-        </s-btn-group>
-
-        <div class="d-flex flex-column">
-          <div class="mt-4 text-h5">Приклади горизонтальні border</div>
-
+      
           <s-btn-group class="border-thin ma-2" horizontal-divided> 
             <s-btn icon="mdi-calculator" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -152,22 +138,8 @@ export const BorderVertical = {
       return { args }
     },
     template: `
-      <div class="d-flex flex-column">
-        <s-btn-group v-bind="args"> 
-          <s-btn icon="mdi-calculator" action>
-            <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
-          </s-btn>
-          <s-btn icon="mdi-submarine" action>
-            <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
-          </s-btn>
-          <s-btn icon="mdi-cog" action>
-            <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
-          </s-btn>
-        </s-btn-group>
-
+    
         <div>
-          <div class="mt-4 text-h5">Приклади вертикальні border</div>
-
           <div class="d-flex">
             <s-btn-group class="border-thin ma-2" vertical vertical-divided> 
               <s-btn icon="mdi-calculator" action>
