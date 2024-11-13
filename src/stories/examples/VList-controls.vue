@@ -1,5 +1,7 @@
 <template>
   <div class="d-flex">
+
+    // список світч + тайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list text-uppercase">
         <v-list-item>
@@ -23,6 +25,7 @@
       </v-list>
     </v-card>
 
+    // список радіо + тайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list text-uppercase">
         <v-radio-group>
@@ -48,6 +51,7 @@
       </v-list>
     </v-card>
 
+    // список чекбокс + тайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list text-uppercase">
         <v-list-item>
@@ -71,6 +75,7 @@
       </v-list>
     </v-card>
 
+    // список світч + іконка + тайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list">
         <v-list-item title="Тайтл 1">
@@ -94,6 +99,7 @@
       </v-list>
     </v-card>
 
+    // список радіо + іконка + тайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list">
         <v-radio-group>
@@ -119,6 +125,7 @@
       </v-list>
     </v-card>
 
+    // список драг + світч + тайтл + 3 крапки
     <v-card class="mx-2" width="210" height="fit-content">
       <v-list class="s-list" max-height="144">
         <v-list-item title="Тайтл 1" append-icon="mdi-dots-vertical">
@@ -147,5 +154,6 @@
         </v-list-item>
       </v-list>
     </v-card>
+
   </div>
 </template>

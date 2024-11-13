@@ -1,7 +1,8 @@
 <template>
+  // список зі світчами у формі
   <s-form title="ТАЙТЛ" cardTextClass="pa-0" width="220" height="266" variant="close">
     <template #activator="{ props }">
-      <s-btn v-bind="props" width="220">Форма Switch</s-btn>
+      <s-btn v-bind="props" width="220"> Світч список у формі</s-btn>
     </template>
 
     <v-list class="s-list cursor-pointer">
@@ -28,9 +29,10 @@
     </v-list>
   </s-form>
 
+  // список з радіогрупою у формі
   <s-form title="ТАЙТЛ" cardTextClass="pa-0" width="220" height="262" variant="edit">
     <template #activator="{ props }">
-      <s-btn v-bind="props" width="220">Форма Radio</s-btn>
+      <s-btn v-bind="props" width="220"> Радіо список у формі</s-btn>
     </template>
 
     <v-list class="s-list cursor-pointer">

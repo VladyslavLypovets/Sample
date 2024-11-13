@@ -1,5 +1,7 @@
 <template>
   <div class="d-flex">
+
+    // список аватар + тайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list text-uppercase">
         <v-list-item>
@@ -29,6 +31,7 @@
       </v-list>
     </v-card>
 
+    // список світч + аватар + тайтл
     <v-card class="mx-2" width="200" height="fit-content">
       <v-list class="s-list text-uppercase">
         <v-list-item>
@@ -61,6 +64,7 @@
       </v-list>
     </v-card>
 
+    // список аватар + тайтл + сабтайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list">
         <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
@@ -87,6 +91,7 @@
       </v-list>
     </v-card>
 
+    // список світч + аватар + тайтл + сабтайтл
     <v-card class="mx-2" width="200" height="fit-content">
       <v-list class="s-list">
         <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
@@ -115,5 +120,6 @@
         </v-list-item>
       </v-list>
     </v-card>
+
   </div>
 </template>

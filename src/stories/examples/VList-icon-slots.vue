@@ -1,5 +1,7 @@
 <template>
   <div class="d-flex">
+
+    // список іконка + тайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list text-uppercase" max-height="144">
         <v-list-item>
@@ -29,6 +31,7 @@
       </v-list>
     </v-card>
 
+    // список іконка + тайтл + сабтайтл
     <v-card class="mx-2" width="180" height="fit-content">
       <v-list class="s-list text-uppercase">
         <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
@@ -49,6 +52,7 @@
       </v-list>
     </v-card>
 
+    // список іконка + тайтл + шеврон
     <v-card class="mx-2" width="170" height="fit-content">
       <v-list class="s-list" max-height="144">
         <v-list-item title="Тайтл 1" append-icon="mdi-chevron-right">
@@ -74,6 +78,7 @@
       </v-list>
     </v-card>
 
+    // список іконка + тайтл + 3 крапки
     <v-card class="mx-2" width="170" height="fit-content">
       <v-list class="s-list">
         <v-list-item title="Тайтл 1" append-icon="mdi-dots-vertical">
@@ -94,6 +99,7 @@
       </v-list>
     </v-card>
 
+    // список драг + іконка + тайтл + 3 крапки
     <v-card class="mx-2" width="200" height="fit-content">
       <v-list class="s-list">
         <v-list-item title="Тайтл 1" append-icon="mdi-dots-vertical">
@@ -116,5 +122,6 @@
         </v-list-item>
       </v-list>
     </v-card>
+
   </div>
 </template>

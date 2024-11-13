@@ -46,6 +46,7 @@ export const Simple = {
     components: { VCard, VList, VListItem, VListItemSubtitle },
     template: `
       <div class="d-flex flex-wrap">
+
         <v-card class="ma-2" width="120" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-list-item>Тайтл 1</v-list-item>
@@ -53,6 +54,7 @@ export const Simple = {
             <v-list-item>Тайтл 3</v-list-item>
           </v-list>
         </v-card>
+
         <v-card class="ma-2" width="120" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1" />
@@ -60,6 +62,7 @@ export const Simple = {
             <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3" />
           </v-list>
         </v-card>
+
         <v-card class="ma-2" width="160" height="fit-content">
           <v-list class="s-list">
             <v-list-item title="Тайтл 1">
@@ -76,10 +79,11 @@ export const Simple = {
             </v-list-item>
           </v-list>
         </v-card>
+
       </div>
     `
   }),
-  name: 'simple lists',
+  name: 'Simple lists',
   parameters: {
     docs: { source: { code: VListSimple, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -210,7 +214,7 @@ export const IconAndSlots = {
       </div>
     `
   }),
-  name: 'list with icon & slots',
+  name: 'Lists with icons & slots',
   parameters: {
     docs: { source: { code: VListIconSlots, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -382,7 +386,7 @@ export const Controls = {
       </div>
     `
   }),
-  name: 'lists with controls',
+  name: 'Lists with controls',
   parameters: {
     docs: { source: { code: VListControls, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -524,7 +528,7 @@ export const Person = {
       </div>
     `
   }),
-  name: 'person lists',
+  name: 'Avatar lists',
   parameters: {
     docs: { source: { code: VListPerson, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -539,7 +543,7 @@ export const ExpansionsList = {
       return { toggle }
     },
     template: `
-      <div class="d-flex">
+       <div class="d-flex">
         <v-card class="mx-4" width="300" height="fit-content">
           <v-card-title class="ma-0 pa-0">
             <v-list-item class="border-b">
@@ -797,7 +801,7 @@ export const ExpansionsList = {
       </div>
     `
   }),
-  name: 'expansion lists',
+  name: 'Expansion lists',
   parameters: {
     docs: { source: { code: VListExpasion, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -808,9 +812,10 @@ export const ListInForms = {
   render: (args) => ({
     components: { SForm, SBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
     template: `
+    <div class="d-flex flex-wrap">
       <s-form title="ТАЙТЛ" cardTextClass="pa-0" width="220" height="266" variant="close">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="220">Форма Switch</s-btn>
+          <s-btn v-bind="props" width="220">Світч список у формі</s-btn>
         </template>
 
         <v-list class="s-list cursor-pointer">
@@ -839,7 +844,7 @@ export const ListInForms = {
 
       <s-form title="ТАЙТЛ" cardTextClass="pa-0" width="220" height="262" variant="edit">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="220">Форма Radio</s-btn>
+          <s-btn v-bind="props" width="220">Радіо список у формі</s-btn>
         </template>
 
         <v-list class="s-list cursor-pointer">
@@ -871,9 +876,10 @@ export const ListInForms = {
           </v-radio-group>
         </v-list>
       </s-form>
+    </div>
     `
   }),
-  name: 'list in forms',
+  name: 'Lists in forms',
   parameters: {
     docs: { source: { code: VListForm, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
