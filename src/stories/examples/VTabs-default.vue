@@ -10,8 +10,8 @@ const tab = ref()
 
 <template>
   <v-tabs v-model="tab">
-    <STab icon="mdi-cog">Налаштування</STab>
-    <STab icon="mdi-phone">Телефонія</STab>
-    <STab icon="mdi-account">Записник</STab>
+    <STab icon="mdi-numeric-1-circle-outline">Перший</STab>
+    <STab icon="mdi-numeric-2-circle-outline">Другий</STab>
+    <STab icon="mdi-numeric-3-circle-outline">Третій</STab>
   </v-tabs>
 </template>

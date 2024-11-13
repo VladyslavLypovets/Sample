@@ -16,13 +16,13 @@ export const Default = {
     },
     template: `
         <VTabs v-bind="args">
-          <STab icon="mdi-cog" value="1">Налаштування</STab>
-          <STab icon="mdi-phone" value="2">Телефонія</STab>
-          <STab icon="mdi-account" value="3">Записник</STab>
+          <STab icon="mdi-numeric-1-circle-outline" value="1">Перший</STab>
+          <STab icon="mdi-numeric-2-circle-outline" value="2">Другий</STab>
+          <STab icon="mdi-numeric-3-circle-outline" value="3">Третій</STab>
         </VTabs>
       `
   }),
-  name: 'По замовчуванню',
+  name: 'Default',
   args: {
     modelValue: ''
   },
@@ -40,9 +40,9 @@ export const Mobile = {
     },
     template: `
         <VTabs v-bind="args">
-          <STab icon="mdi-cog" value="1">Налаштування</STab>
-          <STab icon="mdi-phone" value="2">Телефонія</STab>
-          <STab icon="mdi-account" value="3">Записник</STab>
+          <STab icon="mdi-numeric-1-circle-outline" value="1">Перший</STab>
+          <STab icon="mdi-numeric-2-circle-outline" value="2">Другий</STab>
+          <STab icon="mdi-numeric-3-circle-outline" value="3">Третій</STab>
         </VTabs>
       `
   }),
