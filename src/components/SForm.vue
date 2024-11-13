@@ -505,7 +505,6 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
   }
   .s-form-body {
     scrollbar-width: thin;
-    padding-top: 24px!important;
   }
 }
 </style>
