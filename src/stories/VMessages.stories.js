@@ -29,7 +29,7 @@ export const Default = {
       </div>
     `
   }),
-  name: 'Варіанти',
+  name: 'Example',
   parameters: {
     docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
