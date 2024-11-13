@@ -1,5 +1,5 @@
 import { VMenu, VIcon, VList, VListItem, VContainer, VCard } from 'vuetify/lib/components/index.mjs'
-import AbsoluteMenuExample from './examples/AbsoluteMenu-example.vue?raw'
+import AbsoluteMenuExample from './examples/AbsoluteMenu.vue?raw'
 import { ref } from 'vue'
 
 export default {
@@ -27,7 +27,7 @@ export const Default = {
     template: `
       <v-container fluid>
         <v-card width="240">
-          <v-list class="s-list cursor-pointer">
+          <v-list class="s-list text-uppercase cursor-pointer">
             <v-list-item @click="openAbsoluteMenu">
               <template #prepend>
                 <v-icon size="32">mdi-mouse-left-click-outline</v-icon>
@@ -71,7 +71,7 @@ export const Default = {
       </v-container>
     `
   }),
-  name: 'Приклад',
+  name: 'Example',
   args: {},
   parameters: {
     docs: { source: { code: AbsoluteMenuExample, format: true, language: 'html' } },

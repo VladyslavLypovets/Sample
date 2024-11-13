@@ -15,7 +15,7 @@ function openAbsoluteMenu(event) {
 <template>
   <v-container fluid>
     <v-card width="240">
-      <v-list class="s-list cursor-pointer">
+      <v-list class="s-list text-uppercase cursor-pointer">
         <v-list-item @click="openAbsoluteMenu">
           <template #prepend>
             <v-icon size="32">mdi-mouse-left-click-outline</v-icon>
