@@ -1,6 +1,5 @@
 <template>
-  <s-btn id="menu" width="200" filled
-    >Вложене меню
+  <s-btn id="menu" width="200">Вкладене меню
     <v-menu activator="#menu">
       <v-list class="s-list cursor-pointer">
         <v-list-item title="ТЕКСТ" append-icon="mdi-chevron-right">
