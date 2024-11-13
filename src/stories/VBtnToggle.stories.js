@@ -1,57 +1,100 @@
 import { VBtnToggle, VBtn } from 'vuetify/lib/components/index.mjs'
 import SBtn from '@/components/SBtn.vue'
-import VBtnToggleCodeExample from './examples/VBtnToggle-code-example.vue?raw'
+import VBtnToggleDefaultIconText from './examples/VBtnToggle-default-icon-text.vue?raw'
+import VBtnToggleDefaultText from './examples/VBtnToggle-default-text.vue?raw'
+import VBtnToggleDefaultIcon from './examples/VBtnToggle-default-icon.vue?raw'
 
 export default {
   title: 'SLON/BUTTONS/v-btn-toggle',
   component: VBtnToggle
 }
 
-export const DefaultCodeExample = {
+export const DefaultIconText = {
   render: (args) => ({
     components: { VBtnToggle, VBtn },
     setup() {
       return { args }
     },
     template: `
-      <div class="ma-2">
-        <v-btn-toggle class="mr-2">
-          <v-btn prepend-icon="mdi-access-point">Кнопка</v-btn>
+     <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
+        <v-btn-toggle>
+          <v-btn prepend-icon="mdi-elephant">Перемикач</v-btn>
         </v-btn-toggle>
-        <v-btn-toggle class="mr-2" color="primary">
-          <v-btn prepend-icon="mdi-access-point">Кнопка</v-btn>
+        <v-btn-toggle color="primary">
+          <v-btn prepend-icon="mdi-elephant">Перемикач</v-btn>
         </v-btn-toggle>
-      </div>
-      <div class="ma-2">
-        <v-btn-toggle class="mr-2">
-          <v-btn>Текст</v-btn>
+        <v-btn-toggle color="warning">
+          <v-btn prepend-icon="mdi-elephant">Перемикач</v-btn>
         </v-btn-toggle>
-        <v-btn-toggle class="mr-2" color="primary">
-          <v-btn>Текст</v-btn>
-        </v-btn-toggle>
-      </div>
-      <div class="ma-2">
-        <v-btn-toggle class="mr-2">
-          <v-btn icon="mdi-access-point" />
-        </v-btn-toggle>
-        <v-btn-toggle class="mr-2" color="primary">
-          <v-btn icon="mdi-access-point" />
-        </v-btn-toggle>
-        <v-btn-toggle class="mr-2" color="success">
-          <v-btn icon="mdi-access-point" />
-        </v-btn-toggle>
-        <v-btn-toggle class="mr-2" color="warning">
-          <v-btn icon="mdi-access-point" />
-        </v-btn-toggle>
-        <v-btn-toggle class="mr-2" color="error">
-          <v-btn icon="mdi-access-point" />
+        <v-btn-toggle color="error">
+          <v-btn prepend-icon="mdi-elephant">Перемикач</v-btn>
         </v-btn-toggle>
       </div>
     `
   }),
-  name: 'Приклад',
+  name: 'Default (icon & text)',
   parameters: {
-    docs: { source: { code: VBtnToggleCodeExample, format: true, language: 'html' } },
+    docs: { source: { code: VBtnToggleDefaultIconText, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const DefaultText = {
+  render: (args) => ({
+    components: { VBtnToggle, VBtn },
+    setup() {
+      return { args }
+    },
+    template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
+        <v-btn-toggle>
+          <v-btn>Перемикач</v-btn>
+        </v-btn-toggle>
+        <v-btn-toggle color="primary">
+          <v-btn>Перемикач</v-btn>
+        </v-btn-toggle>
+               <v-btn-toggle color="warning">
+          <v-btn>Перемикач</v-btn>
+        </v-btn-toggle>
+               <v-btn-toggle color="error">
+          <v-btn>Перемикач</v-btn>
+        </v-btn-toggle>
+      </div>
+    `
+  }),
+  name: 'Default (text)',
+  parameters: {
+    docs: { source: { code: VBtnToggleDefaultText, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const DefaultIcon = {
+  render: (args) => ({
+    components: { VBtnToggle, VBtn },
+    setup() {
+      return { args }
+    },
+    template: `
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
+        <v-btn-toggle>
+            <v-btn icon="mdi-elephant" />
+          </v-btn-toggle>
+          <v-btn-toggle color="primary">
+            <v-btn icon="mdi-elephant" />
+          </v-btn-toggle>
+          <v-btn-toggle color="warning">
+            <v-btn icon="mdi-elephant" />
+          </v-btn-toggle>
+          <v-btn-toggle color="error">
+            <v-btn icon="mdi-elephant" />
+          </v-btn-toggle>
+      </div>
+    `
+  }),
+  name: 'Default (icon)',
+  parameters: {
+    docs: { source: { code: VBtnToggleDefaultIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
