@@ -117,7 +117,8 @@ const slonBlueprint = {
       }
     },
     VTooltip: {
-      openDelay: 3000
+      openDelay: 3000,
+      location: 'top',
     },
     VBtnIcon: {
       icon: 'icon',

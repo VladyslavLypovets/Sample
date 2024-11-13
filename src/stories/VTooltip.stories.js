@@ -29,8 +29,8 @@ export const Default = {
               Підказка з <strong>html розміткою</strong>
               <ul class="pl-4">
                 <li>щось з емодзі 🐘😃💁</li>
-                <li><strong>щось акцентоване</strong></li>
-                <li><em>щось акцентоване</em></li>
+                <li><strong>щось жирне</strong></li>
+                <li><em>щось нахилено</em></li>
                 <li><strike>щось закреслено</strike></li>
                 <li><span class="text-red">щось</span> <span class="text-green">кольорове</span></li>
               </ul>
@@ -46,7 +46,7 @@ export const Default = {
         </s-btn>
       `
   }),
-  name: 'По замовчуванню',
+  name: 'Examples',
   argTypes: {
     location: {
       control: 'select',
@@ -55,7 +55,7 @@ export const Default = {
   },
   args: {
     'open-delay': 3000,
-    location: 'end'
+     location: 'top'
   },
   parameters: {
     docs: { source: { code: VTooltipExample, format: true, language: 'html' } },
