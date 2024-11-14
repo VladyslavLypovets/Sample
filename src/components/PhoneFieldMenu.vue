@@ -332,7 +332,7 @@ function openMenu(e) {
     </v-list>
   </s-bottom-menu>
   <v-menu v-else v-model="toggle" :target="coordinates">
-    <v-list class="s-list">
+    <v-list class="phone-menu s-list">
       <v-list-item v-if="mobile" @click="makeCall">
         <template v-slot:prepend>
           <v-icon size="32" icon="mdi-phone"></v-icon>
@@ -497,7 +497,7 @@ function openMenu(e) {
 </template>
 
 <style lang="scss">
-.s-list {
+.phone-menu {
   .v-list-item-title {
     text-transform: uppercase;
   }
