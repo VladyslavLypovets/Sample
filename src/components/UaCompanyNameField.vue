@@ -76,12 +76,6 @@ function inputFormat(text) {
         .map((word) => word.charAt(0))
         .join('')
     })
-
-    // if (prev != result) {
-    //   console.log('result ', result)
-    //   console.log('prev ', prev)
-    //   result = abbreviateCompanyName(prev, result)
-    // }
   })
 
   const end = performance.now()
