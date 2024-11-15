@@ -13,7 +13,7 @@ export const Default = {
          return { args }
       },
       template: `
-        <v-fab icon="mdi-cog"></v-fab>
+        <v-fab icon="mdi-plus"></v-fab>
       `
    }),
    name: 'Default',

@@ -173,7 +173,10 @@ const slonBlueprint = {
     VFab: {
       color: 'primary',
       size: 'large',
-      appear: true
+      appear: true,
+      VIcon: {
+        size: 36
+      }
     },
     VBtn: {
       rounded: 0
