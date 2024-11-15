@@ -190,7 +190,7 @@ describe('SPhoneField', () => {
       await nextTick()
 
       const appendInnerSlotIcon = wrapper.find('.v-field__append-inner > .mdi-close')
-      expect(appendInnerSlotIcon.exists()).toBe(false)
+      expect(appendInnerSlotIcon.exists()).toBe(true)
     })
 
     it('вставка номеру з буферу обміну', async () => {
