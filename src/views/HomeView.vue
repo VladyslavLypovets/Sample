@@ -1,27 +1,12 @@
 <script setup>
 import { inject, onMounted, ref, watch } from 'vue'
-import SBtn from '@/components/SBtn.vue'
-import SForm from '@/components/SForm.vue'
-import SSearchField from '@/components/SSearchField.vue'
-import SPasswordField from '@/components/SPasswordField.vue'
-import SEmailField from '@/components/SEmailField.vue'
-import SChips from '@/components/SChips.vue'
-import { useDraggable, VueDraggable } from 'vue-draggable-plus'
 import SCombobox from '@/components/SCombobox.vue'
+import PhoneFieldMenu from '@/components/PhoneFieldMenu.vue'
+import SPhoneField from '@/components/SPhoneField.vue'
+import SPhoneToolbox from '@/components/SPhoneToolbox.vue'
+import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
 
 const selected = ref()
-// const items = ref([
-//   'Київ',
-//   'Одеса',
-//   'Дніпро',
-//   'Харків',
-//   "Кам'янець-Подільський",
-//   'Херсон',
-//   'Чернігі',
-//   'Чернівці',
-//   'Запоріжжя'
-// ])
-
 const search = ref()
 const pwd = ref()
 const email = ref()
@@ -57,7 +42,12 @@ const items = ref([
 const itemsMenu = ref(['овочі', 'фрукти', 'солодощі'])
 
 const itemsFruits = ref([
-  { title: 'Морква', tags: ['овочі', 'помаранчевий'], selected: false, id: 1 },
+  {
+    title: 'Морква лдлдладфвлыа дфывладлфыдвл выдалдвла',
+    tags: ['овочі', 'помаранчевий'],
+    selected: false,
+    id: 1
+  },
 
   { title: 'Картопля', tags: ['овочі', 'коричневий'], selected: true, id: 2 },
 
@@ -117,38 +107,23 @@ const itemsFruits = ref([
 
   { title: 'Пряник', tags: ['солодощі', 'коричневий'], selected: false, id: 31 }
 ])
+
+const phone = ref('+380507370163')
 </script>
 
 <template>
   <v-container class="d-flex" fluid>
+    <ua-company-name-field></ua-company-name-field>
+    <!-- <s-phone-field class="ma-2" :clipboard="true"></s-phone-field>
+    <s-phone-toolbox class="ma-2"></s-phone-toolbox> -->
+    <!-- <phone-field-menu :phone="phone">
+      <template #activator="{ props }">
+        <v-btn v-bind="props">ТЕСТ</v-btn>
+      </template>
+    </phone-field-menu> -->
+
     <!-- <v-combobox max-width="30ch" :items="['California', 'Colorado', 'Florida', 'Georgia', 'Texas', 'Wyoming', 'California1', 'Colorado1', 'Florida1', 'Georgia1', 'Texas1', 'Wyoming1']" chips multiple></v-combobox> -->
-    <!-- <v-chip-group show-arrows>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-      <v-chip>Chip 1</v-chip>
-      <v-chip>Chip 2</v-chip>
-      <v-chip>Chip 3</v-chip>
-    </v-chip-group> -->
-    <s-combobox
+    <!-- <s-combobox
       v-model="selected"
       label="Тест"
       prepend-icon="mdi-elephant"
@@ -156,7 +131,7 @@ const itemsFruits = ref([
       :filters-menu="itemsMenu"
       :rows="3"
       max-width="40ch"
-    ></s-combobox>
+    ></s-combobox> -->
     <!-- <s-chips v-model="vchips"></s-chips> -->
     <!-- <s-chips v-model="vchips" closable></s-chips> -->
     <!-- <s-chips v-model="vchips" size="x-small" closable></s-chips> -->

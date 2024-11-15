@@ -221,7 +221,7 @@ onMounted(() => {
             he
           >
             <template #label>
-              <div class="title-color" v-html="highlightResult(item.title)"></div>
+              <div class="title-color text-truncate" style="max-width: 30ch;" v-html="highlightResult(item.title)"></div>
             </template>
           </v-checkbox>
         </v-list-item>
