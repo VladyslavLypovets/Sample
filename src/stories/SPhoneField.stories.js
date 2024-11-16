@@ -1,7 +1,7 @@
 import SPhoneField from '@/components/SPhoneField.vue'
 
 export default {
-  title: 'SLON BLUEPRINT/Form Inputs & Controls/SPhoneField',
+  title: 'SLON/INPUTS/s-phone-field',
   component: SPhoneField,
   argTypes: {
     width: {
