@@ -58,7 +58,6 @@ export const BorderHorizontal = {
     },
     template: `
       <div class="d-flex flex-column">
-      
           <s-btn-group class="border-thin ma-2" horizontal-divided> 
             <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -70,7 +69,6 @@ export const BorderHorizontal = {
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-s ma-2" horizontal-divided> 
             <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -82,7 +80,6 @@ export const BorderHorizontal = {
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-e ma-2" horizontal-divided> 
             <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -94,7 +91,6 @@ export const BorderHorizontal = {
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-t ma-2" horizontal-divided> 
             <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -106,7 +102,6 @@ export const BorderHorizontal = {
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-b ma-2" horizontal-divided> 
             <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -118,7 +113,6 @@ export const BorderHorizontal = {
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-        </div>
       </div>
     `
   }),
@@ -138,7 +132,6 @@ export const BorderVertical = {
       return { args }
     },
     template: `
-    
         <div>
           <div class="d-flex">
             <s-btn-group class="border-thin ma-2" vertical vertical-divided> 
@@ -152,7 +145,6 @@ export const BorderVertical = {
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-s ma-2" vertical vertical-divided> 
               <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -164,7 +156,6 @@ export const BorderVertical = {
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-e ma-2" vertical vertical-divided> 
               <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -176,7 +167,6 @@ export const BorderVertical = {
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-t ma-2" vertical vertical-divided> 
               <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -188,7 +178,6 @@ export const BorderVertical = {
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-b ma-2" vertical vertical-divided> 
               <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
@@ -200,8 +189,6 @@ export const BorderVertical = {
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-          </div>  
-        </div>
       </div>
     `
   }),
