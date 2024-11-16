@@ -132,8 +132,7 @@ export const BorderVertical = {
       return { args }
     },
     template: `
-        <div>
-          <div class="d-flex">
+      <div class="d-flex">
             <s-btn-group class="border-thin ma-2" vertical vertical-divided> 
               <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
