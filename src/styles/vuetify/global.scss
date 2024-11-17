@@ -1,8 +1,3 @@
-// Брендуємо v-chip, додаємо полоску зліва
-// .v-chip {
-//   border-left: 4px solid rgb(var(--v-theme-primary))!important;
-// }
-
 // Конфігруація маски, виділяємо знайдений фрагмент
 .v-combobox__mask,
 .v-autocomplete__mask {
@@ -18,20 +13,33 @@
   }
 }
 
-// Колір кнопок по замовчуванню
+// Колір іконок у кнопках по замовчуванню
 .v-btn.v-theme--light:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
   .v-icon {
-    color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-    opacity: unset !important;
+    color: #757575 !important;
+  }
+}
+.v-btn.v-theme--dark:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
+  .v-icon {
+    color: #FAFAFA !important;
   }
 }
 
-.v-btn.v-theme--dark:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
-  .v-icon {
-    color: rgba(var(--v-theme-on-surface), 1);
-    opacity: unset !important;
-  }
-}
+
+// закоментував попередній код, про всяк випадок (ПЕРЕГЛЯНУТИ ТА ВИДАЛИТИ, ЯКЩО ВСЕ ОК)
+// .v-btn.v-theme--light:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
+//   .v-icon {
+//     color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+//     opacity: unset !important;
+//   }
+// }
+
+// .v-btn.v-theme--dark:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
+//   .v-icon {
+//     color: rgba(var(--v-theme-on-surface), 1);
+//     opacity: unset !important;
+//   }
+// }
 
 // Поля вводу
 .v-messages {
@@ -102,32 +110,54 @@
   }
 }
 
-// Іконки колір по замовчуванню
-.v-icon:not([class*="text-"]):not([class*="v-theme--dark"]),
-.v-list-item__prepend>.v-icon:not([class*="text-"]) {
-  opacity: var(--v-medium-emphasis-opacity);
+// регулювання прозорості іконок у input полях та у списках
+.v-theme--light {
+  .v-list-item__prepend>.v-icon,
+  .v-input__prepend > .v-icon,
+  .v-input__append > .v-icon,
+  .v-field__prepend-inner > .v-icon,
+  .v-field__append-inner > .v-icon
+  {
+    opacity: 0.65;
+  }
 }
-
-.v-btn__content>.v-icon,
-.v-btn__prepend>.v-icon:not([class*="v-theme--dark"]),
-.v-btn__append>.v-icon:not([class*="v-theme--dark"]),
-.v-chip__close>.v-icon:not([class*="text-"]),
-.v-chip__filter>.v-icon:not([class*="text-"]),
-.v-chip__filter>.v-icon[class*="v-theme--dark"],
-.v-input__prepend>.v-icon[class*="v-theme--dark"],
-.v-input__append>.v-icon[class*="v-theme--dark"],
-.v-icon[class*="text-"] {
-  opacity: 1;
-}
-
-.v-btn-toggle {
-  .v-icon:not([class*="text-"]) {
-    opacity: 100;
+.v-theme--dark {
+  .v-list-item__prepend>.v-icon,
+  .v-input__prepend > .v-icon,
+  .v-input__append > .v-icon,
+  .v-field__prepend-inner > .v-icon,
+  .v-field__append-inner > .v-icon
+  {
+    opacity: 0.9;
   }
 }
 
-.v-btn[class*="text-"] {
-  .v-icon {
-    opacity: 100;
-  }
-}
+
+// закоментував попередній код, про всяк випадок (ПЕРЕГЛЯНУТИ ТА ВИДАЛИТИ, ЯКЩО ВСЕ ОК)
+// .v-icon:not([class*="text-"]):not([class*="v-theme--dark"]),
+// .v-list-item__prepend>.v-icon:not([class*="text-"]) {
+//   opacity: var(--v-medium-emphasis-opacity);
+// }
+
+// .v-btn__content>.v-icon,
+// .v-btn__prepend>.v-icon:not([class*="v-theme--dark"]),
+// .v-btn__append>.v-icon:not([class*="v-theme--dark"]),
+// .v-chip__close>.v-icon:not([class*="text-"]),
+// .v-chip__filter>.v-icon:not([class*="text-"]),
+// .v-chip__filter>.v-icon[class*="v-theme--dark"],
+// .v-input__prepend>.v-icon[class*="v-theme--dark"],
+// .v-input__append>.v-icon[class*="v-theme--dark"],
+// .v-icon[class*="text-"] {
+//   opacity: 1;
+// }
+
+// .v-btn-toggle {
+//   .v-icon:not([class*="text-"]) {
+//     opacity: 100;
+//   }
+// }
+// .v-btn[class*="text-"] {
+//   .v-icon {
+//     opacity: 100;
+//   }
+// }

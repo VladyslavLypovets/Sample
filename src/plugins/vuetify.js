@@ -211,7 +211,7 @@ export default createVuetify({
           info: '#669cc1',
           warning: '#fb8c00',
           error: '#ff6633',
-          selected: '#ff5592'
+          selected: '#ff5592',
         }
       },
       dark: {
@@ -224,7 +224,7 @@ export default createVuetify({
           info: '#669cc1',
           warning: '#fb8c00',
           error: '#ff6633',
-          selected: '#ff5592'
+          selected: '#ff5592',
         }
       }
     }
