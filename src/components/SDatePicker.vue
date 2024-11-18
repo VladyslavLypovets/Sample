@@ -324,7 +324,7 @@ const headerDate = computed(() => {
     )
   }
   if (date.value instanceof Date || date.value?.length == 1) {
-    return format(date.value, 'd MMMM yyyy, EEEEEE', { locale: uk })
+    return format(date.value, 'd MMMM yyyy, EEEEEE', { locale: uk }).toUpperCase();
   }
 
   if (date.value?.length) {
@@ -459,7 +459,7 @@ function getDateRange(startDate, endDate) {
                         >{{ quick.title.toUpperCase() }}</v-list-item
                       >
                       <v-list-item v-else :title="quick.title.toUpperCase()" append-icon="mdi-chevron-right">
-                        <v-menu activator="parent" width="200" open-on-click submenu>
+                        <v-menu activator="parent" width="232" open-on-click submenu>
                           <v-list class="s-list cursor-pointer text-uppercase">
                             <v-list-item
                               v-for="item in quick.submenu"

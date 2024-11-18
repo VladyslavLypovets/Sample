@@ -76,7 +76,7 @@ function activator(activator) {
         class="s-time-field"
         v-model="time"
         label="Час"
-        width="8ch"
+        width="8.2ch"
         :disabled="disabled"
         readonly
         @click="activator(activatorFn)"
