@@ -15,7 +15,7 @@ export const Default = {
       <s-chips v-bind="args" />
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Desktop',
   args: {
     modelValue: [
       {
@@ -82,7 +82,7 @@ export const Default = {
 
 export const DefaultMobile = {
   ...Default,
-  name: 'По замовчування мобільний',
+  name: 'Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   }
