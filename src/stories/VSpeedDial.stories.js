@@ -1,5 +1,5 @@
 import { VSpeedDial, VFab, VBtn } from "vuetify/lib/components/index.mjs";
-import VSpeedDialDefault from "./examples/VSpeedDial-default.vue?raw";
+import VSpeedDialDefault from "./examples/VSpeedDial.vue?raw";
 
 export default {
    title: 'SLON/BUTTONS/v-speed-dial',

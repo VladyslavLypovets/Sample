@@ -1,5 +1,5 @@
 import { VFab } from "vuetify/lib/components/index.mjs";
-import VFabDefault from "./examples/VFab-default.vue?raw";
+import VFabDefault from "./examples/VFab.vue?raw";
 
 export default {
    title: 'SLON/BUTTONS/v-fab',
