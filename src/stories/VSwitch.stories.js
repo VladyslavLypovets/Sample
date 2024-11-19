@@ -1,7 +1,8 @@
 import { VSwitch } from 'vuetify/lib/components/index.mjs'
+import VSwitchExample from './examples/VSwitch.vue?raw'
 
 export default {
-  title: 'SLON/CONTROLS/VSwitch',
+  title: 'SLON/CONTROLS/v-switch',
   component: VSwitch
 }
 
@@ -12,50 +13,16 @@ export const Default = {
       return { args }
     },
     template: `
-        <v-switch v-bind="args">
-        </v-switch>
+      <v-switch 
+        label="Перемикач" 
+        :model-value="false">
+      </v-switch>
       `
   }),
-  name: 'Вимкнений',
-  args: {
-    'model-value': false,
-    label: 'Вимкнений'
-  },
-}
-
-export const Checked = {
-  name: 'Увімкнений',
-  args: {
-    'model-value': true,
-    label: 'Увімкнений'
-  },
-  tags: ['autodocs'],
-}
-
-export const Disabled = {
-  name: 'Неактивний Вимкнений',
-  args: {
-    'model-value': false,
-    label: 'Неактивний Вимкнений',
-    disabled: true
-  },
-  tags: ['autodocs'],
-}
-
-export const Enabled = {
-  name: 'Неактивний Увімкнений',
-  args: {
-    'model-value': true,
-    label: 'Неактивний Увімкнений',
-    disabled: true
-  },
-  tags: ['autodocs'],
-}
-
-export const Indeterminate = {
-  name: 'Невизначений',
-  args: {
-    indeterminate: true
-  },
-  tags: ['autodocs'],
+  name: 'Example',
+  args: {},
+  parameters: {
+    docs: { source: { code: VSwitchExample, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
 }
