@@ -23,7 +23,7 @@ const { mobile } = useDisplay()
           }"
           :ua="item.ua"
           :ru="item.ru"
-          color="white"
+          color="error"
         />
       </template>
       <template v-else>

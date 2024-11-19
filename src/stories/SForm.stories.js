@@ -37,13 +37,25 @@ export const Default = {
     titleOff: false,
     hideCloseIcon: false,
     width: 600,
-    height: 520
+    height: 700
   },
   argTypes: {
     variant: {
-      type: "enum",
+      type: 'enum',
       control: 'select',
-      options: ['default', 'submit', 'add', 'save', 'close', 'send', 'edit', 'confirm', 'warning', 'time', 'date']
+      options: [
+        'default',
+        'submit',
+        'add',
+        'save',
+        'close',
+        'send',
+        'edit',
+        'confirm',
+        'warning',
+        'time',
+        'date'
+      ]
     }
   },
   parameters: {

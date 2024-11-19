@@ -1,5 +1,5 @@
 import { VBadge, VIcon, VAvatar, VImg } from 'vuetify/lib/components/index.mjs'
-import VBadgeDefault from './examples/VBadge-default.vue?raw'
+import VBadgeDefault from './examples/VBadge.vue?raw'
 
 export default {
   title: 'SLON/DISPLAY/v-badge',

@@ -15,11 +15,11 @@ export const Default = {
         <LanguageSwitch :ua="ua" :ru="ru" :color="color" />
       `
   }),
-  name: 'По замовчуванню',
+  name: 'Desktop',
   args: {
     ua: "Повідомлення українською мовою",
     ru: "Сообщение на русском языке",
-    color: "primary"
+    color: "error"
   },
   parameters: {
     viewport: { defaultViewport: 'responsive' }
@@ -28,7 +28,7 @@ export const Default = {
 
 export const DefaultMobile = {
   ...Default,
-  name: 'По замовчування мобільний',
+  name: 'Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   },

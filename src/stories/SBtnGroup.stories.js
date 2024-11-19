@@ -16,9 +16,9 @@ export const Default = {
     },
     template: `
       <s-btn-group class="ma-2" v-bind="args"> 
-        <s-btn icon="mdi-calculator" action />
-        <s-btn icon="mdi-submarine" action />
-        <s-btn icon="mdi-cog" action />
+        <s-btn icon="mdi-numeric-1-circle-outline" action />
+        <s-btn icon="mdi-numeric-2-circle-outline" action />
+        <s-btn icon="mdi-numeric-3-circle-outline" action />
       </s-btn-group>
     `
   }),
@@ -32,7 +32,7 @@ export const Default = {
 
 export const Horizontal = {
   ...Default,
-  name: 'Горизонтально',
+  name: 'Horizontal',
   args: {
     vertical: false,
     verticalDivided: false,
@@ -42,7 +42,7 @@ export const Horizontal = {
 
 export const Vertical = {
   ...Default,
-  name: 'Вертикально',
+  name: 'Vertical',
   args: {
     vertical: true,
     verticalDivided: true,
@@ -58,71 +58,65 @@ export const BorderHorizontal = {
     },
     template: `
       <div class="d-flex flex-column">
-      
           <s-btn-group class="border-thin ma-2" horizontal-divided> 
-            <s-btn icon="mdi-calculator" action>
+            <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-submarine" action>
+            <s-btn icon="mdi-numeric-2-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-cog" action>
+            <s-btn icon="mdi-numeric-3-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-s ma-2" horizontal-divided> 
-            <s-btn icon="mdi-calculator" action>
+            <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-submarine" action>
+            <s-btn icon="mdi-numeric-2-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-cog" action>
+            <s-btn icon="mdi-numeric-3-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-e ma-2" horizontal-divided> 
-            <s-btn icon="mdi-calculator" action>
+            <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-submarine" action>
+            <s-btn icon="mdi-numeric-2-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-cog" action>
+            <s-btn icon="mdi-numeric-3-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-t ma-2" horizontal-divided> 
-            <s-btn icon="mdi-calculator" action>
+            <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-submarine" action>
+            <s-btn icon="mdi-numeric-2-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-cog" action>
+            <s-btn icon="mdi-numeric-3-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-
           <s-btn-group class="border-b ma-2" horizontal-divided> 
-            <s-btn icon="mdi-calculator" action>
+            <s-btn icon="mdi-numeric-1-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-submarine" action>
+            <s-btn icon="mdi-numeric-2-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
             </s-btn>
-            <s-btn icon="mdi-cog" action>
+            <s-btn icon="mdi-numeric-3-circle-outline" action>
               <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
             </s-btn>
           </s-btn-group>
-        </div>
       </div>
     `
   }),
-  name: 'Горизонтальний Border',
+  name: 'Horizontal Border',
   args: {
     class: 'border-s border-e border-t border-b ma-2',
     vertical: false,
@@ -138,74 +132,66 @@ export const BorderVertical = {
       return { args }
     },
     template: `
-    
-        <div>
-          <div class="d-flex">
+      <div class="d-flex">
             <s-btn-group class="border-thin ma-2" vertical vertical-divided> 
-              <s-btn icon="mdi-calculator" action>
+              <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-submarine" action>
+              <s-btn icon="mdi-numeric-2-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-cog" action>
+              <s-btn icon="mdi-numeric-3-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-s ma-2" vertical vertical-divided> 
-              <s-btn icon="mdi-calculator" action>
+              <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-submarine" action>
+              <s-btn icon="mdi-numeric-2-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-cog" action>
+              <s-btn icon="mdi-numeric-3-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-e ma-2" vertical vertical-divided> 
-              <s-btn icon="mdi-calculator" action>
+              <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-submarine" action>
+              <s-btn icon="mdi-numeric-2-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-cog" action>
+              <s-btn icon="mdi-numeric-3-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-t ma-2" vertical vertical-divided> 
-              <s-btn icon="mdi-calculator" action>
+              <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-submarine" action>
+              <s-btn icon="mdi-numeric-2-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-cog" action>
+              <s-btn icon="mdi-numeric-3-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-
             <s-btn-group class="border-b ma-2" vertical vertical-divided> 
-              <s-btn icon="mdi-calculator" action>
+              <s-btn icon="mdi-numeric-1-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 1</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-submarine" action>
+              <s-btn icon="mdi-numeric-2-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 2</v-tooltip>
               </s-btn>
-              <s-btn icon="mdi-cog" action>
+              <s-btn icon="mdi-numeric-3-circle-outline" action>
                 <v-tooltip activator="parent">ПІДКАЗКА 3</v-tooltip>
               </s-btn>
             </s-btn-group>
-          </div>  
-        </div>
       </div>
     `
   }),
-  name: 'Вертикальний Border',
+  name: 'Vertical Border',
   args: {
     class: 'border-s border-e border-t border-b ma-2',
     vertical: true,

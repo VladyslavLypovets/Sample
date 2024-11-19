@@ -1,7 +1,9 @@
 import { VRating } from 'vuetify/lib/components/index.mjs'
+import VRatingExample from './examples/VRating.vue?raw'
+
 
 export default {
-  title: 'SLON/CONTROLS/VRating',
+  title: 'SLON/CONTROLS/v-rating',
   component: VRating
 }
 
@@ -12,52 +14,15 @@ export const Default = {
       return { args }
     },
     template: `
-        <v-rating v-bind="args">
-        </v-rating>
+      <v-rating
+        :model-value="3"
+      />
       `
   }),
-  name: 'По замовчуванню',
-  args: {
-    'model-value': 3,
-    clearable: false,
-    disabled: false,
-    readonly: false,
-    'half-increments': false
-  },
-}
-
-export const Clearable = {
-  name: 'Clearable',
-  args: {
-    'model-value': 3,
-    clearable: true,
-  },
-  tags: ['autodocs'],
-}
-
-export const Disabled = {
-  name: 'Disabled',
-  args: {
-    'model-value': 3,
-    disabled: true,
-  },
-  tags: ['autodocs'],
-}
-
-export const Readonly = {
-  name: 'Readonly',
-  args: {
-    'model-value': 3,
-    readonly: true,
-  },
-  tags: ['autodocs'],
-}
-
-export const HalfIcrements = {
-  name: 'Half-Icrements',
-  args: {
-    'model-value': 3.5,
-    'half-increments': true
-  },
-  tags: ['autodocs'],
+  name: 'Example',
+  args: {},
+  parameters: {
+    docs: { source: { code: VRatingExample, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
 }

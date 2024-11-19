@@ -136,6 +136,8 @@ const slonBlueprint = {
       activeColor: 'secondary',
       color: 'grey-darken-1',
       density: 'comfortable',
+      clearable: true,
+      hover: true,
       VIcon: {
         class: ''
       }
@@ -173,7 +175,10 @@ const slonBlueprint = {
     VFab: {
       color: 'primary',
       size: 'large',
-      appear: true
+      appear: true,
+      VIcon: {
+        size: 36
+      }
     },
     VBtn: {
       rounded: 0
@@ -208,7 +213,7 @@ export default createVuetify({
           info: '#669cc1',
           warning: '#fb8c00',
           error: '#ff6633',
-          selected: '#ff5592'
+          selected: '#ff5592',
         }
       },
       dark: {
@@ -221,7 +226,7 @@ export default createVuetify({
           info: '#669cc1',
           warning: '#fb8c00',
           error: '#ff6633',
-          selected: '#ff5592'
+          selected: '#ff5592',
         }
       }
     }
