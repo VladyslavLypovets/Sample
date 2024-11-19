@@ -48,10 +48,7 @@ function clear() {
 }
 
 function inputFormat(text) {
-  console.log('inputFormat ', text)
-  const start = performance.now()
   text = text?.toString()?.toLowerCase()
-  // Заміна усіх тире на дефіс
   var result = text
     .replace(/[-‐‑‒–—―﹣⸺⸻]/g, '-') // Уніфікуємо різні види дефісів до стандартного "-"
     .replace(/\//g, ' ') // Заміна "/" на пробіл
@@ -59,11 +56,6 @@ function inputFormat(text) {
     .replace(/[^а-яА-ЯіІєЄїЇ0-9'.,-]+/g, ' ') // Прибираємо всі символи, окрім дозволених, замінюючи інше на пробіл
     .replace(/\s+/g, ' ') // Замінюємо послідовні пробіли одним пробілом
     .trim()
-
-  // abbreviations.forEach(({ phrase, abbr }) => {
-  //   var regex = new RegExp(phrase, 'gi')
-  //   result = result.replace(regex, abbr)
-  // })
 
   function findComplexPhrase(original, targetPhrase) {
     const regex = new RegExp(`(\\S*${targetPhrase}\\S*)`, 'gi')
@@ -76,9 +68,9 @@ function inputFormat(text) {
 
   function generateAcronym(phrase) {
     return phrase
-      .split(/[\s-]+/) // Розбиваємо на слова за пробілами або дефісами
-      .map((word) => word[0]?.toLowerCase()) // Беремо першу літеру кожного слова в нижньому регістрі
-      .join('') // Об'єднуємо всі літери в строку
+      .split(/[\s-]+/)
+      .map((word) => word[0]?.toLowerCase())
+      .join('')
   }
 
   const abbreviation = abbreviations.find(({ phrase }) => result.includes(phrase))
@@ -93,9 +85,6 @@ function inputFormat(text) {
 
     result = result.replace(textFragment, acronym)
   }
-
-  const end = performance.now()
-  console.log(`Час виконання функції: ${end - start} мс`)
 
   return result.toUpperCase()
 }
