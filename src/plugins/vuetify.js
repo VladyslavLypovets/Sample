@@ -136,6 +136,8 @@ const slonBlueprint = {
       activeColor: 'secondary',
       color: 'grey-darken-1',
       density: 'comfortable',
+      clearable: true,
+      hover: true,
       VIcon: {
         class: ''
       }
