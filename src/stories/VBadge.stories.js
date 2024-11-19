@@ -15,12 +15,15 @@ export const Default = {
     },
     template: `
       <div class="d-flex justify-start align-center">
+
+        <v-badge class="ma-4" inline :content="33" color="primary"> </v-badge>
+
         <v-badge class="ma-4" color="primary">
-          <v-icon icon="mdi-phone" size="32"></v-icon>
+          <v-icon class="opacity-70" icon="mdi-phone" size="32"></v-icon>
         </v-badge>
 
         <v-badge class="ma-4" content="22">
-          <v-icon icon="mdi-phone" size="32"></v-icon>
+          <v-icon class="opacity-70" icon="mdi-phone" size="32"></v-icon>
         </v-badge>
 
         <v-badge class="ma-4" color="success">
@@ -28,10 +31,11 @@ export const Default = {
             <v-img alt="Lena" src="https://dev.taxi-beton.ua/storybook/avatars/ava-lena.jpg" />
           </v-avatar>
         </v-badge>
+
       </div>
     `
   }),
-  name: 'Default',
+  name: 'Example',
   parameters: {
     docs: { source: { code: VBadgeDefault, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
