@@ -1,7 +1,8 @@
 import { VCheckbox } from 'vuetify/lib/components/index.mjs'
+import VCheckboxExample from './examples/VCheckbox.vue?raw'
 
 export default {
-  title: 'SLON/CONTROLS/VCheckbox',
+  title: 'SLON/CONTROLS/v-checkbox',
   component: VCheckbox
 }
 
@@ -12,42 +13,16 @@ export const Default = {
       return { args }
     },
     template: `
-        <v-checkbox v-bind="args">
-        </v-checkbox>
+      <v-checkbox 
+        label="Чекбокс" 
+        :model-value="false">
+      </v-checkbox>
       `
   }),
-  name: 'Вимкнений',
-  args: {
-    'model-value': false,
-    label: 'Вимкнений'
-  },
-}
-
-export const Checked = {
-  name: 'Увімкнений',
-  args: {
-    'model-value': true,
-    label: 'Увімкнений'
-  },
-  tags: ['autodocs'],
-}
-
-export const Disabled = {
-  name: 'Неактивний Вимкнений',
-  args: {
-    'model-value': false,
-    label: 'Неактивний Вимкнений',
-    disabled: true
-  },
-  tags: ['autodocs'],
-}
-
-export const Enabled = {
-  name: 'Неактивний Увімкнений',
-  args: {
-    'model-value': true,
-    label: 'Неактивний Увімкнений',
-    disabled: true
-  },
-  tags: ['autodocs'],
+  name: 'Example',
+  args: {},
+  parameters: {
+    docs: { source: { code: VCheckboxExample, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
 }
