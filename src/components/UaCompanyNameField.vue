@@ -60,23 +60,39 @@ function inputFormat(text) {
     .replace(/\s+/g, ' ') // Замінюємо послідовні пробіли одним пробілом
     .trim()
 
-  abbreviations.forEach(({ phrase, abbr }) => {
-    var regex = new RegExp(phrase, 'gi')
-    result = result.replace(regex, abbr)
-  })
+  // abbreviations.forEach(({ phrase, abbr }) => {
+  //   var regex = new RegExp(phrase, 'gi')
+  //   result = result.replace(regex, abbr)
+  // })
 
-  shortenPhrases.forEach((phrase) => {
-    var regex = new RegExp(phrase, 'gi')
-    var prev = result
+  function findComplexPhrase(original, targetPhrase) {
+    const regex = new RegExp(`(\\S*${targetPhrase}\\S*)`, 'gi')
+    const match = original.match(regex)
+    console.log('original ', original)
+    console.log('targetPhrase ', targetPhrase)
+    console.log('match ', match)
+    return match ? match[0] : null
+  }
 
-    result = result.replace(regex, (match) => {
-      console.log("match ", match)
-      return match
-        .split(' ')
-        .map((word) => word.charAt(0))
-        .join('')
-    })
-  })
+  function generateAcronym(phrase) {
+    return phrase
+      .split(/[\s-]+/) // Розбиваємо на слова за пробілами або дефісами
+      .map((word) => word[0]?.toLowerCase()) // Беремо першу літеру кожного слова в нижньому регістрі
+      .join('') // Об'єднуємо всі літери в строку
+  }
+
+  const abbreviation = abbreviations.find(({ phrase }) => result.includes(phrase))
+  if (abbreviation) {
+    result = result.replace(abbreviation.phrase, abbreviation.abbr)
+  }
+
+  const shortenPhrase = shortenPhrases.find((phrase) => result.includes(phrase))
+  if (shortenPhrase) {
+    let textFragment = findComplexPhrase(result, shortenPhrase)
+    let acronym = generateAcronym(textFragment)
+
+    result = result.replace(textFragment, acronym)
+  }
 
   const end = performance.now()
   console.log(`Час виконання функції: ${end - start} мс`)
