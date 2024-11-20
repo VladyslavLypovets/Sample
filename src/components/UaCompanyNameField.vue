@@ -71,18 +71,35 @@ function inputFormat(text) {
       .join('')
   }
 
-  const abbreviation = abbreviations.find(({ phrase }) => result.includes(phrase))
-  if (abbreviation) {
-    result = result.replace(abbreviation.phrase, abbreviation.abbr)
-  }
+  abbreviations.forEach(({ phrase, abbr }) => {
+    const abbreviation = result.includes(phrase) ? { phrase, abbr } : null
 
-  const shortenPhrase = shortenPhrases.find((phrase) => result.includes(phrase))
-  if (shortenPhrase) {
-    let textFragment = findComplexPhrase(result, shortenPhrase)
-    let acronym = generateAcronym(textFragment)
+    if (abbreviation) {
+      result = result.replace(abbreviation.phrase, abbreviation.abbr)
+    }
+  })
+  // const abbreviation = abbreviations.find(({ phrase }) => result.includes(phrase))
+  // if (abbreviation) {
+  //   result = result.replace(abbreviation.phrase, abbreviation.abbr)
+  // }
 
-    result = result.replace(textFragment, acronym)
-  }
+  shortenPhrases.forEach((phrase) => {
+    const shortenPhrase = result.includes(phrase) ? phrase : null
+
+    if (shortenPhrase) {
+      let textFragment = findComplexPhrase(result, shortenPhrase)
+      let acronym = generateAcronym(textFragment)
+
+      result = result.replace(textFragment, acronym)
+    }
+  })
+  // const shortenPhrase = shortenPhrases.find((phrase) => result.includes(phrase))
+  // if (shortenPhrase) {
+  //   let textFragment = findComplexPhrase(result, shortenPhrase)
+  //   let acronym = generateAcronym(textFragment)
+
+  //   result = result.replace(textFragment, acronym)
+  // }
 
   return result.toUpperCase()
 }
