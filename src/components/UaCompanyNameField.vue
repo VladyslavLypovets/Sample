@@ -4671,6 +4671,10 @@ const shortenPhrases = [
   <v-text-field
     v-model="model"
     label="Назва компанії"
+    inputmode="text"
+    spellcheck="false"
+    autocorrect="off"
+    autocapitalize="characters"
     :prepend-inner-icon="prependInnerIcon"
     :append-inner-icon="appendInnerIcon"
     @click:prependInner="toggleAutoFormat"
