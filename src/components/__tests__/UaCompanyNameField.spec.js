@@ -92,6 +92,31 @@ describe('UaCompanyNameField', () => {
     expect(wrapper.vm.company).toBe('АФ ВАНТАЖБУД')
   })
 
+  it('Перевірка: агро-виробничо-торгова фірма ВантажБуд', async () => {
+    const wrapper = mount(
+      {
+        template: `<ua-company-name-field v-model="company" />`,
+        components: { UaCompanyNameField },
+        setup() {
+          const company = ref('агро-виробничо-торгова фірма ВантажБуд')
+
+          return { company }
+        }
+      },
+      {
+        global: {
+          plugins: [Vuetify]
+        }
+      }
+    )
+
+    expect(wrapper.vm.company).toBe('агро-виробничо-торгова фірма ВантажБуд')
+
+    await wrapper.findComponent(UaCompanyNameField).trigger('focus')
+    await wrapper.findComponent(UaCompanyNameField).trigger('blur')
+    expect(wrapper.vm.company).toBe('АВТФ ВАНТАЖБУД')
+  })
+
   it('Перевірка: Будівельно-Торгова Фірма ВАНТАЖБУД', async () => {
     const wrapper = mount(
       {
