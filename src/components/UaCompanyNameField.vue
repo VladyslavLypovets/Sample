@@ -60,9 +60,7 @@ function inputFormat(text) {
   function findComplexPhrase(original, targetPhrase) {
     const regex = new RegExp(`(\\S*${targetPhrase}\\S*)`, 'gi')
     const match = original.match(regex)
-    console.log('original ', original)
-    console.log('targetPhrase ', targetPhrase)
-    console.log('match ', match)
+
     return match ? match[0] : null
   }
 
