@@ -28,6 +28,9 @@ const slonBlueprint = {
     VCard: {
       rounded: 0
     },
+    VCardTitle: {
+      style: 'user-select: none;'
+    },
     VCheckbox: {
       color: 'secondary'
     },
