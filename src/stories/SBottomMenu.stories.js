@@ -18,44 +18,44 @@ export const Default = {
       <v-navigation-drawer location="bottom" permanent>
         <s-btn id="menu" height="60px" icon="mdi-menu" block>
           <s-bottom-menu activator="#menu">
-            <v-list-item title="ТЕКСТ" append-icon="mdi-chevron-right">
+            <v-list-item title="Текст" append-icon="mdi-chevron-right">
               <template #prepend>
                 <v-icon size="32">mdi-format-text</v-icon>
               </template>
               <s-bottom-menu activator="parent" submenu>
-                <v-list-item title="ТАЙТЛ" append-icon="mdi-chevron-right">
+                <v-list-item title="Тайтл" append-icon="mdi-chevron-right">
                   <template #prepend>
                     <v-icon size="32">mdi-format-text</v-icon>
                   </template>
                   <s-bottom-menu activator="parent" submenu>
-                    <v-list-item title="ТАЙТЛ 1" @click="" />
-                    <v-list-item title="ТАЙТЛ 2" @click="" />
-                    <v-list-item title="ТАЙТЛ 3" @click="" />
+                    <v-list-item title="Тайтл 1" @click="" />
+                    <v-list-item title="Тайтл 2" @click="" />
+                    <v-list-item title="Тайтл 3" @click="" />
                   </s-bottom-menu>
                 </v-list-item>
-                <v-list-item title="СВІТЧ" append-icon="mdi-chevron-right">
+                <v-list-item title="Світч" append-icon="mdi-chevron-right">
                   <template #prepend>
                     <v-icon size="32">mdi-toggle-switch-off-outline</v-icon>
                   </template>
                   <s-bottom-menu activator="parent" submenu>
-                    <v-list-item title="ТАЙТЛ 1" @click="">
+                    <v-list-item title="Тайтл 1" @click="">
                       <template #prepend>
                         <v-switch @click.stop="" />
                       </template>
                     </v-list-item>
-                    <v-list-item title="ТАЙТЛ 2" @click="">
+                    <v-list-item title="Тайтл 2" @click="">
                       <template #prepend>
                         <v-switch @click.stop="" />
                       </template>
                     </v-list-item>
-                    <v-list-item title="ТАЙТЛ 3" @click="">
+                    <v-list-item title="Тайтл 3" @click="">
                       <template #prepend>
                         <v-switch @click.stop="" />
                       </template>
                     </v-list-item>
                   </s-bottom-menu>
                 </v-list-item>
-                <v-list-item title="САБТАЙТЛ+СВІТЧ" append-icon="mdi-chevron-right">
+                <v-list-item title="Сабтайтл+світч" append-icon="mdi-chevron-right">
                   <template #prepend>
                     <v-icon size="32">mdi-format-list-text</v-icon>
                   </template>
@@ -79,29 +79,29 @@ export const Default = {
                 </v-list-item>
               </s-bottom-menu>
             </v-list-item>
-            <v-list-item title="ТЕКСТ ТА ІКОНКИ" append-icon="mdi-chevron-right">
+            <v-list-item title="Текст та іконки" append-icon="mdi-chevron-right">
               <template #prepend>
                 <v-icon size="32">mdi-emoticon-cool-outline</v-icon>
               </template>
               <s-bottom-menu activator="parent" submenu>
-                <v-list-item title="ТАЙТЛ 1" @click="">
+                <v-list-item title="Тайтл 1" @click="">
                   <template #prepend>
                     <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
                   </template>
                 </v-list-item>
-                <v-list-item title="ТАЙТЛ 2" @click="">
+                <v-list-item title="Тайтл 2" @click="">
                   <template #prepend>
                     <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
                   </template>
                 </v-list-item>
-                <v-list-item title="ТАЙТЛ 3" @click="">
+                <v-list-item title="Тайтл 3" @click="">
                   <template #prepend>
                     <v-icon class="opacity-100" size="32" color="error">mdi-numeric-3-box-outline</v-icon>
                   </template>
                 </v-list-item>
               </s-bottom-menu>
             </v-list-item>
-            <v-list-item title="БЕЗ ВЛОЖЕННОСТІ" @click="">
+            <v-list-item title="Без Вложеності" @click="">
               <template #prepend>
                 <v-icon size="32">mdi-square</v-icon>
               </template>
@@ -124,7 +124,7 @@ export const Default = {
       </v-navigation-drawer>
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Mobile',
   args: {},
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
