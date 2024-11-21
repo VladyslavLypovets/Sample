@@ -110,6 +110,13 @@
   }
 }
 
+// Колір фону та тексту Активного класу у Списку
+.v-list-item--active {
+  background-color: #f2f2f2 !important; /* Змінюємо фон */
+  color: #616161 !important; /* Змінюємо колір тексту */
+}
+
+
 // регулювання прозорості іконок у input полях та у списках
 .v-theme--light {
   .v-list-item__prepend>.v-icon,
