@@ -216,4 +216,29 @@ describe('UaCompanyNameField', () => {
     await wrapper.findComponent(UaCompanyNameField).trigger('blur')
     expect(wrapper.vm.company).toBe('ВАНТАЖ БУД АТФ')
   })
+
+  it('Перевірка: КОМУНАЛЬНЕ НП "КОМУНАЛЬНЕ НП "ВОСКРЕСЕНСЬКИЙ ЦЕНТР ПЕРВИННОЇ МЕДИЧНОЇ ДОПОМОГИ" ВОСКРЕСЕНСЬКОЇ СІЛЬСЬКОЇ РАДИ ПОЛОГІВСЬКОГО РАЙОНУ ЗАПОРІЗЬКОЇ ОБЛАСТІ', async () => {
+    const wrapper = mount(
+      {
+        template: `<ua-company-name-field v-model="company" />`,
+        components: { UaCompanyNameField },
+        setup() {
+          const company = ref('КОМУНАЛЬНЕ НП "ВОСКРЕСЕНСЬКИЙ ЦЕНТР ПЕРВИННОЇ МЕДИЧНОЇ ДОПОМОГИ" ВОСКРЕСЕНСЬКОЇ СІЛЬСЬКОЇ РАДИ ПОЛОГІВСЬКОГО РАЙОНУ ЗАПОРІЗЬКОЇ ОБЛАСТІ')
+
+          return { company }
+        }
+      },
+      {
+        global: {
+          plugins: [Vuetify]
+        }
+      }
+    )
+
+    expect(wrapper.vm.company).toBe('КОМУНАЛЬНЕ НП "ВОСКРЕСЕНСЬКИЙ ЦЕНТР ПЕРВИННОЇ МЕДИЧНОЇ ДОПОМОГИ" ВОСКРЕСЕНСЬКОЇ СІЛЬСЬКОЇ РАДИ ПОЛОГІВСЬКОГО РАЙОНУ ЗАПОРІЗЬКОЇ ОБЛАСТІ')
+
+    await wrapper.findComponent(UaCompanyNameField).trigger('focus')
+    await wrapper.findComponent(UaCompanyNameField).trigger('blur')
+    expect(wrapper.vm.company).toBe('КОМУНАЛЬНЕ НП ВОСКРЕСЕНСЬКИЙ ЦЕНТР ПЕРВИННОЇ МЕДИЧНОЇ ДОПОМОГИ ВОСКРЕСЕНСЬКОЇ СІЛЬ. РАДИ ПОЛОГІВСЬКОГО Р-НУ ЗАПОРІЗЬКОЇ ОБЛ.')
+  })
 })
