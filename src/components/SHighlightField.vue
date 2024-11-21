@@ -1,5 +1,5 @@
 <script setup>
-import { ref, useTemplateRef } from 'vue'
+import { ref, useTemplateRef, onMounted } from 'vue'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import DOMPurify from 'dompurify'
 
@@ -29,6 +29,10 @@ const props = defineProps({
 })
 
 const isFocused = ref(false)
+onMounted(() => {
+  inputFormat()
+})
+
 const colorizedInput = ref('')
 const highlightFieldRef = useTemplateRef('highlight-field')
 
