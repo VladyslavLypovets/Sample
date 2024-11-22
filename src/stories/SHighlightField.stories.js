@@ -41,3 +41,9 @@ export const Default = {
   }
 }
 
+export const Mobile = {
+  ...Default,
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}
