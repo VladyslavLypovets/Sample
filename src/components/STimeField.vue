@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, useTemplateRef } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import STimePicker from './STimePicker.vue'
@@ -46,7 +46,7 @@ watch(
   { immediate: true }
 )
 
-const timeField = ref()
+const timeField = useTemplateRef('time-field')
 const isHovered = useElementHover(timeField)
 
 const isActive = ref(false)
@@ -63,7 +63,6 @@ function clearField() {
 }
 
 function activator(activator) {
-  //if (time.value) return
   activator()
 }
 </script>
@@ -72,7 +71,7 @@ function activator(activator) {
   <s-time-picker v-model="time">
     <template #activator="{ props: { onClick: activatorFn } }">
       <v-text-field
-        ref="timeField"
+        ref="time-field"
         class="s-time-field"
         v-model="time"
         label="Час"

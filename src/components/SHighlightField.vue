@@ -39,6 +39,11 @@ const highlightFieldRef = useTemplateRef('highlight-field')
 function inputFormat() {
   isFocused.value = false
 
+  if (!model.value) {
+    colorizedInput.value = ''
+    return
+  }
+
   colorizedInput.value = DOMPurify.sanitize(props.handler(model.value))
 }
 
@@ -70,7 +75,12 @@ function focusOnField() {
       @click:append-inner="inputFormat"
     >
     </v-text-field>
-    <div v-show="!isFocused" class="colorize-title text-truncate" @click="focusOnField">
+    <div
+      v-show="!isFocused"
+      class="colorize-title text-truncate"
+      :style="`width: calc(${convertToUnit(props.maxWidth)} - 24px);`"
+      @click="focusOnField"
+    >
       <span v-html="colorizedInput"></span>
     </div>
   </div>

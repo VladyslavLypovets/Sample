@@ -9,5 +9,16 @@ import * as SHighlightFieldStories from './SHighlightField.stories.js'
 import SHighlightField from 'shared/SHighlightField'
 ```
 
-<ArgTypes of={SHighlightFieldStories} />
+Для форматування вводу потрібно передати функцію обробник prop.handler, яка має повернути html розмітку, приклад
+
+```js
+function handler(text) {
+  return text
+    .replace(/ББ/g, '<strong>ББ</strong>')
+    .replace(/ВВВ/g, '<em>ВВВ</em>')
+    .replace(/ГГ/g, '<span class="text-red">ГГ</span>')
+    .replace(/ДД/g, '<span class="text-green">ДД</span>')
+}
+```
+
 <Canvas of={SHighlightFieldStories.Default} />

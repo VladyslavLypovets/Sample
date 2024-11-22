@@ -1,4 +1,5 @@
 import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
+import UaCompanyNameFieldDefault from './examples/UaCompanyNameField-default.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/ua-company-name-field',
@@ -21,7 +22,7 @@ export const Default = {
     maxWidth: '40ch'
   },
   parameters: {
-    //docs: { source: { code: SEmailFieldExample, format: true, language: 'html' } },
+    docs: { source: { code: UaCompanyNameFieldDefault, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
