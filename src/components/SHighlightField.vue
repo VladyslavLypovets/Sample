@@ -37,11 +37,12 @@ const colorizedInput = ref('')
 const highlightFieldRef = useTemplateRef('highlight-field')
 
 function inputFormat() {
+  isFocused.value = false
+
   if (!model.value) {
     colorizedInput.value = ''
     return
   }
-  isFocused.value = false
 
   colorizedInput.value = DOMPurify.sanitize(props.handler(model.value))
 }
