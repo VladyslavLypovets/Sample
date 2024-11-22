@@ -31,6 +31,7 @@ export default defineConfig({
           './CallsHistoryWidget': './src/components/CallsHistoryWidget.vue',
           './SharedView': './src/views/SharedView.vue',
           './SPhoneField': './src/components/SPhoneField.vue',
+          './SPhoneToolbox': './src/components/SPhoneToolbox.vue',
           './SSnackbarQueue': './src/components/SSnackbarQueue.vue',
           './LanguageSwitch': './src/components/LanguageSwitch.vue',
           './AudioPlayer': './src/components/AudioPlayer.vue',
@@ -46,6 +47,9 @@ export default defineConfig({
           './SSearchField': './src/components/SSearchField.vue',
           './SPasswordField': './src/components/SPasswordField.vue',
           './SEmailField': './src/components/SEmailField.vue',
+          './UaCompanyNameField': './src/components/UaCompanyNameField.vue',
+          './SHighlightField': './src/components/SHighlightField.vue',
+          './SGeolocationField': './src/components/SGeolocationField.vue',
         },
         shared: ['vue', 'vuetify']
       }),
