@@ -74,7 +74,12 @@ function focusOnField() {
       @click:append-inner="inputFormat"
     >
     </v-text-field>
-    <div v-show="!isFocused" class="colorize-title text-truncate" @click="focusOnField">
+    <div
+      v-show="!isFocused"
+      class="colorize-title text-truncate"
+      :style="`max-width: calc(${convertToUnit(props.maxWidth)} - 24px);`"
+      @click="focusOnField"
+    >
       <span v-html="colorizedInput"></span>
     </div>
   </div>
