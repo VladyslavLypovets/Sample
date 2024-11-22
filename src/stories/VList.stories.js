@@ -267,6 +267,8 @@ export const Controls = {
     },
     template: `
       <div class="d-flex flex-wrap">
+
+        <!-- список світч + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-list-item>
@@ -290,6 +292,7 @@ export const Controls = {
           </v-list>
         </v-card>
 
+        <!-- список радіо + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-radio-group>
@@ -315,6 +318,7 @@ export const Controls = {
           </v-list>
         </v-card>
 
+        <!-- список чекбокс + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list text-uppercase">
             <v-list-item>
@@ -338,82 +342,112 @@ export const Controls = {
           </v-list>
         </v-card>
 
-        <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list">
-            <v-list-item title="Тайтл 1">
+      </div>
+
+      <div class="d-flex flex-wrap">
+
+        <!-- список світч + іконка + тайтл -->
+        <v-card class="ma-2" width="200" height="fit-content">
+          <v-list class="s-list text-uppercase">
+            <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
                 <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
               </template>
+              Тайтл 1
             </v-list-item>
-            <v-list-item title="Тайтл 2">
+            <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
                 <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
               </template>
+              Тайтл 2
             </v-list-item>
-            <v-list-item title="Тайтл 3">
+            <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
                 <v-icon class="opacity-100" size="32" color="error">mdi-numeric-3-box-outline</v-icon>
               </template>
+              Тайтл 3
             </v-list-item>
           </v-list>
         </v-card>
 
-        <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list">
+        <!-- список радіо + іконка + тайтл --> 
+        <v-card class="ma-2" width="200" height="fit-content">
+          <v-list class="s-list text-uppercase">
             <v-radio-group>
-              <v-list-item title="Тайтл 1">
+              <v-list-item>
                 <template #prepend>
                   <v-radio value="1"></v-radio>
                   <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
                 </template>
+                Тайтл 1
               </v-list-item>
-              <v-list-item title="Тайтл 2">
+              <v-list-item>
                 <template #prepend>
                   <v-radio value="2"></v-radio>
                   <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
                 </template>
+                Тайтл 2
               </v-list-item>
-              <v-list-item title="Тайтл 3">
+              <v-list-item>
                 <template #prepend>
                   <v-radio value="3"></v-radio>
-                  <v-icon class="opacity-100" size="32" color="error">mdi-numeric-3-box-outline</v-icon>
+                  <v-icon class="opacity-100" color="error" size="32">mdi-numeric-3-box-outline</v-icon>
                 </template>
+                Тайтл 3
               </v-list-item>
             </v-radio-group>
           </v-list>
         </v-card>
 
-        <v-card class="ma-2" width="210" height="fit-content">
-          <v-list class="s-list" max-height="144">
-            <v-list-item title="Тайтл 1" append-icon="mdi-dots-vertical">
+        <!-- список драг + світч + тайтл + 3 крапки -->
+        <v-card class="ma-2" width="240" height="fit-content">
+          <v-list class="s-list text-uppercase" max-height="144">
+            <v-list-item>
               <template #prepend>
                 <v-icon size="32">mdi-drag-vertical</v-icon>
                 <v-switch class="ml-3" density="compact" />
               </template>
+              Тайтл 1
+              <template #append>
+                <v-icon size="24">mdi-dots-vertical</v-icon>
+              </template>
             </v-list-item>
-            <v-list-item title="Тайтл 2" append-icon="mdi-dots-vertical">
+            <v-list-item>
               <template #prepend>
                 <v-icon size="32">mdi-drag-vertical</v-icon>
                 <v-switch class="ml-3" density="compact" />
               </template>
+              Тайтл 2
+              <template #append>
+                <v-icon size="24">mdi-dots-vertical</v-icon>
+              </template>
             </v-list-item>
-            <v-list-item title="Тайтл 3" append-icon="mdi-dots-vertical">
+            <v-list-item>
               <template #prepend>
                 <v-icon size="32">mdi-drag-vertical</v-icon>
                 <v-switch class="ml-3" density="compact" />
               </template>
+              Тайтл 3
+              <template #append>
+                <v-icon size="24">mdi-dots-vertical</v-icon>
+              </template>
             </v-list-item>
-            <v-list-item title="Тайтл 4" append-icon="mdi-dots-vertical">
+            <v-list-item>
               <template #prepend>
                 <v-icon size="32">mdi-drag-vertical</v-icon>
                 <v-switch class="ml-3" density="compact" />
+              </template>
+              Тайтл 4
+              <template #append>
+                <v-icon size="24">mdi-dots-vertical</v-icon>
               </template>
             </v-list-item>
           </v-list>
         </v-card>
+
       </div>
     `
   }),
@@ -441,8 +475,10 @@ export const Person = {
     },
     template: `
       <div class="d-flex flex-wrap">
+
+        <!-- список аватар + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="s-list">
             <v-list-item>
               <template #prepend>
                 <v-avatar>
@@ -470,8 +506,9 @@ export const Person = {
           </v-list>
         </v-card>
 
+        <!-- список світч + аватар + тайтл -->
         <v-card class="ma-2" width="200" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="s-list">
             <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
@@ -502,60 +539,75 @@ export const Person = {
           </v-list>
         </v-card>
 
+        <!-- список аватар + тайтл + сабтайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list">
-            <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
+            <v-list-item>
               <template #prepend>
                 <v-avatar>
                   <v-img alt="Lena" src="https://dev.taxi-beton.ua/storybook/avatars/ava-lena.jpg" />
                 </v-avatar>
               </template>
+              <v-list-item-title>Тайтл 1</v-list-item-title>
+              <v-list-item-subtitle>Сабтайтл 1</v-list-item-subtitle>
             </v-list-item>
-            <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
+            <v-list-item>
               <template #prepend>
                 <v-avatar>
                   <v-img alt="Lena" src="https://dev.taxi-beton.ua/storybook/avatars/ava-vika.jpg" />
                 </v-avatar>
               </template>
+              <v-list-item-title>Тайтл 2</v-list-item-title>
+              <v-list-item-subtitle>Сабтайтл 2</v-list-item-subtitle>
             </v-list-item>
-            <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
+            <v-list-item>
               <template #prepend>
                 <v-avatar>
                   <v-img alt="Lena" src="https://dev.taxi-beton.ua/storybook/avatars/ava-alena.jpg" />
                 </v-avatar>
               </template>
+              <v-list-item-title>Тайтл 3</v-list-item-title>
+              <v-list-item-subtitle>Сабтайтл 3</v-list-item-subtitle>
             </v-list-item>
           </v-list>
         </v-card>
 
-        <v-card class="ma-2" width="200" height="fit-content">
+        <!-- список світч + аватар + тайтл + сабтайтл -->
+        <v-card class="ma-2" width="220" height="fit-content">
           <v-list class="s-list">
-            <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
+            <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
                 <v-avatar>
                   <v-img alt="Lena" src="https://dev.taxi-beton.ua/storybook/avatars/ava-lena.jpg" />
                 </v-avatar>
               </template>
+              <v-list-item-title>Тайтл 1</v-list-item-title>
+              <v-list-item-subtitle>Сабтайтл 1</v-list-item-subtitle>
             </v-list-item>
-            <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
+            <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
                 <v-avatar>
                   <v-img alt="Lena" src="https://dev.taxi-beton.ua/storybook/avatars/ava-vika.jpg" />
                 </v-avatar>
               </template>
+              <v-list-item-title>Тайтл 2</v-list-item-title>
+              <v-list-item-subtitle>Сабтайтл 2</v-list-item-subtitle>
             </v-list-item>
-            <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
+            <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
                 <v-avatar>
                   <v-img alt="Lena" src="https://dev.taxi-beton.ua/storybook/avatars/ava-alena.jpg" />
                 </v-avatar>
               </template>
+              <v-list-item-title>Тайтл 3</v-list-item-title>
+              <v-list-item-subtitle>Сабтайтл 3</v-list-item-subtitle>
             </v-list-item>
           </v-list>
         </v-card>
+
       </div>
     `
   }),
@@ -575,14 +627,14 @@ export const ExpansionsList = {
     },
     template: `
        <div class="d-flex">
-        <v-card class="mx-4" width="300" height="fit-content">
+        <v-card class="mx-4" width="320" height="fit-content">
           <v-card-title class="ma-0 pa-0">
             <v-list-item class="border-b">
               <template #prepend>
                 <v-icon>mdi-numeric-0-box-multiple-outline</v-icon>
               </template>
               <div class="text-uppercase cursor-pointer" @click.stop="toggle = !toggle">
-                Віджет назва
+                Назва віджета
               </div>
               <template #append>
                 <s-btn icon="mdi-cog" />
@@ -669,14 +721,14 @@ export const ExpansionsList = {
           </template>
         </v-card>
 
-        <v-card class="mx-4" width="300" height="fit-content">
+        <v-card class="mx-4" width="320" height="fit-content">
           <v-card-title class="ma-0 pa-0">
             <v-list-item class="border-b">
               <template #prepend>
                 <v-icon>mdi-numeric-0-box-multiple-outline</v-icon>
               </template>
               <div class="text-uppercase cursor-pointer" @click.stop="toggle = !toggle">
-                Віджет назва
+                Назва віджета
               </div>
               <template #append>
                 <s-btn icon="mdi-cog" />
@@ -751,7 +803,7 @@ export const ExpansionsList = {
           </template>
         </v-card>
 
-        <v-card class="mx-4" width="300" height="fit-content">
+        <v-card class="mx-4" width="320" height="fit-content">
           <v-card-text class="pa-0">
             <v-list class="s-list" v-model="selected">
               <v-list-group value="group1">
@@ -848,27 +900,30 @@ export const ListInForms = {
         <template #activator="{ props }">
           <s-btn v-bind="props" width="220">Світч список у формі</s-btn>
         </template>
-
         <v-list class="s-list text-uppercase text-truncate">
-          <v-list-item title="Тайтл 1">
+          <v-list-item>
             <template #prepend>
               <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
             </template>
+            Тайтл 1
           </v-list-item>
-          <v-list-item title="Тайтл 2">
+          <v-list-item>
             <template #prepend>
               <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
             </template>
+            Тайтл 2
           </v-list-item>
-          <v-list-item title="Тайтл 3">
+          <v-list-item>
             <template #prepend>
               <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
             </template>
+            Тайтл 3
           </v-list-item>
-          <v-list-item title="Тайтл 4">
+          <v-list-item>
             <template #prepend>
               <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
             </template>
+            Тайтл 4
           </v-list-item>
         </v-list>
       </s-form>
@@ -877,7 +932,6 @@ export const ListInForms = {
         <template #activator="{ props }">
           <s-btn v-bind="props" width="220">Радіо список у формі</s-btn>
         </template>
-
         <v-list class="s-list text-uppercase text-truncate">
           <v-radio-group>
             <v-list-item>
