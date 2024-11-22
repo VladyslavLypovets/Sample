@@ -7,15 +7,15 @@ const toggle = ref(false)
 <template>
   <div class="d-flex">
     
-    // з іконками у list-item group
-    <v-card class="mx-4" width="300" height="fit-content">
+    <!-- розгортаємий список з іконками у list-item group -->
+    <v-card class="mx-4" width="320" height="fit-content">
       <v-card-title class="ma-0 pa-0">
         <v-list-item class="border-b">
           <template #prepend>
             <v-icon>mdi-numeric-0-box-multiple-outline</v-icon>
           </template>
           <div class="text-uppercase cursor-pointer" @click.stop="toggle = !toggle">
-            Віджет назва
+            Назва віджета
           </div>
           <template #append>
             <s-btn icon="mdi-cog" />
@@ -102,15 +102,15 @@ const toggle = ref(false)
       </template>
     </v-card>
 
-    // без іконок у list-item group
-    <v-card class="mx-4" width="300" height="fit-content">
+    <!-- розгортаємий список без іконок у list-item group -->
+    <v-card class="mx-4" width="320" height="fit-content">
       <v-card-title class="ma-0 pa-0">
         <v-list-item class="border-b">
           <template #prepend>
             <v-icon>mdi-numeric-0-box-multiple-outline</v-icon>
           </template>
           <div class="text-uppercase cursor-pointer" @click.stop="toggle = !toggle">
-            Віджет назва
+            Назва віджета
           </div>
           <template #append>
             <s-btn icon="mdi-cog" />
@@ -185,8 +185,8 @@ const toggle = ref(false)
       </template>
     </v-card>
 
-    // без назви віджета (тільки групи)
-    <v-card class="mx-4" width="300" height="fit-content">
+    <!-- розгортаємий список без назви віджета (тільки групи) -->
+    <v-card class="mx-4" width="320" height="fit-content">
       <v-card-text class="pa-0">
         <v-list class="s-list" v-model="selected">
           <v-list-group value="group1">
