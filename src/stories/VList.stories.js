@@ -19,8 +19,16 @@ import SForm from '@/components/SForm.vue'
 import SBtn from '@/components/SBtn.vue'
 import VListSimple from './examples/VList-simple.vue?raw'
 import VListIconSlots from './examples/VList-icon-slots.vue?raw'
-import VListControls from './examples/VList-controls.vue?raw'
-import VListPerson from './examples/VList-person.vue?raw'
+import VListControlsSwitchTitle from './examples/VList-controls-switchTitle.vue?raw'
+import VListControlsRadioTitle from './examples/VList-controls-radioTitle.vue?raw'
+import VListControlsCheckboxTitle from './examples/VList-controls-checkboxTitle.vue?raw'
+import VListControlsSwitchIconTitle from './examples/VList-controls-switchIconTitle.vue?raw'
+import VListControlsRadioIconTitle from './examples/VList-controls-radioIconTitle.vue?raw'
+import VListControlsDragSwitchTitleMenu from './examples/VList-controls-dragSwitchTitleMenu.vue?raw'
+import VListAvatarTitle from './examples/VList-avatar-title.vue?raw'
+import VListAvatarSwitchTitle from './examples/VList-avatar-switchTitle.vue?raw'
+import VListAvatarTitleSubtitle from './examples/VList-avatar-titleSubtitle.vue?raw'
+import VListAvatarSwitchTitleSubtitle from './examples/VList-avatar-switchTitleSubtitle.vue?raw'
 import VListExpasionGroupIcons from './examples/VList-expasion-groupicons.vue?raw'
 import VListExpasionGroup from './examples/VList-expasion-group.vue?raw'
 import VListExpasionWithoutCardTitle  from './examples/VList-expasion-withoutcardtitle.vue?raw'
@@ -256,7 +264,7 @@ export const IconAndSlots = {
   }
 }
 
-export const Controls = {
+export const ControlsSwitchTitle = {
   render: (args) => ({
     components: {
       VCard,
@@ -270,8 +278,6 @@ export const Controls = {
       VRadio
     },
     template: `
-      <div class="d-flex flex-wrap">
-
         <!-- список світч + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="text-uppercase s-list">
@@ -295,7 +301,29 @@ export const Controls = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Controls List with Switch Title',
+  parameters: {
+    docs: { source: { code: VListControlsSwitchTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const ControlsRadioTitle = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio
+    },
+    template: `
         <!-- список радіо + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="text-uppercase s-list">
@@ -321,7 +349,29 @@ export const Controls = {
             </v-radio-group>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Controls List with Radio Title',
+  parameters: {
+    docs: { source: { code: VListControlsRadioTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const ControlsCheckboxTitle = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio
+    },
+    template: `
         <!-- список чекбокс + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="text-uppercase s-list">
@@ -345,11 +395,29 @@ export const Controls = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Controls List with Checkbox Title',
+  parameters: {
+    docs: { source: { code: VListControlsCheckboxTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
-      </div>
-
-      <div class="d-flex flex-wrap">
-
+export const ControlsSwitchIconTitle = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio
+    },
+    template: `
         <!-- список світч + іконка + тайтл -->
         <v-card class="ma-2" width="200" height="fit-content">
           <v-list class="text-uppercase s-list">
@@ -376,7 +444,29 @@ export const Controls = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Controls List with Switch Icon Title',
+  parameters: {
+    docs: { source: { code: VListControlsSwitchIconTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const ControlsRadioIconTitle = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio
+    },
+    template: `
         <!-- список радіо + іконка + тайтл --> 
         <v-card class="ma-2" width="200" height="fit-content">
           <v-list class="text-uppercase s-list">
@@ -405,7 +495,29 @@ export const Controls = {
             </v-radio-group>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Controls List with Radio Icon Title',
+  parameters: {
+    docs: { source: { code: VListControlsRadioIconTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const ControlsDragSwitchTitleMenu = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio
+    },
+    template: `
         <!-- список драг + світч + тайтл + 3 крапки -->
         <v-card class="ma-2" width="240" height="fit-content">
           <v-list class="text-uppercase s-list" max-height="144">
@@ -451,18 +563,16 @@ export const Controls = {
             </v-list-item>
           </v-list>
         </v-card>
-
-      </div>
     `
   }),
-  name: 'Lists with controls',
+  name: 'Controls List with Drag Switch Title Menu',
   parameters: {
-    docs: { source: { code: VListControls, format: true, language: 'html' } },
+    docs: { source: { code: VListControlsDragSwitchTitleMenu, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const Person = {
+export const AvatarTitle = {
   render: (args) => ({
     components: {
       VCard,
@@ -478,8 +588,6 @@ export const Person = {
       VImg
     },
     template: `
-      <div class="d-flex flex-wrap">
-
         <!-- список аватар + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list">
@@ -509,7 +617,31 @@ export const Person = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Avatar list with titles',
+  parameters: {
+    docs: { source: { code: VListAvatarTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const AvatarSwitchTitle = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio,
+      VAvatar,
+      VImg
+    },
+    template: `
         <!-- список світч + аватар + тайтл -->
         <v-card class="ma-2" width="200" height="fit-content">
           <v-list class="s-list">
@@ -542,7 +674,31 @@ export const Person = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Avatar list with switches titles',
+  parameters: {
+    docs: { source: { code: VListAvatarSwitchTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const AvatarTitleSubtitle = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio,
+      VAvatar,
+      VImg
+    },
+    template: `
         <!-- список аватар + тайтл + сабтайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list">
@@ -575,7 +731,31 @@ export const Person = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'Avatar list with titles subtitles',
+  parameters: {
+    docs: { source: { code: VListAvatarTitleSubtitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const AvatarSwitchTitleSubtitle = {
+  render: (args) => ({
+    components: {
+      VCard,
+      VList,
+      VListItem,
+      VListItemSubtitle,
+      VIcon,
+      VSwitch,
+      VCheckbox,
+      VRadioGroup,
+      VRadio,
+      VAvatar,
+      VImg
+    },
+    template: `
         <!-- список світч + аватар + тайтл + сабтайтл -->
         <v-card class="ma-2" width="220" height="fit-content">
           <v-list class="s-list">
@@ -611,13 +791,11 @@ export const Person = {
             </v-list-item>
           </v-list>
         </v-card>
-
-      </div>
     `
   }),
-  name: 'Avatar lists',
+  name: 'Avatar list with switches titles subtitles',
   parameters: {
-    docs: { source: { code: VListPerson, format: true, language: 'html' } },
+    docs: { source: { code: VListAvatarSwitchTitleSubtitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
