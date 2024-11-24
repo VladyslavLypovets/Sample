@@ -1,6 +1,6 @@
 <v-card class="ma-2" width="240" height="fit-content">
 
-  <!-- список драг + світч + тайтл + 3 крапки 1 -->
+  <!-- список драг + світч + тайтл + 3 крапки -->
   <v-list class="text-uppercase s-list" max-height="144">
     <v-list-item>
       <template #prepend>

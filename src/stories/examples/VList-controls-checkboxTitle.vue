@@ -1,6 +1,6 @@
 <v-card class="mx-2" width="180" height="fit-content">
 
-  <!-- список чекбокс + тайтл 1 -->
+  <!-- список чекбокс + тайтл -->
   <v-list class="text-uppercase s-list">
     <v-list-item>
       <template #prepend>

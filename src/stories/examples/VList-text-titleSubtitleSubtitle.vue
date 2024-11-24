@@ -1,6 +1,6 @@
 <v-card class="ma-2" width="160" height="fit-content">
 
-  <!-- трирядний список (тайтл + сабтайтл + сабтайтл) 1 -->
+  <!-- трирядний список (тайтл + сабтайтл + сабтайтл) -->
   <v-list class="s-list">
     <v-list-item title="Тайтл 1">
       <v-list-item-subtitle>Сабтайтл 1</v-list-item-subtitle>

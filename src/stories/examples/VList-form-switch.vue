@@ -1,4 +1,4 @@
-<!-- список зі світчами у формі 1 -->
+<!-- список зі світчами у формі -->
 <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="266" variant="edit">
   <template #activator="{ props }">
     <s-btn v-bind="props" width="220"> Світч-список у формі</s-btn>
