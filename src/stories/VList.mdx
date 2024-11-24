@@ -13,6 +13,7 @@ import * as VListStories from './VList.stories.js'
 #### рекомендації та пояснення:
 - Клас **s-list** відповідає за **розміщення dividerів** між v-list-items <br />
 - Клас **text-uppercase** відповідає за наявність **верхнього регістра** у v-list-title <br />
+- Клас **text-truncate** використовується для обмеження тексту в одному рядку з додаванням трьох крапок (...) <br />
 - Клас **cursor-pointer** використовується для встановлення курсору у вигляді "руки з вказівним пальцем" <br />
 - Клас **class="opacity-100"** та пропс компонента **color="error"** відповідають за **прозорість** та **колір іконки** v-icon у списку <br />
   В іконках можна використовувати основні кольори (primary, success, error тощо) або з [material colors palette](https://vuetifyjs.com/en/styles/colors) <br />
@@ -68,8 +69,17 @@ import * as VListStories from './VList.stories.js'
 ## Avatar lists
 <Canvas of={VListStories.Person} />
 
-## Expansion lists
-<Canvas of={VListStories.ExpansionsList} />
+## IconGroup Expansion List (приклад розгортаємого списку з груповими іконками)
+<Canvas of={VListStories.IconGroupExpansionList} />
 
-## Lists in forms
-<Canvas of={VListStories.ListInForms} />
+## Group Expansion List (приклад розгортаємого списку)
+<Canvas of={VListStories.GroupExpansionList} />
+
+## Expansions List Without CardTitle (приклад розгортаємого списку без CardTitle)
+<Canvas of={VListStories.ExpansionsListWithoutCardTitle} />
+
+## Switch List in Form (приклад світч-списка у с-формі)
+<Canvas of={VListStories.SwitchListInForm} />
+
+## Radiogroup List in Form (приклад радіо-списка у с-формі)
+<Canvas of={VListStories.RadioListInForm} />

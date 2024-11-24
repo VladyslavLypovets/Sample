@@ -21,8 +21,12 @@ import VListSimple from './examples/VList-simple.vue?raw'
 import VListIconSlots from './examples/VList-icon-slots.vue?raw'
 import VListControls from './examples/VList-controls.vue?raw'
 import VListPerson from './examples/VList-person.vue?raw'
-import VListForm from './examples/VList-form.vue?raw'
-import VListExpasion from './examples/VList-expasion.vue?raw'
+import VListExpasionGroupIcons from './examples/VList-expasion-groupicons.vue?raw'
+import VListExpasionGroup from './examples/VList-expasion-group.vue?raw'
+import VListExpasionWithoutCardTitle  from './examples/VList-expasion-withoutcardtitle.vue?raw'
+import VListFormSwitch from './examples/VList-form-switch.vue?raw'
+import VListFormRadio from './examples/VList-form-radio.vue?raw'
+
 
 export default {
   title: 'SLON/MENUS & LISTS/v-list',
@@ -618,7 +622,7 @@ export const Person = {
   }
 }
 
-export const ExpansionsList = {
+export const IconGroupExpansionList = {
   render: (args) => ({
     components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, SBtn },
     setup() {
@@ -720,6 +724,25 @@ export const ExpansionsList = {
             </v-card-text>
           </template>
         </v-card>
+      </div>
+    `
+  }),
+  name: 'IconGroup expansion list',
+  parameters: {
+    docs: { source: { code: VListExpasionGroupIcons, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const GroupExpansionList = {
+  render: (args) => ({
+    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, SBtn },
+    setup() {
+      const toggle = ref(false)
+      return { toggle }
+    },
+    template: `
+       <div class="d-flex">
 
         <v-card class="mx-4" width="320" height="fit-content">
           <v-card-title class="ma-0 pa-0">
@@ -803,6 +826,26 @@ export const ExpansionsList = {
           </template>
         </v-card>
 
+      </div>
+    `
+  }),
+  name: 'Group expansion list',
+  parameters: {
+    docs: { source: { code: VListExpasionGroup, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const ExpansionsListWithoutCardTitle = {
+  render: (args) => ({
+    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, SBtn },
+    setup() {
+      const toggle = ref(false)
+      return { toggle }
+    },
+    template: `
+       <div class="d-flex">
+       
         <v-card class="mx-4" width="320" height="fit-content">
           <v-card-text class="pa-0">
             <v-list class="s-list" v-model="selected">
@@ -884,53 +927,64 @@ export const ExpansionsList = {
       </div>
     `
   }),
-  name: 'Expansion lists',
+  name: 'Expansion list without cardTitle',
   parameters: {
-    docs: { source: { code: VListExpasion, format: true, language: 'html' } },
+    docs: { source: { code: VListExpasionWithoutCardTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const ListInForms = {
+export const SwitchListInForm = {
   render: (args) => ({
     components: { SForm, SBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
     template: `
-    <div class="d-flex flex-wrap">
-      <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="266" variant="close">
+      <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="266" variant="edit">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="220">Світч список у формі</s-btn>
+          <s-btn v-bind="props" width="220">Світч-список у формі</s-btn>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-list-item>
             <template #prepend>
-              <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
+              <v-switch class="ml-2 mr-1" density="compact" />
             </template>
             Тайтл 1
           </v-list-item>
           <v-list-item>
             <template #prepend>
-              <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
+              <v-switch class="ml-2 mr-1" density="compact" />
             </template>
             Тайтл 2
           </v-list-item>
           <v-list-item>
             <template #prepend>
-              <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
+              <v-switch class="ml-2 mr-1" density="compact" />
             </template>
             Тайтл 3
           </v-list-item>
           <v-list-item>
             <template #prepend>
-              <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
+              <v-switch class="ml-2 mr-1" density="compact" />
             </template>
             Тайтл 4
           </v-list-item>
         </v-list>
       </s-form>
+    `
+  }),
+  name: 'Switch list in forms',
+  parameters: {
+    docs: { source: { code: VListFormSwitch, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const RadioListInForm = {
+  render: (args) => ({
+    components: { SForm, SBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
+    template: `
       <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="262" variant="edit">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="220">Радіо список у формі</s-btn>
+          <s-btn v-bind="props" width="220">Радіо-список у формі</s-btn>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-radio-group>
@@ -961,12 +1015,11 @@ export const ListInForms = {
           </v-radio-group>
         </v-list>
       </s-form>
-    </div>
     `
   }),
-  name: 'Lists in forms',
+  name: 'Radio list in forms',
   parameters: {
-    docs: { source: { code: VListForm, format: true, language: 'html' } },
+    docs: { source: { code: VListFormRadio, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
