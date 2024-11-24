@@ -7,7 +7,22 @@ import * as VListStories from './VList.stories.js'
 Компонент, який дозволяє **створювати списки** з різними елементами та структурою.  <br />
 Списки можуть містити текст, іконки, зображення або інші елементи. <br />
 
-Додаткова документація: <br />
+---
+---
+<br />
+#### рекомендації та пояснення:
+- Клас **s-list** відповідає за **розміщення dividerів** між v-list-items <br />
+- Клас **text-uppercase** відповідає за наявність **верхнього регістра** у v-list-title <br />
+- Клас **cursor-pointer** використовується для встановлення курсору у вигляді "руки з вказівним пальцем" <br />
+- Клас **class="opacity-100"** та пропс компонента **color="error"** відповідають за **прозорість** та **колір іконки** v-icon у списку <br />
+  В іконках можна використовувати основні кольори (primary, success, error тощо) або з [material colors palette](https://vuetifyjs.com/en/styles/colors) <br />
+- СSS значення **fit-content** у v-card використовується для автоматичного підлаштування висоти елемента під його вміст <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
 [lists](https://vuetifyjs.com/en/components/lists/) <br />
 [v-list api](https://vuetifyjs.com/en/api/v-list/) <br />
 [v-list-group api](https://vuetifyjs.com/en/api/v-list-group/) <br />
@@ -18,6 +33,28 @@ import * as VListStories from './VList.stories.js'
 [v-list-item-action api](https://vuetifyjs.com/en/api/v-list-item-action/) <br />
 [v-list-img api](https://vuetifyjs.com/en/api/v-list-img/) <br />
 [v-list-item-media api](https://vuetifyjs.com/en/api/v-list-item-media/) <br />
+[cards](https://vuetifyjs.com/en/components/cards/) <br />
+[v-card api](https://vuetifyjs.com/en/api/v-card/) <br />
+[v-card-title api](https://vuetifyjs.com/en/api/v-card-title/) <br />
+[v-card-text api](https://vuetifyjs.com/en/api/v-card-text/) <br />
+[icons](https://vuetifyjs.com/en/components/icons/) <br />
+[v-icon api](https://vuetifyjs.com/en/api/v-icon/) <br />
+[avatars](https://vuetifyjs.com/en/components/avatars/) <br />
+[v-avatar api](https://vuetifyjs.com/en/api/v-avatar/) <br />
+[images](https://vuetifyjs.com/en/components/images/) <br />
+[v-img api](https://vuetifyjs.com/en/api/v-img/) <br />
+[switches](https://vuetifyjs.com/en/components/switches/) <br />
+[v-switch api](https://vuetifyjs.com/en/api/v-switch/) <br />
+[radio-buttons](https://vuetifyjs.com/en/components/radio-buttons/) <br />
+[v-radio-group api](https://vuetifyjs.com/en/api/v-radio-group/) <br />
+[v-radio api](https://vuetifyjs.com/en/api/v-radio/) <br />
+[checkboxes](https://vuetifyjs.com/en/components/checkboxes/) <br />
+[v-checkbox api](https://vuetifyjs.com/en/api/v-checkbox/) <br />
+
+---
+---
+---
+<br />
 
 ## Simple lists
 <Canvas of={VListStories.Simple} />

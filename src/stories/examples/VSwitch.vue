@@ -1,8 +1,5 @@
 <template>
 
-<v-switch 
-  label="Перемикач" 
-  :model-value="false">
-</v-switch>
+<v-switch label="Перемикач" :model-value="false"> </v-switch>
 
 </template>
