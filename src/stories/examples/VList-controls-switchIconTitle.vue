@@ -1,6 +1,6 @@
 <v-card class="ma-2" width="200" height="fit-content">
   
-  <!-- список світч + іконка + тайтл -->
+  <!-- список світч + іконка + тайтл 1 -->
   <v-list class="text-uppercase s-list">
     <v-list-item>
       <template #prepend>

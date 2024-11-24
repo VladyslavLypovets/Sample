@@ -6,7 +6,7 @@ const toggle = ref(false)
 
 <template>
     
-  <!-- розгортаємий список з іконками у list-item group -->
+  <!-- розгортаємий список з іконками у list-item group 1 -->
   <v-card class="mx-4" width="320" height="fit-content">
     <v-card-title class="ma-0 pa-0">
       <v-list-item class="border-b">

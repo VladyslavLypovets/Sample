@@ -6,7 +6,7 @@ const toggle = ref(false)
 
 <template>
   
-  <!-- розгортаємий список без cardTitle (без назви віджета) -->
+  <!-- розгортаємий список без cardTitle (без назви віджета) 1 -->
   <v-card class="mx-4" width="320" height="fit-content">
     <v-card-text class="pa-0">
       <v-list class="s-list" v-model="selected">

@@ -63,7 +63,7 @@ export const TextTitle = {
     components: { VCard, VList, VListItem, VListItemSubtitle },
     template: `
 
-        <!-- однорядний список (тайтл) -->
+        <!-- однорядний список (тайтл) 1 -->
         <v-card class="ma-2" width="120" height="fit-content">
           <v-list class="text-uppercase s-list">
             <v-list-item>Тайтл 1</v-list-item>

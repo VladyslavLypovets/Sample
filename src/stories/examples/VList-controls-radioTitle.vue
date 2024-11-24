@@ -1,6 +1,6 @@
 <v-card class="mx-2" width="180" height="fit-content">
 
-  <!-- список радіо + тайтл -->
+  <!-- список радіо + тайтл 1 -->
   <v-list class="text-uppercase s-list">
     <v-radio-group>
       <v-list-item>

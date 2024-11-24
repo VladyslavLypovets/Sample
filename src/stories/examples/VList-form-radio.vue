@@ -1,4 +1,4 @@
-<!-- список з радіо-групою у формі -->
+<!-- список з радіо-групою у формі 1 -->
 <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="262" variant="edit">
   <template #activator="{ props }">
     <s-btn v-bind="props" width="220"> Радіо-список у формі</s-btn>
