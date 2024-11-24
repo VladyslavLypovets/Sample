@@ -17,8 +17,13 @@ import {
 } from 'vuetify/lib/components/index.mjs'
 import SForm from '@/components/SForm.vue'
 import SBtn from '@/components/SBtn.vue'
-import VListSimple from './examples/VList-simple.vue?raw'
-import VListIconSlots from './examples/VList-icon-slots.vue?raw'
+import VListTextTitle from './examples/VList-text-title.vue?raw'
+import VListTextTitleSubtitle from './examples/VList-text-titleSubtitle.vue?raw'
+import VListTextTitleSubtitleSubtitle from './examples/VList-text-titleSubtitleSubtitle.vue?raw'
+import VListIconsTitle from './examples/VList-icons-Title.vue?raw'
+import VListIconsTitleSubtitle from './examples/VList-icons-TitleSubtitle.vue?raw'
+import VListIconsTitleChevron from './examples/VList-icons-TitleChevron.vue?raw'
+import VListIconsDragTitleMenu from './examples/VList-icons-DragTitleMenu.vue?raw'
 import VListControlsSwitchTitle from './examples/VList-controls-switchTitle.vue?raw'
 import VListControlsRadioTitle from './examples/VList-controls-radioTitle.vue?raw'
 import VListControlsCheckboxTitle from './examples/VList-controls-checkboxTitle.vue?raw'
@@ -53,11 +58,10 @@ export default {
   }
 }
 
-export const Simple = {
+export const TextTitle = {
   render: (args) => ({
     components: { VCard, VList, VListItem, VListItemSubtitle },
     template: `
-      <div class="d-flex flex-wrap">
 
         <!-- однорядний список (тайтл) -->
         <v-card class="ma-2" width="120" height="fit-content">
@@ -67,6 +71,19 @@ export const Simple = {
             <v-list-item>Тайтл 3</v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'textList (Title)',
+  parameters: {
+    docs: { source: { code: VListTextTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const TextTitleSubtitle = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle },
+    template: `
 
         <!-- дворядний список (тайтл + сабтайтл) -->
         <v-card class="ma-2" width="120" height="fit-content">
@@ -85,7 +102,19 @@ export const Simple = {
             </v-list-item>            
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'textList (Title & Subtitle)',
+  parameters: {
+    docs: { source: { code: VListTextTitleSubtitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const TextTitleSubtitleSubtitle = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle },
+    template: `
         <!-- трирядний список (тайтл + сабтайтл + сабтайтл) -->
         <v-card class="ma-2" width="160" height="fit-content">
           <v-list class="s-list">
@@ -103,23 +132,19 @@ export const Simple = {
             </v-list-item>
           </v-list>
         </v-card>
-
-      </div>
     `
   }),
-  name: 'Simple lists',
+  name: 'textList (Title & Subtitle & Subtitle)',
   parameters: {
-    docs: { source: { code: VListSimple, format: true, language: 'html' } },
+    docs: { source: { code: VListTextTitleSubtitleSubtitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const IconAndSlots = {
+export const IconsTitle = {
   render: (args) => ({
     components: { VCard, VList, VListItem, VListItemSubtitle, VIcon },
     template: `
-      <div class="d-flex flex-wrap">
-
         <!-- список іконка + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="text-uppercase s-list" max-height="144">
@@ -149,7 +174,19 @@ export const IconAndSlots = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'iconList (Icon & Title)',
+  parameters: {
+    docs: { source: { code: VListIconsTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const IconsTitleSubtitle = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle, VIcon },
+    template: `
         <!-- список іконка + тайтл + сабтайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="s-list">
@@ -176,7 +213,19 @@ export const IconAndSlots = {
             </v-list-item>                   
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'iconList (Icon & Title & Subtitle)',
+  parameters: {
+    docs: { source: { code: VListIconsTitleSubtitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const IconsTitleChevron = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle, VIcon },
+    template: `
         <!-- список іконка + тайтл + шеврон -->
         <v-card class="ma-2" width="180" height="fit-content">
           <v-list class="text-uppercase s-list" max-height="144">
@@ -218,7 +267,19 @@ export const IconAndSlots = {
             </v-list-item>
           </v-list>
         </v-card>
+    `
+  }),
+  name: 'iconList (Icon & Title & Chevron)',
+  parameters: {
+    docs: { source: { code: VListIconsTitleChevron, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
+export const IconsDragTitleMenu = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle, VIcon },
+    template: `
         <!-- список драг + іконка + тайтл + 3 крапки -->
         <v-card class="ma-2" width="200" height="fit-content">
           <v-list class="s-list">
@@ -254,12 +315,11 @@ export const IconAndSlots = {
             </v-list-item>
           </v-list>
         </v-card>
-      </div>
     `
   }),
-  name: 'Lists with icons & slots',
+  name: 'iconList (Drag & Icon & Title & Menu)',
   parameters: {
-    docs: { source: { code: VListIconSlots, format: true, language: 'html' } },
+    docs: { source: { code: VListIconsDragTitleMenu, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -303,7 +363,7 @@ export const ControlsSwitchTitle = {
         </v-card>
     `
   }),
-  name: 'Controls List with Switch Title',
+  name: 'controlsList (Switch & Title)',
   parameters: {
     docs: { source: { code: VListControlsSwitchTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -351,7 +411,7 @@ export const ControlsRadioTitle = {
         </v-card>
     `
   }),
-  name: 'Controls List with Radio Title',
+  name: 'controlsList (Radio & Title)',
   parameters: {
     docs: { source: { code: VListControlsRadioTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -397,7 +457,7 @@ export const ControlsCheckboxTitle = {
         </v-card>
     `
   }),
-  name: 'Controls List with Checkbox Title',
+  name: 'controlsList (Checkbox & Title)',
   parameters: {
     docs: { source: { code: VListControlsCheckboxTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -446,7 +506,7 @@ export const ControlsSwitchIconTitle = {
         </v-card>
     `
   }),
-  name: 'Controls List with Switch Icon Title',
+  name: 'controlsList (Switch & Icon & Title)',
   parameters: {
     docs: { source: { code: VListControlsSwitchIconTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -497,7 +557,7 @@ export const ControlsRadioIconTitle = {
         </v-card>
     `
   }),
-  name: 'Controls List with Radio Icon Title',
+  name: 'controlsList (Radio & Icon & Title)',
   parameters: {
     docs: { source: { code: VListControlsRadioIconTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -565,7 +625,7 @@ export const ControlsDragSwitchTitleMenu = {
         </v-card>
     `
   }),
-  name: 'Controls List with Drag Switch Title Menu',
+  name: 'controlsList (Drag & Switch & Title & Menu)',
   parameters: {
     docs: { source: { code: VListControlsDragSwitchTitleMenu, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -619,7 +679,7 @@ export const AvatarTitle = {
         </v-card>
     `
   }),
-  name: 'Avatar list with titles',
+  name: 'avatarList (Avatar & Title)',
   parameters: {
     docs: { source: { code: VListAvatarTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -676,7 +736,7 @@ export const AvatarSwitchTitle = {
         </v-card>
     `
   }),
-  name: 'Avatar list with switches titles',
+  name: 'avatarList (Switch & Avatar & Title)',
   parameters: {
     docs: { source: { code: VListAvatarSwitchTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -733,7 +793,7 @@ export const AvatarTitleSubtitle = {
         </v-card>
     `
   }),
-  name: 'Avatar list with titles subtitles',
+  name: 'avatarList (Avatar & Title & Subtitle)',
   parameters: {
     docs: { source: { code: VListAvatarTitleSubtitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -793,7 +853,7 @@ export const AvatarSwitchTitleSubtitle = {
         </v-card>
     `
   }),
-  name: 'Avatar list with switches titles subtitles',
+  name: 'avatarList (Switch & Avatar & Title & Subtitle)',
   parameters: {
     docs: { source: { code: VListAvatarSwitchTitleSubtitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -905,7 +965,7 @@ export const IconGroupExpansionList = {
       </div>
     `
   }),
-  name: 'IconGroup expansion list',
+  name: 'expansionList (IconGroup)',
   parameters: {
     docs: { source: { code: VListExpasionGroupIcons, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -1007,7 +1067,7 @@ export const GroupExpansionList = {
       </div>
     `
   }),
-  name: 'Group expansion list',
+  name: 'expansionList (Group)',
   parameters: {
     docs: { source: { code: VListExpasionGroup, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -1105,7 +1165,7 @@ export const ExpansionsListWithoutCardTitle = {
       </div>
     `
   }),
-  name: 'Expansion list without cardTitle',
+  name: 'expansionList (Without CardTitle)',
   parameters: {
     docs: { source: { code: VListExpasionWithoutCardTitle, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -1149,7 +1209,7 @@ export const SwitchListInForm = {
       </s-form>
     `
   }),
-  name: 'Switch list in forms',
+  name: 'switchList in Form',
   parameters: {
     docs: { source: { code: VListFormSwitch, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -1195,7 +1255,7 @@ export const RadioListInForm = {
       </s-form>
     `
   }),
-  name: 'Radio list in forms',
+  name: 'radioList in Form',
   parameters: {
     docs: { source: { code: VListFormRadio, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }

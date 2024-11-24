@@ -3,9 +3,11 @@ import * as VListStories from './VList.stories.js'
 
 <Meta of={VListStories} />
 
-# v-list (список)
+# 📝 v-list (список)
 Компонент, який дозволяє **створювати списки** з різними елементами та структурою.  <br />
 Списки можуть містити текст, іконки, зображення або інші елементи. <br />
+
+Нижче перераховані популярні варіанти типових для проекта списків з певними відступами та предналаштуваннями. <br />
 
 ---
 ---
@@ -57,53 +59,90 @@ import * as VListStories from './VList.stories.js'
 ---
 <br />
 
-## Simple lists
-<Canvas of={VListStories.Simple} />
+## 1️⃣ textList (Title)
+### приклад однорядного списку з текстом
+<Canvas of={VListStories.TextTitle} />
 
-## Lists with icons & slots
-<Canvas of={VListStories.IconAndSlots} />
+## 2️⃣ textList (Title & Subtitle)
+### приклад дворядного списку з текстом, підтекстом
+<Canvas of={VListStories.TextTitleSubtitle} />
 
-## Controls list with Switches, Titles (приклад списку з світч, тайтл)
+## 3️⃣ textList (Title & Subtitle & Subtitle)
+### приклад трирядного списку з текстом, підтекстом, підпідтекстом
+<Canvas of={VListStories.TextTitleSubtitleSubtitle} />
+
+## 🎨 iconList (Icon & Title)
+### приклад списку з іконкою, текстом
+<Canvas of={VListStories.IconsTitle} />
+
+## 🎨 iconList (Icon & Title & Subtitle)
+### приклад списку з іконкою, текстом, підтекстом
+<Canvas of={VListStories.IconsTitleSubtitle} />
+
+## 🎨 iconList (Icon & Title & Chevron)
+### приклад списку з іконкою, текстом, підменю
+<Canvas of={VListStories.IconsTitleChevron} />
+
+## 🎨 iconList (Drag & Icon & Title & Menu)
+### приклад списку з драгом, іконкою, текстом, меню
+<Canvas of={VListStories.IconsDragTitleMenu} />
+
+## 🕹️ controlsList (Switch & Title)
+### приклад списку з світч, тайтл
 <Canvas of={VListStories.ControlsSwitchTitle} />
 
-## Controls list with Radio, Titles (приклад списку з радіо, тайтл)
+## 🕹️ controlsList (Radio & Title)
+### приклад списку з радіо, тайтл
 <Canvas of={VListStories.ControlsRadioTitle} />
 
-## Controls list with Checkbox, Titles (приклад списку з чекбокс, тайтл)
+## 🕹️ controlsList (Checkbox & Title)
+### приклад списку з чекбокс, тайтл
 <Canvas of={VListStories.ControlsCheckboxTitle} />
 
-## Controls list with Switches, Icons, Titles (приклад списку з світч, іконка, тайтл)
+## 🕹️ controlsList (Switch & Icon & Title)
+### приклад списку з світч, іконка, тайтл
 <Canvas of={VListStories.ControlsSwitchIconTitle} />
 
-## Controls list with Radio, Icons, Titles (приклад списку з радіо, іконка, тайтл)
+## 🕹️ controlsList (Radio & Icon & Title)
+### приклад списку з радіо, іконка, тайтл
 <Canvas of={VListStories.ControlsRadioIconTitle} />
 
-## Controls list with Drag, Switches, Titles, Menu (приклад списку з драг, світч, тайтл, меню)
+## 🕹️ controlsList (Drag & Switch & Title & Menu)
+### приклад списку з драг, світч, тайтл, меню
 <Canvas of={VListStories.ControlsDragSwitchTitleMenu} />
 
-## Avatar list with Titles (приклад персонального списку з тайтл)
+## 🧑 avatarList (Avatar & Title)
+### приклад персонального списку з тайтл
 <Canvas of={VListStories.AvatarTitle} />
 
-## Avatar list with Switches, Titles (приклад персонального списку з світч, тайтл)
+## 🧑 avatarList (Switch & Avatar & Title)
+### приклад персонального списку з світч, тайтл
 <Canvas of={VListStories.AvatarSwitchTitle} />
 
-## Avatar list with Titles, Subtitles (приклад персонального списку з тайтл, сабтайтл)
+## 🧑 avatarList (Avatar & Title & Subtitle)
+### приклад персонального списку з тайтл, сабтайтл
 <Canvas of={VListStories.AvatarTitleSubtitle} />
 
-## Avatar list with Switches, Titles, Subtitles (приклад персонального списку з світч, тайтл, сабтайтл)
+## 🧑 avatarList (Switch & Avatar & Title & Subtitle)
+### приклад персонального списку з світч, тайтл, сабтайтл
 <Canvas of={VListStories.AvatarSwitchTitleSubtitle} />
 
-## IconGroup Expansion List (приклад розгортаємого списку з груповими іконками)
+## ↕️ expansionList (IconGroup)
+### приклад розгортаємого списку (з груповими іконками)
 <Canvas of={VListStories.IconGroupExpansionList} />
 
-## Group Expansion List (приклад розгортаємого списку)
+## ↕️ expansionList (Group)
+### приклад розгортаємого списку (без іконок у групах)
 <Canvas of={VListStories.GroupExpansionList} />
 
-## Expansions List Without CardTitle (приклад розгортаємого списку без CardTitle)
+## ↕️ expansionList (Without CardTitle)
+### приклад розгортаємого списку (без CardTitle)
 <Canvas of={VListStories.ExpansionsListWithoutCardTitle} />
 
-## Switch List in Form (приклад світч-списка у с-формі)
+## 📋 switchList in Form
+### приклад світч-списка у с-формі
 <Canvas of={VListStories.SwitchListInForm} />
 
-## Radiogroup List in Form (приклад радіо-списка у с-формі)
+## 📋 radioList in Form
+### приклад радіо-списка у с-формі
 <Canvas of={VListStories.RadioListInForm} />
