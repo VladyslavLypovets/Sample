@@ -49,7 +49,7 @@ export const Simple = {
 
         <!-- однорядний список (тайтл) -->
         <v-card class="ma-2" width="120" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="text-uppercase s-list">
             <v-list-item>Тайтл 1</v-list-item>
             <v-list-item>Тайтл 2</v-list-item>
             <v-list-item>Тайтл 3</v-list-item>
@@ -110,7 +110,7 @@ export const IconAndSlots = {
 
         <!-- список іконка + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list text-uppercase" max-height="144">
+          <v-list class="text-uppercase s-list" max-height="144">
             <v-list-item>
               <template #prepend>
                 <v-icon size="32"> mdi-numeric-1-box-outline </v-icon>
@@ -167,7 +167,7 @@ export const IconAndSlots = {
 
         <!-- список іконка + тайтл + шеврон -->
         <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list text-uppercase" max-height="144">
+          <v-list class="text-uppercase s-list" max-height="144">
             <v-list-item>
               <template #prepend>
                 <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
@@ -270,7 +270,7 @@ export const Controls = {
 
         <!-- список світч + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="text-uppercase s-list">
             <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-2" density="compact" />
@@ -294,7 +294,7 @@ export const Controls = {
 
         <!-- список радіо + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="text-uppercase s-list">
             <v-radio-group>
               <v-list-item>
                 <template #prepend>
@@ -320,7 +320,7 @@ export const Controls = {
 
         <!-- список чекбокс + тайтл -->
         <v-card class="ma-2" width="180" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="text-uppercase s-list">
             <v-list-item>
               <template #prepend>
                 <v-checkbox density="compact" />
@@ -348,7 +348,7 @@ export const Controls = {
 
         <!-- список світч + іконка + тайтл -->
         <v-card class="ma-2" width="200" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="text-uppercase s-list">
             <v-list-item>
               <template #prepend>
                 <v-switch class="ml-2 mr-3" density="compact" />
@@ -375,7 +375,7 @@ export const Controls = {
 
         <!-- список радіо + іконка + тайтл --> 
         <v-card class="ma-2" width="200" height="fit-content">
-          <v-list class="s-list text-uppercase">
+          <v-list class="text-uppercase s-list">
             <v-radio-group>
               <v-list-item>
                 <template #prepend>
@@ -404,7 +404,7 @@ export const Controls = {
 
         <!-- список драг + світч + тайтл + 3 крапки -->
         <v-card class="ma-2" width="240" height="fit-content">
-          <v-list class="s-list text-uppercase" max-height="144">
+          <v-list class="text-uppercase s-list" max-height="144">
             <v-list-item>
               <template #prepend>
                 <v-icon size="32">mdi-drag-vertical</v-icon>
@@ -900,7 +900,7 @@ export const ListInForms = {
         <template #activator="{ props }">
           <s-btn v-bind="props" width="220">Світч список у формі</s-btn>
         </template>
-        <v-list class="s-list text-uppercase text-truncate">
+        <v-list class="text-uppercase text-truncate s-list">
           <v-list-item>
             <template #prepend>
               <v-switch class="ml-2 mr-1" density="compact" @click.stop="" />
@@ -932,7 +932,7 @@ export const ListInForms = {
         <template #activator="{ props }">
           <s-btn v-bind="props" width="220">Радіо список у формі</s-btn>
         </template>
-        <v-list class="s-list text-uppercase text-truncate">
+        <v-list class="text-uppercase text-truncate s-list">
           <v-radio-group>
             <v-list-item>
               <template #prepend>

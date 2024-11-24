@@ -5,7 +5,7 @@
       <s-btn v-bind="props" width="220"> Світч список у формі</s-btn>
     </template>
 
-    <v-list class="s-list text-uppercase text-truncate">
+    <v-list class="text-uppercase text-truncate s-list">
       <v-list-item>
         <template #prepend>
           <v-switch class="ml-1 mr-1" density="compact" @click.stop="" />
@@ -40,7 +40,7 @@
       <s-btn v-bind="props" width="220"> Радіо список у формі</s-btn>
     </template>
 
-    <v-list class="s-list text-uppercase text-truncate">
+    <v-list class="text-uppercase text-truncate s-list">
       <v-radio-group>
         <v-list-item>
           <template #prepend>

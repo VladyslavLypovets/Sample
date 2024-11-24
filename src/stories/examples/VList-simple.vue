@@ -3,7 +3,7 @@
 
     <!-- однорядний список (тайтл) -->
     <v-card class="ma-2" width="120" height="fit-content">
-      <v-list class="s-list text-uppercase">
+      <v-list class="text-uppercase s-list">
         <v-list-item>Тайтл 1</v-list-item>
         <v-list-item>Тайтл 2</v-list-item>
         <v-list-item>Тайтл 3</v-list-item>

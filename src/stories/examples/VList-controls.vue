@@ -3,7 +3,7 @@
 
     <!-- список світч + тайтл -->
     <v-card class="mx-2" width="180" height="fit-content">
-      <v-list class="s-list text-uppercase">
+      <v-list class="text-uppercase s-list">
         <v-list-item>
           <template #prepend>
             <v-switch density="compact" />
@@ -27,7 +27,7 @@
 
     <!-- список радіо + тайтл -->
     <v-card class="mx-2" width="180" height="fit-content">
-      <v-list class="s-list text-uppercase">
+      <v-list class="text-uppercase s-list">
         <v-radio-group>
           <v-list-item>
             <template #prepend>
@@ -53,7 +53,7 @@
 
     <!-- список чекбокс + тайтл -->
     <v-card class="mx-2" width="180" height="fit-content">
-      <v-list class="s-list text-uppercase">
+      <v-list class="text-uppercase s-list">
         <v-list-item>
           <template #prepend>
             <v-checkbox density="compact" />
@@ -77,7 +77,7 @@
 
     <!-- список світч + іконка + тайтл -->
     <v-card class="ma-2" width="200" height="fit-content">
-      <v-list class="s-list text-uppercase">
+      <v-list class="text-uppercase s-list">
         <v-list-item>
           <template #prepend>
             <v-switch class="ml-2 mr-3" density="compact" />
@@ -104,7 +104,7 @@
 
     <!-- список радіо + іконка + тайтл --> 
     <v-card class="ma-2" width="200" height="fit-content">
-      <v-list class="s-list text-uppercase">
+      <v-list class="text-uppercase s-list">
         <v-radio-group>
           <v-list-item>
             <template #prepend>
@@ -133,7 +133,7 @@
 
     <!-- список драг + світч + тайтл + 3 крапки -->
     <v-card class="ma-2" width="240" height="fit-content">
-      <v-list class="s-list text-uppercase" max-height="144">
+      <v-list class="text-uppercase s-list" max-height="144">
         <v-list-item>
           <template #prepend>
             <v-icon size="32">mdi-drag-vertical</v-icon>

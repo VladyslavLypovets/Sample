@@ -3,7 +3,7 @@
 
     <!-- список іконка + тайтл -->
     <v-card class="mx-2" width="180" height="fit-content">
-      <v-list class="s-list text-uppercase" max-height="144">
+      <v-list class="text-uppercase s-list" max-height="144">
         <v-list-item>
           <template #prepend>
             <v-icon size="32"> mdi-numeric-1-box-outline </v-icon>
@@ -60,7 +60,7 @@
 
     <!-- список іконка + тайтл + шеврон -->
     <v-card class="ma-2" width="180" height="fit-content">
-      <v-list class="s-list text-uppercase" max-height="144">
+      <v-list class="text-uppercase s-list" max-height="144">
         <v-list-item>
           <template #prepend>
             <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
