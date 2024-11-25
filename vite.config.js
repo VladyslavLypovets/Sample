@@ -50,6 +50,7 @@ export default defineConfig({
           './UaCompanyNameField': './src/components/UaCompanyNameField.vue',
           './SHighlightField': './src/components/SHighlightField.vue',
           './SGeolocationField': './src/components/SGeolocationField.vue',
+          './SSiteField': './src/components/SSiteField.vue',
         },
         shared: ['vue', 'vuetify']
       }),
