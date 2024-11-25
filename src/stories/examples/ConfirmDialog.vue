@@ -3,7 +3,7 @@ import { inject } from 'vue'
 
 let confirmDialog = inject('confirmDialog')
 
-// Функція confirmDialog повертає Promise
+// функція confirmDialog повертає promise
 async function confirmDelete() {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',

@@ -4,17 +4,25 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
 <Meta of={ConfirmDialogStories} />
 
 # confirmDialog (діалог підвердження)
-Сервіс, який використовується для відображення модального діалогу підтвердження. <br />
-Визивається перед виконанням важливих та незворотних дій (видалення). <br />
+Сервіс, який використовується для **відображення модального діалогу підтвердження**. <br />
+Визивається перед виконанням **важливих** та **незворотних дій** (видалення). <br />
 Як обгортку в ньому використовуємо s-form. <br />
 Має десктопний та мобільний варіант відображення.
 
-# Інструкція
+<Canvas of={ConfirmDialogStories.Default} />
 
-Для початку використання переконайтесь, що в App.vue ініціалізовано функцію **confirmDialog**
+## Налаштування до використання
+
+<br />
+
+### Імпорт
+- Імпорт компонентів і методів
+- Створення посилання на компонент
+- Передача через provide
 
 ```html
 <script setup>
+
   import { useTemplateRef, provide } from 'vue'
   import ConfirmDialog from 'shared/ConfirmDialog'
 
@@ -24,19 +32,31 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
     return confirmDialogRef.value.show(payload)
   }
   provide('confirmDialog', confirmDialog)
-</script>
 
+</script>
+```
+
+<br />
+### Ініціалізація
+Для початку використання переконайтесь, що в App.vue ініціалізовано функцію **confirmDialog**
+
+```html
 <template>
   <v-app>
     <v-main>
+
       <router-view />
       <ConfirmDialog ref="confirm-dialog" />
+
     </v-main>
   </v-app>
 </template>
 ```
 
-Перед використанням необхідно зробити inject функції **confirmDialog**. Зверніть увагу, що функція confirmDialog повертає Promise. 
+<br />
+### Ін'єкція confirmDialog у дочірньому компоненті
+Перед використанням необхідно зробити inject функції **confirmDialog**. <br />
+Зверніть увагу, що функція confirmDialog повертає Promise. 
 
 ```html
 <script setup>
@@ -62,5 +82,3 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
   <v-btn @click="confirmDelete()">Видалити</v-btn>
 </template>
 ```
-
-<Canvas of={ConfirmDialogStories.Default} />
