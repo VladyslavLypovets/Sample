@@ -8,8 +8,56 @@ import * as NestedMenuStories from './NestedMenu.stories.js'
 Надає користувачам можливість переглядати категорії, підкатегорії або додаткові опції у вигляді вкладених пунктів або навігаційних елементів. <br />
 У десктопному варіанті інтерфейсу використовується вкладене меню (nested-menu), а в мобільному — нижнє меню (bottom-menu). <br />
 
-Додаткова документація: <br />
-[lists](https://vuetifyjs.com/en/components/lists/) <br />
-[menus](https://vuetifyjs.com/en/components/menus/) <br />
+---
+---
+<br />
+#### рекомендації та пояснення:
+- Програміст на **власний розсуд** обирає **варіант активатора** (нижче наведені приклади subling та parent активаторів у меню) <br />
+- Клас **s-list** відповідає за **розміщення dividerів** між v-list-items <br />
+- Клас **text-uppercase** відповідає за наявність **верхнього регістра** у v-list-title <br />
+- Клас **cursor-pointer** використовується для встановлення курсору у вигляді "руки з вказівним пальцем" <br />
+- Клас **class="opacity-100"** та пропс компонента **color="error"** відповідають за **прозорість** та **колір іконки** v-icon у меню <br />
+  В іконках можна використовувати основні кольори (primary, success, error тощо) або з [material colors palette](https://vuetifyjs.com/en/styles/colors) <br />
+- Директива **@click.stop=""** використовується для того щоб **меню не згорталося** при натиснені на контрол (напр. switch) <br />
 
-<Canvas of={NestedMenuStories.Default} />
+<br />
+---
+---
+
+#### vuetify документація:
+[menus](https://vuetifyjs.com/en/components/menus/) <br />
+[v-menu api](https://vuetifyjs.com/en/api/v-menu/) <br />
+[lists](https://vuetifyjs.com/en/components/lists/) <br />
+[v-list api](https://vuetifyjs.com/en/api/v-list/) <br />
+[v-list-item api](https://vuetifyjs.com/en/api/v-list-item/) <br />
+[v-list-item-title api](https://vuetifyjs.com/en/api/v-list-item-title/) <br />
+[v-list-item-subtitle api](https://vuetifyjs.com/en/api/v-list-item-subtitle/) <br />
+[buttons](https://vuetifyjs.com/en/components/buttons) <br />
+[v-btn api](https://vuetifyjs.com/en/api/v-btn/) <br />
+[icons](https://vuetifyjs.com/en/components/icons/) <br />
+[v-icon](https://vuetifyjs.com/en/api/v-icon/) <br />
+
+---
+---
+---
+<br />
+
+## SingleLevel
+### приклад однорівневого меню
+<Canvas of={NestedMenuStories.SingleLevel} />
+<br />
+
+## SingleLevelSwitch
+### приклад однорівневого меню з перемикачами
+<Canvas of={NestedMenuStories.SingleLevelSwitch} />
+<br />
+
+## TwoLevels
+### приклад дворівневого меню
+<Canvas of={NestedMenuStories.TwoLevels} />
+<br />
+
+## MaxFeatures
+### приклад максимальної функціональності, parent activator
+<Canvas of={NestedMenuStories.MaxFeatures} />
+<br />

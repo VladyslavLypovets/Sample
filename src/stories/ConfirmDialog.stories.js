@@ -21,7 +21,7 @@ export const Default = {
       return { confirmDialog, args }
     },
     template: `
-      <s-btn @click="confirmDialog(args)">Діалог</s-btn>
+      <s-btn @click="confirmDialog(args)" prepend-icon="mdi-trash-can" color="error">Confirm</s-btn>
       <ConfirmDialog ref="confirm-dialog" />
     `
   }),
