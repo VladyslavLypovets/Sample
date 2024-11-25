@@ -1178,7 +1178,7 @@ export const SwitchListInForm = {
     template: `
       <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="266" variant="edit">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="220">Світч-список у формі</s-btn>
+          <s-btn v-bind="props" width="260" prepend-icon="mdi-toggle-switch-off-outline">Світч-список у формі</s-btn>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-list-item>
@@ -1222,7 +1222,7 @@ export const RadioListInForm = {
     template: `
       <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="262" variant="edit">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="220">Радіо-список у формі</s-btn>
+          <s-btn v-bind="props" width="260" prepend-icon="mdi-radiobox-marked">Радіо-список у формі</s-btn>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-radio-group>

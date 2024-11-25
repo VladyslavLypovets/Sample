@@ -1,5 +1,7 @@
 import { Meta, Canvas } from '@storybook/blocks'
 import * as SFormStories from './SForm.stories.js'
+import * as VListStories from './VList.stories.js'
+import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
 
 <Meta title="SLON/WRAPPERS/s-form" />
 
@@ -8,7 +10,19 @@ import * as SFormStories from './SForm.stories.js'
 Має типові варіанти конфігурацій для різних подій (зберігання, підвердження, редагування, попередження тощо). <br />
 В мобільному вигляді автоматично приймає 100% ширини та висоти. <br />
 
-Додаткова документація: <br />
+---
+---
+<br />
+#### рекомендації та пояснення:
+- Доступні проектні **варіанти форми**: default, save, add, send, submit, close, edit, warning, confirm, time, date
+- Пропса **titleOff** відповідає за **відображення заголовка** форми
+- Пропса **hideCloseIcon** відповідає за **відображення закриваючої іконки** (хрестика)
+
+<br />
+---
+---
+
+#### vuetify документація:
 [dialogs](https://vuetifyjs.com/en/components/dialogs/) <br />
 [v-dialog api](https://vuetifyjs.com/en/api/v-dialog/) <br />
 [forms](https://vuetifyjs.com/en/components/forms/) <br />
@@ -20,9 +34,40 @@ import * as SFormStories from './SForm.stories.js'
 [v-card-subtitle api](https://vuetifyjs.com/en/api/v-card-subtitle/) <br />
 [v-card-text api](https://vuetifyjs.com/en/api/v-card-text/) <br />
 [v-card-actions api](https://vuetifyjs.com/en/api/v-card-actions/) <br />
+[spacing](https://vuetifyjs.com/en/styles/spacing/) <br />
+[borders](https://vuetifyjs.com/en/styles/borders/) <br />
+[flex](https://vuetifyjs.com/en/styles/flex/) <br />
+[overflow](https://vuetifyjs.com/en/styles/overflow/) <br />
+
+---
+---
+---
+<br />
 
 ## Variants
-<Canvas of={SFormStories.Default} />
+### можливі варіанти форми: default, save, add, send, submit, close, edit, warning, confirm
+<Canvas of={SFormStories.Variants} />
+<br />
+
+## Confirm Service
+### приклад використання s-form у Confirm діалозі
+<Canvas of={ConfirmDialogStories.Default} />
+<br />
+
+## TitleOff
+### приклад відображення форми без заголовка
+<Canvas of={SFormStories.TitleOff} />
+<br />
+
+## switchList in Form
+### приклад світч-списка у с-формі
+<Canvas of={VListStories.SwitchListInForm} />
+<br />
+
+## radioList in Form
+### приклад радіо-списка у с-формі
+<Canvas of={VListStories.RadioListInForm} />
+<br />
 
 
 
