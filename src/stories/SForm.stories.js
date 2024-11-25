@@ -37,7 +37,7 @@ export const Default = {
     titleOff: false,
     hideCloseIcon: false,
     width: 600,
-    height: 700
+    height: 520
   },
   argTypes: {
     variant: {
