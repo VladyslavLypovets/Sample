@@ -1,15 +1,15 @@
 import { Meta, Canvas } from '@storybook/blocks'
-import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
+import * as NotifyStories from './Notify.stories.js'
 
 
-<Meta name='Docs' of={SSnackbarQueueStories} />
+<Meta name='Docs' of={NotifyStories} />
 
 # notify (сповіщення)
 Сервіс призначений для забезпечення швидкого і зручного способу **відображення сповіщень** користувачам. <br />
 Він дозволяє інтерактивно комунікувати з користувачами, інформуючи їх про різні події, статуси чи дії у застосунку. <br />
+Для відображення сповіщень використовуємо кастомний компонент **SSnackbarQueue** та **v-snackbar** <br />
 
 Має десктопний та мобільний варіант відображення. Також є можливість відображення сповіщень у декількох мовах. <br />
-Основний елемент інтерфейсу для сповіщень – v-snackbar. <br />
 
 #### vuetify документація: <br />
 [snackbars ](https://vuetifyjs.com/en/components/snackbars) <br />
@@ -22,10 +22,10 @@ import * as SSnackbarQueueStories from './SSnackbarQueue.stories.js'
 <br />
 
 ## Звичайне сповіщення (1 мова)
-<Canvas of={SSnackbarQueueStories.Default} />
+<Canvas of={NotifyStories.Default} />
 
 ## Багатомовне сповіщення (2 мови)
-<Canvas of={SSnackbarQueueStories.MultiLanguage} />
+<Canvas of={NotifyStories.MultiLanguage} />
 <br />
 
 
