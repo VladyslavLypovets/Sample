@@ -1,17 +1,18 @@
 import AudioPlayer from "@/components/AudioPlayer.vue"
 import AudioPlayerExample from './examples/AudioPlayer.vue?raw'
 import { VBtn } from 'vuetify/lib/components/index.mjs'
+import SBtn from '@/components/SBtn.vue'
 import { ref, useTemplateRef } from 'vue'
 
 export default {
   title: 'SLON/SERVICES/PlayAudio',
   component: AudioPlayer,
-  subcomponents: { VBtn }
+  subcomponents: { SBtn }
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
-    components: { AudioPlayer, VBtn },
+    components: { AudioPlayer, VBtn, SBtn },
     setup() {
       const audioPlayer = useTemplateRef('audio-player')
 
@@ -22,11 +23,11 @@ export const Default = {
       return { play }
     },
     template: `
-        <VBtn @click="play">Грати</VBtn>
+        <s-btn @click="play" prepend-icon="mdi-play" width="160">Грати</s-btn>
         <AudioPlayer ref="audio-player" />
       `
   }),
-  name: 'Default',
+  name: 'Desktop',
   args: {
     url: 'https://files.ceenaija.com/wp-content/uploads/music/2022/07/Bobby_McFerrin_-_Dont_Worry_Be_Happy_CeeNaija.com_.mp3',
     
@@ -38,7 +39,7 @@ export const Default = {
 }
 
 export const DefaultMobile = {
-  ...Default,
+  ...Desktop,
   name: 'Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }

@@ -60,6 +60,7 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
 
 ```html
 <script setup>
+
   import { inject  } from 'vue'
 
   let confirmDialog = inject('confirmDialog')
@@ -76,9 +77,10 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
       console.log("Видаліть")
     }
   }
+
 </script>
 
 <template>
-  <v-btn @click="confirmDelete()">Видалити</v-btn>
+  <s-btn @click="confirmDelete()">Видалити</s-btn>
 </template>
 ```

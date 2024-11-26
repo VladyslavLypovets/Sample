@@ -1,20 +1,28 @@
 import { Meta, Canvas } from '@storybook/blocks'
-import * as AudioPlayerStories from './AudioPlayer.stories.js'
+import * as PlayAudioStories from './PlayAudio.stories.js'
 
-<Meta name='Docs' of={AudioPlayerStories} />
+<Meta name='Docs' of={PlayAudioStories} />
 
 # playAudio (аудіопрогравач)
 Сервіс, що надає функціональність аудіоплеєра для **програвання різних аудіозаписів**.  <br />
-Використовується для **відтворення аудіозаписів та музики**.  <br />
-Має десктопний та мобільний варіант відображення.  <br />
+Використовується для **відтворення аудіозаписів та музики** за допомогою кастомного компонента **AudioPlayer**.  <br />
+**AudioPlayer** має десктопний та мобільний варіант відображення.  <br />
 
-# Інструкція
+<Canvas of={PlayAudioStories.Desktop} />
 
-Для початку використання переконайтесь, що в App.vue ініціалізовано функцію **playAudio**
+## Налаштування до використання
+
+<br />
+
+### Імпорт
+- Імпорт компонентів і методів
+- Створення посилання на компонент
+- Передача через provide
 
 ```html
 <script setup>
-  import { provide, useTemplateRef } from 'vue'
+
+  import { useTemplateRef, provide } from 'vue'
   import AudioPlayer from 'shared/AudioPlayer'
 
   const audioPlayer = useTemplateRef('audio-player')
@@ -22,22 +30,34 @@ import * as AudioPlayerStories from './AudioPlayer.stories.js'
     audioPlayer.value.playAudio(url)
   }
   provide('playAudio', playAudio)
-</script>
 
+</script>
+```
+
+<br />
+### Ініціалізація
+Для початку використання переконайтесь, що в App.vue ініціалізовано функцію **playAudio**
+
+```html
 <template>
   <v-app>
     <v-main>
+
       <router-view />
       <AudioPlayer ref="audio-player" />
+
     </v-main>
   </v-app>
 </template>
 ```
 
+<br />
+### Ін'єкція confirmDialog у дочірньому компоненті
 Перед використанням необхідно зробити inject функції **playAudio**, яка приймає єдиний аргумент url типу string.
 
 ```html
 <script setup>
+
   import { ref, inject } from 'vue'
 
   let playAudio = inject('playAudio')
@@ -46,14 +66,10 @@ import * as AudioPlayerStories from './AudioPlayer.stories.js'
       'https://files.ceenaija.com/wp-content/uploads/music/2022/07/Bobby_McFerrin_-_Dont_Worry_Be_Happy_CeeNaija.com_.mp3'
     )
   }
+
 </script>
 
 <template>
-  <!-- Певний код -->
-  <v-btn @click="play">Грати</v-btn>
+  <s-btn @click="play">Грати</s-btn>
 </template>
 ```
-
-## Приклад
-
-<Canvas of={AudioPlayerStories.Default} />
