@@ -3,12 +3,23 @@ import * as VMessagesStories from './VMessages.stories.js'
 
 <Meta of={VMessagesStories} />
 
-# v-messages (слот повідомлень)
+# v-messages та slot:details (слот повідомлень)
 Компонент, призначений для **відображення повідомлень**, які можуть інформувати користувачів про статус форм, валідацію, помилки та інші важливі повідомлення. <br />
+**Слот details** у компоненті v-text-field **знаходиться під текстовим полем** та використовується для **кастомізації** відображення **різних видів повідомлень**, **підказок**, **лічильників**,  та **валідації**. <br />
 
-Додаткова документація: <br />
+<br />
+---
+---
+
+#### vuetify документація:
 [text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
 [v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
 
-## Example
+---
+---
+---
+<br />
+
+## Error Warning Success Hint 
+### приклад поля з помилками, попередженням, успіхом та підказкою
 <Canvas of={VMessagesStories.Default} />
