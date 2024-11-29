@@ -1,0 +1,49 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as VBtnGroupStories from './VBtnGroup.stories.js'
+
+<Meta of={VBtnGroupStories} />
+
+# v-btn-group (група кнопок)
+Компонент для **створення груп кнопок** з певними узгодженими проектними стилями та розмірами. <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- Клас **fill-height** використовується для розтягування елемента по висоті його батьківського контейнера <br />
+- Класи **border-t**, **border-b**, **border-s**, **border-e** керують відображенням рамок у різних частинах елемента (top, bottom, start, end) <br />
+- Пропса **divided** створює візуальне розділення кнопок у v-btn-group <br />
+- Пропса **block** розтягує кнопку на всю ширину її контейнера <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[buttons](https://vuetifyjs.com/en/components/button-groups/) <br />
+[v-btn api](https://vuetifyjs.com/en/api/v-btn/) <br />
+[v-btn-group api](https://vuetifyjs.com/en/api/v-btn-group/) <br />
+[vuetify borders](https://vuetifyjs.com/en/styles/borders/) <br />
+[tooltips](https://vuetifyjs.com/en/directives/tooltip/) <br />
+[v-tooltip api](https://vuetifyjs.com/en/api/v-tooltip/) <br />
+[grids](https://vuetifyjs.com/en/components/grids/) <br />
+[v-container api](https://vuetifyjs.com/en/api/v-container/) <br />
+[dividers](https://vuetifyjs.com/en/components/dividers/) <br />
+[v-divider api](https://vuetifyjs.com/en/api/v-divider/) <br />
+
+
+
+---
+---
+---
+<br />
+
+## Horizontal Group
+### горизонтальна група кнопок
+<Canvas of={VBtnGroupStories.HorizontalGroup} />
+<br />
+
+## Vertical Group
+### вертикальна група кнопок
+<Canvas of={VBtnGroupStories.VerticalGroup} />
+<br />

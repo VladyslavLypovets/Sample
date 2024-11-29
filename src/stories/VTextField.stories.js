@@ -1,11 +1,199 @@
-import { VCard, VCardText, VHover, VIcon, VTextField } from 'vuetify/lib/components/index.mjs'
+import { VTextField, VIcon, VCard, VCardText, VHover } from 'vuetify/lib/components/index.mjs'
 import VTextFieldDefault from './examples/VTextField-default.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/v-text-field',
   component: VTextField,
-  subcomponents: { VCard, VCardText, VHover, VIcon }
+  subcomponents: { VCard, VCardText, VHover, VIcon, VHover }
 }
+
+
+
+export const Basic = {
+  render: (args) => ({
+    components: {VTextField, VHover},
+    setup() {
+      return { args }
+    },
+    template: `
+
+    <v-text-field
+
+        label="Без іконок"
+        hint="Текст підказки"
+        clearable
+        validate-on="lazy"
+        maxlength="100"
+        style="max-width: 20ch;"
+
+
+
+
+    />
+
+    `
+
+    // maxWidth: '24ch'
+    // label="Електронна пошта"
+    // type="email"
+    // autocapitalize="off"
+    // maxlength="254"
+    // :model-value="modelValue"
+    // :rules="rules"
+    // validate-on="blur"
+
+  }),
+  name: 'Basic',
+  parameters: {
+  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+export const PrependInnerIcon = {
+  render: (args) => ({
+    components: {VTextField},
+    setup() {
+      return { args }
+    },
+    template: `
+
+    <v-text-field
+      v-model="inputValue"
+      label="Введіть текст"
+      hint="Підказка при вводі тексту"
+      :rules="[validateInput]"
+      validate-on="lazy"
+      @blur="validateManually"
+    />
+    `
+
+  }),
+  name: 'Prepend Inner Icon',
+  parameters: {
+  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const AppendInnerIcon = {
+  render: (args) => ({
+    components: {VTextField},
+    setup() {
+      return { args }
+    },
+    template: `
+
+    <v-text-field
+      v-model="inputValue"
+      label="Введіть текст"
+      hint="Підказка при вводі тексту"
+      :rules="[validateInput]"
+      validate-on="lazy"
+      @blur="validateManually"
+    />
+    `
+
+  }),
+  name: 'Append Inner Icon',
+  parameters: {
+  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const AppendToggleIcon = {
+  render: (args) => ({
+    components: {VTextField},
+    setup() {
+      return { args }
+    },
+    template: `
+
+    <v-text-field
+      v-model="inputValue"
+      label="Введіть текст"
+      hint="Підказка при вводі тексту"
+      :rules="[validateInput]"
+      validate-on="lazy"
+      @blur="validateManually"
+    />
+    `
+
+  }),
+  name: 'Append Toggle Icon',
+  parameters: {
+  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const BothInnerIcons = {
+  render: (args) => ({
+    components: {VTextField},
+    setup() {
+      return { args }
+    },
+    template: `
+
+    <v-text-field
+      v-model="inputValue"
+      label="Введіть текст"
+      hint="Підказка при вводі тексту"
+      :rules="[validateInput]"
+      validate-on="lazy"
+      @blur="validateManually"
+    />
+    `
+
+  }),
+  name: 'Both Inner Icons',
+  parameters: {
+  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const LabelIcons = {
+  render: (args) => ({
+    components: {VTextField},
+    setup() {
+      return { args }
+    },
+    template: `
+
+    <v-text-field
+      v-model="inputValue"
+      label="Введіть текст"
+      hint="Підказка при вводі тексту"
+      :rules="[validateInput]"
+      validate-on="lazy"
+      @blur="validateManually"
+    />
+    `
+
+  }),
+  name: 'Label Icons',
+  parameters: {
+  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+
+
+
 
 export const Default = {
   render: (args) => ({
@@ -74,7 +262,7 @@ export const Default = {
       </div>
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Default',
   args: {
     modelValue: 'Київ',
     label: 'Поле вводу',

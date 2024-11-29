@@ -14,37 +14,27 @@
 }
 
 // Колір іконок у кнопках по замовчуванню
-.v-btn.v-theme--light:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
+.v-btn.v-theme--light:not([class*='bg-']):not(.f-btn):not(.v-tab--selected):not([class*='text-']) {
   .v-icon {
     color: #757575 !important;
   }
 }
-.v-btn.v-theme--dark:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
+.v-btn.v-theme--dark:not([class*='bg-']):not(.f-btn):not(.v-tab--selected):not([class*='text-']) {
   .v-icon {
-    color: #FAFAFA !important;
+    color: #fafafa !important;
   }
 }
 
-
-// закоментував попередній код, про всяк випадок (ПЕРЕГЛЯНУТИ ТА ВИДАЛИТИ, ЯКЩО ВСЕ ОК)
-// .v-btn.v-theme--light:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
-//   .v-icon {
-//     color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-//     opacity: unset !important;
-//   }
-// }
-
-// .v-btn.v-theme--dark:not([class*="bg-"]):not(.v-tab--selected):not([class*="text-"]) {
-//   .v-icon {
-//     color: rgba(var(--v-theme-on-surface), 1);
-//     opacity: unset !important;
-//   }
-// }
-
-// Поля вводу
+// slot:details (слот повідомлень) у v-text-field
 .v-messages {
-  top: -6px;
-  text-transform: lowercase;
+  top: -6px; /* підняли вище */
+  left: 2px; /* подвинули правіше */
+  text-transform: lowercase; /* текст завжди у нижньому регістрі */
+  white-space: nowrap; /* забороняє переноси */
+  overflow: hidden; /* ховає текст, що виходить за межі */
+  text-overflow: ellipsis; /* додає три крапки для тексту, що обрізається */
+  max-width: 100%; /* обмежує ширину в межах контейнера */
+  box-sizing: border-box; /* враховує padding і border у ширині */
 }
 
 .v-text-field {
@@ -93,7 +83,6 @@
   }
 }
 
-
 // Списки
 .s-list {
   overflow-y: auto;
@@ -108,7 +97,6 @@
     border-bottom-style: solid;
     border-bottom-color: rgba(var(--v-border-color), var(--v-border-opacity));
   }
-
 }
 
 // Колір фону та тексту Активного класу у Списку
@@ -117,55 +105,81 @@
   color: #616161 !important; /* Змінюємо колір тексту */
 }
 
-
 // регулювання прозорості іконок у input полях та у списках
 .v-theme--light {
-  .v-list-item__prepend>.v-icon,
+  .v-list-item__prepend > .v-icon,
   .v-input__prepend > .v-icon,
   .v-input__append > .v-icon,
   .v-field__prepend-inner > .v-icon,
-  .v-field__append-inner > .v-icon
-  {
+  .v-field__append-inner > .v-icon {
     opacity: 0.65;
   }
 }
 .v-theme--dark {
-  .v-list-item__prepend>.v-icon,
+  .v-list-item__prepend > .v-icon,
   .v-input__prepend > .v-icon,
   .v-input__append > .v-icon,
   .v-field__prepend-inner > .v-icon,
-  .v-field__append-inner > .v-icon
-  {
+  .v-field__append-inner > .v-icon {
     opacity: 0.9;
   }
 }
 
+// розташування тексту v-messages (слот details у v-textfield)
+.s-messages-custom {
+  position: relative;
+  left: 0;
+  top: -6px;
+  white-space: nowrap; /* забороняємо перенос тексту */
+  overflow: hidden; /* ховаємо текст, що виходить за межі */
+  text-overflow: ellipsis; /* додаємо три крапки для обрізаного тексту */
+}
 
-// закоментував попередній код, про всяк випадок (ПЕРЕГЛЯНУТИ ТА ВИДАЛИТИ, ЯКЩО ВСЕ ОК)
-// .v-icon:not([class*="text-"]):not([class*="v-theme--dark"]),
-// .v-list-item__prepend>.v-icon:not([class*="text-"]) {
-//   opacity: var(--v-medium-emphasis-opacity);
-// }
+.m-btn {
+  .v-btn__content {
+    font-size: 16px;
+  }
+}
 
-// .v-btn__content>.v-icon,
-// .v-btn__prepend>.v-icon:not([class*="v-theme--dark"]),
-// .v-btn__append>.v-icon:not([class*="v-theme--dark"]),
-// .v-chip__close>.v-icon:not([class*="text-"]),
-// .v-chip__filter>.v-icon:not([class*="text-"]),
-// .v-chip__filter>.v-icon[class*="v-theme--dark"],
-// .v-input__prepend>.v-icon[class*="v-theme--dark"],
-// .v-input__append>.v-icon[class*="v-theme--dark"],
-// .v-icon[class*="text-"] {
-//   opacity: 1;
-// }
+.f-btn.v-btn--variant-tonal {
+  background-color: rgba(0, 0, 0, 0.12) !important; 
+}
 
-// .v-btn-toggle {
-//   .v-icon:not([class*="text-"]) {
-//     opacity: 100;
-//   }
-// }
-// .v-btn[class*="text-"] {
-//   .v-icon {
-//     opacity: 100;
+.f-btn {
+  i {
+    color: #757575;
+  }
+  .v-btn__content {
+    color: rgba(0, 0, 0, 0.87);
+  }
+  .v-btn__underlay, .v-btn__overlay {
+    background-color: unset !important;
+  }
+  &:hover {
+    color: #fff !important;
+
+    i, .v-btn__content {
+      color: #fff;
+    }
+  }
+  .v-btn__content {
+    font-size: 16px;
+  }
+
+  &:not([class*="text-"]):hover {
+    color: #fff !important;
+    background-color: rgb(var(--v-theme-primary)) !important;
+  }
+
+  @each $color in success, error, warning, info {
+    &.text-#{$color}:hover {
+      background-color: rgb(var(--v-theme-#{$color})) !important;
+    }
+  }
+}
+
+// .f-btn:not([class*='text-']) {
+//   &:hover {
+//     background-color: rgb(var(--v-theme-success)) !important;
 //   }
 // }

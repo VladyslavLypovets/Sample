@@ -9,7 +9,7 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
 Як обгортку в ньому використовуємо s-form. <br />
 Має десктопний та мобільний варіант відображення.
 
-<Canvas of={ConfirmDialogStories.Default} />
+<Canvas of={ConfirmDialogStories.Desktop} />
 
 ## Налаштування до використання
 
@@ -60,6 +60,7 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
 
 ```html
 <script setup>
+
   import { inject  } from 'vue'
 
   let confirmDialog = inject('confirmDialog')
@@ -76,9 +77,10 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
       console.log("Видаліть")
     }
   }
+
 </script>
 
 <template>
-  <v-btn @click="confirmDelete()">Видалити</v-btn>
+  <s-btn @click="confirmDelete()">Видалити</s-btn>
 </template>
 ```

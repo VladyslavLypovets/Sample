@@ -9,7 +9,7 @@ export default {
   subcomponents: { SBtn }
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { ConfirmDialog, SBtn },
     setup() {
@@ -25,7 +25,7 @@ export const Default = {
       <ConfirmDialog ref="confirm-dialog" />
     `
   }),
-  name: 'Default',
+  name: 'Desktop',
   args: {
     title: 'Підтвердіть видалення',
     message: 'Ви впевнені, що хочете видалити це?',
@@ -35,5 +35,13 @@ export const Default = {
   parameters: {
     docs: { source: { code: ConfirmDialogExample, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Mobile = {
+  ...Desktop,
+  name: 'Mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
   }
 }

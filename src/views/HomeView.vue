@@ -8,6 +8,7 @@ import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
 import SGeolocationField from '@/components/SGeolocationField.vue'
 import SSiteField from '@/components/SSiteField.vue'
 import SNumberInput from '@/components/SNumberInput.vue'
+import SBtn from '@/components/SBtn.vue'
 
 const selected = ref()
 const search = ref()
@@ -121,7 +122,18 @@ const site = ref()
   <v-container class="d-flex" fluid>
     <!-- <s-geolocation-field v-model="geo" /> -->
     <!-- <s-site-field v-model="site" /> -->
-    <s-number-input></s-number-input>
+    <!-- <s-number-input></s-number-input> -->
+
+    <f-btn prepend-icon="mdi-elephant">Filled Кнопка</f-btn>
+    <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
+    <f-btn prepend-icon="mdi-elephant" color="warning">Filled Кнопка</f-btn>
+    <f-btn prepend-icon="mdi-elephant" color="error">Filled Кнопка</f-btn>
+    <s-btn prepend-icon="mdi-elephant" filled>Filled Кнопка</s-btn>
+    <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn>
+
+    <!-- <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
+    <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->
+
 
     <!-- <ua-company-name-field></ua-company-name-field> -->
     <!-- <s-phone-field class="ma-2" :clipboard="true"></s-phone-field>
