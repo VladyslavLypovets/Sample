@@ -6,6 +6,7 @@ import SPhoneField from '@/components/SPhoneField.vue'
 import SPhoneToolbox from '@/components/SPhoneToolbox.vue'
 import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
 import SGeolocationField from '@/components/SGeolocationField.vue'
+import SBtn from '@/components/SBtn.vue'
 
 const selected = ref()
 const search = ref()
@@ -116,6 +117,16 @@ const geo = ref()
 <template>
   <v-container class="d-flex" fluid>
     <s-geolocation-field v-model="geo" />
+
+    <m-btn prepend-icon="mdi-elephant" color="primary">MBTN</m-btn>
+
+    <s-btn prepend-icon="mdi-elephant" color="primary">SBTN</s-btn>
+
+    <f-btn prepend-icon="mdi-elephant" color="success">FBTN</f-btn>
+
+    <s-btn prepend-icon="mdi-elephant" color="success" filled>Кнопка з іконкою</s-btn>
+
+
     <!-- <ua-company-name-field></ua-company-name-field> -->
     <!-- <s-phone-field class="ma-2" :clipboard="true"></s-phone-field>
     <s-phone-toolbox class="ma-2"></s-phone-toolbox> -->

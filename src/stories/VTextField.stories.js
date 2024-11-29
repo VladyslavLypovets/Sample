@@ -25,12 +25,22 @@ export const Basic = {
         validate-on="lazy"
         maxlength="100"
         style="max-width: 20ch;"
+
+
+
+
     />
 
-
-
-
     `
+
+    // maxWidth: '24ch'
+    // label="Електронна пошта"
+    // type="email"
+    // autocapitalize="off"
+    // maxlength="254"
+    // :model-value="modelValue"
+    // :rules="rules"
+    // validate-on="blur"
 
   }),
   name: 'Basic',
