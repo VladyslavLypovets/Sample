@@ -1,5 +1,6 @@
 import { VTextField } from 'vuetify/lib/components/index.mjs'
-import VMessagesErrorWarningSuccessHint from './examples/VMessages-ErrorWarningSuccessHint.vue?raw'
+import VMessagesSmartField from './examples/VMessages-SmartField.vue?raw'
+import VMessagesSmartFieldInForm from './examples/VMessages-SmartFieldInForm.vue?raw'
 import { ref, computed, useTemplateRef } from 'vue'
 import SForm from '@/components/SForm.vue'
 import SBtn from '@/components/SBtn.vue'
@@ -9,21 +10,21 @@ export default {
   component: VTextField
 }
 
-export const ErrorWarningSuccessHint = {
+export const SmartField = {
   render: (args) => ({
     components: { VTextField },
     setup() {
       const inputValue = ref('') // вхідне значення
-      const messages = ref([]) // масив для динамічних повідомлень
-      const hint = ref("Введіть 'а', 'б', 'в', 'г'") // текст підказки
+      const messages = ref([]) // масив для динамічних повідомлень (warnings, success)
+      const hint = ref("Введіть 'а', 'б', 'в', 'г'") // текст підказки (hint)
 
-      // Правила валідації
+      // правила валідації (validation rules)
       const rules = computed(() => [
-        (v) => v !== 'а' || "Помилка: введено 'а'", // Не можна вводити "а"
-        (v) => v !== 'б' || "Помилка: введено 'б'" // Не можна вводити "б"
+        (v) => v !== 'а' || "Помилка: введено 'а'", // не можна вводити "а"
+        (v) => v !== 'б' || "Помилка: введено 'б'" // не можна вводити "б"
       ])
 
-      // Логіка для показу підказки
+      // логіка для показу підказки (hint)
       const showHint = computed(() => {
         return (
           messages.value.length === 0 ||
@@ -33,20 +34,20 @@ export const ErrorWarningSuccessHint = {
         )
       })
 
-      // Обробка події blur (втрата фокусу)
+      // обробка події blur (втрата фокусу)
       const handleBlur = () => {
         messages.value = [] // очищення попередніх повідомлень
 
-        // Логіка для "в" і "г"
+        // логіка для попереджень та успіхів (warnings, success "в" і "г")
         if (inputValue.value === 'в') {
           messages.value.push({
             text: "Попередження: введено 'в'",
-            color: 'text-warning' // Попередження
+            color: 'text-warning' // попередження
           })
         } else if (inputValue.value === 'г') {
           messages.value.push({
             text: "Успіх: введено 'г'",
-            color: 'text-success' // Успіх
+            color: 'text-success' // успіх
           })
         }
       }
@@ -64,7 +65,7 @@ export const ErrorWarningSuccessHint = {
     template: `
       <v-text-field
         v-model="inputValue"
-        label="РОБОТА ЗІ СЛОТ DETAILS"
+        label="Розумне поле"
         :rules="rules"
         :hint="messages.length === 0 || !messages.some(msg => msg.color === 'text-warning' || msg.color === 'text-success') ? hint : ''"
         validate-on="blur"
@@ -86,29 +87,29 @@ export const ErrorWarningSuccessHint = {
       </v-text-field>
     `
   }),
-  name: 'Error Warning Success Hint',
+  name: 'Smart Field',
   parameters: {
-    docs: { source: { code: VMessagesErrorWarningSuccessHint, format: true, language: 'html' } },
+    docs: { source: { code: VMessagesSmartField, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const ErrorWarningSuccessHintForm = {
+export const SmartFieldInForm = {
   render: (args) => ({
     components: { VTextField, SForm, SBtn },
     setup() {
-      const field = useTemplateRef('field')
+      const field = useTemplateRef('field') // посилання на поле
       const inputValue = ref('') // вхідне значення
-      const messages = ref([]) // масив для динамічних повідомлень
-      const hint = ref("Введіть 'а', 'б', 'в', 'г'") // текст підказки
+      const messages = ref([]) // масив для динамічних повідомлень (warnings, success)
+      const hint = ref("Введіть 'а', 'б', 'в', 'г'") // текст підказки (hint)
 
-      // Правила валідації
+      // правила валідації (validation rules)
       const rules = computed(() => [
         (v) => v !== 'а' || "Помилка: введено 'а'", // Не можна вводити "а"
         (v) => v !== 'б' || "Помилка: введено 'б'" // Не можна вводити "б"
       ])
 
-      // Логіка для показу підказки
+      // логіка для показу підказки (hint)
       const showHint = computed(() => {
         return (
           messages.value.length === 0 ||
@@ -118,24 +119,25 @@ export const ErrorWarningSuccessHintForm = {
         )
       })
 
+      // функція скидування поля у стані помилки
       function resetValidation() {
         field.value.resetValidation()
       }
 
-      // Обробка події blur (втрата фокусу)
+      // обробка події blur (втрата фокусу)
       const handleBlur = () => {
         messages.value = [] // очищення попередніх повідомлень
 
-        // Логіка для "в" і "г"
+        // логіка для попереджень та успіхів (warnings, success "в" і "г")
         if (inputValue.value === 'в') {
           messages.value.push({
             text: "Попередження: введено 'в'",
-            color: 'text-warning' // Попередження
+            color: 'text-warning' // попередження
           })
         } else if (inputValue.value === 'г') {
           messages.value.push({
             text: "Успіх: введено 'г'",
-            color: 'text-success' // Успіх
+            color: 'text-success' // успіх
           })
         }
       }
@@ -156,7 +158,7 @@ export const ErrorWarningSuccessHintForm = {
       
       <!-- шаблон для активатора -->
       <template #activator="{ props }">
-        <s-btn v-bind="props">Форма</s-btn>
+        <s-btn v-bind="props">Розумне поле у формі</s-btn>
       </template>
 
       <!--контейнер вмісту форми -->
@@ -164,11 +166,10 @@ export const ErrorWarningSuccessHintForm = {
         <v-text-field
           ref="field"
           v-model="inputValue"
-          label="РОБОТА ЗІ СЛОТ DETAILS"
+          label="Розумне поле"
           :rules="rules"
           :hint="messages.length === 0 || !messages.some(msg => msg.color === 'text-warning' || msg.color === 'text-success') ? hint : ''"
           validate-on="submit"
-          maxWidth="24ch"
           @focus="resetValidation"
           @blur="handleBlur"
         >
@@ -191,9 +192,9 @@ export const ErrorWarningSuccessHintForm = {
     </s-form>
     `
   }),
-  name: 'Error Warning Success Hint Form',
+  name: 'SmartFieldInForm',
   parameters: {
-    docs: { source: { code: VMessagesErrorWarningSuccessHint, format: true, language: 'html' } },
+    docs: { source: { code: VMessagesSmartFieldInForm, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
