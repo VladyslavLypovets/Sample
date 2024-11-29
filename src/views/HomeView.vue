@@ -6,6 +6,8 @@ import SPhoneField from '@/components/SPhoneField.vue'
 import SPhoneToolbox from '@/components/SPhoneToolbox.vue'
 import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
 import SGeolocationField from '@/components/SGeolocationField.vue'
+import SSiteField from '@/components/SSiteField.vue'
+import SNumberInput from '@/components/SNumberInput.vue'
 
 const selected = ref()
 const search = ref()
@@ -111,11 +113,16 @@ const itemsFruits = ref([
 
 const phone = ref('+380507370163')
 const geo = ref()
+
+const site = ref()
 </script>
 
 <template>
   <v-container class="d-flex" fluid>
-    <s-geolocation-field v-model="geo" />
+    <!-- <s-geolocation-field v-model="geo" /> -->
+    <!-- <s-site-field v-model="site" /> -->
+    <s-number-input></s-number-input>
+
     <!-- <ua-company-name-field></ua-company-name-field> -->
     <!-- <s-phone-field class="ma-2" :clipboard="true"></s-phone-field>
     <s-phone-toolbox class="ma-2"></s-phone-toolbox> -->
