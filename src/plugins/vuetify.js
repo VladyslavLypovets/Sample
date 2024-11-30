@@ -137,8 +137,8 @@ const slonBlueprint = {
     MBtn: {
       class: "m-btn",
       variant: 'text',
-      height: 48,
       rounded: 0,
+      height: 48,
       VIcon: {
         size: 32
       }
@@ -147,8 +147,8 @@ const slonBlueprint = {
     FBtn: {
       class: "f-btn",
       variant: 'tonal',
-      height: 48,
       rounded: 0,
+      height: 48,
       VIcon: {
         size: 32
       }
