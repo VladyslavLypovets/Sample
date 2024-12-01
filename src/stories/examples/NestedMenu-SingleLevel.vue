@@ -1,6 +1,6 @@
 <s-btn id="SingleLevelMenu" width="200">Однорівневе меню</s-btn>
 
-<!-- однорівневе меню з перемикачами -->
+<!-- однорівневе меню -->
 <v-menu activator="#SingleLevelMenu" location="end">
   <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
     <v-list-item>
