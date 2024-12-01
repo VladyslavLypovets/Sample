@@ -14,7 +14,7 @@ import { ru, uk } from 'vuetify/locale'
 const slonBlueprint = {
   aliases: {
     VBtnIcon: VBtn,
-    MBtn: VBtn,
+    SBtn2: VBtn,
     FBtn: VBtn,
   },
   defaults: {
@@ -134,8 +134,8 @@ const slonBlueprint = {
         size: 48
       }
     },
-    MBtn: {
-      class: "m-btn",
+    SBtn2: {
+      class: "s-btn2",
       variant: 'text',
       rounded: 0,
       height: 48,
@@ -143,7 +143,6 @@ const slonBlueprint = {
         size: 32
       }
     },
-
     FBtn: {
       class: "f-btn",
       variant: 'tonal',
@@ -153,10 +152,6 @@ const slonBlueprint = {
         size: 32
       }
     },
-
-
-
-
     VChip: {
       class: 'text-lowercase',
       closeIcon: 'mdi-close',

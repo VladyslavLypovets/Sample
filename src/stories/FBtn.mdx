@@ -1,0 +1,41 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as FBtnStories from './FBtn.stories.js'
+
+<Meta of={FBtnStories} />
+
+# f-btn (заповнені кнопки, filled)
+Компонент, для створення **інтерактивних кнопок з заливкою** з певними узгодженими проектними стилями та розмірами. <br />
+Компонент створено на основі базового компонента v-btn шляхом перейменування (**aliasing**), з повним збереженням його функціональності. <br />
+Ці кнопки переважно використовуються у s-form. <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[buttons](https://vuetifyjs.com/en/components/buttons) <br />
+[v-btn api](https://vuetifyjs.com/en/api/v-btn/) <br />
+[vuetify aliasing](https://vuetifyjs.com/en/features/aliasing/) <br />
+[vuetify blueprints](https://vuetifyjs.com/en/features/blueprints/) <br />
+[sass variables](https://vuetifyjs.com/en/features/sass-variables/) <br />
+
+---
+---
+---
+<br />
+
+
+## Icon & Text 
+### кнопки з іконкою та текстом
+<Canvas of={FBtnStories.IconText} />
+<br />
+
+## Text
+### кнопки з текстом
+<Canvas of={FBtnStories.Text} />
+<br />
+
+## Icon
+### кнопки з іконкою
+<Canvas of={FBtnStories.Icon} />
+<br />
