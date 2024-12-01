@@ -1,13 +1,20 @@
-import { VTextField, VIcon, VCard, VCardText, VHover } from 'vuetify/lib/components/index.mjs'
+import { VTextField, VIcon, VCard, VCardText, VHover, VMenu, VList, VListItem } from 'vuetify/lib/components/index.mjs'
 import VTextFieldDefault from './examples/VTextField-default.vue?raw'
+import VTextFieldBasic from './examples/VTextField-basic.vue?raw'
+import VTextFieldPrependInnerIcon from './examples/VTextField-prependInnerIcon.vue?raw'
+import VTextFieldAppendInnerIcon from './examples/VTextField-appendInnerIcon.vue?raw'
+import VTextFieldAppendToggleIcon from './examples/VTextField-appendToggleIcon.vue?raw'
+import VTextFieldBothInnerIcons from './examples/VTextField-bothInnerIcons.vue?raw'
+import VTextFieldLabelIcons from './examples/VTextField-labelIcons.vue?raw'
+import { ref, useTemplateRef, defineModel, defineProps } from "vue"
+import { useElementHover } from '@vueuse/core'
+import { useDisplay } from 'vuetify'
 
 export default {
   title: 'SLON/INPUTS/v-text-field',
   component: VTextField,
-  subcomponents: { VCard, VCardText, VHover, VIcon, VHover }
+  subcomponents: { VIcon, VCard, VCardText, VHover, VMenu, VList, VListItem }
 }
-
-
 
 export const Basic = {
   render: (args) => ({
@@ -16,36 +23,25 @@ export const Basic = {
       return { args }
     },
     template: `
-
     <v-text-field
-
         label="Без іконок"
         hint="Текст підказки"
-        clearable
-        validate-on="lazy"
+        max-width="24ch" 
         maxlength="100"
-        style="max-width: 20ch;"
-
-
-
-
-    />
-
+        clearable
+        type="text" 
+        inputmode="text"
+        autocapitalize="off"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+    >
+    </v-text-field>
     `
-
-    // maxWidth: '24ch'
-    // label="Електронна пошта"
-    // type="email"
-    // autocapitalize="off"
-    // maxlength="254"
-    // :model-value="modelValue"
-    // :rules="rules"
-    // validate-on="blur"
-
   }),
   name: 'Basic',
   parameters: {
-  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldBasic, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -54,10 +50,7 @@ export const Basic = {
 
 
 
-
-
-
-
+// DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
 
 
 
@@ -82,7 +75,7 @@ export const PrependInnerIcon = {
   }),
   name: 'Prepend Inner Icon',
   parameters: {
-  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldPrependInnerIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -94,7 +87,6 @@ export const AppendInnerIcon = {
       return { args }
     },
     template: `
-
     <v-text-field
       v-model="inputValue"
       label="Введіть текст"
@@ -108,33 +100,78 @@ export const AppendInnerIcon = {
   }),
   name: 'Append Inner Icon',
   parameters: {
-  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldAppendInnerIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
 export const AppendToggleIcon = {
   render: (args) => ({
-    components: {VTextField},
+    components: {VTextField, VMenu, VList, VListItem, VIcon},
     setup() {
-      return { args }
+      const model = defineModel()
+      const props = defineProps({
+        label: {
+          type: String,
+          default: "Поле"
+        }
+      
+      })
+      
+      const field=useTemplateRef("field")
+      const isHovered = useElementHover(field)
+      const { mobile } = useDisplay()
+      
+      function clear() {
+        model.value=null
+        args.modelValue.value=null
+      }
+
+      return { model, props, field, isHovered, mobile, clear, args }
     },
     template: `
+    <v-text-field ref="field" v-model="args.modelValue" label="Teст">
+      <template #append-inner>
+        <v-icon v-show="args.modelValue && (isHovered || mobile) " @click="clear">mdi-close</v-icon>
+        <v-icon v-show="!args.modelValue && (isHovered || mobile)" id="config">mdi-cog</v-icon>
+      </template>
+    </v-text-field>
 
-    <v-text-field
-      v-model="inputValue"
-      label="Введіть текст"
-      hint="Підказка при вводі тексту"
-      :rules="[validateInput]"
-      validate-on="lazy"
-      @blur="validateManually"
-    />
+    <v-menu activator="#config" location="end">
+      <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
+        <v-list-item>
+          <template #prepend>
+            <v-icon size="32"> mdi-numeric-1-box-outline </v-icon>
+          </template>
+          Тайтл 1
+        </v-list-item>
+        <v-list-item>
+          <template #prepend>
+            <v-icon size="32"> mdi-numeric-2-box-outline </v-icon>
+          </template>
+          Тайтл 2
+        </v-list-item>
+        <v-list-item>
+          <template #prepend>
+            <v-icon size="32"> mdi-numeric-3-box-outline </v-icon>
+          </template>
+          Тайтл 3
+        </v-list-item>
+        <v-list-item>
+          <template #prepend>
+            <v-icon size="32" class="opacity-100" color="error"> mdi-numeric-4-box-outline </v-icon>
+          </template>
+          Тайтл 4
+        </v-list-item>
+      </v-list>
+  </v-menu>
     `
 
   }),
   name: 'Append Toggle Icon',
+  args: {modelValue:ref("")},
   parameters: {
-  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldAppendToggleIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -160,7 +197,7 @@ export const BothInnerIcons = {
   }),
   name: 'Both Inner Icons',
   parameters: {
-  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldBothInnerIcons, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -186,7 +223,7 @@ export const LabelIcons = {
   }),
   name: 'Label Icons',
   parameters: {
-  //  docs: { source: { code: VMessagesDefault, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldLabelIcons, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
