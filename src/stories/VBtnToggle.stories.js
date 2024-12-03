@@ -1,15 +1,15 @@
 import { VBtnToggle, VBtn, VTooltip } from 'vuetify/lib/components/index.mjs'
 import SBtn from '@/components/SBtn.vue'
-import VBtnToggleDefaultIconText from './examples/VBtnToggle-default-icon-text.vue?raw'
-import VBtnToggleDefaultText from './examples/VBtnToggle-default-text.vue?raw'
-import VBtnToggleDefaultIcon from './examples/VBtnToggle-default-icon.vue?raw'
+import VBtnToggleIconText from './examples/VBtnToggle-icon-text.vue?raw'
+import VBtnToggleText from './examples/VBtnToggle-text.vue?raw'
+import VBtnToggleIcon from './examples/VBtnToggle-icon.vue?raw'
 
 export default {
   title: 'SLON/BUTTONS/v-btn-toggle',
   component: VBtnToggle
 }
 
-export const DefaultIconText = {
+export const IconText = {
   render: (args) => ({
     components: { VBtnToggle, VBtn, VTooltip },
     setup() {
@@ -40,14 +40,14 @@ export const DefaultIconText = {
       </div>
     `
   }),
-  name: 'Default (icon & text)',
+  name: 'Icon & Text',
   parameters: {
-    docs: { source: { code: VBtnToggleDefaultIconText, format: true, language: 'html' } },
+    docs: { source: { code: VBtnToggleIconText, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const DefaultText = {
+export const Text = {
   render: (args) => ({
     components: { VBtnToggle, VBtn, VTooltip },
     setup() {
@@ -78,14 +78,14 @@ export const DefaultText = {
       </div>
     `
   }),
-  name: 'Default (text)',
+  name: 'Text',
   parameters: {
-    docs: { source: { code: VBtnToggleDefaultText, format: true, language: 'html' } },
+    docs: { source: { code: VBtnToggleText, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const DefaultIcon = {
+export const Icon = {
   render: (args) => ({
     components: { VBtnToggle, VBtn, VTooltip },
     setup() {
@@ -117,9 +117,9 @@ export const DefaultIcon = {
       </div>
     `
   }),
-  name: 'Default (icon)',
+  name: 'Icon',
   parameters: {
-    docs: { source: { code: VBtnToggleDefaultIcon, format: true, language: 'html' } },
+    docs: { source: { code: VBtnToggleIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

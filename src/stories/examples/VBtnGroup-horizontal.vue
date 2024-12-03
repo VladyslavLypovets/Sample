@@ -5,21 +5,21 @@
 
         <v-tooltip>
             <template #activator="{ props }">
-                <v-btn v-bind="props" icon="mdi-numeric-1-circle-outline"></v-btn>
+                <s-btn v-bind="props" icon="mdi-numeric-1-circle-outline"></s-btn>
             </template>
             <span>Підказка 1</span>
         </v-tooltip>
 
         <v-tooltip>
             <template #activator="{ props }">
-                <v-btn v-bind="props" icon="mdi-numeric-2-circle-outline"></v-btn>
+                <s-btn v-bind="props" icon="mdi-numeric-2-circle-outline"></s-btn>
             </template>
             <span>Підказка 2</span>
         </v-tooltip>
 
         <v-tooltip>
             <template #activator="{ props }">
-                <v-btn v-bind="props" icon="mdi-numeric-3-circle-outline"></v-btn>
+                <s-btn v-bind="props" icon="mdi-numeric-3-circle-outline"></s-btn>
             </template>
             <span>Підказка 3</span>
         </v-tooltip>
