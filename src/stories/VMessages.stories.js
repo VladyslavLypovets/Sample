@@ -1,9 +1,8 @@
-import { VTextField } from 'vuetify/lib/components/index.mjs'
+import { VBtn, VTextField } from 'vuetify/lib/components/index.mjs'
 import VMessagesSmartField from './examples/VMessages-SmartField.vue?raw'
 import VMessagesSmartFieldInForm from './examples/VMessages-SmartFieldInForm.vue?raw'
 import { ref, computed, useTemplateRef } from 'vue'
 import SForm from '@/components/SForm.vue'
-import SBtn from '@/components/SBtn.vue'
 
 export default {
   title: 'SLON/INPUTS/v-messages',
@@ -96,7 +95,7 @@ export const SmartField = {
 
 export const SmartFieldInForm = {
   render: (args) => ({
-    components: { VTextField, SForm, SBtn },
+    components: { VTextField, SForm, VBtn },
     setup() {
       const field = useTemplateRef('field') // посилання на поле
       const inputValue = ref('') // вхідне значення
@@ -158,7 +157,7 @@ export const SmartFieldInForm = {
       
       <!-- шаблон для активатора -->
       <template #activator="{ props }">
-        <s-btn v-bind="props">Розумне поле у формі</s-btn>
+        <s-btn2 v-bind="props">Розумне поле у формі</s-btn2>
       </template>
 
       <!--контейнер вмісту форми -->

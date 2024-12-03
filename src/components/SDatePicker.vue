@@ -2,7 +2,7 @@
 import { ref, watch, computed, useTemplateRef } from 'vue'
 import { useDisplay } from 'vuetify'
 import SForm from './SForm.vue'
-import SBtn from './SBtn.vue'
+import { VBtn } from 'vuetify/lib/components/index.mjs'
 import SBottomMenu from './SBottomMenu.vue'
 import { format } from 'date-fns'
 import { uk, ru } from 'date-fns/locale'
@@ -410,7 +410,7 @@ function getDateRange(startDate, endDate) {
             <template v-if="mobile">
               <s-bottom-menu>
                 <template #activator="{ props }">
-                  <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
+                  <s-btn2 v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
                 <template v-if="multiple">
                   <template v-for="quick in quickMultipleMenuItems()">
@@ -447,7 +447,7 @@ function getDateRange(startDate, endDate) {
             <template v-else>
               <v-menu location="end">
                 <template #activator="{ props }">
-                  <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
+                  <s-btn2 v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
                 <v-list class="s-list cursor-pointer text-uppercase">
                   <template v-if="multiple">

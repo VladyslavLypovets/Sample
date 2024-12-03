@@ -1,5 +1,4 @@
-import { VTooltip } from 'vuetify/lib/components/index.mjs'
-import SBtn from '@/components/SBtn.vue'
+import { VTooltip, VBtn } from 'vuetify/lib/components/index.mjs'
 import VTooltipDefault from './examples/VTooltip-default.vue?raw'
 import VTooltipHtml from './examples/VTooltip-html.vue?raw'
 import VTooltipFast from './examples/VTooltip-fast.vue?raw'
@@ -7,22 +6,22 @@ import VTooltipFast from './examples/VTooltip-fast.vue?raw'
 export default {
   title: 'SLON/WRAPPERS/v-tooltip',
   component: VTooltip,
-  subcomponents: { SBtn }
+  subcomponents: { VBtn }
 }
 
 export const Default = {
   render: (args) => ({
-    components: { VTooltip, SBtn },
+    components: { VTooltip, VBtn },
     setup() {
       return { args }
     },
     template: `
-        <s-btn id="regular" prepend-icon="mdi-cursor-default-outline">
+        <s-btn2 id="regular" prepend-icon="mdi-cursor-default-outline">
           З звичайним текстом
           <v-tooltip activator="#regular" :location="args.location"
             >Підказка звичайний текст</v-tooltip
           >
-        </s-btn>
+        </s-btn2>
       `
   }),
   name: 'Default',
@@ -44,12 +43,12 @@ export const Default = {
 
 export const Html = {
   render: (args) => ({
-    components: { VTooltip, SBtn },
+    components: { VTooltip, VBtn },
     setup() {
       return { args }
     },
     template: `
-        <s-btn id="html" prepend-icon="mdi-code-block-tags">
+        <s-btn2 id="html" prepend-icon="mdi-code-block-tags">
           З HTML розміткою
           <v-tooltip activator="#html" :location="args.location">
             <div class="pa-2">
@@ -63,7 +62,7 @@ export const Html = {
               </ul>
             </div>
           </v-tooltip>
-        </s-btn>
+        </s-btn2>
       `
   }),
   name: 'Html',
@@ -85,17 +84,17 @@ export const Html = {
 
 export const Fast = {
   render: (args) => ({
-    components: { VTooltip, SBtn },
+    components: { VTooltip, VBtn },
     setup() {
       return { args }
     },
     template: `
-        <s-btn id="speed" prepend-icon="mdi-flash-outline">
+        <s-btn2 id="speed" prepend-icon="mdi-flash-outline">
           Швидка підказка
           <v-tooltip activator="#speed" :location="args.location" open-delay="0"
             >Підказка без затримки</v-tooltip
           >
-        </s-btn>
+        </s-btn2>
       `
   }),
   name: 'Fast',
