@@ -1,5 +1,4 @@
 import { VBtnToggle, VBtn, VTooltip } from 'vuetify/lib/components/index.mjs'
-import SBtn from '@/components/SBtn.vue'
 import VBtnToggleIconText from './examples/VBtnToggle-icon-text.vue?raw'
 import VBtnToggleText from './examples/VBtnToggle-text.vue?raw'
 import VBtnToggleIcon from './examples/VBtnToggle-icon.vue?raw'

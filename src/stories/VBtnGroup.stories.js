@@ -1,18 +1,16 @@
-import SBtnGroup from '@/components/SBtnGroup.vue'
-import SBtn from '@/components/SBtn.vue'
 import { VBtn, VBtnGroup, VTooltip, VContainer, VIcon, VDivider } from 'vuetify/lib/components/index.mjs'
 import VBtnGroupHorizontal from './examples/VBtnGroup-horizontal.vue?raw'
 import VBtnGroupVertical from './examples/VBtnGroup-vertical.vue?raw'
 
 export default {
   title: 'SLON/BUTTONS/v-btn-group',
-  component: SBtnGroup,
-  subcomponents: { VBtn, VBtnGroup, VTooltip, VContainer, VIcon, VDivider, SBtn }
+  component: VBtnGroup,
+  subcomponents: { VBtn, VTooltip, VContainer, VIcon, VDivider }
 }
 
 export const HorizontalGroup = {
   render: (args) => ({
-    components: { VBtn, VBtnGroup, SBtnGroup, SBtn, VTooltip, VContainer },
+    components: { VBtn, VBtnGroup, VTooltip, VContainer },
     setup() {
       return { args }
     },
@@ -56,7 +54,7 @@ export const HorizontalGroup = {
 
 export const VerticalGroup = {
   render: (args) => ({
-    components: { VBtn, VBtnGroup, SBtnGroup, SBtn, VTooltip, VContainer, VDivider },
+    components: { VBtn, VBtnGroup, VTooltip, VContainer, VDivider },
     setup() {
       return { args }
     },
