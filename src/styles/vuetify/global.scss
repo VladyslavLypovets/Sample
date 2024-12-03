@@ -135,12 +135,14 @@
   text-overflow: ellipsis; /* додаємо три крапки для обрізаного тексту */
 }
 
-.s-btn2 {
-  .v-btn__content {
-    font-size: 16px;
-  }
-}
+// s-btn (аліас кнопки v-btn)
+// .s-btn2 {
+//   .v-btn__content {
+//     font-size: 16px;
+//   }
+// }
 
+// f-btn (аліас кнопки v-btn)
 .f-btn.v-btn--variant-tonal {
   background-color: rgba(0, 0, 0, 0.12) !important; 
 }
@@ -162,9 +164,9 @@
       color: #fff;
     }
   }
-  .v-btn__content {
-    font-size: 16px;
-  }
+  // .v-btn__content {
+  //   font-size: 16px;
+  // }
 
   &:not([class*="text-"]):hover {
     color: #fff !important;

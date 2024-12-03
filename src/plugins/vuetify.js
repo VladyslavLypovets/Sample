@@ -141,7 +141,10 @@ const slonBlueprint = {
       height: 48,
       VIcon: {
         size: 32
-      }
+      },
+      style: {
+        fontSize: '16px',
+      },
     },
     FBtn: {
       class: "f-btn",
@@ -150,7 +153,10 @@ const slonBlueprint = {
       height: 48,
       VIcon: {
         size: 32
-      }
+      },
+      style: {
+        fontSize: '16px',
+      },
     },
     VChip: {
       class: 'text-lowercase',
