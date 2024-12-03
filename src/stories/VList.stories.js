@@ -13,10 +13,10 @@ import {
   VImg,
   VCardTitle,
   VCardText,
-  VListGroup
+  VListGroup,
+  VBtn
 } from 'vuetify/lib/components/index.mjs'
 import SForm from '@/components/SForm.vue'
-import SBtn from '@/components/SBtn.vue'
 import VListTextTitle from './examples/VList-text-title.vue?raw'
 import VListTextTitleSubtitle from './examples/VList-text-titleSubtitle.vue?raw'
 import VListTextTitleSubtitleSubtitle from './examples/VList-text-titleSubtitleSubtitle.vue?raw'
@@ -862,7 +862,7 @@ export const AvatarSwitchTitleSubtitle = {
 
 export const IconGroupExpansionList = {
   render: (args) => ({
-    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, SBtn },
+    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, VBtn },
     setup() {
       const toggle = ref(false)
       return { toggle }
@@ -879,7 +879,7 @@ export const IconGroupExpansionList = {
                 Назва віджета
               </div>
               <template #append>
-                <s-btn icon="mdi-cog" />
+                <s-btn2 icon="mdi-cog" />
               </template>
             </v-list-item>
           </v-card-title>
@@ -974,7 +974,7 @@ export const IconGroupExpansionList = {
 
 export const GroupExpansionList = {
   render: (args) => ({
-    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, SBtn },
+    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, VBtn },
     setup() {
       const toggle = ref(false)
       return { toggle }
@@ -992,7 +992,7 @@ export const GroupExpansionList = {
                 Назва віджета
               </div>
               <template #append>
-                <s-btn icon="mdi-cog" />
+                <s-btn2 icon="mdi-cog" />
               </template>
             </v-list-item>
           </v-card-title>
@@ -1076,7 +1076,7 @@ export const GroupExpansionList = {
 
 export const ExpansionsListWithoutCardTitle = {
   render: (args) => ({
-    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, SBtn },
+    components: { VCard, VCard, VCardTitle, VCardText, VList, VListGroup, VListItem, VIcon, VBtn },
     setup() {
       const toggle = ref(false)
       return { toggle }
@@ -1174,11 +1174,11 @@ export const ExpansionsListWithoutCardTitle = {
 
 export const SwitchListInForm = {
   render: (args) => ({
-    components: { SForm, SBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
+    components: { SForm, VBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
     template: `
       <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="266" variant="edit">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="260" prepend-icon="mdi-toggle-switch-off-outline">Світч-список у формі</s-btn>
+          <s-btn2 v-bind="props" width="260" prepend-icon="mdi-toggle-switch-off-outline">Світч-список у формі</s-btn2>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-list-item>
@@ -1218,11 +1218,11 @@ export const SwitchListInForm = {
 
 export const RadioListInForm = {
   render: (args) => ({
-    components: { SForm, SBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
+    components: { SForm, VBtn, VList, VListItem, VSwitch, VRadioGroup, VRadio },
     template: `
       <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="262" variant="edit">
         <template #activator="{ props }">
-          <s-btn v-bind="props" width="260" prepend-icon="mdi-radiobox-marked">Радіо-список у формі</s-btn>
+          <s-btn2 v-bind="props" width="260" prepend-icon="mdi-radiobox-marked">Радіо-список у формі</s-btn2>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-radio-group>

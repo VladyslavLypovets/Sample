@@ -1,22 +1,21 @@
 import SBottomMenu from '@/components/SBottomMenu.vue'
-import SBtn from '@/components/SBtn.vue'
-import { VNavigationDrawer, VIcon, VSwitch, VListItem } from 'vuetify/lib/components/index.mjs'
+import { VNavigationDrawer, VIcon, VSwitch, VListItem, VBtn } from 'vuetify/lib/components/index.mjs'
 
 export default {
   title: 'SLON/MENUS & LISTS/s-bottom-menu',
   component: SBottomMenu,
-  subcomponents: { VNavigationDrawer, SBtn, VIcon, VSwitch, VListItem }
+  subcomponents: { VNavigationDrawer, VBtn, VIcon, VSwitch, VListItem }
 }
 
 export const Default = {
   render: (args) => ({
-    components: { SBottomMenu, VNavigationDrawer, SBtn, VIcon, VSwitch, VListItem },
+    components: { SBottomMenu, VNavigationDrawer, VBtn, VIcon, VSwitch, VListItem },
     setup() {
       return { args }
     },
     template: `
       <v-navigation-drawer location="bottom" permanent>
-        <s-btn id="menu" height="60px" icon="mdi-menu" block>
+        <s-btn2 id="menu" height="60px" prepend-icon="mdi-menu" block>
           <s-bottom-menu activator="#menu">
             <v-list-item title="Текст" append-icon="mdi-chevron-right">
               <template #prepend>
@@ -120,7 +119,7 @@ export const Default = {
               </s-bottom-menu>
             </v-list-item> -->
           </s-bottom-menu>
-        </s-btn>
+        </s-btn2>
       </v-navigation-drawer>
     `
   }),
