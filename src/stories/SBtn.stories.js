@@ -1,17 +1,16 @@
-import SBtn from '@/components/SBtn.vue'
-import { VToolbar, VDivider, VTooltip } from 'vuetify/lib/components/index.mjs'
-import SBtnDefaultIconText from './examples/SBtn-default-icon-text.vue?raw'
-import SBtnDefaultText from './examples/SBtn-default-text.vue?raw'
-import SBtnDefaultIcon from './examples/SBtn-default-icon.vue?raw'
+import { VBtn } from 'vuetify/lib/components/index.mjs'
+import SBtnIconText from './examples/SBtn-icon-text.vue?raw'
+import SBtnText from './examples/SBtn-text.vue?raw'
+import SBtnIcon from './examples/SBtn-icon.vue?raw'
 
 export default {
   title: 'SLON/BUTTONS/s-btn',
-  component: SBtn
+  component: VBtn
 }
 
-export const DefaultIconText = {
+export const IconText = {
   render: (args) => ({
-    components: { SBtn },
+    components: { VBtn },
     setup() {
       return { args }
     },
@@ -25,20 +24,20 @@ export const DefaultIconText = {
       </div>
     `
   }),
-  name: 'Default (text & icon)',
+  name: 'Icon & Text',
   args: {
     default: 'Кнопка з іконкою',
     prependIcon: 'mdi-elephant'
   },
   parameters: {
-    docs: { source: { code: SBtnDefaultIconText, format: true, language: 'html' } },
+    docs: { source: { code: SBtnIconText, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const DefaultText = {
+export const Text = {
   render: (args) => ({
-    components: { SBtn },
+    components: { VBtn },
     setup() {
       return { args }
     },
@@ -52,19 +51,19 @@ export const DefaultText = {
       </div>
     `
   }),
-  name: 'Default (text)',
+  name: 'Text',
   args: {
     default: 'Текстова кнопка'
   },
   parameters: {
-    docs: { source: { code: SBtnDefaultText, format: true, language: 'html' } },
+    docs: { source: { code: SBtnText, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const DefaultIcon = {
+export const Icon = {
   render: (args) => ({
-    components: { SBtn },
+    components: { VBtn },
     setup() {
       return { args }
     },
@@ -78,12 +77,12 @@ export const DefaultIcon = {
       </div>
     `
   }),
-  name: 'Default (icon)',
+  name: 'Icon',
   args: {
     icon: 'mdi-elephant'
   },
   parameters: {
-    docs: { source: { code: SBtnDefaultIcon, format: true, language: 'html' } },
+    docs: { source: { code: SBtnIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

@@ -4,21 +4,34 @@ import * as SBtnStories from './SBtn.stories.js'
 <Meta of={SBtnStories} />
 
 # s-btn (кнопки)
-Компонент, для **створення інтерактивних кнопок** з певними узгодженими проектними стилями та розмірами. <br />
+Компонент, для створення **інтерактивних кнопок** з певними узгодженими проектними стилями та розмірами. <br />
+Компонент створено на основі базового компонента v-btn шляхом перейменування (**aliasing**), з повним збереженням його функціональності. <br />
 
-Додаткова документація: <br />
+<br />
+---
+---
+
+#### vuetify документація:
 [buttons](https://vuetifyjs.com/en/components/buttons) <br />
 [v-btn api](https://vuetifyjs.com/en/api/v-btn/)
+[vuetify aliasing](https://vuetifyjs.com/en/features/aliasing/) <br />
+[vuetify blueprints](https://vuetifyjs.com/en/features/blueprints/) <br />
+[sass variables](https://vuetifyjs.com/en/features/sass-variables/) <br />
+
+---
+---
+---
+<br />
 
 
-## Default (text & icon)
+## Icon & Text 
+### кнопки з іконкою та текстом
+<Canvas of={SBtnStories.IconText} />
 
-<Canvas of={SBtnStories.DefaultIconText} />
+## Text
+### кнопки з текстом
+<Canvas of={SBtnStories.Text} />
 
-## Default (text)
-
-<Canvas of={SBtnStories.DefaultText} />
-
-## Default (icon)
-
-<Canvas of={SBtnStories.DefaultIcon} />
+## Icon
+### кнопки з іконкою
+<Canvas of={SBtnStories.Icon} />
