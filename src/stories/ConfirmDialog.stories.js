@@ -1,17 +1,17 @@
+import { VBtn } from "vuetify/lib/components/index.mjs"
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
-import SBtn from '@/components/SBtn.vue'
 import { useTemplateRef } from 'vue'
 import ConfirmDialogExample from './examples/ConfirmDialog.vue?raw'
 
 export default {
   title: 'SLON/SERVICES/ConfirmDialog',
   component: ConfirmDialog,
-  subcomponents: { SBtn }
+  subcomponents: { VBtn }
 }
 
 export const Desktop = {
   render: (args) => ({
-    components: { ConfirmDialog, SBtn },
+    components: { ConfirmDialog, VBtn },
     setup() {
       const confirmDialogRef = useTemplateRef('confirm-dialog')
 
@@ -21,7 +21,7 @@ export const Desktop = {
       return { confirmDialog, args }
     },
     template: `
-      <s-btn @click="confirmDialog(args)" prepend-icon="mdi-trash-can" color="error">Confirm</s-btn>
+      <s-btn2 @click="confirmDialog(args)" prepend-icon="mdi-trash-can" color="error">Confirm</s-btn2>
       <ConfirmDialog ref="confirm-dialog" />
     `
   }),

@@ -3,17 +3,16 @@ import SSnackbarQueue from '@/components/SSnackbarQueue.vue'
 import NotifyDefault from './examples/Notify-default.vue?raw'
 import NotifyMultiLanguage from './examples/Notify-multi-language.vue?raw'
 import { VBtn } from 'vuetify/lib/components/index.mjs'
-import SBtn from '@/components/SBtn.vue'
 
 export default {
   title: 'SLON/SERVICES/Notify',
   component: SSnackbarQueue,
-  subcomponents: { SBtn }
+  subcomponents: { VBtn }
 }
 
 export const Default = {
   render: (args) => ({
-    components: { SSnackbarQueue, SBtn },
+    components: { SSnackbarQueue, VBtn },
     setup() {
       const messages = ref([])
 
@@ -32,7 +31,7 @@ export const Default = {
       return { messages, sendMessage }
     },
     template: `
-        <s-btn @click="sendMessage" prepend-icon="mdi-message" width="220">Сповіщення</s-btn>
+        <s-btn2 @click="sendMessage" prepend-icon="mdi-message" width="220">Сповіщення</s-btn2>
         <SSnackbarQueue v-model="messages" />
       `
   }),
@@ -73,7 +72,7 @@ export const DefaultMobile = {
 
 export const MultiLanguage = {
   render: (args) => ({
-    components: { SSnackbarQueue, SBtn },
+    components: { SSnackbarQueue, VBtn },
     setup() {
       const messages = ref([])
 
@@ -93,7 +92,7 @@ export const MultiLanguage = {
       return { messages, sendMessage }
     },
     template: `
-        <s-btn @click="sendMessage" prepend-icon="mdi-forum" color="warning" width="260">Мульти-сповіщення</s-btn>
+        <s-btn2 @click="sendMessage" prepend-icon="mdi-forum" color="warning" width="260">Мульти-сповіщення</s-btn2>
         <SSnackbarQueue v-model="messages" />
       `
   }),

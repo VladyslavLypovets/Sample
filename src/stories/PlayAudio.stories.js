@@ -1,18 +1,17 @@
 import AudioPlayer from "@/components/AudioPlayer.vue"
 import AudioPlayerExample from './examples/AudioPlayer.vue?raw'
 import { VBtn } from 'vuetify/lib/components/index.mjs'
-import SBtn from '@/components/SBtn.vue'
 import { ref, useTemplateRef } from 'vue'
 
 export default {
   title: 'SLON/SERVICES/PlayAudio',
   component: AudioPlayer,
-  subcomponents: { SBtn }
+  subcomponents: { VBtn }
 }
 
 export const Desktop = {
   render: (args) => ({
-    components: { AudioPlayer, VBtn, SBtn },
+    components: { AudioPlayer, VBtn },
     setup() {
       const audioPlayer = useTemplateRef('audio-player')
 
@@ -23,7 +22,7 @@ export const Desktop = {
       return { play }
     },
     template: `
-        <s-btn @click="play" prepend-icon="mdi-play" width="160">Грати</s-btn>
+        <s-btn2 @click="play" prepend-icon="mdi-play" width="160">Грати</s-btn2>
         <AudioPlayer ref="audio-player" />
       `
   }),
