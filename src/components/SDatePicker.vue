@@ -410,7 +410,7 @@ function getDateRange(startDate, endDate) {
             <template v-if="mobile">
               <s-bottom-menu>
                 <template #activator="{ props }">
-                  <s-btn2 v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
+                  <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
                 <template v-if="multiple">
                   <template v-for="quick in quickMultipleMenuItems()">
@@ -447,7 +447,7 @@ function getDateRange(startDate, endDate) {
             <template v-else>
               <v-menu location="end">
                 <template #activator="{ props }">
-                  <s-btn2 v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
+                  <s-btn v-if="isQuickBtn" v-bind="props" icon="mdi-calendar-star" color="fff" />
                 </template>
                 <v-list class="s-list cursor-pointer text-uppercase">
                   <template v-if="multiple">

@@ -2,7 +2,7 @@
 import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import SForm from './SForm.vue'
-// import SBtn from './SBtn.vue'
+import { VBtn } from 'vuetify/lib/components/index.mjs'
 
 const model = defineModel()
 defineProps({
@@ -142,7 +142,7 @@ function updateModelValue() {
       >
         <div class="d-flex flex-column">
           <s-btn class="opacity-60" icon="mdi-chevron-up" width="100" @click="incrementHour" />
-          <s-btn class="my-2 opacity-60" width="100" height="64" text-size="36" @click="hoursMode = true">{{
+          <s-btn class="my-2 opacity-60" width="100" height="64" style="font-size: 36px" @click="hoursMode = true">{{
             hour
           }}</s-btn>
           <s-btn class="opacity-60" icon="mdi-chevron-down" width="100" @click="decrementHour" />
@@ -150,7 +150,7 @@ function updateModelValue() {
         <div class="mx-2 text-h5">:</div>
         <div class="d-flex flex-column">
           <s-btn class="opacity-60" icon="mdi-chevron-up" width="100" @click="incrementMinute" />
-          <s-btn class="my-2 opacity-60" width="100" height="64" text-size="36" @click="minutesMode = true">{{
+          <s-btn class="my-2 opacity-60" width="100" height="64" style="font-size: 36px" @click="minutesMode = true">{{
             minute
           }}</s-btn>
           <s-btn class="opacity-60" icon="mdi-chevron-down" width="100" @click="decrementMinute" />

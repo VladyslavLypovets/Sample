@@ -22,7 +22,7 @@ export const Desktop = {
       return { play }
     },
     template: `
-        <s-btn2 @click="play" prepend-icon="mdi-play" width="160">Грати</s-btn2>
+        <s-btn @click="play" prepend-icon="mdi-play" width="160">Грати</s-btn>
         <AudioPlayer ref="audio-player" />
       `
   }),

@@ -31,7 +31,7 @@ export const Default = {
       return { messages, sendMessage }
     },
     template: `
-        <s-btn2 @click="sendMessage" prepend-icon="mdi-message" width="220">Сповіщення</s-btn2>
+        <s-btn @click="sendMessage" prepend-icon="mdi-message" width="220">Сповіщення</s-btn>
         <SSnackbarQueue v-model="messages" />
       `
   }),
@@ -92,7 +92,7 @@ export const MultiLanguage = {
       return { messages, sendMessage }
     },
     template: `
-        <s-btn2 @click="sendMessage" prepend-icon="mdi-forum" color="warning" width="260">Мульти-сповіщення</s-btn2>
+        <s-btn @click="sendMessage" prepend-icon="mdi-forum" color="warning" width="260">Мульти-сповіщення</s-btn>
         <SSnackbarQueue v-model="messages" />
       `
   }),
