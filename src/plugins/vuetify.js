@@ -14,6 +14,7 @@ import { ru, uk } from 'vuetify/locale'
 const slonBlueprint = {
   aliases: {
     VBtnIcon: VBtn,
+    SBtn: VBtn,
     SBtn2: VBtn,
     FBtn: VBtn,
   },
@@ -134,8 +135,34 @@ const slonBlueprint = {
         size: 48
       }
     },
+    VBtn: {
+      rounded: 0
+    },
+    VBtnGroup: {
+      rounded: 0
+    },
+    VBtnToggle: {
+      rounded: 0,
+      color: 'success',
+      variant: 'text',
+      VIcon: {
+        size: 32
+      }
+    },
     SBtn2: {
       class: "s-btn2",
+      variant: 'text',
+      rounded: 0,
+      height: 48,
+      VIcon: {
+        size: 32
+      },
+      style: {
+        fontSize: '16px',
+      },
+    },
+    SBtn: {
+      class: "s-btn",
       variant: 'text',
       rounded: 0,
       height: 48,
@@ -211,20 +238,6 @@ const slonBlueprint = {
         size: 36
       }
     },
-    VBtn: {
-      rounded: 0
-    },
-    VBtnGroup: {
-      rounded: 0
-    },
-    VBtnToggle: {
-      rounded: 0,
-      color: 'success',
-      variant: 'text',
-      VIcon: {
-        size: 32
-      }
-    }
   }
 }
 
