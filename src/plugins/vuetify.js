@@ -15,7 +15,6 @@ const slonBlueprint = {
   aliases: {
     VBtnIcon: VBtn,
     SBtn: VBtn,
-    SBtn2: VBtn,
     FBtn: VBtn,
   },
   defaults: {
@@ -148,18 +147,6 @@ const slonBlueprint = {
       VIcon: {
         size: 32
       }
-    },
-    SBtn2: {
-      class: "s-btn2",
-      variant: 'text',
-      rounded: 0,
-      height: 48,
-      VIcon: {
-        size: 32
-      },
-      style: {
-        fontSize: '16px',
-      },
     },
     SBtn: {
       class: "s-btn",
