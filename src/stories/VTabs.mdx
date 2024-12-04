@@ -5,14 +5,45 @@ import * as VTabsStories from './VTabs.stories.js'
 
 # v-tabs (вкладки) 
 Компонент використовується для **створення вкладок** у інтерфейсі. <br />
-Дозволяє організувати контент в окремі розділи та полегшує навігацію між різними частинами інформації без перезавантаження сторінки. <br />
-Має десктопний та мобільний варіант відображення. <br />
+Дозволяє організувати контент в **окремі розділи** та **полегшує навігацію** між різними частинами інформації без перезавантаження сторінки. <br />
+Компонент v-tabs має використовувати **s-tab** (аліас від v-tab), як дочірній компонент!
 
-Додаткова документація: <br />
+---
+---
+<br />
+#### рекомендації та пояснення:
+- Пропса **grow** відповідає за те щоб кожна вкладка займала рівну частину простору, щоб заповнити всю доступну ширину контейнера;
+- Пропса **align-tabs** визначає, як вирівнювати вкладки всередині контейнера (варіанти: title , start, end, center);
+- Пропса **mandatory** змушує користувача обов'язково обирати одну активну вкладку;
+
+<br />
+---
+---
+
+#### vuetify документація:
 [tabs](https://vuetifyjs.com/en/components/tabs/) <br />
 [v-tabs api](https://vuetifyjs.com/en/api/v-tabs/) <br />
 [v-tab api](https://vuetifyjs.com/en/api/v-tab/) <br />
+[vuetify aliasing](https://vuetifyjs.com/en/features/aliasing/) <br />
+[vuetify blueprints](https://vuetifyjs.com/en/features/blueprints/) <br />
+[sass variables](https://vuetifyjs.com/en/features/sass-variables/) <br />
 
-Компонент VTabs **має використовувати STab як дочірній компонент**!
+---
+---
+---
+<br />
 
-<Canvas of={VTabsStories.Default} />
+## Icon & Text 
+### вкладки з іконкою та текстом
+<Canvas of={VTabsStories.IconText} />
+<br />
+
+## Text
+### вкладки з текстом
+<Canvas of={VTabsStories.Text} />
+<br />
+
+## Icon
+### вкладки з іконкою
+<Canvas of={VTabsStories.Icon} />
+<br />
