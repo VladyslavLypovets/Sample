@@ -2,7 +2,7 @@
 import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import SForm from './SForm.vue'
-import SBtn from './SBtn.vue'
+// import SBtn from './SBtn.vue'
 
 const model = defineModel()
 defineProps({
