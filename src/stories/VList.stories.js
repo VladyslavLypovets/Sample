@@ -54,7 +54,8 @@ export default {
     VRadioGroup,
     VRadio,
     VAvatar,
-    VImg
+    VImg,
+    VBtn
   }
 }
 
@@ -879,7 +880,7 @@ export const IconGroupExpansionList = {
                 Назва віджета
               </div>
               <template #append>
-                <s-btn2 icon="mdi-cog" />
+                <s-btn icon="mdi-cog" />
               </template>
             </v-list-item>
           </v-card-title>
@@ -992,7 +993,7 @@ export const GroupExpansionList = {
                 Назва віджета
               </div>
               <template #append>
-                <s-btn2 icon="mdi-cog" />
+                <s-btn icon="mdi-cog" />
               </template>
             </v-list-item>
           </v-card-title>
@@ -1178,7 +1179,7 @@ export const SwitchListInForm = {
     template: `
       <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="266" variant="edit">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" width="260" prepend-icon="mdi-toggle-switch-off-outline">Світч-список у формі</s-btn2>
+          <s-btn v-bind="props" width="260" prepend-icon="mdi-toggle-switch-off-outline">Світч-список у формі</s-btn>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-list-item>
@@ -1222,7 +1223,7 @@ export const RadioListInForm = {
     template: `
       <s-form title="Тайтл" cardTextClass="pa-0" width="220" height="262" variant="edit">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" width="260" prepend-icon="mdi-radiobox-marked">Радіо-список у формі</s-btn2>
+          <s-btn v-bind="props" width="260" prepend-icon="mdi-radiobox-marked">Радіо-список у формі</s-btn>
         </template>
         <v-list class="text-uppercase text-truncate s-list">
           <v-radio-group>

@@ -14,7 +14,7 @@ export const SingleLevel = {
   render: (args) => ({
     components: { VMenu, VIcon, VList, VListItem, VBtn },
     template: `
-      <s-btn2 id="SingleLevelMenu" width="240" prepend-icon="mdi-numeric-1-box-outline">Однорівневе меню</s-btn2>
+      <s-btn id="SingleLevelMenu" width="240" prepend-icon="mdi-numeric-1-box-outline">Однорівневе меню</s-btn>
 
       <v-menu activator="#SingleLevelMenu" location="end">
         <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
@@ -58,7 +58,7 @@ export const SingleLevelSwitch = {
   render: (args) => ({
     components: { VMenu, VIcon, VSwitch, VList, VListItem, VBtn },
     template: `
-      <s-btn2 id="SingleLevelSwitchMenu" width="280" prepend-icon="mdi-toggle-switch-off-outline">Однорівневе світч меню</s-btn2>
+      <s-btn id="SingleLevelSwitchMenu" width="280" prepend-icon="mdi-toggle-switch-off-outline">Однорівневе світч меню</s-btn>
 
       <v-menu activator="#SingleLevelSwitchMenu" location="end">
         <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="200">
@@ -106,7 +106,7 @@ export const TwoLevels = {
   render: (args) => ({
     components: { VMenu, VIcon, VSwitch, VList, VListItem, VBtn },
     template: `
-      <s-btn2 id="parent-menu" width="220" prepend-icon="mdi-numeric-2-box-outline">Дворівневе меню</s-btn2>
+      <s-btn id="parent-menu" width="220" prepend-icon="mdi-numeric-2-box-outline">Дворівневе меню</s-btn>
 
       <!-- батьківське меню -->
       <v-menu activator="#parent-menu" location="end">
@@ -254,7 +254,7 @@ export const MaxFeatures = {
   render: (args) => ({
     components: { VMenu, VIcon, VSwitch, VList, VListItem, VBtn },
     template: `
-      <s-btn2 id="menu" width="360" prepend-icon="mdi-auto-fix">Максимальна функціональність</s-btn2>
+      <s-btn id="menu" width="360" prepend-icon="mdi-auto-fix">Максимальна функціональність</s-btn>
 
         <v-menu activator="#menu" location="end">
           <v-list class="s-list cursor-pointer">

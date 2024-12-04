@@ -15,7 +15,7 @@ export const Default = {
     },
     template: `
       <v-navigation-drawer location="bottom" permanent>
-        <s-btn2 id="menu" height="60px" prepend-icon="mdi-menu" block>
+        <s-btn id="menu" height="60px" prepend-icon="mdi-menu" block>
           <s-bottom-menu activator="#menu">
             <v-list-item title="Текст" append-icon="mdi-chevron-right">
               <template #prepend>
@@ -119,7 +119,7 @@ export const Default = {
               </s-bottom-menu>
             </v-list-item> -->
           </s-bottom-menu>
-        </s-btn2>
+        </s-btn>
       </v-navigation-drawer>
     `
   }),
