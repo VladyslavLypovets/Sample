@@ -8,7 +8,6 @@ import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
 import SGeolocationField from '@/components/SGeolocationField.vue'
 import SSiteField from '@/components/SSiteField.vue'
 import SNumberInput from '@/components/SNumberInput.vue'
-import SBtn from '@/components/SBtn.vue'
 import TestField from '@/components/TestField.vue'
 
 const selected = ref()
@@ -123,7 +122,7 @@ const site = ref()
   <v-container class="d-flex" fluid>
     <!-- <s-geolocation-field v-model="geo" /> -->
     <!-- <s-site-field v-model="site" /> -->
-    <!-- <s-number-input></s-number-input> -->
+    <!-- <s-number-input label="Числове поле"></s-number-input> -->
 
     <!-- <f-btn prepend-icon="mdi-elephant">Filled Кнопка</f-btn>
     <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
@@ -132,7 +131,7 @@ const site = ref()
     <s-btn prepend-icon="mdi-elephant" filled>Filled Кнопка</s-btn>
     <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->
 
-    <TestField></TestField>
+    <!-- <TestField></TestField> -->
 
     <!-- <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
     <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->
