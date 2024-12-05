@@ -188,3 +188,15 @@
     height: 3px;
   }
 }
+
+// колір активного v-tab для темної теми
+.v-theme--dark {
+  .v-tab__slider {
+    background-color: #ff4081; /* колір таба */
+  }
+  .v-tab-item--selected {
+    color: #ff4081 !important; /* колір тексту */
+  }
+}
+
+
