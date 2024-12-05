@@ -170,53 +170,19 @@
   }
 }
 
-// .v-tabs {
-//   position: relative;
+// стилізація v-tab (додатковий slider)
+// .v-btn__content {
+//   .v-tab__slider {
+//     top: unset;
+//     bottom: unset;
+//     transition: .6s all;
 
-//   /* Верхній слайдер */
-//   &:before {
-//     content: '';
-//     position: absolute;
-//     top: 0;
-//     left: 0;
-//     height: 2px; /* Висота слайдера */
-//     width: var(--v-tabs-slider-width, 100px); /* Динамічна ширина активного табу */
-//     background-color: var(--v-primary-base); /* Колір слайдера */
-//     transition: all 0.3s ease;
-//     transform: translateX(var(--v-tabs-slider-left, 0)); /* Динамічна позиція активного табу */
-//   }
+//     &:first-of-type {
+//       top: 0;
+//     }
 
-//   /* Нижній слайдер (оригінальний) */
-//   .v-tabs-slider {
-//     position: absolute;
-//     bottom: 0;
-//     height: 2px; /* Висота слайдера */
-//     background-color: var(--v-primary-base); /* Колір слайдера */
-//     transition: all 0.3s ease;
-//   }
-// }
-
-
-// .v-tabs {
-//   position: relative;
-
-//   /* Верхній слайдер */
-//   &::before {
-//     content: '';
-//     position: absolute;
-//     top: 0;
-//     left: var(--v-tabs-slider-left, 0); /* Позиція активного табу */
-//     width: var(--v-tabs-slider-width, 100px); /* Ширина активного табу */
-//     height: 2px; /* Висота слайдера */
-//     background-color: var(--v-primary-base); /* Колір слайдера */
-//     transition: all 0.3s ease;
-//   }
-
-//   /* Нижній слайдер */
-//   .v-tabs-slider {
-//     position: absolute;
-//     bottom: 0; /* Нижній слайдер залишається на своєму місці */
-//     height: 5px;
-//     background-color: var(--v-primary-base);
+//     &:last-of-type {
+//       bottom: 0;
+//     }
 //   }
 // }

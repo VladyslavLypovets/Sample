@@ -40,12 +40,15 @@ const slonBlueprint = {
       color: 'primary'
     },
     VTabs: {
-      color: 'primary'
+      color: 'primary',
+      sliderColor: 'primary',
+      mobileBreakpoint: 'md',
     },
     VTab: {
       VIcon: {
         size: 32
-      }
+      },
+      variant: 'text',
     },
     VAutocomplete: {
       VLabel: {
