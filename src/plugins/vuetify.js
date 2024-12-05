@@ -228,6 +228,9 @@ const slonBlueprint = {
         size: 36
       }
     },
+    VSpeedDial: {
+      transition: 'slide-y-reverse-transition',
+    },
   }
 }
 

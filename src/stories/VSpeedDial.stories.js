@@ -1,4 +1,4 @@
-import { VSpeedDial, VFab, VBtn } from "vuetify/lib/components/index.mjs";
+import { VSpeedDial, VFab, VBtn, VContainer, VCard } from "vuetify/lib/components/index.mjs";
 import VSpeedDialDefault from "./examples/VSpeedDial.vue?raw";
 
 export default {
@@ -8,21 +8,22 @@ export default {
 
 export const Default = {
    render: (args) => ({
-      components: { VSpeedDial, VFab, VBtn },
+      components: { VSpeedDial, VFab, VBtn, VContainer, VCard },
       setup() {
          return { args }
       },
       template: `
-      <v-speed-dial location="top center" transition="slide-y-reverse-transition">
+      <v-card width="600" height="500">
+      <v-speed-dial location="top center">
         <template v-slot:activator="{ props: activatorProps }">
-          <v-fab v-bind="activatorProps" size="large" icon="mdi-cog"></v-fab>
+          <v-fab absolute location="top end" v-bind="activatorProps" icon="mdi-menu"></v-fab>
         </template>
-
-        <v-btn key="1" icon="mdi-numeric-1-box-outline"></v-btn>
-        <v-btn key="2" icon="mdi-numeric-2-box-outline"></v-btn>
-        <v-btn key="3" icon="mdi-numeric-3-box-outline"></v-btn>
-        <v-btn key="4" icon="mdi-numeric-4-box-outline"></v-btn>
+        <v-fab key="1" icon="mdi-numeric-1-box-outline" class="my-6"></v-fab>
+        <v-fab key="2" icon="mdi-numeric-2-box-outline" class="my-6"></v-fab>
+        <v-fab key="3" icon="mdi-numeric-3-box-outline" class="my-6"></v-fab>
+        <v-fab key="4" icon="mdi-numeric-4-box-outline" class="my-6"></v-fab>
       </v-speed-dial>
+      </v-card>
       `
    }),
    name: 'Default',

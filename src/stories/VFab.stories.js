@@ -1,19 +1,21 @@
-import { VFab } from "vuetify/lib/components/index.mjs";
+import { VFab, VCard } from "vuetify/lib/components/index.mjs";
 import VFabDefault from "./examples/VFab.vue?raw";
 
 export default {
    title: 'SLON/BUTTONS/v-fab',
-   component: VFab,
+   component: VFab, VCard
 }
 
 export const Default = {
    render: (args) => ({
-      components: { VFab },
+      components: { VFab, VCard },
       setup() {
          return { args }
       },
       template: `
-        <v-fab icon="mdi-plus"></v-fab>
+         <v-card width="600" height="300">
+            <v-fab class="mb-4 me-4" absolute app location="bottom end" icon="mdi-plus"></v-fab>
+         </v-card>
       `
    }),
    name: 'Default',

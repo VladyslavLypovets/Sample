@@ -171,18 +171,20 @@
 }
 
 // стилізація v-tab (додатковий slider)
-// .v-btn__content {
-//   .v-tab__slider {
-//     top: unset;
-//     bottom: unset;
-//     transition: .6s all;
+.add-slider {
+  .v-tab__slider.text-primary:before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background: inherit;
+    left: 0;
+    z-index: 5;
+    bottom: var(--v-tabs-height);
+    transform: translateY(100%);
+  }
 
-//     &:first-of-type {
-//       top: 0;
-//     }
-
-//     &:last-of-type {
-//       bottom: 0;
-//     }
-//   }
-// }
+  .v-tab__slider {
+    height: 3px;
+  }
+}
