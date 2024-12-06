@@ -8,7 +8,7 @@ import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
 import SGeolocationField from '@/components/SGeolocationField.vue'
 import SSiteField from '@/components/SSiteField.vue'
 import SNumberInput from '@/components/SNumberInput.vue'
-import TestField from '@/components/TestField.vue'
+import TestField from '@/stories/examples/VTextField-appendToggleIconExample.vue'
 
 const selected = ref()
 const search = ref()
@@ -131,7 +131,7 @@ const site = ref()
     <s-btn prepend-icon="mdi-elephant" filled>Filled Кнопка</s-btn>
     <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->
 
-    <!-- <TestField></TestField> -->
+    <TestField></TestField>
 
     <!-- <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
     <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->

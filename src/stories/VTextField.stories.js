@@ -3,12 +3,11 @@ import VTextFieldDefault from './examples/VTextField-default.vue?raw'
 import VTextFieldBasic from './examples/VTextField-basic.vue?raw'
 import VTextFieldPrependInnerIcon from './examples/VTextField-prependInnerIcon.vue?raw'
 import VTextFieldAppendInnerIcon from './examples/VTextField-appendInnerIcon.vue?raw'
-import VTextFieldAppendToggleIcon from './examples/VTextField-appendToggleIcon.vue?raw'
 import VTextFieldBothInnerIcons from './examples/VTextField-bothInnerIcons.vue?raw'
 import VTextFieldLabelIcons from './examples/VTextField-labelIcons.vue?raw'
-import { ref, useTemplateRef, defineModel, defineProps } from "vue"
-import { useElementHover } from '@vueuse/core'
-import { useDisplay } from 'vuetify'
+import VTextFieldAppendToggleIconExample from './examples/VTextField-appendToggleIconExample.vue'
+import VTextFieldAppendToggleIconExampleCode from './examples/VTextField-appendToggleIconExample.vue?raw'
+import { ref } from "vue"
 
 export default {
   title: 'SLON/INPUTS/v-text-field',
@@ -139,71 +138,19 @@ export const AppendInnerIcon = {
 
 export const AppendToggleIcon = {
   render: (args) => ({
-    components: {VTextField, VMenu, VList, VListItem, VIcon},
+    components: {VTextFieldAppendToggleIconExample},
     setup() {
-      const model = defineModel()
-      const props = defineProps({
-        label: {
-          type: String,
-          default: "Поле"
-        }
-      
-      })
-      
-      const field=useTemplateRef("field")
-      const isHovered = useElementHover(field)
-      const { mobile } = useDisplay()
-      
-      function clear() {
-        model.value=null
-        args.modelValue.value=null
-      }
-
-      return { model, props, field, isHovered, mobile, clear, args }
+      return { args }
     },
     template: `
-    <v-text-field ref="field" v-model="args.modelValue" label="Teст">
-      <template #append-inner>
-        <v-icon v-show="args.modelValue && (isHovered || mobile) " @click="clear">mdi-close</v-icon>
-        <v-icon v-show="!args.modelValue && (isHovered || mobile)" id="config">mdi-cog</v-icon>
-      </template>
-    </v-text-field>
-
-    <v-menu activator="#config" location="end">
-      <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
-        <v-list-item>
-          <template #prepend>
-            <v-icon size="32"> mdi-numeric-1-box-outline </v-icon>
-          </template>
-          Тайтл 1
-        </v-list-item>
-        <v-list-item>
-          <template #prepend>
-            <v-icon size="32"> mdi-numeric-2-box-outline </v-icon>
-          </template>
-          Тайтл 2
-        </v-list-item>
-        <v-list-item>
-          <template #prepend>
-            <v-icon size="32"> mdi-numeric-3-box-outline </v-icon>
-          </template>
-          Тайтл 3
-        </v-list-item>
-        <v-list-item>
-          <template #prepend>
-            <v-icon size="32" class="opacity-100" color="error"> mdi-numeric-4-box-outline </v-icon>
-          </template>
-          Тайтл 4
-        </v-list-item>
-      </v-list>
-  </v-menu>
+      <VTextFieldAppendToggleIconExample v-bind="args"></VTextFieldAppendToggleIconExample>
     `
 
   }),
   name: 'Append Toggle Icon',
   args: {modelValue:ref("")},
   parameters: {
-    docs: { source: { code: VTextFieldAppendToggleIcon, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldAppendToggleIconExampleCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
