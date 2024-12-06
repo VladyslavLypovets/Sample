@@ -1,14 +1,17 @@
+// ВИДАЛИТИ ВИДАЛИТИ ВИДАЛИТИ
+// ВИДАЛИТИ ВИДАЛИТИ ВИДАЛИТИ
+// ВИДАЛИТИ ВИДАЛИТИ ВИДАЛИТИ
 <script setup>
-defineProps({
-  label: {
-    type: String,
-    default: 'Button'
-  }
-})
+// defineProps({
+//   label: {
+//     type: String,
+//     default: 'Button'
+//   }
+// })
 </script>
 
 <template>
-  <v-btn v-bind="$props">
+  <!-- <v-btn v-bind="$props">
     {{ label }}
-  </v-btn>
+  </v-btn> -->
 </template>

@@ -1,4 +1,4 @@
-<v-tabs>
+<v-tabs class="add-slider">
     <v-tab id="tab-1" value="1">
       <v-icon>mdi-numeric-1-circle-outline</v-icon>
     </v-tab>

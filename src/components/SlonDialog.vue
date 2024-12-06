@@ -1,7 +1,10 @@
+// ВИДАЛИТИ ВИДАЛИТИ ВИДАЛИТИ
+// ВИДАЛИТИ ВИДАЛИТИ ВИДАЛИТИ
+// ВИДАЛИТИ ВИДАЛИТИ ВИДАЛИТИ
 <script setup></script>
 
 <template>
-  <SlonForm
+  <!-- <SlonForm
     :props="{
     title: 'fkfkja'
     save: {
@@ -23,7 +26,7 @@
     FormElemnt1 FormElemnt2 FormElemnt3
 
     <template #actions> </template>
-  </SlonForm>
+  </SlonForm> -->
 </template>
 
 <style lang="scss" scoped></style>

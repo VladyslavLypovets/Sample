@@ -1,4 +1,4 @@
-<v-tabs>
+<v-tabs class="add-slider">
     <v-tab id="tab-1" value="1">Перший</v-tab>
     <v-tab id="tab-2" value="2">Другий</v-tab>
     <v-tab id="tab-3" value="3">Третій</v-tab>
