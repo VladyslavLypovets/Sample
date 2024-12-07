@@ -3,4 +3,51 @@ import * as VSelectStories from './VSelect.stories.js'
 
 <Meta of={VSelectStories} />
 
+# v-select (поле вибору)
+Компонент, який дозволяє користувачам **обирати** значення зі **списку варіантів**. <br />
+Зручний спосіб **створення випадаючих списків**, що дозволяє легко вибирати один або декілька елементів з набору варіантів. <br />
+Рекомендація по використанню схожих компонентів: <br />
+вибір одного фіксованого значення – **v-select** <br />
+вибір декількох фіксованих значень – **v-select + chips** <br />
+вибір одного значення  з можливістю додавання кастомного айтема – **v-combobox** <br />
+вибір декількох значень з можливістю додавання кастомного айтема– **v-combobox + chips** <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- Пропс **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+- Пропс **maxlength** регулює максимальну кількість символів у полі (напр. maxlength="100"); <br />
+- Пропс **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
+- Пропс **persistent-hint** регулює видімість підказки (буде завжди видимою); <br />
+- Пропс **placeholder** додає текст-підказку (коли поле порожнє та не має фокусу); <br />
+- Пропс **chips** <br />
+- Пропс **closable-chips** <br />
+- Пропс **clearable** <br />
+- Пропс **eager** <br />
+- Пропс **multiple** <br />
+- Пропс **type** <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[selects](https://vuetifyjs.com/en/components/selects/) <br />
+[v-select api](https://vuetifyjs.com/en/api/v-select/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[icons](https://vuetifyjs.com/en/components/icons/) <br />
+[v-icon api](https://vuetifyjs.com/en/api/v-icon/) <br />
+[material design icons (mdi)](https://pictogrammers.com/library/mdi/) <br />
+[]() <br />
+
+---
+---
+---
+<br />
+
+## Basic Example
+### приклад поля без іконок з очисткою
 <Canvas of={VSelectStories.Default} />
+<br />
