@@ -3,10 +3,11 @@ import VTextFieldDefault from './examples/VTextField-default.vue?raw'
 import VTextFieldBasic from './examples/VTextField-basic.vue?raw'
 import VTextFieldPrependInnerIcon from './examples/VTextField-prependInnerIcon.vue?raw'
 import VTextFieldAppendInnerIcon from './examples/VTextField-appendInnerIcon.vue?raw'
+import VTextFieldAppendToggleIconExample from './examples/VTextField-appendToggleIconExample.vue'
+import VTextFieldAppendToggleIcon from './examples/VTextField-appendToggleIcon.vue?raw'
 import VTextFieldBothInnerIcons from './examples/VTextField-bothInnerIcons.vue?raw'
 import VTextFieldLabelIcons from './examples/VTextField-labelIcons.vue?raw'
-import VTextFieldAppendToggleIconExample from './examples/VTextField-appendToggleIconExample.vue'
-import VTextFieldAppendToggleIconExampleCode from './examples/VTextField-appendToggleIconExample.vue?raw'
+
 import { ref } from "vue"
 
 export default {
@@ -145,12 +146,11 @@ export const AppendToggleIcon = {
     template: `
       <VTextFieldAppendToggleIconExample v-bind="args"></VTextFieldAppendToggleIconExample>
     `
-
   }),
   name: 'Append Toggle Icon',
   args: {modelValue:ref("")},
   parameters: {
-    docs: { source: { code: VTextFieldAppendToggleIconExampleCode, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldAppendToggleIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

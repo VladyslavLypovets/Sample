@@ -4,34 +4,52 @@ import { useElementHover } from '@vueuse/core'
 import { useDisplay } from 'vuetify'
 
 const model = defineModel()
-const props = defineProps({
-  label: {
-    type: String,
-    default: "Поле"
-  }
-
-})
-
 const field=useTemplateRef("field")
 const isHovered = useElementHover(field)
+const isActive = ref(false)
+const menu=ref(false)
 const { mobile } = useDisplay()
 
 function clear() {
   model.value=null
 }
-const menu=ref(false)
+
+function onFocus() {
+  isActive.value = true
+}
+
+function onBlur() {
+  isActive.value = false
+}
 
 </script>
 
 <template>
-  <v-text-field ref="field" v-model="model" :label="props.label">
+  <v-text-field 
+    ref="field"
+    v-model="model"
+    label="Задня іконка-перемикач"
+    hint="Текст підказки"
+    max-width="36ch"
+    maxlength="100"
+    type="text"
+    inputmode="text"
+    autocapitalize="off"
+    autocomplete="off"
+    autocorrect="off"
+    spellcheck="false"
+    @focus="onFocus"
+    @blur="onBlur"
+  >
     <template #append-inner>
-      <v-icon v-show="model && (isHovered || mobile) " @click="clear">mdi-close</v-icon>
-      <v-icon v-show="!model && (isHovered || mobile || menu)" id="config">mdi-cog</v-icon>
+      <v-icon v-show="model && (isHovered || mobile || isActive) " @click="clear">mdi-close</v-icon>
+      <v-fade-transition hide-on-leave>
+      <v-icon v-show="!model && (isHovered || mobile || menu)" id="config" class="cursor-pointer">mdi-cog</v-icon>
+      </v-fade-transition>
     </template>
   </v-text-field>
 
-  <v-menu activator="#config" location="end" v-model="menu">
+  <v-menu activator="#config" location="end" v-model="menu" transition="fade-transition">
     <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
       <v-list-item>
         <template #prepend>
@@ -61,5 +79,3 @@ const menu=ref(false)
 </v-menu>
 
 </template>
-
-<style lang="scss" scoped></style>
