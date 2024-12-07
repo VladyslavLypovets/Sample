@@ -28,7 +28,7 @@ function onBlur() {
   <v-text-field 
     ref="field"
     v-model="model"
-    label="Задня іконка-перемикач"
+    label="Лейбл"
     hint="Текст підказки"
     max-width="36ch"
     maxlength="100"
@@ -41,15 +41,18 @@ function onBlur() {
     @focus="onFocus"
     @blur="onBlur"
   >
+    <template #prepend-inner>
+      <v-icon @click=""> mdi-help-box </v-icon>
+    </template>
     <template #append-inner>
       <v-icon v-show="model && (isHovered || mobile || isActive) " @click="clear">mdi-close</v-icon>
       <v-fade-transition hide-on-leave>
-      <v-icon v-show="!model && (isHovered || mobile || menu)" id="config" class="cursor-pointer">mdi-dots-vertical</v-icon>
+      <v-icon v-show="!model && (isHovered || mobile || menu)" id="show-back-menu" class="cursor-pointer">mdi-dots-vertical</v-icon>
       </v-fade-transition>
     </template>
   </v-text-field>
 
-  <v-menu activator="#config" location="end" v-model="menu" transition="fade-transition">
+  <v-menu activator="#show-back-menu" location="end" v-model="menu" transition="fade-transition">
     <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
       <v-list-item>
         <template #prepend>

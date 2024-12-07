@@ -1,5 +1,5 @@
 <v-text-field
-    label="Без іконок"
+    label="Лейбл"
     hint="Текст підказки"
     max-width="24ch"
     maxlength="100"

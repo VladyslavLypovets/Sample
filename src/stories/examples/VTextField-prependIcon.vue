@@ -1,5 +1,5 @@
 <v-text-field
-    label="Передня іконка"
+    label="Лейбл"
     hint="Текст підказки"
     max-width="24ch"
     maxlength="100"
@@ -12,12 +12,12 @@
     spellcheck="false"
     >
     <template #prepend-inner>
-        <v-icon id="AppendMenu" class="cursor-pointer">mdi-alpha-b-box</v-icon>
+        <v-icon id="show-menu" class="cursor-pointer">mdi-alpha-b-box</v-icon>
     </template>
 </v-text-field>
 
 <!-- однорівневе меню -->
-<v-menu activator="#AppendMenu" location="end">
+<v-menu activator="#show-menu" location="end">
   <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
     <v-list-item>
       <template #prepend>

@@ -1,10 +1,9 @@
 import { VTextField, VIcon, VCard, VCardText, VHover, VMenu, VList, VListItem } from 'vuetify/lib/components/index.mjs'
 import VTextFieldDefault from './examples/VTextField-default.vue?raw'
 import VTextFieldBasic from './examples/VTextField-basic.vue?raw'
-import VTextFieldPrependInnerIcon from './examples/VTextField-prependInnerIcon.vue?raw'
-import VTextFieldAppendToggleIconExample from './examples/VTextField-appendToggleIconExample.vue'
-import VTextFieldAppendToggleIcon from './examples/VTextField-appendToggleIcon.vue?raw'
-import VTextFieldBothInnerIcons from './examples/VTextField-bothInnerIcons.vue?raw'
+import VTextFieldPrependIcon from './examples/VTextField-prependIcon.vue?raw'
+import VTextFieldMultiActionExample from './examples/VTextField-multiActionExample.vue'
+import VTextFieldMultiAction from './examples/VTextField-multiAction.vue?raw'
 import VTextFieldLabelIcons from './examples/VTextField-labelIcons.vue?raw'
 
 import { ref } from "vue"
@@ -23,7 +22,7 @@ export const Basic = {
     },
     template: `
     <v-text-field
-        label="Без іконок"
+        label="Лейбл"
         hint="Текст підказки"
         max-width="24ch" 
         maxlength="100"
@@ -45,7 +44,7 @@ export const Basic = {
   }
 }
 
-export const PrependInnerIcon = {
+export const PrependIcon = {
   render: (args) => ({
     components: { VTextField, VIcon, VMenu, VList, VListItem },
     setup() {
@@ -53,7 +52,7 @@ export const PrependInnerIcon = {
     },
     template: `
     <v-text-field
-        label="Передня іконка"
+        label="Лейбл"
         hint="Текст підказки"
         max-width="24ch" 
         maxlength="100"
@@ -66,11 +65,11 @@ export const PrependInnerIcon = {
         spellcheck="false"
     >
         <template #prepend-inner>
-          <v-icon id="AppendMenu" class="cursor-pointer">mdi-alpha-b-box</v-icon>
+          <v-icon id="show-menu" class="cursor-pointer">mdi-help-box</v-icon>
         </template>
     </v-text-field>
 
-    <v-menu activator="#AppendMenu" location="end">
+    <v-menu activator="#show-menu" location="end">
       <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
         <v-list-item>
           <template #prepend>
@@ -101,53 +100,27 @@ export const PrependInnerIcon = {
     `
 
   }),
-  name: 'Prepend Inner Icon',
+  name: 'Prepend Icon Field',
   parameters: {
-    docs: { source: { code: VTextFieldPrependInnerIcon, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldPrependIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const AppendToggleIcon = {
+export const MultiActionField = {
   render: (args) => ({
-    components: {VTextFieldAppendToggleIconExample},
+    components: {VTextFieldMultiActionExample},
     setup() {
       return { args }
     },
     template: `
-      <VTextFieldAppendToggleIconExample v-bind="args"></VTextFieldAppendToggleIconExample>
+      <VTextFieldMultiActionExample v-bind="args"></VTextFieldMultiActionExample>
     `
   }),
-  name: 'Append Toggle Icon',
+  name: 'MultiAction Field',
   args: {modelValue:ref("")},
   parameters: {
-    docs: { source: { code: VTextFieldAppendToggleIcon, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'responsive' }
-  }
-}
-
-export const BothInnerIcons = {
-  render: (args) => ({
-    components: {VTextField},
-    setup() {
-      return { args }
-    },
-    template: `
-
-    <v-text-field
-      v-model="inputValue"
-      label="Введіть текст"
-      hint="Підказка при вводі тексту"
-      :rules="[validateInput]"
-      validate-on="lazy"
-      @blur="validateManually"
-    />
-    `
-
-  }),
-  name: 'Both Inner Icons',
-  parameters: {
-    docs: { source: { code: VTextFieldBothInnerIcons, format: true, language: 'html' } },
+    docs: { source: { code: VTextFieldMultiAction, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
