@@ -3,4 +3,47 @@ import * as VTextareaStories from './VTextarea.stories.js'
 
 <Meta of={VTextareaStories} />
 
+# v-textarea (багатострокове текстове поле)
+Компонент, який використовується для **створення багаторядкових текстових полів** вводу. <br />
+Дозволяє користувачам вводити більше тексту, ніж звичайне текстове поле (v-text-field), що робить його ідеальним для форм, де потрібно вводити коментарі, відгуки, опис або будь-яку іншу текстову інформацію. <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- Пропс **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+- Пропс **maxlength** регулює максимальну кількість символів у полі (напр. maxlength="100"); <br />
+- Пропс **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
+- Пропс **persistent-hint** регулює видімість підказки (буде завжди видимою); <br />
+- Пропс **placeholder** додає текст-підказку (коли поле порожнє та не має фокусу); <br />
+- Пропс **prefix** додає текст або елемент перед значенням поля; <br />
+- Пропс **suffix** додає текст або елемент після значення поля; <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[textareas](https://vuetifyjs.com/en/components/textareas/) <br />
+[v-textarea api](https://vuetifyjs.com/en/api/v-textarea/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[input type](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) (**тип введеня**, варіанти: text, number, tel, email, url, search, password та інші) <br />
+[inputmode](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode) (**тип клавіатури**, варіанти: text, numeric, decimal, tel, email, url, search, none) <br />
+[autocapitalize](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize) (**форматування**, варіанти: off (усі малі), sentences (речення з великої), words (слова з великої), characters (усі великі)) <br />
+[spellcheck](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck) (**автозаповнення**, варіанти: off/on) <br />
+[autocorrect](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocorrect) (**автокорекція**, варіанти: off/on) <br />
+[autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) (**перевірка правопису**, варіанти: false/true) <br />
+[]() <br />
+
+---
+---
+---
+<br />
+
+## Basic Example
+### приклад звичайного поля
 <Canvas of={VTextareaStories.Default} />
+
+## Label Icons
+### приклад поля з іконками у label
