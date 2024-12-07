@@ -44,7 +44,7 @@ function onBlur() {
     <template #append-inner>
       <v-icon v-show="model && (isHovered || mobile || isActive) " @click="clear">mdi-close</v-icon>
       <v-fade-transition hide-on-leave>
-      <v-icon v-show="!model && (isHovered || mobile || menu)" id="config" class="cursor-pointer">mdi-cog</v-icon>
+      <v-icon v-show="!model && (isHovered || mobile || menu)" id="config" class="cursor-pointer">mdi-dots-vertical</v-icon>
       </v-fade-transition>
     </template>
   </v-text-field>

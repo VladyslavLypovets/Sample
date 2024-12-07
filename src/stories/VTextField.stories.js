@@ -2,7 +2,6 @@ import { VTextField, VIcon, VCard, VCardText, VHover, VMenu, VList, VListItem } 
 import VTextFieldDefault from './examples/VTextField-default.vue?raw'
 import VTextFieldBasic from './examples/VTextField-basic.vue?raw'
 import VTextFieldPrependInnerIcon from './examples/VTextField-prependInnerIcon.vue?raw'
-import VTextFieldAppendInnerIcon from './examples/VTextField-appendInnerIcon.vue?raw'
 import VTextFieldAppendToggleIconExample from './examples/VTextField-appendToggleIconExample.vue'
 import VTextFieldAppendToggleIcon from './examples/VTextField-appendToggleIcon.vue?raw'
 import VTextFieldBothInnerIcons from './examples/VTextField-bothInnerIcons.vue?raw'
@@ -105,34 +104,6 @@ export const PrependInnerIcon = {
   name: 'Prepend Inner Icon',
   parameters: {
     docs: { source: { code: VTextFieldPrependInnerIcon, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'responsive' }
-  }
-}
-
-
-// FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUCCCCCCCCCCCCCCCCCCCCCCCCCKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
-
-export const AppendInnerIcon = {
-  render: (args) => ({
-    components: {VTextField},
-    setup() {
-      return { args }
-    },
-    template: `
-    <v-text-field
-      v-model="inputValue"
-      label="Введіть текст"
-      hint="Підказка при вводі тексту"
-      :rules="[validateInput]"
-      validate-on="lazy"
-      @blur="validateManually"
-    />
-    `
-
-  }),
-  name: 'Append Inner Icon',
-  parameters: {
-    docs: { source: { code: VTextFieldAppendInnerIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
