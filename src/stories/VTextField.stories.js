@@ -100,7 +100,7 @@ export const PrependIcon = {
     `
 
   }),
-  name: 'Prepend Icon Field',
+  name: 'Prepend Icon',
   parameters: {
     docs: { source: { code: VTextFieldPrependIcon, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }

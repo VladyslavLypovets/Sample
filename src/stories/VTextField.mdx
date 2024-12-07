@@ -1,5 +1,6 @@
 import { Canvas, Meta } from '@storybook/blocks'
 import * as VTextFieldStories from './VTextField.stories.js'
+import * as VMessagesStories from './VMessages.stories.js'
 
 <Meta of={VTextFieldStories} />
 
@@ -64,4 +65,14 @@ import * as VTextFieldStories from './VTextField.stories.js'
 ## Label Icons
 ### приклад поля з іконками у label
 <Canvas of={VTextFieldStories.LabelIcons} />
+<br />
+
+## Smart Field
+### приклад "розумного" поля (з помилками, попередженням, успіхом та підказкою)
+<Canvas of={VMessagesStories.SmartField} />
+<br />
+
+## Smart Field in Form
+### приклад "розумного" поля у формі
+<Canvas of={VMessagesStories.SmartFieldInForm} />
 <br />
