@@ -242,8 +242,6 @@ export const AppendIcon = {
   }
 }
 
-
-
 export const Default = {
   render: (args) => ({
     components: { VSelect, VIcon },
@@ -262,7 +260,7 @@ export const Default = {
         <v-select class="ma-2" label="Іконка зовні" :items="items" max-width="25ch" prepend-icon="mdi-text-box-plus"></v-select>
         <v-select class="ma-2" label="Іконка всередині" :items="items" max-width="25ch" prepend-inner-icon="mdi-text-box-plus"></v-select>
         <v-select class="ma-2" label="Іконка всередині" :items="items" max-width="25ch" append-inner-icon="mdi-text-box-plus"></v-select>
-        <v-select class="ma-2" label="Іконка зовні" :items="items" max-width="25ch" append-icon="mdi-text-box-plus"></v-select>
+        <v-select class="ma-2" label="Тест" :items="items" max-width="25ch" append-icon="mdi-text-box-plus"></v-select>
       </div>
     `
   }),
