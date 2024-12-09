@@ -199,4 +199,9 @@
   }
 }
 
+// піднімаємо лічильник у всіх полях вводу (v-textarea, v-textfield тощо)
+.v-counter {
+  transform: translateY(-8px); /* Піднімає counter на 2 пікселя */
+}
+
 

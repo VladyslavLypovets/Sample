@@ -77,9 +77,10 @@ const slonBlueprint = {
         },
         VIcon: {
           size: 24
-        }
+        },
       },
       variant: 'underlined',
+      clearIcon: 'mdi-close',
       active: true
     },
     VTextarea: {

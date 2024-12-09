@@ -1,11 +1,39 @@
 import { VSelect, VIcon } from 'vuetify/lib/components/index.mjs'
 import { ref } from 'vue'
+import VSelectBasic from './examples/VSelect-basic.vue?raw'
 import VSelectDefault from './examples/VSelect-default.vue?raw'
+
 
 export default {
   title: 'SLON/INPUTS/v-select',
   component: VSelect,
   subcomponents: { VIcon }
+}
+
+export const Basic = {
+  render: (args) => ({
+    components: { VSelect, VIcon },
+    setup() {
+      const items = ref(['Київ', 'Одеса', 'Дніпро', 'Харків', "Кам'янець-Подільський", 'Херсон'])
+
+      return { items }
+    },
+    template: `
+    <v-select 
+      label="Лейбл"
+      hint="Текст підказки"
+      max-width="24ch"
+      clearable
+      :items="items"
+    >
+    </v-select>
+    `
+  }),
+  name: 'Basic',
+  parameters: {
+    docs: { source: { code: VSelectBasic, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
 }
 
 export const Default = {
