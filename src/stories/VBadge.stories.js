@@ -1,5 +1,5 @@
 import { VBadge, VIcon, VAvatar, VImg } from 'vuetify/lib/components/index.mjs'
-import VBadgeDefault from './examples/VBadge.vue?raw'
+import VBadgeExample from './examples/VBadge.vue?raw'
 
 export default {
   title: 'SLON/DISPLAY/v-badge',
@@ -7,7 +7,7 @@ export default {
   subcomponents: { VIcon, VAvatar, VImg }
 }
 
-export const Default = {
+export const Example = {
   render: (args) => ({
     components: { VBadge, VIcon, VAvatar, VImg },
     setup() {
@@ -37,7 +37,7 @@ export const Default = {
   }),
   name: 'Example',
   parameters: {
-    docs: { source: { code: VBadgeDefault, format: true, language: 'html' } },
+    docs: { source: { code: VBadgeExample, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
