@@ -233,6 +233,14 @@ const slonBlueprint = {
       transition: 'slide-y-reverse-transition',
       scrollStrategy: 'close',
     },
+    VNumberInput: {
+      VBtn: {
+        width: 16,
+        VIcon: {
+          size: 12
+        }
+      }
+    }
   }
 }
 
