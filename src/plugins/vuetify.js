@@ -224,6 +224,14 @@ const slonBlueprint = {
       VIcon: {
         size: 32
       }
+    },
+    VNumberInput: {
+      VBtn: {
+        width: 16,
+        VIcon: {
+          size: 12
+        }
+      }
     }
   }
 }
