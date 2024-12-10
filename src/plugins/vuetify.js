@@ -103,7 +103,7 @@ const slonBlueprint = {
       },
       variant: 'underlined',
       clearIcon: 'mdi-close',
-      active: true
+      active: true,
     },
     VFileInput: {
       VLabel: {

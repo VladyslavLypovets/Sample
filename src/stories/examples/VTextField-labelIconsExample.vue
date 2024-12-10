@@ -46,10 +46,10 @@ function onBlur() {
         <span>
             Лейбл 
             <v-icon class="cursor-pointer" size="16" icon="mdi-numeric-1-circle-outline"></v-icon>
-            <v-icon color="warning" class="opacity-100 cursor-pointer" size="16" icon="mdi-numeric-2-circle-outline"></v-icon>
+            <v-icon color="warning" class="cursor-pointer" size="16" icon="mdi-numeric-2-circle-outline"></v-icon>
             <v-icon v-show="isHovered || isActive || mobile" id="show-label-menu" class="cursor-pointer" size="16" icon="mdi-numeric-3-circle-outline"></v-icon>
-            <v-icon color="primary" v-show="isHovered || isActive || mobile" class="opacity-100 cursor-pointer" size="16" icon="mdi-numeric-4-circle-outline"></v-icon>
-            <v-icon color="success" v-show="isHovered || isActive || mobile" class="opacity-100 cursor-pointer" size="16" icon="mdi-numeric-5-circle-outline"></v-icon>
+            <v-icon color="primary" v-show="isHovered || isActive || mobile" class="cursor-pointer" size="16" icon="mdi-numeric-4-circle-outline"></v-icon>
+            <v-icon color="success" v-show="isHovered || isActive || mobile" class="cursor-pointer" size="16" icon="mdi-numeric-5-circle-outline"></v-icon>
         </span>
     </template>
 

@@ -204,4 +204,19 @@
   transform: translateY(-8px); /* Піднімає counter на 2 пікселя */
 }
 
+// регулювання прозорості іконок та тексту у label слоті inputа
+.v-label.v-field-label {
+  opacity: 1;
+  color: rgba(var(--v-theme-on-background), 0.6);
+
+  // колір іконок по замовчуванню
+  .v-icon {
+    color: rgba(var(--v-theme-on-background), 0.6);
+  }
+}
+
+.v-field--focused .v-label.v-field-label,
+.v-field--error .v-label.v-field-label {
+  color: rgba(var(--v-theme-on-background), 1);
+}
 
