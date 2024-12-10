@@ -10,14 +10,18 @@ const isHovered = useElementHover(field)
 const isActive = ref(false)
 const { mobile } = useDisplay()
 
-const menu=ref(false)
-const x = ref(0)
-const y = ref(0)
+const menu = ref({
+  state: false,
+  x: 0,
+  y: 0,
+})
 
 function showMenu(event) {
-  x.value = event.clientX
-  y.value = event.clientY
-  menu.value=true
+  menu.value = {
+    state: true,
+    x: event.clientX,
+    y: event.clientY
+  }
 }
 
 function clear() {
@@ -66,7 +70,7 @@ function onBlur() {
   </v-textarea>
 
 <!-- важливо абсолютне позиціювання меню  -->
-<v-menu v-model="menu" :target="[x, y]" transition="fade-transition">
+<v-menu v-model="menu.state" :target="[menu.x, menu.y]" transition="fade-transition">
     <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
       <v-list-item>
         <template #prepend>

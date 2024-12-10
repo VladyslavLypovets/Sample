@@ -223,3 +223,12 @@
 .v-select__content .mdi-checkbox-marked {
   color: rgb(var(--v-theme-success));
 }
+
+// центрування іконок по висоті (для v-select з класом center-affix)
+.v-select.center-affix {
+  align-items: center;
+
+  .v-field {
+    align-items: center;
+  }
+}
