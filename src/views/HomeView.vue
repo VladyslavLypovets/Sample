@@ -122,7 +122,7 @@ const site = ref()
   <v-container class="d-flex" fluid>
     <!-- <s-geolocation-field v-model="geo" /> -->
     <!-- <s-site-field v-model="site" /> -->
-    <!-- <s-number-input label="Числове поле"></s-number-input> -->
+    <s-number-input label="Числове поле" suffix="грн" width="40ch"></s-number-input>
 
     <!-- <f-btn prepend-icon="mdi-elephant">Filled Кнопка</f-btn>
     <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
