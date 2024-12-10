@@ -36,6 +36,14 @@ export const Default = {
         'floor',
         'ceil'
       ]
+    },
+    inputMode: {
+      type: 'enum',
+      control: 'select',
+      options: [
+        'numeric',
+        'decimal',
+      ]
     }
   },
   parameters: {
