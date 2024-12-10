@@ -24,7 +24,19 @@ export const Default = {
     hint: '',
     label: 'Ціна',
     prefix: '',
-    suffix: 'грн'
+    suffix: 'грн',
+    roundingMethod: ''
+  },
+  argTypes: {
+    roundingMethod: {
+      type: 'enum',
+      control: 'select',
+      options: [
+        'nearest',
+        'floor',
+        'ceil'
+      ]
+    }
   },
   parameters: {
     //docs: { source: { code: SHighlightFieldDefault, format: true, language: 'html' } },
