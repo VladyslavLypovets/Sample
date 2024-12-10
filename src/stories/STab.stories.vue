@@ -10,7 +10,7 @@ import STab from '@/components/STab.vue'
   </Stories>
 </template>
 
-<docs lang="md">
+<!-- <docs lang="md">
 import { Canvas } from '@storybook/blocks'
 
 # Імпорт Module Federation компоненту
@@ -50,4 +50,4 @@ const STab = defineAsyncComponent(() =>
 ```
 
 <Canvas />
-</docs>
+</docs> -->

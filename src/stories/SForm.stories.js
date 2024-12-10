@@ -19,7 +19,7 @@ export const Desktop = {
     template: `
       <SForm v-bind="args">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" width="200">Відобразити форму</s-btn2>
+          <s-btn v-bind="props" width="200">Відобразити форму</s-btn>
         </template>
         <v-text-field
           label="Поле"
@@ -84,7 +84,7 @@ export const Variants = {
         
         <!-- шаблон для активатора -->
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-check" width="160" color="success">Default</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-check" width="160" color="success">Default</s-btn>
         </template>
 
         <!--контейнер вмісту форми -->
@@ -97,7 +97,7 @@ export const Variants = {
 
       <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="save">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-content-save" width="160" color="success">Save</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-content-save" width="160" color="success">Save</s-btn>
         </template>
         <div>
           <v-text-field label="Поле" :rules="[(v) => !!v || 'Введіть значення',]"></v-text-field>
@@ -107,7 +107,7 @@ export const Variants = {
 
       <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="add">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-plus" width="160" color="success">Add</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-plus" width="160" color="success">Add</s-btn>
         </template>
         <div>
           <v-text-field label="Поле" :rules="[(v) => !!v || 'Введіть значення',]"></v-text-field>
@@ -117,7 +117,7 @@ export const Variants = {
 
       <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="send">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-send" width="160" color="success">Send</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-send" width="160" color="success">Send</s-btn>
         </template>
         <div>
           <v-text-field label="Поле" :rules="[(v) => !!v || 'Введіть значення',]"></v-text-field>
@@ -131,7 +131,7 @@ export const Variants = {
 
       <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="submit">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-check" width="160" color="primary">Submit</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-check" width="160" color="primary">Submit</s-btn>
         </template>
         <div>
           <v-text-field label="Поле"></v-text-field>
@@ -141,7 +141,7 @@ export const Variants = {
 
       <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="close">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-close" width="160" color="primary">Close</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-close" width="160" color="primary">Close</s-btn>
         </template>
         <div>
           <v-text-field label="Поле"></v-text-field>
@@ -151,7 +151,7 @@ export const Variants = {
       
       <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="edit">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-content-save" width="160" color="success">Edit</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-content-save" width="160" color="success">Edit</s-btn>
         </template>
         <div>
           <v-text-field label="Поле"></v-text-field>
@@ -161,7 +161,7 @@ export const Variants = {
       
       <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="warning">
         <template #activator="{ props }">
-          <s-btn2 v-bind="props" prepend-icon="mdi-check" width="160" color="warning">Warning</s-btn2>
+          <s-btn v-bind="props" prepend-icon="mdi-check" width="160" color="warning">Warning</s-btn>
         </template>
         <div>
           <v-text-field label="Поле"></v-text-field>
@@ -193,7 +193,7 @@ export const TitleOff = {
       
       <!-- шаблон для активатора -->
       <template #activator="{ props }">
-        <s-btn2 v-bind="props" prepend-icon="mdi-head-minus-outline" width="160">TitleOff</s-btn2>
+        <s-btn v-bind="props" prepend-icon="mdi-head-minus-outline" width="160">TitleOff</s-btn>
       </template>
 
       <!--контейнер вмісту форми -->

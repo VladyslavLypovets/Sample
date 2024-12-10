@@ -12,14 +12,14 @@ import * as VListStories from './VList.stories.js'
 ---
 ---
 <br />
-#### рекомендації та пояснення:
-- Клас **s-list** відповідає за **розміщення dividerів** між v-list-items <br />
-- Клас **text-uppercase** відповідає за наявність **верхнього регістра** у v-list-title <br />
-- Клас **text-truncate** використовується для обмеження тексту в одному рядку з додаванням трьох крапок (...) <br />
-- Клас **cursor-pointer** використовується для встановлення курсору у вигляді "руки з вказівним пальцем" <br />
-- Клас **class="opacity-100"** та пропс компонента **color="error"** відповідають за **прозорість** та **колір іконки** v-icon у списку <br />
-  В іконках можна використовувати основні кольори (primary, success, error тощо) або з [material colors palette](https://vuetifyjs.com/en/styles/colors) <br />
-- СSS значення **fit-content** у v-card використовується для автоматичного підлаштування висоти елемента під його вміст <br />
+#### популярні властивості та класи:
+- **s-list** додає роздільники між v-list-items; <br />
+- **text-uppercase** задає верхній регістр тексту елемента; <br />
+- **text-truncate** обмежує текст в одному рядку з додаванням трьох крапок (...); <br />
+- **cursor-pointer** встановлює курсор у вигляді "руки з вказівним пальцем"; <br />
+- **class="opacity-100"** та пропс компонента **color="error"** відповідають за **прозорість** та **колір іконки** v-icon у списку; <br />
+  В іконках можна використовувати основні кольори (primary, success, error тощо) або з [material colors palette](https://vuetifyjs.com/en/styles/colors); <br />
+- **fit-content** у v-card використовується для автоматичного підлаштування висоти елемента під його вміст; <br />
 
 <br />
 ---
@@ -74,97 +74,97 @@ import * as VListStories from './VList.stories.js'
 <Canvas of={VListStories.TextTitleSubtitleSubtitle} />
 <br />
 
-## iconList (Icon & Title)
+## 🎨 iconList (Icon & Title)
 ### приклад списку з іконкою, текстом
 <Canvas of={VListStories.IconsTitle} />
 <br />
 
-## iconList (Icon & Title & Subtitle)
+## 🎨 iconList (Icon & Title & Subtitle)
 ### приклад списку з іконкою, текстом, підтекстом
 <Canvas of={VListStories.IconsTitleSubtitle} />
 <br />
 
-## iconList (Icon & Title & Chevron)
+## 🎨 iconList (Icon & Title & Chevron)
 ### приклад списку з іконкою, текстом, підменю
 <Canvas of={VListStories.IconsTitleChevron} />
 <br />
 
-## iconList (Drag & Icon & Title & Menu)
+## 🎨 iconList (Drag & Icon & Title & Menu)
 ### приклад списку з драгом, іконкою, текстом, меню
 <Canvas of={VListStories.IconsDragTitleMenu} />
 <br />
 
-## controlsList (Switch & Title)
+## 🕹️ controlsList (Switch & Title)
 ### приклад списку з світч, тайтл
 <Canvas of={VListStories.ControlsSwitchTitle} />
 <br />
 
-## controlsList (Radio & Title)
+## 🕹️ controlsList (Radio & Title)
 ### приклад списку з радіо, тайтл
 <Canvas of={VListStories.ControlsRadioTitle} />
 <br />
 
-## controlsList (Checkbox & Title)
+## 🕹️ controlsList (Checkbox & Title)
 ### приклад списку з чекбокс, тайтл
 <Canvas of={VListStories.ControlsCheckboxTitle} />
 <br />
 
-## controlsList (Switch & Icon & Title)
+## 🕹️ controlsList (Switch & Icon & Title)
 ### приклад списку з світч, іконка, тайтл
 <Canvas of={VListStories.ControlsSwitchIconTitle} />
 <br />
 
-## controlsList (Radio & Icon & Title)
+## 🕹️ controlsList (Radio & Icon & Title)
 ### приклад списку з радіо, іконка, тайтл
 <Canvas of={VListStories.ControlsRadioIconTitle} />
 <br />
 
-## controlsList (Drag & Switch & Title & Menu)
+## 🕹️ controlsList (Drag & Switch & Title & Menu)
 ### приклад списку з драг, світч, тайтл, меню
 <Canvas of={VListStories.ControlsDragSwitchTitleMenu} />
 <br />
 
-## avatarList (Avatar & Title)
+## 👦 avatarList (Avatar & Title)
 ### приклад персонального списку з тайтл
 <Canvas of={VListStories.AvatarTitle} />
 <br />
 
-## avatarList (Switch & Avatar & Title)
+## 👦 avatarList (Switch & Avatar & Title)
 ### приклад персонального списку з світч, тайтл
 <Canvas of={VListStories.AvatarSwitchTitle} />
 <br />
 
-## avatarList (Avatar & Title & Subtitle)
+## 👦 avatarList (Avatar & Title & Subtitle)
 ### приклад персонального списку з тайтл, сабтайтл
 <Canvas of={VListStories.AvatarTitleSubtitle} />
 <br />
 
-## avatarList (Switch & Avatar & Title & Subtitle)
+## 👦 avatarList (Switch & Avatar & Title & Subtitle)
 ### приклад персонального списку з світч, тайтл, сабтайтл
 <Canvas of={VListStories.AvatarSwitchTitleSubtitle} />
 <br />
 
-## expansionList (IconGroup)
+## ↕️ expansionList (IconGroup)
 ### приклад розгортаємого списку (з груповими іконками)
 <Canvas of={VListStories.IconGroupExpansionList} />
 <br />
 
-## expansionList (Group)
+## ↕️ expansionList (Group)
 ### приклад розгортаємого списку (без іконок у групах)
 <Canvas of={VListStories.GroupExpansionList} />
 <br />
 
-## expansionList (Without CardTitle)
+## ↕️ expansionList (Without CardTitle)
 ### приклад розгортаємого списку (без CardTitle)
 <Canvas of={VListStories.ExpansionsListWithoutCardTitle} />
 <br />
 
-## switchList in Form
+## 🔄 switchList in Form
 ### приклад світч-списка у с-формі
 <Canvas of={VListStories.SwitchListInForm} />
 <br />
 
-## radioList in Form
+## 📻 radioList in Form
 ### приклад радіо-списка у с-формі
 <Canvas of={VListStories.RadioListInForm} />
 <br />

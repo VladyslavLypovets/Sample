@@ -1,5 +1,1 @@
-<template>
-
-   <v-fab icon="mdi-plus"></v-fab>
-
-</template>
+<v-fab class="mb-4 me-4" absolute app location="bottom end" icon="mdi-plus"></v-fab>

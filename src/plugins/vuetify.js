@@ -14,7 +14,7 @@ import { ru, uk } from 'vuetify/locale'
 const slonBlueprint = {
   aliases: {
     VBtnIcon: VBtn,
-    SBtn2: VBtn,
+    SBtn: VBtn,
     FBtn: VBtn,
   },
   defaults: {
@@ -40,12 +40,15 @@ const slonBlueprint = {
       color: 'primary'
     },
     VTabs: {
-      color: 'primary'
+      color: 'primary',
+      sliderColor: 'primary',
+      mobileBreakpoint: 'md',
     },
     VTab: {
       VIcon: {
         size: 32
-      }
+      },
+      variant: 'text',
     },
     VAutocomplete: {
       VLabel: {
@@ -74,9 +77,10 @@ const slonBlueprint = {
         },
         VIcon: {
           size: 24
-        }
+        },
       },
       variant: 'underlined',
+      clearIcon: 'mdi-close',
       active: true
     },
     VTextarea: {
@@ -134,8 +138,22 @@ const slonBlueprint = {
         size: 48
       }
     },
-    SBtn2: {
-      class: "s-btn2",
+    VBtn: {
+      rounded: 0
+    },
+    VBtnGroup: {
+      rounded: 0
+    },
+    VBtnToggle: {
+      rounded: 0,
+      color: 'success',
+      variant: 'text',
+      VIcon: {
+        size: 32
+      }
+    },
+    SBtn: {
+      class: "s-btn",
       variant: 'text',
       rounded: 0,
       height: 48,
@@ -211,19 +229,9 @@ const slonBlueprint = {
         size: 36
       }
     },
-    VBtn: {
-      rounded: 0
-    },
-    VBtnGroup: {
-      rounded: 0
-    },
-    VBtnToggle: {
-      rounded: 0,
-      color: 'success',
-      variant: 'text',
-      VIcon: {
-        size: 32
-      }
+    VSpeedDial: {
+      transition: 'slide-y-reverse-transition',
+      scrollStrategy: 'close',
     },
     VNumberInput: {
       VBtn: {

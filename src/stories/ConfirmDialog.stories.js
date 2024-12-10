@@ -21,7 +21,7 @@ export const Desktop = {
       return { confirmDialog, args }
     },
     template: `
-      <s-btn2 @click="confirmDialog(args)" prepend-icon="mdi-trash-can" color="error">Confirm</s-btn2>
+      <s-btn @click="confirmDialog(args)" prepend-icon="mdi-trash-can" color="error">Confirm</s-btn>
       <ConfirmDialog ref="confirm-dialog" />
     `
   }),

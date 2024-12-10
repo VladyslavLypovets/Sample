@@ -16,12 +16,12 @@ export const Default = {
       return { args }
     },
     template: `
-        <s-btn2 id="regular" prepend-icon="mdi-cursor-default-outline">
+        <s-btn id="regular" prepend-icon="mdi-cursor-default-outline">
           З звичайним текстом
           <v-tooltip activator="#regular" :location="args.location"
             >Підказка звичайний текст</v-tooltip
           >
-        </s-btn2>
+        </s-btn>
       `
   }),
   name: 'Default',
@@ -48,7 +48,7 @@ export const Html = {
       return { args }
     },
     template: `
-        <s-btn2 id="html" prepend-icon="mdi-code-block-tags">
+        <s-btn id="html" prepend-icon="mdi-code-block-tags">
           З HTML розміткою
           <v-tooltip activator="#html" :location="args.location">
             <div class="pa-2">
@@ -62,7 +62,7 @@ export const Html = {
               </ul>
             </div>
           </v-tooltip>
-        </s-btn2>
+        </s-btn>
       `
   }),
   name: 'Html',
@@ -89,12 +89,12 @@ export const Fast = {
       return { args }
     },
     template: `
-        <s-btn2 id="speed" prepend-icon="mdi-flash-outline">
+        <s-btn id="speed" prepend-icon="mdi-flash-outline">
           Швидка підказка
           <v-tooltip activator="#speed" :location="args.location" open-delay="0"
             >Підказка без затримки</v-tooltip
           >
-        </s-btn2>
+        </s-btn>
       `
   }),
   name: 'Fast',

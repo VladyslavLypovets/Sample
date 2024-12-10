@@ -16,11 +16,11 @@ export const IconText = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-        <s-btn2 prepend-icon="mdi-elephant">Кнопка з іконкою</s-btn2>
-        <s-btn2 prepend-icon="mdi-elephant" color="primary">Кнопка з іконкою</s-btn2>
-        <s-btn2 prepend-icon="mdi-elephant" color="success">Кнопка з іконкою</s-btn2>
-        <s-btn2 prepend-icon="mdi-elephant" color="warning">Кнопка з іконкою</s-btn2>
-        <s-btn2 prepend-icon="mdi-elephant" color="error">Кнопка з іконкою</s-btn2>
+        <s-btn prepend-icon="mdi-elephant">Кнопка з іконкою</s-btn>
+        <s-btn prepend-icon="mdi-elephant" color="primary">Кнопка з іконкою</s-btn>
+        <s-btn prepend-icon="mdi-elephant" color="success">Кнопка з іконкою</s-btn>
+        <s-btn prepend-icon="mdi-elephant" color="warning">Кнопка з іконкою</s-btn>
+        <s-btn prepend-icon="mdi-elephant" color="error">Кнопка з іконкою</s-btn>
       </div>
     `
   }),
@@ -43,11 +43,11 @@ export const Text = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-        <s-btn2>Текстова кнопка</s-btn2>
-        <s-btn2 color="primary">Текстова кнопка</s-btn2>
-        <s-btn2 color="success">Текстова кнопка</s-btn2>
-        <s-btn2 color="warning">Текстова кнопка</s-btn2>
-        <s-btn2 color="error">Текстова кнопка</s-btn2>
+        <s-btn>Текстова кнопка</s-btn>
+        <s-btn color="primary">Текстова кнопка</s-btn>
+        <s-btn color="success">Текстова кнопка</s-btn>
+        <s-btn color="warning">Текстова кнопка</s-btn>
+        <s-btn color="error">Текстова кнопка</s-btn>
       </div>
     `
   }),
@@ -69,11 +69,11 @@ export const Icon = {
     },
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-        <s-btn2 icon="mdi-elephant" />
-        <s-btn2 icon="mdi-elephant" color="primary" />
-        <s-btn2 icon="mdi-elephant" color="success" />
-        <s-btn2 icon="mdi-elephant" color="warning" />
-        <s-btn2 icon="mdi-elephant" color="error" />
+        <s-btn icon="mdi-elephant" />
+        <s-btn icon="mdi-elephant" color="primary" />
+        <s-btn icon="mdi-elephant" color="success" />
+        <s-btn icon="mdi-elephant" color="warning" />
+        <s-btn icon="mdi-elephant" color="error" />
       </div>
     `
   }),

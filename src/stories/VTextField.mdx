@@ -1,20 +1,24 @@
 import { Canvas, Meta } from '@storybook/blocks'
 import * as VTextFieldStories from './VTextField.stories.js'
+import * as VMessagesStories from './VMessages.stories.js'
 
 <Meta of={VTextFieldStories} />
 
 # v-text-field (текстове поле)
-Компонент, призначений для створення текстових полів вводу. <br />
+Компонент, призначений для **створення текстових полів** вводу. <br />
 Дозволяє користувачам вводити будь-яку текстову інформацію, підтримує валідацію, стилізацію та інтерактивність. <br />
 
 ---
 ---
 <br />
 #### рекомендації та пояснення:
-- Клас
-- Клас
-- Пропс
-- Пропс
+- Пропс **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+- Пропс **maxlength** регулює максимальну кількість символів у полі (напр. maxlength="100"); <br />
+- Пропс **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
+- Пропс **persistent-hint** регулює видімість підказки (буде завжди видимою); <br />
+- Пропс **placeholder** додає текст-підказку (коли поле порожнє та не має фокусу); <br />
+- Пропс **prefix** додає текст або елемент перед значенням поля; <br />
+- Пропс **suffix** додає текст або елемент після значення поля; <br />
 
 <br />
 ---
@@ -29,14 +33,13 @@ import * as VTextFieldStories from './VTextField.stories.js'
 [icons](https://vuetifyjs.com/en/components/icons/) <br />
 [v-icon api](https://vuetifyjs.com/en/api/v-icon/) <br />
 [material design icons (mdi)](https://pictogrammers.com/library/mdi/) <br />
-[input type](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) <br />
-[inputmode html global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode) <br />
-[autocapitalize html global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize) <br />
-[spellcheck html global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck) <br />
-[autocorrect html global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocorrect) <br />
-[autocomplete html attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) <br />
-
-[]() <br />
+[transitions](https://vuetifyjs.com/en/styles/transitions/) <br />
+[input type](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) (**тип введеня**, варіанти: text, number, tel, email, url, search, password та інші) <br />
+[inputmode](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode) (**тип клавіатури**, варіанти: text, numeric, decimal, tel, email, url, search, none) <br />
+[autocapitalize](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize) (**форматування**, варіанти: off (усі малі), sentences (речення з великої), words (слова з великої), characters (усі великі)) <br />
+[spellcheck](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck) (**автозаповнення**, варіанти: off/on) <br />
+[autocorrect](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocorrect) (**автокорекція**, варіанти: off/on) <br />
+[autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) (**перевірка правопису**, варіанти: false/true) <br />
 []() <br />
 
 ---
@@ -44,37 +47,32 @@ import * as VTextFieldStories from './VTextField.stories.js'
 ---
 <br />
 
-## Basic
-### без іконок
+## Basic Field
+### приклад поля без іконок з очисткою
 <Canvas of={VTextFieldStories.Basic} />
 <br />
 
-## Prepend Inner Icon
-### іконка спереду визиває меню
-<Canvas of={VTextFieldStories.PrependInnerIcon} />
+## Prepend Icon Field
+### приклад поля з передньою іконкою (визиває меню) та очисткою
+<Canvas of={VTextFieldStories.PrependIcon} />
 <br />
 
-## Append Inner Icon
-### іконка ззаду
-<Canvas of={VTextFieldStories.AppendInnerIcon} />
-<br />
-
-## Append Toggle Icon
-### іконка-перемикач спереду
-<Canvas of={VTextFieldStories.AppendToggleIcon} />
-<br />
-
-## Both Inner Icons
-### дві іконки
-<Canvas of={VTextFieldStories.BothInnerIcons} />
+## MultiAction Field
+### приклад поля з розширеною функціональністю
+<Canvas of={VTextFieldStories.MultiAction} />
 <br />
 
 ## Label Icons
-### іконки у label
+### приклад поля з іконками у label
 <Canvas of={VTextFieldStories.LabelIcons} />
 <br />
 
-## Default (тимчасово)
-### тимчасово
-<Canvas of={VTextFieldStories.Default} />
+## Smart Field
+### приклад "розумного" поля (з помилками, попередженням, успіхом та підказкою)
+<Canvas of={VMessagesStories.SmartField} />
+<br />
+
+## Smart Field in Form
+### приклад "розумного" поля у формі
+<Canvas of={VMessagesStories.SmartFieldInForm} />
 <br />

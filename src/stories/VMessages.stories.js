@@ -157,7 +157,7 @@ export const SmartFieldInForm = {
       
       <!-- шаблон для активатора -->
       <template #activator="{ props }">
-        <s-btn2 v-bind="props">Розумне поле у формі</s-btn2>
+        <s-btn v-bind="props">Розумне поле у формі</s-btn>
       </template>
 
       <!--контейнер вмісту форми -->

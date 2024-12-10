@@ -22,21 +22,21 @@ export const HorizontalGroup = {
 
         <v-tooltip>
           <template #activator="{ props }">
-            <s-btn2 v-bind="props" icon="mdi-numeric-1-circle-outline" class="fill-height"></s-btn2>
+            <s-btn v-bind="props" icon="mdi-numeric-1-circle-outline" class="fill-height"></s-btn>
           </template>
           <span>Підказка 1</span>
         </v-tooltip>
 
         <v-tooltip>
           <template #activator="{ props }">
-            <s-btn2 v-bind="props" icon="mdi-numeric-2-circle-outline" class="fill-height"></s-btn2>
+            <s-btn v-bind="props" icon="mdi-numeric-2-circle-outline" class="fill-height"></s-btn>
           </template>
           <span>Підказка 2</span>
         </v-tooltip>
 
         <v-tooltip>
           <template #activator="{ props }">
-            <s-btn2 v-bind="props" icon="mdi-numeric-3-circle-outline" class="fill-height"></s-btn2>
+            <s-btn v-bind="props" icon="mdi-numeric-3-circle-outline" class="fill-height"></s-btn>
           </template>
           <span>Підказка 3</span>
         </v-tooltip>
@@ -65,7 +65,7 @@ export const VerticalGroup = {
 
         <v-tooltip location="end">
           <template #activator="{ props }">
-            <s-btn2 variant="text" block v-bind="props" icon="mdi-numeric-1-circle-outline"></s-btn2>
+            <s-btn variant="text" block v-bind="props" icon="mdi-numeric-1-circle-outline"></s-btn>
           </template>
           <span>Підказка 1</span>
         </v-tooltip>
@@ -74,7 +74,7 @@ export const VerticalGroup = {
 
         <v-tooltip location="end">
           <template #activator="{ props }">
-            <s-btn2 variant="text" block v-bind="props" icon="mdi-numeric-2-circle-outline"></s-btn2>
+            <s-btn variant="text" block v-bind="props" icon="mdi-numeric-2-circle-outline"></s-btn>
           </template>
           <span>Підказка 2</span>
         </v-tooltip>
@@ -83,7 +83,7 @@ export const VerticalGroup = {
 
         <v-tooltip location="end">
           <template #activator="{ props }">
-            <s-btn2 variant="text" block v-bind="props" icon="mdi-numeric-3-circle-outline"></s-btn2>
+            <s-btn variant="text" block v-bind="props" icon="mdi-numeric-3-circle-outline"></s-btn>
           </template>
           <span>Підказка 3</span>
         </v-tooltip>
@@ -92,7 +92,7 @@ export const VerticalGroup = {
 
         <v-tooltip location="end">
           <template #activator="{ props }">
-            <s-btn2 variant="text" block v-bind="props" icon="mdi-numeric-4-circle-outline"></s-btn2>
+            <s-btn variant="text" block v-bind="props" icon="mdi-numeric-4-circle-outline"></s-btn>
           </template>
           <span>Підказка 4</span>
         </v-tooltip>
@@ -101,7 +101,7 @@ export const VerticalGroup = {
 
         <v-tooltip location="end">
           <template #activator="{ props }">
-            <s-btn2 variant="text" block v-bind="props" icon="mdi-numeric-5-circle-outline"></s-btn2>
+            <s-btn variant="text" block v-bind="props" icon="mdi-numeric-5-circle-outline"></s-btn>
           </template>
           <span>Підказка 5</span>
         </v-tooltip>

@@ -102,7 +102,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           class="title pr-2 text-uppercase bg-primary d-flex justify-space-between align-center"
         >
           <div>{{ title }}</div>
-          <s-btn2 v-if="!hideCloseIcon" color="white" icon="mdi-close" @click.stop="close" />
+          <s-btn v-if="!hideCloseIcon" color="white" icon="mdi-close" @click.stop="close" />
         </v-card-title>
         <v-card-text
           class="overflow-y-auto s-form-body"
