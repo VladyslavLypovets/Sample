@@ -3,9 +3,7 @@ import { ref } from 'vue'
 import VSelectBasic from './examples/VSelect-basic.vue?raw'
 import VSelectPrependIcon from './examples/VSelect-prependIcon.vue?raw'
 import VSelectAppendIcon from './examples/VSelect-appendIcon.vue?raw'
-
-import VSelectDefault from './examples/VSelect-default.vue?raw'
-
+import VSelectMultiSelect from './examples/VSelect-multiselect.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/v-select',
@@ -18,11 +16,11 @@ export const Basic = {
     components: { VSelect, VIcon },
     setup() {
       const items = ref([
-        'Київ', 
-        'Одеса', 
-        'Дніпро', 
-        'Харків', 
-        "Кам'янець-Подільський", 
+        'Київ',
+        'Одеса',
+        'Дніпро',
+        'Харків',
+        "Кам'янець-Подільський",
         'Херсон',
         'Львів',
         'Чернівці',
@@ -51,7 +49,7 @@ export const Basic = {
         'Васильків',
         'Приморськ',
         'Світловодськ'
-      ]);
+      ])
 
       return { items }
     },
@@ -78,11 +76,11 @@ export const PrependIcon = {
     components: { VSelect, VIcon },
     setup() {
       const items = ref([
-        'Київ', 
-        'Одеса', 
-        'Дніпро', 
-        'Харків', 
-        "Кам'янець-Подільський", 
+        'Київ',
+        'Одеса',
+        'Дніпро',
+        'Харків',
+        "Кам'янець-Подільський",
         'Херсон',
         'Львів',
         'Чернівці',
@@ -111,7 +109,7 @@ export const PrependIcon = {
         'Васильків',
         'Приморськ',
         'Світловодськ'
-      ]);
+      ])
 
       return { items }
     },
@@ -155,11 +153,11 @@ export const AppendIcon = {
     components: { VSelect, VIcon, VMenu, VList, VListItem },
     setup() {
       const items = ref([
-        'Київ', 
-        'Одеса', 
-        'Дніпро', 
-        'Харків', 
-        "Кам'янець-Подільський", 
+        'Київ',
+        'Одеса',
+        'Дніпро',
+        'Харків',
+        "Кам'янець-Подільський",
         'Херсон',
         'Львів',
         'Чернівці',
@@ -188,7 +186,7 @@ export const AppendIcon = {
         'Васильків',
         'Приморськ',
         'Світловодськ'
-      ]);
+      ])
 
       return { items }
     },
@@ -242,58 +240,69 @@ export const AppendIcon = {
   }
 }
 
-export const Default = {
+export const MultiSelect = {
   render: (args) => ({
     components: { VSelect, VIcon },
     setup() {
-      const items = ref(['Київ', 'Одеса', 'Дніпро', 'Харків', "Кам'янець-Подільський", 'Херсон'])
+      const items = ref([
+        'Київ',
+        'Одеса',
+        'Дніпро',
+        'Харків',
+        "Кам'янець-Подільський",
+        'Херсон',
+        'Львів',
+        'Чернівці',
+        'Вінниця',
+        'Полтава',
+        'Запоріжжя',
+        'Кропивницький',
+        'Івано-Франківськ',
+        'Ужгород',
+        'Тернопіль',
+        'Житомир',
+        'Суми',
+        'Луцьк',
+        'Черкаси',
+        'Миколаїв',
+        'Маріуполь',
+        'Слов’янськ',
+        'Краматорськ',
+        'Бердянськ',
+        'Біла Церква',
+        'Ірпінь',
+        'Фастів',
+        'Переяслав-Хмельницький',
+        'Новомосковськ',
+        'Ніжин',
+        'Васильків',
+        'Приморськ',
+        'Світловодськ'
+      ])
 
       return { items }
     },
     template: `
-      <div class="d-flex flex-column">
-        <v-select class="ma-2" label="Селект" :items="items" max-width="25ch"></v-select>
-        <v-select class="ma-2" label="Лише читання" :items="items" max-width="25ch" readonly></v-select>
-        <v-select class="ma-2" label="Неактивне" :items="items" max-width="25ch" disabled></v-select>
-        <v-select class="ma-2" label="Підказка" :items="items" max-width="25ch" hint="Оберіть місто"></v-select>
-        <v-select class="ma-2" label="Постійна підказка" :items="items" max-width="25ch" hint="Оберіть місто" persistent-hint></v-select>
-        <v-select class="ma-2" label="Іконка зовні" :items="items" max-width="25ch" prepend-icon="mdi-text-box-plus"></v-select>
-        <v-select class="ma-2" label="Іконка всередині" :items="items" max-width="25ch" prepend-inner-icon="mdi-text-box-plus"></v-select>
-        <v-select class="ma-2" label="Іконка всередині" :items="items" max-width="25ch" append-inner-icon="mdi-text-box-plus"></v-select>
-        <v-select class="ma-2" label="Тест" :items="items" max-width="25ch" append-icon="mdi-text-box-plus"></v-select>
-      </div>
+      <v-select 
+        label="Лейбл"
+        hint="Текст підказки"
+        max-width="40ch"
+        clearable
+        :items="items"
+        :center-affix="true"
+        chips
+        closable-chips
+        multiple
+      >
+        <template #append>
+          <v-icon id="show-menu" class="cursor-pointer">mdi-help-box</v-icon>
+        </template>
+      </v-select>
     `
   }),
-  name: 'Chips',
+  name: 'MultiSelect',
   parameters: {
-    docs: { source: { code: VSelectDefault, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'responsive' }
-  }
-}
-
-export const Chips = {
-  render: (args) => ({
-    components: { VSelect, VIcon },
-    setup() {
-      const items= ref(['Київ', 'Одеса', 'Дніпро', 'Харків', 'Кам\'янець-Подільський', 'Херсон', 'Чернігі', 'Чернівці', 'Запоріжжя'])
-
-      return { args, items }
-    },
-    template: `
-      <div class="d-flex flex-column">
-        <v-select v-model="args.modelValue" class="ma-2 two-rows" item-color="success" label="Чіпи макс 2 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
-        <v-select v-model="args.modelValue" class="ma-2 three-rows" item-color="success" label="Чіпи макс 3 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
-        <v-select v-model="args.modelValue" class="ma-2 four-rows" item-color="success" label="Чіпи макс 4 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
-        <v-select v-model="args.modelValue" class="ma-2 five-rows" item-color="success" label="Чіпи макс 5 строки" :items="items" max-width="30ch" chips closable-chips multiple></v-select>
-      </div>
-    `
-  }),
-  name: 'chips',
-  args: {
-    modelValue: ['Київ', 'Одеса', 'Дніпро', 'Харків', 'Кам\'янець-Подільський', 'Херсон', 'Чернігі', 'Чернівці', 'Запоріжжя']
-  },
-  parameters: {
-    //docs: { source: { code: VSelectDefault, format: true, language: 'html' } },
+    docs: { source: { code: VSelectMultiSelect, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

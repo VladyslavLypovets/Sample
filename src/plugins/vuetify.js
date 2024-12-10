@@ -34,7 +34,7 @@ const slonBlueprint = {
       style: 'user-select: none;'
     },
     VCheckbox: {
-      color: 'secondary'
+      color: 'success'
     },
     VSlider: {
       color: 'primary'
