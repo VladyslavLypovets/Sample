@@ -1,4 +1,5 @@
 <script setup>
+
 import { useTemplateRef, ref } from "vue"
 import { useElementHover } from '@vueuse/core'
 import { useDisplay } from 'vuetify'
@@ -10,9 +11,13 @@ const isActive = ref(false)
 const { mobile } = useDisplay()
 
 const menu=ref(false)
-function showMenu() {
+const x = ref(0)
+const y = ref(0)
+
+function showMenu(event) {
+  x.value = event.clientX
+  y.value = event.clientY
   menu.value=true
-  console.log("testClick")
 }
 
 function clear() {
@@ -26,8 +31,6 @@ function onFocus() {
 function onBlur() {
   isActive.value = false
 }
-
-
 
 </script>
 
@@ -53,16 +56,17 @@ function onBlur() {
     <template v-slot:label>
         <span>
             Лейбл 
-            <v-icon class="cursor-pointer" size="16" icon="mdi-numeric-1-circle-outline"></v-icon>
-            <v-icon color="warning" class="cursor-pointer" size="16" icon="mdi-numeric-2-circle-outline"></v-icon>
+            <v-icon size="16" icon="mdi-numeric-1-circle-outline"></v-icon>
+            <v-icon color="warning" size="16" icon="mdi-numeric-2-circle-outline"></v-icon>
             <v-icon v-show="isHovered || isActive || mobile" size="16" icon="mdi-numeric-3-circle-outline" @click.stop="showMenu"></v-icon>
-            <v-icon color="primary" v-show="isHovered || isActive || mobile" class="cursor-pointer" size="16" icon="mdi-numeric-4-circle-outline"></v-icon>
-            <v-icon color="success" v-show="isHovered || isActive || mobile" class="cursor-pointer" size="16" icon="mdi-numeric-5-circle-outline"></v-icon>
+            <v-icon color="primary" v-show="isHovered || isActive || mobile" size="16" icon="mdi-numeric-4-circle-outline"></v-icon>
+            <v-icon color="success" v-show="isHovered || isActive || mobile" size="16" icon="mdi-numeric-5-circle-outline"></v-icon>
         </span>
     </template>
+
   </v-textarea>
 
-<v-menu v-model="menu" location="end" transition="fade-transition">
+<v-menu v-model="menu" :target="[x, y]" transition="fade-transition">
     <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
       <v-list-item>
         <template #prepend>
