@@ -20,13 +20,13 @@ const props = defineProps({
   roundingMethod: {
     type: String,
     validator(value) {
-      return value.every((v) => ['nearest', 'floor', 'ceil'].includes(v))
+      return ['nearest', 'floor', 'ceil'].includes(value)
     }
   },
   inputMode: {
     type: String,
     validator(value) {
-      return value.every((v) => ['numeric', 'decimal'].includes(v))
+      return ['numeric', 'decimal'].includes(value)
     }
   },
   validateOn: String,
@@ -36,7 +36,7 @@ const props = defineProps({
   step: Number,
   prefix: String,
   suffix: String,
-  hint: String,
+  hint: String
 })
 
 const numberField = useTemplateRef('number-field')
