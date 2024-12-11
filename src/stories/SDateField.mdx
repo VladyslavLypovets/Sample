@@ -8,7 +8,19 @@ import * as SDateFieldStories from './SDateField.stories.js'
 Використовується разом з s-date-picker. <br />
 Компонент s-date-picker має десктопний та мобільний варіант відображення. <br />
 
-Додаткова документація: <br />
+---
+---
+<br />
+#### популярні властивості та класи:
+- **allowed-dates** масив, який задає умови для дозволених дат (напр. :allowed-dates="['2024-12-25', '2024-12-31']"); <br />
+- **min** визначає мінімальну допустиму дату (напр. min="2024-01-01"); <br />
+- **max** визначає максимальну допустиму дату (напр. max="2024-12-31"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
 [date-inputs](https://vuetifyjs.com/en/components/date-inputs/) <br />
 [v-date-input api](https://vuetifyjs.com/en/api/v-date-input/) <br />
 [v-date-picker api](https://vuetifyjs.com/en/api/v-date-picker/) <br />
@@ -19,13 +31,21 @@ import SDateField from 'shared/SDateField'
 ```
 
 ## Default
+### типовий приклад
 <Canvas of={SDateFieldStories.Default} />
+<br />
 
 ## Multiple
+### типовий приклад
 <Canvas of={SDateFieldStories.Multiple} />
+<br />
 
 ## Range
+### типовий приклад
 <Canvas of={SDateFieldStories.Range} />
+<br />
 
-## AllowDates
-<Canvas of={SDateFieldStories.AllowDates} />
+## AllowedDates
+### встановлення дозволених дат
+<Canvas of={SDateFieldStories.AllowedDates} />
+<br />
