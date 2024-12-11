@@ -287,7 +287,6 @@ export const MultiSelect = {
         label="Лейбл"
         hint="Текст підказки"
         max-width="40ch"
-        style="max-height: 90px"
         clearable
         class="center-affix two-rows"
         :items="items"
