@@ -1,4 +1,6 @@
 import SChips from "@/components/SChips.vue";
+import { VContainer } from "vuetify/lib/components/index.mjs";
+import SChipsCode from './examples/SChips.vue?raw'
 
 export default {
   title: 'SLON/DISPLAY/s-chips',
@@ -7,12 +9,14 @@ export default {
 
 export const Default = {
   render: (args) => ({
-    components: { SChips },
+    components: { SChips, VContainer },
     setup() {
       return { args }
     },
     template: `
+    <v-container width="600">
       <s-chips v-bind="args" />
+    <v-container>
     `
   }),
   name: 'Desktop',
@@ -75,7 +79,7 @@ export const Default = {
     }
   },
   parameters: {
-    //docs: { source: { code: AudioPlayerExample, format: true, language: 'html' } },
+    docs: { source: { code: SChipsCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
