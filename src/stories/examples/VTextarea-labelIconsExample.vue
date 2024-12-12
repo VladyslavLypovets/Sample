@@ -1,22 +1,22 @@
 <script setup>
-import { useTemplateRef, ref } from "vue"
+import { useTemplateRef, ref } from 'vue'
 import { useElementHover } from '@vueuse/core'
 import { useDisplay } from 'vuetify'
 
 const model = defineModel()
-const field=useTemplateRef("field")
+const field = useTemplateRef('field')
 const isHovered = useElementHover(field)
 const isActive = ref(false)
 const { mobile } = useDisplay()
 
-const menu=ref(false)
+const menu = ref(false)
 function showMenu() {
-  menu.value=true
-  console.log("testClick")
+  menu.value = true
+  console.log('testClick')
 }
 
 function clear() {
-  model.value=null
+  model.value = null
 }
 
 function onFocus() {
@@ -26,13 +26,10 @@ function onFocus() {
 function onBlur() {
   isActive.value = false
 }
-
-
-
 </script>
 
 <template>
-  <v-textarea 
+  <v-textarea
     ref="field"
     v-model="model"
     label="Лейбл"
@@ -41,7 +38,7 @@ function onBlur() {
     rows="7"
     maxlength="1000"
     counter
-    type="text" 
+    type="text"
     inputmode="text"
     autocapitalize="off"
     autocomplete="off"
@@ -51,18 +48,40 @@ function onBlur() {
     @blur="onBlur"
   >
     <template v-slot:label>
-        <span>
-            Лейбл 
-            <v-icon class="cursor-pointer" size="16" icon="mdi-numeric-1-circle-outline"></v-icon>
-            <v-icon color="warning" class="opacity-100 cursor-pointer" size="16" icon="mdi-numeric-2-circle-outline"></v-icon>
-            <v-icon v-show="isHovered || isActive || mobile" size="16" icon="mdi-numeric-3-circle-outline" @click.stop="showMenu"></v-icon>
-            <v-icon color="primary" v-show="isHovered || isActive || mobile" class="opacity-100 cursor-pointer" size="16" icon="mdi-numeric-4-circle-outline"></v-icon>
-            <v-icon color="success" v-show="isHovered || isActive || mobile" class="opacity-100 cursor-pointer" size="16" icon="mdi-numeric-5-circle-outline"></v-icon>
-        </span>
+      <span>
+        Лейбл
+        <v-icon class="cursor-pointer" size="16" icon="mdi-numeric-1-circle-outline"></v-icon>
+        <v-icon
+          color="warning"
+          class="opacity-100 cursor-pointer"
+          size="16"
+          icon="mdi-numeric-2-circle-outline"
+        ></v-icon>
+        <v-icon
+          v-show="isHovered || isActive || mobile"
+          size="16"
+          icon="mdi-numeric-3-circle-outline"
+          @click.stop="showMenu"
+        ></v-icon>
+        <v-icon
+          color="primary"
+          v-show="isHovered || isActive || mobile"
+          class="opacity-100 cursor-pointer"
+          size="16"
+          icon="mdi-numeric-4-circle-outline"
+        ></v-icon>
+        <v-icon
+          color="success"
+          v-show="isHovered || isActive || mobile"
+          class="opacity-100 cursor-pointer"
+          size="16"
+          icon="mdi-numeric-5-circle-outline"
+        ></v-icon>
+      </span>
     </template>
   </v-textarea>
 
-<v-menu v-model="menu" location="end" transition="fade-transition">
+  <v-menu v-model="menu" location="end" transition="fade-transition">
     <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
       <v-list-item>
         <template #prepend>
@@ -89,6 +108,5 @@ function onBlur() {
         Тайтл 4
       </v-list-item>
     </v-list>
-</v-menu>
-
+  </v-menu>
 </template>
