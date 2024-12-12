@@ -103,7 +103,7 @@ const slonBlueprint = {
       },
       variant: 'underlined',
       clearIcon: 'mdi-close',
-      active: true
+      active: true,
     },
     VFileInput: {
       VLabel: {
@@ -226,12 +226,20 @@ const slonBlueprint = {
       size: 'large',
       appear: true,
       VIcon: {
-        size: 36
+        size: 32
       }
     },
     VSpeedDial: {
       transition: 'slide-y-reverse-transition',
       scrollStrategy: 'close',
+      VBtn: {
+        width: 56,
+        height: 56,
+        rounded: 'circle',
+      },
+      VIcon: {
+        size: 32
+      }
     },
     VNumberInput: {
       VBtn: {

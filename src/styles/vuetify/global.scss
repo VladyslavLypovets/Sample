@@ -47,42 +47,6 @@
   }
 }
 
-.two-rows {
-  .v-field__input {
-    row-gap: 0px !important;
-    max-height: 90px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-}
-
-.three-rows {
-  .v-field__input {
-    row-gap: 0px !important;
-    max-height: 124px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-}
-
-.four-rows {
-  .v-field__input {
-    row-gap: 0px !important;
-    max-height: 160px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-}
-
-.five-rows {
-  .v-field__input {
-    row-gap: 0px !important;
-    max-height: 194px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-}
-
 // списки
 .s-list {
   overflow-y: auto;
@@ -204,4 +168,42 @@
   transform: translateY(-8px); /* Піднімає counter на 2 пікселя */
 }
 
+// регулювання прозорості іконок та тексту у label слоті inputа
+.v-label.v-field-label {
+  opacity: 1;
+  color: rgba(var(--v-theme-on-background), 0.6);
 
+  .v-icon {
+    color: rgba(var(--v-theme-on-background), 0.6);
+    pointer-events: auto;
+  }
+}
+.v-field--focused .v-label.v-field-label,
+.v-field--error .v-label.v-field-label {
+  color: rgba(var(--v-theme-on-background), 1);
+}
+
+// колір іконок обраних айтемів в випадаючих списках селекта (checkbox success)
+.v-select__content .mdi-checkbox-marked {
+  color: rgb(var(--v-theme-success));
+}
+
+// центрування іконок по висоті (для v-select з класом center-affix)
+.v-select.center-affix {
+  align-items: center;
+
+  .v-field {
+    align-items: center;
+  }
+}
+
+// регулювання умовної кількості рядків (висоти) у полях вибору (v-select, v-combobox тощо)
+@each $rows, $max-height in (two: 90px, three: 124px, four: 160px, five: 194px) {
+  .#{$rows}-rows {
+    .v-field__input {
+      max-height: $max-height;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+}

@@ -288,8 +288,8 @@ export const MultiSelect = {
         hint="Текст підказки"
         max-width="40ch"
         clearable
+        class="center-affix two-rows"
         :items="items"
-        :center-affix="true"
         chips
         closable-chips
         multiple

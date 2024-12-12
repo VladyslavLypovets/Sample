@@ -1,12 +1,13 @@
 import STimeField from '@/components/STimeField.vue'
-import STimeFieldExample from './examples/STimeField.vue?raw'
+import STimeFieldCode from './examples/STimeField-default.vue?raw'
+import STimeFieldAllowedTimeCode from './examples/STimeField-allowedTime.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-time-field',
   component: STimeField
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { STimeField },
     setup() {
@@ -16,7 +17,7 @@ export const Default = {
       <s-time-field v-bind="args"></s-time-field>
     `
   }),
-  name: 'Default',
+  name: 'Desktop',
   args: {
     modelValue: undefined
   },
@@ -27,14 +28,40 @@ export const Default = {
     }
   },
   parameters: {
-    docs: { source: { code: STimeFieldExample, format: true, language: 'html' } },
+    docs: { source: { code: STimeFieldCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
 export const Mobile = {
-  ...Default,
+  ...Desktop,
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
+  }
+}
+
+export const AllowedTime = {
+  render: (args) => ({
+    components: { STimeField },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-time-field v-bind="args"></s-time-field>
+    `
+  }),
+  name: 'AllowedTime',
+  args: {
+    modelValue: undefined
+  },
+  argTypes: {
+    modelValue: {
+      type: 'text',
+      control: 'text'
+    }
+  },
+  parameters: {
+    docs: { source: { code: STimeFieldAllowedTimeCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
   }
 }

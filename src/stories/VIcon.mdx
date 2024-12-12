@@ -1,0 +1,36 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as VIconStories from './VIcon.stories.js'
+
+<Meta of={VIconStories} />
+
+# v-icon (іконка)
+Компонент, використовується для **відображення іконок** із бібліотек, таких як Material Design Icons, Font Awesome, або кастомних іконок. <br />
+В проекті використовуємо іконки з розмірами: 36 (v-fab), 32 (v-btn, v-tab тощо), 24 (v-text-field, v-input тощо), 16 (v-label). <br />
+В більшості компонентів для іконок відрегульована прозорість. <br />
+
+---
+---
+<br />
+#### популярні властивості та класи:
+- **size** регулює розмір іконки (напр., size="32"); <br />
+- **color** визначає колір іконки (напр., color="primary"); <br />
+- **start** та **end** впливає розміщення іконки в контейнері; <br />
+- **opacity** впливає на прозорість іконки (напр., class="opacity-100"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[icons](https://vuetifyjs.com/en/components/icons/) <br />
+[v-icon api](https://vuetifyjs.com/en/api/v-icon/) <br />
+[material design icons (mdi)](https://pictogrammers.com/library/mdi/) <br />
+[material colors palette](https://vuetifyjs.com/en/styles/colors) <br />
+
+---
+---
+---
+<br />
+
+## example
+<Canvas of={VIconStories.Example} />

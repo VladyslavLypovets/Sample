@@ -8,7 +8,20 @@ import * as STimeFieldStories from './STimeField.stories.js'
 Використовується разом з s-time-picker. <br />
 Компонент s-time-picker має десктопний та мобільний варіант відображення. <br />
 
-Додаткова документація: <br />
+---
+---
+<br />
+#### популярні властивості та класи:
+- **allowed-hours** массив дозволених годин для вибору (напр. :allowed-hours="[9, 10, 11, 12, 13, 14]"); <br />
+- **allowed-minutes** массив дозволених хвилин для вибору (напр. :allowed-minutes="[0, 15, 30, 45]"); <br />
+- **min** визначає мінімальний час, який можна вибрати (напр. :min="08:00"); <br />
+- **max** визначає максимальний час, який можна вибрати (напр. :max="18:00"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
 [time-pickers](https://vuetifyjs.com/en/components/time-pickers/) <br />
 [v-time-picker](https://vuetifyjs.com/en/api/v-time-picker/) <br />
 
@@ -17,4 +30,10 @@ import STimeField from 'shared/STimeField'
 ```
 
 ## Default
-<Canvas of={STimeFieldStories.Default} />
+### типовий приклад
+<Canvas of={STimeFieldStories.Desktop} />
+<br />
+
+## AllowedTime
+### встановлення дозволеного часу
+<Canvas of={STimeFieldStories.AllowedTime} />

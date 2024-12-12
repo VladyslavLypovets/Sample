@@ -9,10 +9,18 @@ const isHovered = useElementHover(field)
 const isActive = ref(false)
 const { mobile } = useDisplay()
 
-const menu = ref(false)
-function showMenu() {
-  menu.value = true
-  console.log('testClick')
+const menu = ref({
+  state: false,
+  x: 0,
+  y: 0
+})
+
+function showMenu(event) {
+  menu.value = {
+    state: true,
+    x: event.clientX,
+    y: event.clientY
+  }
 }
 
 function clear() {
@@ -50,13 +58,8 @@ function onBlur() {
     <template v-slot:label>
       <span>
         Лейбл
-        <v-icon class="cursor-pointer" size="16" icon="mdi-numeric-1-circle-outline"></v-icon>
-        <v-icon
-          color="warning"
-          class="opacity-100 cursor-pointer"
-          size="16"
-          icon="mdi-numeric-2-circle-outline"
-        ></v-icon>
+        <v-icon size="16" icon="mdi-numeric-1-circle-outline"></v-icon>
+        <v-icon color="warning" size="16" icon="mdi-numeric-2-circle-outline"></v-icon>
         <v-icon
           v-show="isHovered || isActive || mobile"
           size="16"
@@ -66,14 +69,12 @@ function onBlur() {
         <v-icon
           color="primary"
           v-show="isHovered || isActive || mobile"
-          class="opacity-100 cursor-pointer"
           size="16"
           icon="mdi-numeric-4-circle-outline"
         ></v-icon>
         <v-icon
           color="success"
           v-show="isHovered || isActive || mobile"
-          class="opacity-100 cursor-pointer"
           size="16"
           icon="mdi-numeric-5-circle-outline"
         ></v-icon>
@@ -81,7 +82,7 @@ function onBlur() {
     </template>
   </v-textarea>
 
-  <v-menu v-model="menu" location="end" transition="fade-transition">
+  <v-menu v-model="menu.state" :target="[menu.x, menu.y]" transition="fade-transition">
     <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
       <v-list-item>
         <template #prepend>
