@@ -18,38 +18,48 @@ const slonBlueprint = {
     FBtn: VBtn,
   },
   defaults: {
+
     global: {
       rounded: 'md'
     },
+
     VAvatar: {
       rounded: 'circle'
     },
+
     VBanner: {
       color: 'primary'
     },
+
     VCard: {
       rounded: 0
     },
+
     VCardTitle: {
       style: 'user-select: none;'
     },
+
     VCheckbox: {
       color: 'success'
     },
+
     VSlider: {
       color: 'primary'
     },
+
     VTabs: {
       color: 'primary',
       sliderColor: 'primary',
       mobileBreakpoint: 'md',
     },
+
     VTab: {
       VIcon: {
         size: 32
       },
       variant: 'text',
     },
+
     VAutocomplete: {
       VLabel: {
         class: 'text-uppercase'
@@ -60,6 +70,7 @@ const slonBlueprint = {
       variant: 'underlined',
       active: true
     },
+
     VCombobox: {
       VLabel: {
         class: 'text-uppercase'
@@ -70,6 +81,7 @@ const slonBlueprint = {
       variant: 'underlined',
       active: true
     },
+
     VSelect: {
       VTextField: {
         VLabel: {
@@ -83,6 +95,7 @@ const slonBlueprint = {
       clearIcon: 'mdi-close',
       active: true
     },
+
     VTextarea: {
       VIcon: {
         size: 24
@@ -94,6 +107,7 @@ const slonBlueprint = {
       clearIcon: 'mdi-close',
       active: true
     },
+
     VTextField: {
       VIcon: {
         size: 24
@@ -105,6 +119,7 @@ const slonBlueprint = {
       clearIcon: 'mdi-close',
       active: true,
     },
+
     VFileInput: {
       VLabel: {
         class: 'text-uppercase'
@@ -115,22 +130,33 @@ const slonBlueprint = {
       variant: 'underlined',
       active: true
     },
+
     VList: {
       class: 'pa-0',
       style: 'user-select: none;',
       slim: true,
       rounded: 0,
-      activatable: true
+      activatable: true,
+      VIcon: { size: 32 },
     },
+      VCheckbox: {
+      VIcon: { size: undefined }, // скидання розміру у списку
+    },
+      VRadio: {
+      VIcon: { size: undefined }, // скидання розміру у списку
+    },
+
     VToolbar: {
       VBtn: {
         color: null
       }
     },
+
     VTooltip: {
       openDelay: 3000,
       location: 'top',
     },
+
     VBtnIcon: {
       icon: 'icon',
       rounded: 0,
@@ -138,12 +164,15 @@ const slonBlueprint = {
         size: 48
       }
     },
+
     VBtn: {
       rounded: 0
     },
+
     VBtnGroup: {
       rounded: 0
     },
+
     VBtnToggle: {
       rounded: 0,
       color: 'success',
@@ -152,6 +181,7 @@ const slonBlueprint = {
         size: 32
       }
     },
+
     SBtn: {
       class: "s-btn",
       variant: 'text',
@@ -164,6 +194,7 @@ const slonBlueprint = {
         fontSize: '16px',
       },
     },
+
     FBtn: {
       class: "f-btn",
       variant: 'tonal',
@@ -176,11 +207,13 @@ const slonBlueprint = {
         fontSize: '16px',
       },
     },
+
     VChip: {
       class: 'text-lowercase',
       closeIcon: 'mdi-close',
       label: true,
     },
+
     VRating: {
       activeColor: 'secondary',
       color: 'grey-darken-1',
@@ -191,36 +224,44 @@ const slonBlueprint = {
         class: ''
       }
     },
+
     VCheckbox: {
       color: 'success',
       density: 'comfortable',
       hideDetails: true,
       VIcon: {
-        class: ''
+        size: 24
+        // class: ''
       }
     },
+
     VSwitch: {
       color: 'success',
       density: 'comfortable',
       hideDetails: true
     },
+
     VRadio: {
       color: 'success',
       density: 'comfortable',
       hideDetails: true,
       VIcon: {
-        class: ''
+        size: 24
+        // class: ''
       }
     },
+
     VRadioGroup: {
       color: 'success',
       density: 'comfortable',
       hideDetails: true
     },
+
     VSnackbar: {
       rounded: 0,
       timeout: 4000
     },
+
     VFab: {
       color: 'primary',
       size: 'large',
@@ -229,6 +270,7 @@ const slonBlueprint = {
         size: 32
       }
     },
+
     VSpeedDial: {
       transition: 'slide-y-reverse-transition',
       scrollStrategy: 'close',
@@ -241,6 +283,7 @@ const slonBlueprint = {
         size: 32
       }
     },
+
     VNumberInput: {
       VBtn: {
         width: 16,

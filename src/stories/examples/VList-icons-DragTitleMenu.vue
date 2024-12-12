@@ -4,8 +4,8 @@
   <v-list class="s-list">
     <v-list-item>
       <template #prepend>
-        <v-icon size="32"> mdi-drag-vertical </v-icon>
-        <v-icon size="32"> mdi-numeric-1-box-outline </v-icon>
+        <v-icon> mdi-drag-vertical </v-icon>
+        <v-icon> mdi-numeric-1-box-outline </v-icon>
       </template>
       Тайтл 1
       <template #append>
@@ -14,8 +14,8 @@
     </v-list-item>
     <v-list-item>
       <template #prepend>
-        <v-icon size="32"> mdi-drag-vertical </v-icon>
-        <v-icon size="32"> mdi-numeric-2-box-outline </v-icon>
+        <v-icon> mdi-drag-vertical </v-icon>
+        <v-icon> mdi-numeric-2-box-outline </v-icon>
       </template>
       Тайтл 2
       <template #append>
@@ -24,8 +24,8 @@
     </v-list-item>
     <v-list-item>
       <template #prepend>
-        <v-icon size="32"> mdi-drag-vertical </v-icon>
-        <v-icon size="32" class="opacity-100" color="error"> mdi-numeric-3-box-outline </v-icon>
+        <v-icon> mdi-drag-vertical </v-icon>
+        <v-icon class="opacity-100" color="error"> mdi-numeric-3-box-outline </v-icon>
       </template>
       Тайтл 3
       <template #append>
