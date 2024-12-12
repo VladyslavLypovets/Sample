@@ -25,7 +25,8 @@ export const Default = {
     label: 'Ціна',
     prefix: '',
     suffix: 'грн',
-    roundingMethod: ''
+    roundingMethod: '',
+    inputMode: ''
   },
   argTypes: {
     roundingMethod: {
