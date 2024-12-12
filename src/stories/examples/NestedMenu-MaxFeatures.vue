@@ -5,13 +5,13 @@
   <v-list class="s-list cursor-pointer">
     <v-list-item title="Текст" append-icon="mdi-chevron-right">
       <template #prepend>
-        <v-icon size="32">mdi-format-text</v-icon>
+        <v-icon>mdi-format-text</v-icon>
       </template>
       <v-menu activator="parent" open-on-click submenu>
         <v-list class="s-list cursor-pointer">
           <v-list-item title="Тайтл" append-icon="mdi-chevron-right">
             <template #prepend>
-              <v-icon size="32">mdi-minus</v-icon>
+              <v-icon>mdi-minus</v-icon>
             </template>
             <v-menu activator="parent" open-on-click submenu>
               <v-list class="s-list cursor-pointer">
@@ -23,7 +23,7 @@
           </v-list-item>
           <v-list-item title="Сабтайтл" append-icon="mdi-chevron-right">
             <template #prepend>
-              <v-icon size="32">mdi-text-short</v-icon>
+              <v-icon>mdi-text-short</v-icon>
             </template>
             <v-menu activator="parent" width="200" open-on-click submenu>
               <v-list class="s-list cursor-pointer">
@@ -47,7 +47,7 @@
           </v-list-item>
           <v-list-item title="Контролзи" append-icon="mdi-chevron-right">
             <template #prepend>
-              <v-icon size="32">mdi-toggle-switch-off-outline</v-icon>
+              <v-icon>mdi-toggle-switch-off-outline</v-icon>
             </template>
             <v-menu activator="parent" width="160" open-on-click submenu>
               <v-list class="s-list cursor-pointer">
@@ -74,29 +74,29 @@
     </v-list-item>
     <v-list-item title="Текст та іконки" append-icon="mdi-chevron-right">
       <template #prepend>
-        <v-icon size="32">mdi-emoticon-cool-outline</v-icon>
+        <v-icon>mdi-emoticon-cool-outline</v-icon>
       </template>
       <v-menu activator="parent" open-on-click submenu>
         <v-list class="s-list cursor-pointer">
           <v-list-item title="Тайтл" append-icon="mdi-chevron-right">
             <template #prepend>
-              <v-icon size="32">mdi-minus</v-icon>
+              <v-icon>mdi-minus</v-icon>
             </template>
             <v-menu activator="parent" open-on-click submenu>
               <v-list class="s-list cursor-pointer">
                 <v-list-item title="Тайтл 1">
                   <template #prepend>
-                    <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
+                    <v-icon>mdi-numeric-1-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 2">
                   <template #prepend>
-                    <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
+                    <v-icon>mdi-numeric-2-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 3">
                   <template #prepend>
-                    <v-icon class="opacity-100" size="32" color="error"
+                    <v-icon class="opacity-100" color="error"
                       >mdi-numeric-3-box-outline</v-icon
                     >
                   </template>
@@ -106,26 +106,26 @@
           </v-list-item>
           <v-list-item title="Сабтайтл" append-icon="mdi-chevron-right">
             <template #prepend>
-              <v-icon size="32">mdi-text-short</v-icon>
+              <v-icon>mdi-text-short</v-icon>
             </template>
             <v-menu activator="parent" width="200" open-on-click submenu>
               <v-list class="s-list cursor-pointer">
                 <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                   <template #prepend>
                     <v-switch class="mr-3" density="compact" @click.stop="" />
-                    <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
+                    <v-icon>mdi-numeric-1-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                   <template #prepend>
                     <v-switch class="mr-3" density="compact" @click.stop="" />
-                    <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
+                    <v-icon>mdi-numeric-2-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
                   <template #prepend>
                     <v-switch class="mr-3" density="compact" @click.stop="" />
-                    <v-icon class="opacity-100" size="32" color="error"
+                    <v-icon class="opacity-100" color="error"
                       >mdi-numeric-3-box-outline</v-icon
                     >
                   </template>
@@ -135,26 +135,26 @@
           </v-list-item>
           <v-list-item title="Контролзи" append-icon="mdi-chevron-right">
             <template #prepend>
-              <v-icon size="32">mdi-toggle-switch-off-outline</v-icon>
+              <v-icon>mdi-toggle-switch-off-outline</v-icon>
             </template>
             <v-menu activator="parent" open-on-click submenu>
               <v-list class="s-list cursor-pointer">
                 <v-list-item title="Тайтл 1">
                   <template #prepend>
                     <v-switch class="mr-3" density="compact" @click.stop="" />
-                    <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
+                    <v-icon>mdi-numeric-1-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 2">
                   <template #prepend>
                     <v-switch class="mr-3" density="compact" @click.stop="" />
-                    <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
+                    <v-icon>mdi-numeric-2-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 3">
                   <template #prepend>
                     <v-switch class="mr-3" density="compact" @click.stop="" />
-                    <v-icon class="opacity-100" size="32" color="error"
+                    <v-icon class="opacity-100" color="error"
                       >mdi-numeric-3-box-outline</v-icon
                     >
                   </template>
@@ -167,7 +167,7 @@
     </v-list-item>
     <v-list-item title="Без вложеності">
       <template #prepend>
-        <v-icon size="32">mdi-square</v-icon>
+        <v-icon>mdi-square</v-icon>
       </template>
     </v-list-item>
   </v-list>
