@@ -27,7 +27,8 @@ const props = defineProps({
     type: String,
     validator(value) {
       return ['numeric', 'decimal'].includes(value)
-    }
+    },
+    default: 'decimal'
   },
   validateOn: String,
   rules: Array,
@@ -40,7 +41,6 @@ const props = defineProps({
 })
 
 const numberField = useTemplateRef('number-field')
-const formatedNumberField = useTemplateRef('formated-number-field')
 const isFocused = ref(false)
 
 async function startEdit() {
@@ -50,18 +50,51 @@ async function startEdit() {
 }
 
 async function stopEdit() {
-  console.log('onClickOutside')
   isFocused.value = false
 }
 
 const formattedValue = computed(() => {
+  var value = formatValue(model.value)
+  model.value = value
+
   var result = new Intl.NumberFormat('ua-UK', {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 20
-  }).format(model.value)
-  console.log(result)
+    maximumFractionDigits: props.displayPrecision
+  }).format(value)
+
   return result == 'не число' ? null : result
 })
+
+function formatValue(value) {
+  if (props.inputMode == 'numeric') {
+    return 1
+  }
+
+  if (props.roundingMethod && props.roundingValue) {
+    var result = value
+    switch (props.roundingMethod) {
+      case 'nearest':
+        result = Math.round(value / props.roundingValue) * props.roundingValue
+        break
+      case 'floor':
+        result = Math.floor(value / props.roundingValue) * props.roundingValue
+        break
+      case 'ceil':
+        result = Math.ceil(value / props.roundingValue) * props.roundingValue
+        break
+    }
+
+    result = roundNumber(result, props.displayPrecision)
+    return result
+  }
+
+  return value
+}
+
+function roundNumber(value, precision) {
+  const factor = Math.pow(10, precision);
+  return Math.round(value * factor) / factor;
+}
 </script>
 
 <template>
@@ -81,7 +114,6 @@ const formattedValue = computed(() => {
   />
   <v-text-field
     v-else
-    ref="formated-number-field"
     :model-value="formattedValue"
     :variant="props.variant"
     :label="props.label"
