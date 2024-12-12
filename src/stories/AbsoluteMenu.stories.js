@@ -30,13 +30,13 @@ export const Default = {
           <v-list class="s-list text-uppercase cursor-pointer">
             <v-list-item @click="openAbsoluteMenu">
               <template #prepend>
-                <v-icon size="32">mdi-mouse-left-click-outline</v-icon>
+                <v-icon>mdi-mouse-left-click-outline</v-icon>
               </template>
               Клікни лівою</v-list-item
             >
             <v-list-item @contextmenu.prevent="openAbsoluteMenu">
               <template #prepend>
-                <v-icon size="32">mdi-mouse-right-click-outline</v-icon>
+                <v-icon>mdi-mouse-right-click-outline</v-icon>
               </template>
               Клікни правою</v-list-item
             >
@@ -48,19 +48,19 @@ export const Default = {
             <v-list class="s-list cursor-pointer text-uppercase">
               <v-list-item @click="">
                 <template #prepend>
-                  <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
+                  <v-icon >mdi-numeric-1-box-outline</v-icon>
                 </template>
                 Тайтл 1</v-list-item
               >
               <v-list-item @click="">
                 <template #prepend>
-                  <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
+                  <v-icon >mdi-numeric-2-box-outline</v-icon>
                 </template>
                 Тайтл 2</v-list-item
               >
               <v-list-item @click="">
                 <template #prepend>
-                  <v-icon class="opacity-100" color="error" size="32"
+                  <v-icon class="opacity-100" color="error" 
                     >mdi-numeric-3-box-outline</v-icon
                   > </template
                 >Тайтл 3</v-list-item

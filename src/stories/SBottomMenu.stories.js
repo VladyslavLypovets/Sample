@@ -1,4 +1,7 @@
 import SBottomMenu from '@/components/SBottomMenu.vue'
+import SBottomMenuCode from "./examples/SBottomMenu.vue?raw"
+
+
 import { VNavigationDrawer, VIcon, VSwitch, VListItem, VBtn } from 'vuetify/lib/components/index.mjs'
 
 export default {
@@ -19,12 +22,12 @@ export const Default = {
           <s-bottom-menu activator="#menu">
             <v-list-item title="Текст" append-icon="mdi-chevron-right">
               <template #prepend>
-                <v-icon size="32">mdi-format-text</v-icon>
+                <v-icon >mdi-format-text</v-icon>
               </template>
               <s-bottom-menu activator="parent" submenu>
                 <v-list-item title="Тайтл" append-icon="mdi-chevron-right">
                   <template #prepend>
-                    <v-icon size="32">mdi-format-text</v-icon>
+                    <v-icon >mdi-format-text</v-icon>
                   </template>
                   <s-bottom-menu activator="parent" submenu>
                     <v-list-item title="Тайтл 1" @click="" />
@@ -34,7 +37,7 @@ export const Default = {
                 </v-list-item>
                 <v-list-item title="Світч" append-icon="mdi-chevron-right">
                   <template #prepend>
-                    <v-icon size="32">mdi-toggle-switch-off-outline</v-icon>
+                    <v-icon >mdi-toggle-switch-off-outline</v-icon>
                   </template>
                   <s-bottom-menu activator="parent" submenu>
                     <v-list-item title="Тайтл 1" @click="">
@@ -56,7 +59,7 @@ export const Default = {
                 </v-list-item>
                 <v-list-item title="Сабтайтл+світч" append-icon="mdi-chevron-right">
                   <template #prepend>
-                    <v-icon size="32">mdi-format-list-text</v-icon>
+                    <v-icon >mdi-format-list-text</v-icon>
                   </template>
                   <s-bottom-menu activator="parent" submenu>
                     <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1" @click="">
@@ -80,44 +83,31 @@ export const Default = {
             </v-list-item>
             <v-list-item title="Текст та іконки" append-icon="mdi-chevron-right">
               <template #prepend>
-                <v-icon size="32">mdi-emoticon-cool-outline</v-icon>
+                <v-icon >mdi-emoticon-cool-outline</v-icon>
               </template>
               <s-bottom-menu activator="parent" submenu>
                 <v-list-item title="Тайтл 1" @click="">
                   <template #prepend>
-                    <v-icon size="32">mdi-numeric-1-box-outline</v-icon>
+                    <v-icon >mdi-numeric-1-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 2" @click="">
                   <template #prepend>
-                    <v-icon size="32">mdi-numeric-2-box-outline</v-icon>
+                    <v-icon >mdi-numeric-2-box-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="Тайтл 3" @click="">
                   <template #prepend>
-                    <v-icon class="opacity-100" size="32" color="error">mdi-numeric-3-box-outline</v-icon>
+                    <v-icon class="opacity-100"  color="error">mdi-numeric-3-box-outline</v-icon>
                   </template>
                 </v-list-item>
               </s-bottom-menu>
             </v-list-item>
             <v-list-item title="Без Вложеності" @click="">
               <template #prepend>
-                <v-icon size="32">mdi-square</v-icon>
+                <v-icon >mdi-square</v-icon>
               </template>
             </v-list-item>
-            <!-- <v-list-item title="Item 4" append-icon="mdi-chevron-right">
-              <s-bottom-menu activator="parent" submenu>
-                <v-list-item title="SubItem 1" @click=""></v-list-item>
-                <v-list-item title="SubItem 2" @click=""></v-list-item>
-                <v-list-item title="SubItem 3" append-icon="mdi-chevron-right">
-                  <s-bottom-menu activator="parent" submenu>
-                    <v-list-item title="SubItem 1" @click=""></v-list-item>
-                    <v-list-item title="SubItem 2" @click=""></v-list-item>
-                  </s-bottom-menu>
-                </v-list-item>
-                <v-list-item title="SubItem 3" @click=""></v-list-item>
-              </s-bottom-menu>
-            </v-list-item> -->
           </s-bottom-menu>
         </s-btn>
       </v-navigation-drawer>
@@ -126,6 +116,7 @@ export const Default = {
   name: 'Mobile',
   args: {},
   parameters: {
+    docs: { source: { code: SBottomMenuCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'mobile1' }
   }
 }
