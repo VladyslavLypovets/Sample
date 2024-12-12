@@ -23,7 +23,7 @@ const { mobile } = useDisplay()
           }"
           :ua="item.ua"
           :ru="item.ru"
-          color="rgb(255,255,255)"
+          color="rgb(255,255,254)"
         />
       </template>
       <template v-else>
