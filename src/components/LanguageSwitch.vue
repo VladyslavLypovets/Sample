@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { useDisplay, useTheme } from 'vuetify'
 
-defineProps({
+const props = defineProps({
   ua: {
     type: String,
     required: true
@@ -12,7 +12,12 @@ defineProps({
     required: true
   },
   color: {
-    type: String
+    type: String,
+    default: 'rgba(var(--v-theme-on-background), 0.6)'
+  },
+  switchColor: {
+    type: String,
+    default: 'error'
   }
 })
 
@@ -21,6 +26,9 @@ const { mobile } = useDisplay()
 
 const theme = useTheme()
 const iconColor = computed(() => {
+  if (props.color) {
+    return props.color;
+  }
   return theme.global.current.value.dark ? '#fff' : '#000'
 })
 </script>
@@ -32,7 +40,7 @@ const iconColor = computed(() => {
       :class="{
         'align-self-center': mobile
       }"
-      :color="color"
+      :color="switchColor"
     >
       <template v-slot:label>
         <div class="text-uppercase">

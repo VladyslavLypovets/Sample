@@ -17,13 +17,13 @@ const { mobile } = useDisplay()
   >
     <template #text="{ item }">
       <template v-if="item.ua && item.ru">
-        <LanguageSwitch
+        <language-switch
           :class="{
             'text-lowercase': item.lowercase
           }"
           :ua="item.ua"
           :ru="item.ru"
-          color="error"
+          color="rgb(255,255,255)"
         />
       </template>
       <template v-else>

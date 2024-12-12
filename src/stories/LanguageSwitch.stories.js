@@ -1,7 +1,8 @@
 import LanguageSwitch from "@/components/LanguageSwitch.vue"
+import LanguageSwitchCode from './examples/LanguageSwitch.vue?raw'
 
 export default {
-  title: 'SLON/CONTROLS/LanguageSwitch',
+  title: 'SLON/CONTROLS/language-switch',
   component: LanguageSwitch,
 }
 
@@ -12,16 +13,17 @@ export const Default = {
       return { ua: args.ua, ru: args.ru, color: args.color }
     },
     template: `
-        <LanguageSwitch :ua="ua" :ru="ru" :color="color" />
+        <language-switch :ua="ua" :ru="ru" :color="color" />
       `
   }),
   name: 'Desktop',
   args: {
     ua: "Повідомлення українською мовою",
     ru: "Сообщение на русском языке",
-    color: "error"
+    //color: "rgb(255,255,255)",
   },
   parameters: {
+    docs: { source: { code: LanguageSwitchCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   },
 }
