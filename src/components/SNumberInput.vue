@@ -23,7 +23,7 @@ const props = defineProps({
       return ['nearest', 'floor', 'ceil'].includes(value)
     }
   },
-  inputMode: {
+  inputmode: {
     type: String,
     validator(value) {
       return ['numeric', 'decimal'].includes(value)
@@ -58,42 +58,39 @@ const formattedValue = computed(() => {
   model.value = value
 
   var result = new Intl.NumberFormat('ua-UK', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: props.displayPrecision
+    minimumFractionDigits: props.inputmode == 'numeric' ? 0 : props.displayPrecision,
+    maximumFractionDigits: props.inputmode == 'numeric' ? 0 : props.displayPrecision
   }).format(value)
 
   return result == 'не число' ? null : result
 })
 
 function formatValue(value) {
-  if (props.inputMode == 'numeric') {
-    return 1
+  const applyRounding = (val) => {
+    const methods = {
+      nearest: Math.round,
+      floor: Math.floor,
+      ceil: Math.ceil
+    }
+    const method = methods[props.roundingMethod]
+    return method ? method(val / props.roundingValue) * props.roundingValue : val
+  }
+
+  if (props.inputmode === 'numeric') {
+    return parseInt(props.roundingMethod && props.roundingValue ? applyRounding(value) : value)
   }
 
   if (props.roundingMethod && props.roundingValue) {
-    var result = value
-    switch (props.roundingMethod) {
-      case 'nearest':
-        result = Math.round(value / props.roundingValue) * props.roundingValue
-        break
-      case 'floor':
-        result = Math.floor(value / props.roundingValue) * props.roundingValue
-        break
-      case 'ceil':
-        result = Math.ceil(value / props.roundingValue) * props.roundingValue
-        break
-    }
-
-    result = roundNumber(result, props.displayPrecision)
-    return result
+    const roundedValue = applyRounding(value)
+    return roundNumber(roundedValue, props.displayPrecision)
   }
 
   return value
 }
 
 function roundNumber(value, precision) {
-  const factor = Math.pow(10, precision);
-  return Math.round(value * factor) / factor;
+  const factor = Math.pow(10, precision)
+  return Math.round(value * factor) / factor
 }
 </script>
 
@@ -110,7 +107,8 @@ function roundNumber(value, precision) {
     :min="props.min"
     :max="props.max"
     :step="props.step"
-    :validate-on="validateOn"
+    :inputmode="props.inputmode"
+    :validate-on="props.validateOn"
   />
   <v-text-field
     v-else
