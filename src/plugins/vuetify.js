@@ -137,13 +137,16 @@ const slonBlueprint = {
       slim: true,
       rounded: 0,
       activatable: true,
-      VIcon: { size: 32 },
+      VIcon: { size: 32 }, // основний розмір іконок у VList
     },
       VCheckbox: {
       VIcon: { size: undefined }, // скидання розміру у списку
     },
       VRadio: {
       VIcon: { size: undefined }, // скидання розміру у списку
+    },
+      VListGroup: {
+        VIcon: { size: 24 }, // іконки у VListGroup
     },
 
     VToolbar: {

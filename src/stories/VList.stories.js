@@ -891,23 +891,23 @@ export const IconGroupExpansionList = {
                   <template v-slot:activator="{ props }">
                     <v-list-item v-bind="props" title="ГРУПА 1">
                       <template #prepend>
-                        <v-icon>mdi-numeric-1-circle</v-icon>
+                        <v-icon size="32">mdi-numeric-1-circle</v-icon>
                       </template>
                     </v-list-item>
                   </template>
                   <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                     <template #prepend>
-                      <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                     <template #prepend>
-                      <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item class="border-b" title="Тайтл 3" subtitle="Сабтайтл 3">
                     <template #prepend>
-                      <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                 </v-list-group>
@@ -915,23 +915,23 @@ export const IconGroupExpansionList = {
                   <template v-slot:activator="{ props }">
                     <v-list-item v-bind="props" title="ГРУПА 2">
                       <template #prepend>
-                        <v-icon>mdi-numeric-2-circle</v-icon>
+                        <v-icon size="32">mdi-numeric-2-circle</v-icon>
                       </template>
                     </v-list-item>
                   </template>
                   <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                     <template #prepend>
-                      <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                     <template #prepend>
-                      <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item class="border-b" title="Тайтл 3" subtitle="Сабтайтл 3">
                     <template #prepend>
-                      <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                 </v-list-group>
@@ -939,23 +939,23 @@ export const IconGroupExpansionList = {
                   <template v-slot:activator="{ props }">
                     <v-list-item v-bind="props" title="ГРУПА 3">
                       <template #prepend>
-                        <v-icon>mdi-numeric-3-circle</v-icon>
+                        <v-icon size="32">mdi-numeric-3-circle</v-icon>
                       </template>
                     </v-list-item>
                   </template>
                   <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                     <template #prepend>
-                      <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                     <template #prepend>
-                      <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item class="border-b" title="Тайтл 3" subtitle="Сабтайтл 3">
                     <template #prepend>
-                      <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                 </v-list-group>
@@ -1006,17 +1006,17 @@ export const GroupExpansionList = {
                   </template>
                   <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                     <template #prepend>
-                      <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                     <template #prepend>
-                      <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item class="border-b" title="Тайтл 3" subtitle="Сабтайтл 3">
                     <template #prepend>
-                      <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                 </v-list-group>
@@ -1026,17 +1026,17 @@ export const GroupExpansionList = {
                   </template>
                   <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                     <template #prepend>
-                      <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                     <template #prepend>
-                      <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item class="border-b" title="Тайтл 3" subtitle="Сабтайтл 3">
                     <template #prepend>
-                      <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                 </v-list-group>
@@ -1046,17 +1046,17 @@ export const GroupExpansionList = {
                   </template>
                   <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                     <template #prepend>
-                      <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                     <template #prepend>
-                      <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                   <v-list-item class="border-b" title="Тайтл 3" subtitle="Сабтайтл 3">
                     <template #prepend>
-                      <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                      <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                     </template>
                   </v-list-item>
                 </v-list-group>
@@ -1092,23 +1092,23 @@ export const ExpansionsListWithoutCardTitle = {
                 <template v-slot:activator="{ props }">
                   <v-list-item v-bind="props" title="ГРУПА 1">
                     <template #prepend>
-                      <v-icon>mdi-numeric-1-circle</v-icon>
+                      <v-icon size="32">mdi-numeric-1-circle</v-icon>
                     </template>
                   </v-list-item>
                 </template>
                 <v-list-item title="ТАЙТЛ 1">
                   <template #prepend>
-                    <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="ТАЙТЛ 2">
                   <template #prepend>
-                    <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item class="border-b" title="ТАЙТЛ 3">
                   <template #prepend>
-                    <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                   </template>
                 </v-list-item>
               </v-list-group>
@@ -1116,23 +1116,23 @@ export const ExpansionsListWithoutCardTitle = {
                 <template v-slot:activator="{ props }">
                   <v-list-item v-bind="props" title="ГРУПА 2">
                     <template #prepend>
-                      <v-icon>mdi-numeric-2-circle</v-icon>
+                      <v-icon size="32">mdi-numeric-2-circle</v-icon>
                     </template>
                   </v-list-item>
                 </template>
                 <v-list-item title="ТАЙТЛ 1">
                   <template #prepend>
-                    <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="ТАЙТЛ 2">
                   <template #prepend>
-                    <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item class="border-b" title="ТАЙТЛ 3">
                   <template #prepend>
-                    <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                   </template>
                 </v-list-item>
               </v-list-group>
@@ -1140,23 +1140,23 @@ export const ExpansionsListWithoutCardTitle = {
                 <template v-slot:activator="{ props }">
                   <v-list-item v-bind="props" title="ГРУПА 3">
                     <template #prepend>
-                      <v-icon>mdi-numeric-3-circle</v-icon>
+                      <v-icon size="32">mdi-numeric-3-circle</v-icon>
                     </template>
                   </v-list-item>
                 </template>
                 <v-list-item title="ТАЙТЛ 1">
                   <template #prepend>
-                    <v-icon>mdi-numeric-1-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-1-circle-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item title="ТАЙТЛ 2">
                   <template #prepend>
-                    <v-icon>mdi-numeric-2-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-2-circle-outline</v-icon>
                   </template>
                 </v-list-item>
                 <v-list-item class="border-b" title="ТАЙТЛ 3">
                   <template #prepend>
-                    <v-icon>mdi-numeric-3-circle-outline</v-icon>
+                    <v-icon size="32">mdi-numeric-3-circle-outline</v-icon>
                   </template>
                 </v-list-item>
               </v-list-group>
