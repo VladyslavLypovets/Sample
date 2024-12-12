@@ -23,7 +23,7 @@ const { mobile } = useDisplay()
           }"
           :ua="item.ua"
           :ru="item.ru"
-          color="rgb(255,255,254)"
+          color="rgb(255,255,255)"
         />
       </template>
       <template v-else>
@@ -52,15 +52,11 @@ const { mobile } = useDisplay()
 <style lang="scss">
 .s-snackbar {
   .v-snackbar__content {
-    width: inherit;
+    width: 100%;
   }
   .v-snackbar__actions {
     align-self: center !important;
   }
-}
-
-.s-snackbar {
-  width: 100vw !important;
 }
 
 .snackbar-btn {
