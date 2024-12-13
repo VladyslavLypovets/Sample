@@ -96,38 +96,6 @@ const slonBlueprint = {
       }
     },
 
-    VSwitch: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true
-    },
-
-    VCheckbox: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true,
-      VIcon: {
-        size: 24
-        // class: ''
-      }
-    },
-
-    VRadio: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true,
-      VIcon: {
-        size: 24
-        // class: ''
-      }
-    },
-    
-    VRadioGroup: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true
-    },
-
     VRating: {
       activeColor: 'secondary',
       color: 'grey-darken-1',
@@ -202,14 +170,9 @@ const slonBlueprint = {
       activatable: true,
       VIcon: { size: 32 }, // основний розмір іконок у VList
     },
-      VCheckbox: {
-      VIcon: { size: undefined }, // скидання розміру у списку
-    },
-      VRadio: {
-      VIcon: { size: undefined }, // скидання розміру у списку
-    },
-      VListGroup: {
-        VIcon: { size: 24 }, // іконки у VListGroup
+
+    VListGroup: {
+      VIcon: { size: 24 }, // іконки у VListGroup
     },
 
     VTextField: {
@@ -262,12 +225,17 @@ const slonBlueprint = {
           class: 'text-uppercase'
         },
         VIcon: {
-          size: 24
+          size: 24 // Розмір іконок для VSelect
         },
       },
       variant: 'underlined',
       clearIcon: 'mdi-close',
-      active: true
+      active: true,
+      VMenu: {
+        VList: {
+          VIcon: { size: 24 } // скидання розміру іконок у VMenu > VList
+        }
+      }
     },
 
     VCombobox: {
@@ -275,10 +243,15 @@ const slonBlueprint = {
         class: 'text-uppercase'
       },
       VIcon: {
-        size: 24
+        size: 24 // розмір іконок для VCombobox
       },
       variant: 'underlined',
-      active: true
+      active: true,
+      VMenu: {
+        VList: {
+          VIcon: { size: 24 } // скидання розміру іконок у VMenu > VList
+        }
+      }
     },
 
     VAutocomplete: {
@@ -289,7 +262,42 @@ const slonBlueprint = {
         size: 24
       },
       variant: 'underlined',
-      active: true
+      active: true,
+      VMenu: {
+        VList: {
+          VIcon: { size: 24 } // скидання розміру іконок у VMenu > VList
+        }
+      }
+    },
+
+    VSwitch: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true
+    },
+
+    VCheckbox: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
+      VIcon: {
+        size: 24
+      }
+    },
+
+    VRadio: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
+      VIcon: {
+        size: 24
+      }
+    },
+    
+    VRadioGroup: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true
     },
 
   }
