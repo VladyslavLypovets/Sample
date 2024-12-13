@@ -16,7 +16,7 @@ export const Default = {
     template: `
     <v-container width="600">
       <s-chips v-bind="args" />
-    <v-container>
+    </v-container>
     `
   }),
   name: 'Desktop',
