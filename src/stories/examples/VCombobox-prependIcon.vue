@@ -39,9 +39,11 @@ const items = ref([
 </script>
 
 <template>
-  <v-select label="Лейбл" hint="Текст підказки" max-width="24ch" clearable :items="items">
+
+  <v-combobox label="Лейбл" hint="Текст підказки" max-width="24ch" clearable :items="items">
     <template #prepend-inner>
       <v-icon class="cursor-pointer">mdi-help-box</v-icon>
     </template>
-  </v-select>
+  </v-combobox>
+  
 </template>

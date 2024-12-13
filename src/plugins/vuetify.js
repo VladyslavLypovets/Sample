@@ -246,6 +246,7 @@ const slonBlueprint = {
         size: 24 // розмір іконок для VCombobox
       },
       variant: 'underlined',
+      clearIcon: 'mdi-close',
       active: true,
       VMenu: {
         VList: {
@@ -262,6 +263,7 @@ const slonBlueprint = {
         size: 24
       },
       variant: 'underlined',
+      clearIcon: 'mdi-close',
       active: true,
       VMenu: {
         VList: {

@@ -184,8 +184,10 @@
   transform: translateY(-8px); /* Піднімає counter на 2 пікселя */
 }
 
-// колір іконок обраних айтемів в випадаючих списках селекта (checkbox success)
-.v-select__content .mdi-checkbox-marked {
+// колір іконок обраних айтемів в випадаючих списках селектів (checkbox success)
+.v-select__content .mdi-checkbox-marked,
+.v-autocomplete__content .mdi-checkbox-marked,
+.v-combobox__content .mdi-checkbox-marked {
   color: rgb(var(--v-theme-success));
 }
 

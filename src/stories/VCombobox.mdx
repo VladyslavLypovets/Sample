@@ -23,11 +23,13 @@ import * as VComboboxStories from './VCombobox.stories.js'
 <br />
 #### популярні властивості та класи:
 - **rows** використовується для визначення кількості видимих рядків та додає внутрішній скролл (напр. class="rows-4"); <br />
-  не потрібно вказувати цей кастомний клас у випадку
 - **center-affix** вирівнює усіх іконок поля вибору по центру вертикалі (напр. class="center-affix"); <br />
 - **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
 - **maxlength** регулює максимальну кількість символів у полі (напр. maxlength="100"); <br />
 - **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
+- **clear-on-select** очищує введене значення в полі після вибору елемента зі списку; <br />
+- **open-on-clear** відкриває випадаючий список, якщо поле було очищене; <br />
+- **filter-keys** масив ключів для пошуку в об'єктах списку (якщо не вказано, використовується весь текст елемента); <br />
 - **persistent-hint** регулює видімість підказки (буде завжди видимою); <br />
 - **placeholder** додає текст-підказку (коли поле порожнє та не має фокусу); <br />
 - **multiple** дозволяє вибирати кілька елементів одночасно; <br />
@@ -42,8 +44,8 @@ import * as VComboboxStories from './VCombobox.stories.js'
 ---
 
 #### vuetify документація:
-[selects](https://vuetifyjs.com/en/components/selects/) <br />
-[v-select api](https://vuetifyjs.com/en/api/v-select/) <br />
+[combobox](https://vuetifyjs.com/en/components/combobox/) <br />
+[v-combobox api](https://vuetifyjs.com/en/api/v-combobox/) <br />
 [text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
 [v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
 [icons](https://vuetifyjs.com/en/components/icons/) <br />
@@ -69,9 +71,4 @@ import * as VComboboxStories from './VCombobox.stories.js'
 ## Append Icon
 ### приклад поля з задньою іконкою, меню та очисткою
 <Canvas of={VComboboxStories.AppendIcon} />
-<br />
-
-## MultiSelect (v-select with chips)
-### приклад поля мультивибору (з чіпами)
-<Canvas of={VComboboxStories.MultiSelect} />
 <br />

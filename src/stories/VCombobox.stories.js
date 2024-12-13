@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import VComboboxBasic from './examples/VCombobox-basic.vue?raw'
 import VComboboxPrependIcon from './examples/VCombobox-prependIcon.vue?raw'
 import VComboboxAppendIcon from './examples/VCombobox-appendIcon.vue?raw'
-import VComboboxMultiSelect from './examples/VCombobox-multiselect.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/v-combobox',
@@ -236,91 +235,6 @@ export const AppendIcon = {
   name: 'AppendIcon',
   parameters: {
     docs: { source: { code: VComboboxAppendIcon, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'responsive' }
-  }
-}
-
-export const MultiSelect = {
-  render: (args) => ({
-    components: { VCombobox, VIcon },
-    setup() {
-      const items = ref([
-        'Київ',
-        'Одеса',
-        'Дніпро',
-        'Харків',
-        "Кам'янець-Подільський",
-        'Херсон',
-        'Львів',
-        'Чернівці',
-        'Вінниця',
-        'Полтава',
-        'Запоріжжя',
-        'Кропивницький',
-        'Івано-Франківськ',
-        'Ужгород',
-        'Тернопіль',
-        'Житомир',
-        'Суми',
-        'Луцьк',
-        'Черкаси',
-        'Миколаїв',
-        'Маріуполь',
-        'Слов’янськ',
-        'Краматорськ',
-        'Бердянськ',
-        'Біла Церква',
-        'Ірпінь',
-        'Фастів',
-        'Переяслав-Хмельницький',
-        'Новомосковськ',
-        'Ніжин',
-        'Васильків',
-        'Приморськ',
-        'Світловодськ'
-      ])
-
-      return { items }
-    },
-    template: `
-    <div class="d-flex flex-wrap ga-10">
-      <v-combobox 
-        label="Лейбл"
-        hint="Текст підказки"
-        max-width="40ch"
-        clearable
-        class="center-affix"
-        :items="items"
-        chips
-        closable-chips
-        multiple
-      >
-        <template #prepend>
-          <v-icon class="cursor-pointer">mdi-help-box</v-icon>
-        </template>
-      </v-combobox>
-
-      <v-combobox
-        label="Лейбл"
-        hint="Текст підказки"
-        max-width="40ch"
-        clearable
-        class="center-affix rows-3"
-        :items="items"
-        chips
-        closable-chips
-        multiple
-      >
-        <template #prepend>
-          <v-icon class="cursor-pointer">mdi-help-box</v-icon>
-        </template>
-      </v-combobox>
-    </div>
-    `
-  }),
-  name: 'MultiSelect',
-  parameters: {
-    docs: { source: { code: VComboboxMultiSelect, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
