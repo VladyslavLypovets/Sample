@@ -1,0 +1,66 @@
+import { Canvas, Meta } from '@storybook/blocks'
+import * as MultiSelectStories from './MultiSelect.stories.js'
+
+<Meta of={MultiSelectStories} />
+
+# multi-select (v-select + chips)
+Компонент, який дозволяє користувачам **обирати** значення зі **списку варіантів**. <br />
+Зручний спосіб **створення випадаючих списків**, що дозволяє легко вибирати один або декілька елементів з набору варіантів. <br />
+
+---
+---
+<br />
+#### рекомендація по використанню схожих компонентів:
+- вибір одного фіксованого значення – **v-select** <br />
+- мультивибір фіксованих значень – **multi-select (v-select + chips)** <br />
+- вибір одного значення з можливістю додавання кастомного значення – **v-combobox** <br />
+- мультивибір з можливістю додавання кастомного значення **multi-combobox (v-combobox + chips)** <br />
+- мультивибір з можливістю додавання кастомного значення, драг та акцентування **s-combobox (v-combobox + s-chips + draggable + accent)** <br />
+
+---
+---
+<br />
+#### популярні властивості та класи:
+- **rows** використовується для визначення кількості видимих рядків та додає внутрішній скролл (напр. class="rows-4"); <br />
+  не потрібно вказувати цей кастомний клас у випадку
+- **center-affix** вирівнює усіх іконок поля вибору по центру вертикалі (напр. class="center-affix"); <br />
+- **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+- **maxlength** регулює максимальну кількість символів у полі (напр. maxlength="100"); <br />
+- **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
+- **persistent-hint** регулює видімість підказки (буде завжди видимою); <br />
+- **placeholder** додає текст-підказку (коли поле порожнє та не має фокусу); <br />
+- **multiple** дозволяє вибирати кілька елементів одночасно; <br />
+- **chips** відображає вибрані елементи у вигляді міток (працює разом із пропсом multiple); <br />
+- **closable-chips** додає кнопку закриття (хрестик) до кожного чипа, що дозволяє видаляти вибрані елементи; <br />
+- **clearable** додає іконку очищення (хрестик) для швидкого очищення вибраного значення; <br />
+- **eager** форсує завантаження випадаючого меню одразу при рендері компонента, а не під час першого відкриття; <br />
+
+
+<br />
+---
+---
+
+#### vuetify документація:
+[selects](https://vuetifyjs.com/en/components/selects/) <br />
+[v-select api](https://vuetifyjs.com/en/api/v-select/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[icons](https://vuetifyjs.com/en/components/icons/) <br />
+[v-icon api](https://vuetifyjs.com/en/api/v-icon/) <br />
+[material design icons (mdi)](https://pictogrammers.com/library/mdi/) <br />
+[]() <br />
+
+---
+---
+---
+<br />
+
+## Fixed
+### приклад поля з задньою іконкою, меню та очисткою
+<Canvas of={MultiSelectStories.Fixed} />
+<br />
+
+## AutoGrow
+### приклад поля мультивибору (з чіпами)
+<Canvas of={MultiSelectStories.AutoGrow} />
+<br />

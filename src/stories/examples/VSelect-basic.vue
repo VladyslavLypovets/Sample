@@ -39,5 +39,7 @@ const items = ref([
 </script>
 
 <template>
+
   <v-select label="Лейбл" hint="Текст підказки" max-width="24ch" clearable :items="items"></v-select>
+
 </template>

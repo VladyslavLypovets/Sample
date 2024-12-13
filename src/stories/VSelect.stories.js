@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import VSelectBasic from './examples/VSelect-basic.vue?raw'
 import VSelectPrependIcon from './examples/VSelect-prependIcon.vue?raw'
 import VSelectAppendIcon from './examples/VSelect-appendIcon.vue?raw'
-import VSelectMultiSelect from './examples/VSelect-multiselect.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/v-select',
@@ -236,91 +235,6 @@ export const AppendIcon = {
   name: 'AppendIcon',
   parameters: {
     docs: { source: { code: VSelectAppendIcon, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'responsive' }
-  }
-}
-
-export const MultiSelect = {
-  render: (args) => ({
-    components: { VSelect, VIcon },
-    setup() {
-      const items = ref([
-        'Київ',
-        'Одеса',
-        'Дніпро',
-        'Харків',
-        "Кам'янець-Подільський",
-        'Херсон',
-        'Львів',
-        'Чернівці',
-        'Вінниця',
-        'Полтава',
-        'Запоріжжя',
-        'Кропивницький',
-        'Івано-Франківськ',
-        'Ужгород',
-        'Тернопіль',
-        'Житомир',
-        'Суми',
-        'Луцьк',
-        'Черкаси',
-        'Миколаїв',
-        'Маріуполь',
-        'Слов’янськ',
-        'Краматорськ',
-        'Бердянськ',
-        'Біла Церква',
-        'Ірпінь',
-        'Фастів',
-        'Переяслав-Хмельницький',
-        'Новомосковськ',
-        'Ніжин',
-        'Васильків',
-        'Приморськ',
-        'Світловодськ'
-      ])
-
-      return { items }
-    },
-    template: `
-    <div class="d-flex flex-wrap ga-10">
-      <v-select 
-        label="Лейбл"
-        hint="Текст підказки"
-        max-width="40ch"
-        clearable
-        class="center-affix"
-        :items="items"
-        chips
-        closable-chips
-        multiple
-      >
-        <template #prepend>
-          <v-icon class="cursor-pointer">mdi-help-box</v-icon>
-        </template>
-      </v-select>
-
-      <v-select 
-        label="Лейбл"
-        hint="Текст підказки"
-        max-width="40ch"
-        clearable
-        class="center-affix rows-3"
-        :items="items"
-        chips
-        closable-chips
-        multiple
-      >
-        <template #prepend>
-          <v-icon class="cursor-pointer">mdi-help-box</v-icon>
-        </template>
-      </v-select>
-    </div>
-    `
-  }),
-  name: 'MultiSelect',
-  parameters: {
-    docs: { source: { code: VSelectMultiSelect, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
