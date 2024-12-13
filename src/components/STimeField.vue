@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, useTemplateRef } from 'vue'
+import { ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import STimePicker from './STimePicker.vue'
 
@@ -45,13 +45,16 @@ watch(
   { immediate: true }
 )
 
-const isHovered = ref(false)
-
 const isActive = ref(false)
-function setActive(value) {
+function setActive(state) {
   if (!mobile.value) {
-    isActive.value = value
+    isActive.value = state
   }
+}
+
+const isHovered = ref(false)
+function setHover(state) {
+  isHovered.value = state
 }
 
 function clearField() {
@@ -69,7 +72,6 @@ function activator(activator) {
   <s-time-picker v-model="time">
     <template #activator="{ props: { onClick: activatorFn } }">
       <v-text-field
-        ref="time-field"
         class="s-time-field"
         v-model="time"
         label="Час"
@@ -79,8 +81,8 @@ function activator(activator) {
         @click="activator(activatorFn)"
         @focus="setActive(true)"
         @blur="setActive(false)"
-        @mouseover="isHovered = true"
-        @mouseleave="isHovered = false"
+        @mouseenter="setHover(true)"
+        @mouseleave="setHover(false)"
       >
         <template v-if="mobile || isActive || isHovered || !time" #append-inner>
           <v-icon v-if="time != null" @click.stop="clearField">mdi-close</v-icon>
