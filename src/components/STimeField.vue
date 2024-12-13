@@ -1,7 +1,6 @@
 <script setup>
 import { ref, watch, useTemplateRef } from 'vue'
 import { useDisplay } from 'vuetify'
-import { useElementHover } from '@vueuse/core'
 import STimePicker from './STimePicker.vue'
 
 const time = defineModel()
@@ -46,8 +45,7 @@ watch(
   { immediate: true }
 )
 
-const timeField = useTemplateRef('time-field')
-const isHovered = useElementHover(timeField)
+const isHovered = ref(false)
 
 const isActive = ref(false)
 function setActive(value) {
@@ -81,6 +79,8 @@ function activator(activator) {
         @click="activator(activatorFn)"
         @focus="setActive(true)"
         @blur="setActive(false)"
+        @mouseover="isHovered = true"
+        @mouseleave="isHovered = false"
       >
         <template v-if="mobile || isActive || isHovered || !time" #append-inner>
           <v-icon v-if="time != null" @click.stop="clearField">mdi-close</v-icon>
