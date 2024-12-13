@@ -6,5 +6,7 @@ const password = ref('')
 </script>
 
 <template>
-  <s-password-field v-model="password" />
+
+  <s-password-field v-model="password" max-width="24ch" />
+  
 </template>
