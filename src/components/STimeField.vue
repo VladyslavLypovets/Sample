@@ -63,8 +63,8 @@ function clearField() {
   }
 }
 
-function activator(activator) {
-  activator()
+function activator(activatorFn) {
+  activatorFn()
 }
 </script>
 
