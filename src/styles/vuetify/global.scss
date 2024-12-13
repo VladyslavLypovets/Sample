@@ -207,3 +207,8 @@
     }
   }
 }
+
+// змінюємо мінімальну ширину для v-snackbar
+.v-overlay__content.v-snackbar__wrapper {
+  min-width: 200px;
+}
