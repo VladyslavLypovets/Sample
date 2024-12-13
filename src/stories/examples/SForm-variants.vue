@@ -1,5 +1,5 @@
 <!-- обгортка s-form (варіанти: default, submit, add, save, close, send, edit, confirm, warning) -->
-<s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="default">
+<s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="default">
   
   <!-- шаблон для активатора -->
   <template #activator="{ props }">

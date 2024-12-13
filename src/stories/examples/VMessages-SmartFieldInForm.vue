@@ -50,7 +50,7 @@
 
 <template>
 
-  <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="default">
+  <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="default">
     <!-- шаблон для активатора -->
     <template #activator="{ props }">
       <s-btn v-bind="props">Форма</s-btn>
