@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import STimePicker from './STimePicker.vue'
 
@@ -66,26 +66,24 @@ function clearField() {
 function activator(activatorFn) {
   activatorFn()
 }
+
+const shouldShowCloseIcon = computed(() => {
+  if (mobile.value || isActive.value || isHovered.value) {
+    return 'mdi-close'
+  }
+
+  return ''
+})
 </script>
 
 <template>
   <s-time-picker v-model="time">
     <template #activator="{ props: { onClick: activatorFn } }">
-      <v-text-field
-        class="s-time-field"
-        v-model="time"
-        label="Час"
-        width="8.2ch"
-        :disabled="disabled"
-        readonly
-        @click="activator(activatorFn)"
-        @focus="setActive(true)"
-        @blur="setActive(false)"
-        @mouseenter="setHover(true)"
-        @mouseleave="setHover(false)"
-      >
-        <template v-if="mobile || isActive || isHovered || !time" #append-inner>
-          <v-icon v-if="time != null" @click.stop="clearField">mdi-close</v-icon>
+      <v-text-field class="s-time-field" v-model="time" label="Час" width="8.2ch" :disabled="disabled" readonly
+        @click="activator(activatorFn)" @focus="setActive(true)" @blur="setActive(false)" @mouseenter="setHover(true)"
+        @mouseleave="setHover(false)">
+        <template #append-inner>
+          <v-icon v-if="time != null" @click.stop="clearField" :icon="shouldShowCloseIcon" />
           <v-icon v-else>mdi-clock-outline</v-icon>
         </template>
       </v-text-field>
