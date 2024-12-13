@@ -46,7 +46,7 @@ shared: ['vue', 'vuetify', '@apollo/client', '@vue/apollo-composable']
 ### Static import
 
 ```js
-import STab from 'shared/STab'
+import STimeField from 'shared/STimeField'
 ```
 
 ### Dynamic import
@@ -54,7 +54,7 @@ import STab from 'shared/STab'
 ```js
 import { defineAsyncComponent } from 'vue'
 
-const STab = defineAsyncComponent(() => import('shared/STab'))
+const STimeField = defineAsyncComponent(() => import('shared/STimeField'))
 ```
 
 ### Dynamic import + обробка помилки та fallback
@@ -63,14 +63,14 @@ const STab = defineAsyncComponent(() => import('shared/STab'))
 import { defineAsyncComponent, h } from 'vue'
 import { VAlert } from 'vuetify/lib/components/index.mjs'
 
-const STab = defineAsyncComponent(() =>
-  import('shared/STab').catch((err) => {
-    console.error('Помилка імпорту shared/STab ', err)
+const STimeField = defineAsyncComponent(() =>
+  import('shared/STimeField').catch((err) => {
+    console.error('Помилка імпорту shared/STimeField ', err)
     return {
       render() {
         return h(VAlert, {
           title: 'Сталася помилка',
-          text: 'Не вдалось завантажити компонент shared/STab',
+          text: 'Не вдалось завантажити компонент shared/STimeField',
           maxWidth: 320,
           closable: true
         })
