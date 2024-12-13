@@ -23,143 +23,6 @@ const slonBlueprint = {
       rounded: 'md'
     },
 
-    VAvatar: {
-      rounded: 'circle'
-    },
-
-    VBanner: {
-      color: 'primary'
-    },
-
-    VCard: {
-      rounded: 0
-    },
-
-    VCardTitle: {
-      style: 'user-select: none;'
-    },
-
-    VCheckbox: {
-      color: 'success'
-    },
-
-    VSlider: {
-      color: 'primary'
-    },
-
-    VTabs: {
-      color: 'primary',
-      sliderColor: 'primary',
-      mobileBreakpoint: 'md',
-    },
-
-    VTab: {
-      VIcon: {
-        size: 32
-      },
-      variant: 'text',
-    },
-
-    VAutocomplete: {
-      VLabel: {
-        class: 'text-uppercase'
-      },
-      VIcon: {
-        size: 24
-      },
-      variant: 'underlined',
-      active: true
-    },
-
-    VCombobox: {
-      VLabel: {
-        class: 'text-uppercase'
-      },
-      VIcon: {
-        size: 24
-      },
-      variant: 'underlined',
-      active: true
-    },
-
-    VSelect: {
-      VTextField: {
-        VLabel: {
-          class: 'text-uppercase'
-        },
-        VIcon: {
-          size: 24
-        },
-      },
-      variant: 'underlined',
-      clearIcon: 'mdi-close',
-      active: true
-    },
-
-    VTextarea: {
-      VIcon: {
-        size: 24
-      },
-      VLabel: {
-        class: 'text-uppercase'
-      },
-      variant: 'underlined',
-      clearIcon: 'mdi-close',
-      active: true
-    },
-
-    VTextField: {
-      VIcon: {
-        size: 24
-      },
-      VLabel: {
-        class: 'text-uppercase'
-      },
-      variant: 'underlined',
-      clearIcon: 'mdi-close',
-      active: true,
-    },
-
-    VFileInput: {
-      VLabel: {
-        class: 'text-uppercase'
-      },
-      VIcon: {
-        size: 24
-      },
-      variant: 'underlined',
-      active: true
-    },
-
-    VList: {
-      class: 'pa-0',
-      style: 'user-select: none;',
-      slim: true,
-      rounded: 0,
-      activatable: true,
-      VIcon: { size: 32 }, // основний розмір іконок у VList
-    },
-      VCheckbox: {
-      VIcon: { size: undefined }, // скидання розміру у списку
-    },
-      VRadio: {
-      VIcon: { size: undefined }, // скидання розміру у списку
-    },
-      VListGroup: {
-        VIcon: { size: 24 }, // іконки у VListGroup
-    },
-
-    VToolbar: {
-      VBtn: {
-        color: null
-      }
-    },
-
-    VTooltip: {
-      openDelay: 3000,
-      location: 'top',
-    },
-
     VBtnIcon: {
       icon: 'icon',
       rounded: 0,
@@ -170,19 +33,6 @@ const slonBlueprint = {
 
     VBtn: {
       rounded: 0
-    },
-
-    VBtnGroup: {
-      rounded: 0
-    },
-
-    VBtnToggle: {
-      rounded: 0,
-      color: 'success',
-      variant: 'text',
-      VIcon: {
-        size: 32
-      }
     },
 
     SBtn: {
@@ -211,58 +61,17 @@ const slonBlueprint = {
       },
     },
 
-    VChip: {
-      class: 'text-lowercase',
-      closeIcon: 'mdi-close',
-      label: true,
-    },
-
-    VRating: {
-      activeColor: 'secondary',
-      color: 'grey-darken-1',
-      density: 'comfortable',
-      clearable: true,
-      hover: true,
-      VIcon: {
-        class: ''
-      }
-    },
-
-    VCheckbox: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true,
-      VIcon: {
-        size: 24
-        // class: ''
-      }
-    },
-
-    VSwitch: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true
-    },
-
-    VRadio: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true,
-      VIcon: {
-        size: 24
-        // class: ''
-      }
-    },
-
-    VRadioGroup: {
-      color: 'success',
-      density: 'comfortable',
-      hideDetails: true
-    },
-
-    VSnackbar: {
+    VBtnToggle: {
       rounded: 0,
-      timeout: 4000
+      color: 'success',
+      variant: 'text',
+      VIcon: {
+        size: 32
+      }
+    },
+
+    VBtnGroup: {
+      rounded: 0
     },
 
     VFab: {
@@ -287,6 +96,146 @@ const slonBlueprint = {
       }
     },
 
+    VSwitch: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true
+    },
+
+    VCheckbox: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
+      VIcon: {
+        size: 24
+        // class: ''
+      }
+    },
+
+    VRadio: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true,
+      VIcon: {
+        size: 24
+        // class: ''
+      }
+    },
+    
+    VRadioGroup: {
+      color: 'success',
+      density: 'comfortable',
+      hideDetails: true
+    },
+
+    VRating: {
+      activeColor: 'secondary',
+      color: 'grey-darken-1',
+      density: 'comfortable',
+      clearable: true,
+      hover: true,
+      VIcon: {
+        class: ''
+      }
+    },
+
+    VChip: {
+      class: 'text-lowercase',
+      closeIcon: 'mdi-close',
+      label: true,
+    },
+
+    VTab: {
+      VIcon: {
+        size: 32
+      },
+      variant: 'text',
+    },
+
+    VTabs: {
+      color: 'primary',
+      sliderColor: 'primary',
+      mobileBreakpoint: 'md',
+    },
+
+    VAvatar: {
+      rounded: 'circle'
+    },
+
+    VBanner: {
+      color: 'primary'
+    },
+
+    VCard: {
+      rounded: 0
+    },
+
+    VCardTitle: {
+      style: 'user-select: none;'
+    },
+
+    VToolbar: {
+      VBtn: {
+        color: null
+      }
+    },
+
+    VSlider: {
+      color: 'primary'
+    },
+
+    VTooltip: {
+      openDelay: 3000,
+      location: 'top',
+    },
+
+    VSnackbar: {
+      rounded: 0,
+      timeout: 4000
+    },
+
+    VList: {
+      class: 'pa-0',
+      style: 'user-select: none;',
+      slim: true,
+      rounded: 0,
+      activatable: true,
+      VIcon: { size: 32 }, // основний розмір іконок у VList
+    },
+      VCheckbox: {
+      VIcon: { size: undefined }, // скидання розміру у списку
+    },
+      VRadio: {
+      VIcon: { size: undefined }, // скидання розміру у списку
+    },
+      VListGroup: {
+        VIcon: { size: 24 }, // іконки у VListGroup
+    },
+
+    VTextField: {
+      VIcon: {
+        size: 24
+      },
+      VLabel: {
+        class: 'text-uppercase'
+      },
+      variant: 'underlined',
+      clearIcon: 'mdi-close',
+      active: true,
+    },
+
+    VTextarea: {
+      VIcon: {
+        size: 24
+      },
+      VLabel: {
+        class: 'text-uppercase'
+      },
+      variant: 'underlined',
+      clearIcon: 'mdi-close',
+      active: true
+    },
+
     VNumberInput: {
       VBtn: {
         width: 16,
@@ -294,7 +243,55 @@ const slonBlueprint = {
           size: 12
         }
       }
-    }
+    },
+
+    VFileInput: {
+      VLabel: {
+        class: 'text-uppercase'
+      },
+      VIcon: {
+        size: 24
+      },
+      variant: 'underlined',
+      active: true
+    },
+
+    VSelect: {
+      VTextField: {
+        VLabel: {
+          class: 'text-uppercase'
+        },
+        VIcon: {
+          size: 24
+        },
+      },
+      variant: 'underlined',
+      clearIcon: 'mdi-close',
+      active: true
+    },
+
+    VCombobox: {
+      VLabel: {
+        class: 'text-uppercase'
+      },
+      VIcon: {
+        size: 24
+      },
+      variant: 'underlined',
+      active: true
+    },
+
+    VAutocomplete: {
+      VLabel: {
+        class: 'text-uppercase'
+      },
+      VIcon: {
+        size: 24
+      },
+      variant: 'underlined',
+      active: true
+    },
+
   }
 }
 
