@@ -1,12 +1,12 @@
 import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
-import UaCompanyNameFieldDefault from './examples/UaCompanyNameField-default.vue?raw'
+import UaCompanyNameFieldCode from './examples/UaCompanyNameField.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/ua-company-name-field',
   component: UaCompanyNameField
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { UaCompanyNameField },
     setup() {
@@ -16,19 +16,19 @@ export const Default = {
       <ua-company-name-field v-bind="args" />
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Desktop',
   args: {
     modelValue: '',
-    maxWidth: '40ch'
+    maxWidth: '50ch'
   },
   parameters: {
-    docs: { source: { code: UaCompanyNameFieldDefault, format: true, language: 'html' } },
+    docs: { source: { code: UaCompanyNameFieldCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const DefaultMobile = {
-  ...Default,
+export const Mobile = {
+  ...Desktop,
   name: 'Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
