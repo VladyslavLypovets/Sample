@@ -52,7 +52,7 @@ export default defineConfig({
           './SGeolocationField': './src/components/SGeolocationField.vue',
           './SSiteField': './src/components/SSiteField.vue',
         },
-        shared: ['vue', 'vuetify']
+        shared: ['vue', 'vuetify', '@vueuse/core']
       }),
     !process.env.STORYBOOKBUILD &&
       topLevelAwait({
