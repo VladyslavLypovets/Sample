@@ -37,6 +37,17 @@
   box-sizing: border-box; /* враховує padding і border у ширині */
 }
 
+// розташування кастомного тексту v-messages (слот details у v-textfield)
+.s-messages-custom {
+  position: relative;
+  left: 0;
+  top: -6px;
+  white-space: nowrap; /* забороняємо перенос тексту */
+  overflow: hidden; /* ховаємо текст, що виходить за межі */
+  text-overflow: ellipsis; /* додаємо три крапки для обрізаного тексту */
+}
+
+// відступи до prepend та append слотів у v-text-field
 .v-text-field {
   .v-input__prepend {
     margin-inline-end: 8px !important;
@@ -89,14 +100,19 @@
   }
 }
 
-// розташування тексту v-messages (слот details у v-textfield)
-.s-messages-custom {
-  position: relative;
-  left: 0;
-  top: -6px;
-  white-space: nowrap; /* забороняємо перенос тексту */
-  overflow: hidden; /* ховаємо текст, що виходить за межі */
-  text-overflow: ellipsis; /* додаємо три крапки для обрізаного тексту */
+// регулювання прозорості іконок та тексту у label слоті inputа
+.v-label.v-field-label {
+  opacity: 1;
+  color: rgba(var(--v-theme-on-background), 0.6);
+
+  .v-icon {
+    color: rgba(var(--v-theme-on-background), 0.6);
+    pointer-events: auto;
+  }
+}
+.v-field--focused .v-label.v-field-label,
+.v-field--error .v-label.v-field-label {
+  color: rgba(var(--v-theme-on-background), 1);
 }
 
 // f-btn (аліас кнопки v-btn)
@@ -168,21 +184,6 @@
   transform: translateY(-8px); /* Піднімає counter на 2 пікселя */
 }
 
-// регулювання прозорості іконок та тексту у label слоті inputа
-.v-label.v-field-label {
-  opacity: 1;
-  color: rgba(var(--v-theme-on-background), 0.6);
-
-  .v-icon {
-    color: rgba(var(--v-theme-on-background), 0.6);
-    pointer-events: auto;
-  }
-}
-.v-field--focused .v-label.v-field-label,
-.v-field--error .v-label.v-field-label {
-  color: rgba(var(--v-theme-on-background), 1);
-}
-
 // колір іконок обраних айтемів в випадаючих списках селекта (checkbox success)
 .v-select__content .mdi-checkbox-marked {
   color: rgb(var(--v-theme-success));
@@ -198,10 +199,10 @@
 }
 
 // регулювання умовної кількості рядків (висоти) у полях вибору (v-select, v-combobox тощо)
-@each $rows, $max-height in (two: 90px, three: 124px, four: 160px, five: 194px) {
-  .#{$rows}-rows {
+@each $rows, $height in (2: 84px, 3: 116px, 4: 148px, 5: 180px, 6: 212px, 7: 244px, 8: 276px) {
+  .rows-#{$rows} {
     .v-field__input {
-      max-height: $max-height;
+      height: $height;
       overflow-y: auto;
       scrollbar-width: thin;
     }

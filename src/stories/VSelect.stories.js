@@ -283,21 +283,39 @@ export const MultiSelect = {
       return { items }
     },
     template: `
+    <div class="d-flex flex-wrap ga-10">
       <v-select 
         label="Лейбл"
         hint="Текст підказки"
         max-width="40ch"
         clearable
-        class="center-affix two-rows"
+        class="center-affix"
         :items="items"
         chips
         closable-chips
         multiple
       >
-        <template #append>
-          <v-icon id="show-menu" class="cursor-pointer">mdi-help-box</v-icon>
+        <template #prepend>
+          <v-icon class="cursor-pointer">mdi-help-box</v-icon>
         </template>
       </v-select>
+
+      <v-select 
+        label="Лейбл"
+        hint="Текст підказки"
+        max-width="40ch"
+        clearable
+        class="center-affix rows-3"
+        :items="items"
+        chips
+        closable-chips
+        multiple
+      >
+        <template #prepend>
+          <v-icon class="cursor-pointer">mdi-help-box</v-icon>
+        </template>
+      </v-select>
+    </div>
     `
   }),
   name: 'MultiSelect',
