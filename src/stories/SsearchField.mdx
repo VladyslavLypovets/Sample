@@ -3,10 +3,39 @@ import * as SSearchFieldStories from './SSearchField.stories.js'
 
 <Meta of={SSearchFieldStories} />
 
-# s-search-field
+# s-search-field (поле пошуку)
+Спеціалізоване поле, призначене для **вводу текста** для **пошуку інформації**.  <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[autocapitalize](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize) (**форматування**, варіанти: off (усі малі), sentences (речення з великої), words (слова з великої), characters (усі великі)) <br />
+[spellcheck](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck) (**автозаповнення**, варіанти: off/on) <br />
+[autocorrect](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocorrect) (**автокорекція**, варіанти: off/on) <br />
+[autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) (**перевірка правопису**, варіанти: false/true) <br />
+
+---
+---
+---
+<br />
 
 ```js
 import SSearchField from 'shared/SSearchField'
 ```
-
+## Example
+### базовий приклад поля
 <Canvas of={SSearchFieldStories.Default} />
+<br />
