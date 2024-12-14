@@ -6,7 +6,7 @@ export default {
   component: SGeolocationField
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { SGeolocationField },
     setup() {
@@ -16,12 +16,20 @@ export const Default = {
       <s-geolocation-field v-bind="args" />
     `
   }),
-  name: 'Example',
+  name: 'Desktop',
   args: {
     modelValue: ''
   },
   parameters: {
     docs: { source: { code: SGeolocationFieldCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Mobile = {
+  ...Desktop,
+  name: 'Mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
   }
 }
