@@ -23,14 +23,13 @@ const props = defineProps({
   rules: {
     type: Array,
     default: () => [
-      (v) => !!v || 'поле не може бути порожнім',
       (v) => (v.length >= 2 && v.length <= 255) || 'довжина URL повинна бути від 2 до 255 символів',
       (v) => /^[\w-]+\.[a-zA-Z]{2,}(\/[\w-]*)?$/.test(v) || 'неправильний формат URL'
     ]
   },
   validateOn: {
     type: String,
-    default: 'submit'
+    default: 'blur'
   }
 })
 
@@ -107,8 +106,12 @@ async function pasteHandler(event) {
   <v-text-field
     v-model="model"
     ref="site-field"
+    type="url"
     inputmode="url"
     autocapitalize="off"
+    spellcheck="false"
+    autocorrect="off"
+    autocomplete="false"
     :label="props.label"
     :maxlength="props.maxlength"
     :max-width="convertToUnit(props.maxWidth)"

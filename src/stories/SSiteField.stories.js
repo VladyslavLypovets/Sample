@@ -1,12 +1,12 @@
 import SSiteField from '@/components/SSiteField.vue'
-import SSiteFieldDefault from './examples/SSiteField-default.vue?raw'
+import SSiteFieldDefault from './examples/SSiteField.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-site-field',
   component: SSiteField
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { SSiteField },
     setup() {
@@ -16,7 +16,7 @@ export const Default = {
       <s-site-field v-bind="args" />
     `
   }),
-  name: 'Default',
+  name: 'Desktop',
   args: {
     modelValue: ''
   },
@@ -27,7 +27,7 @@ export const Default = {
 }
 
 export const DefaultMobile = {
-  ...Default,
+  ...Desktop,
   name: 'Mobile',
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
