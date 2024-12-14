@@ -3,7 +3,32 @@ import * as SHighlightFieldStories from './SHighlightField.stories.js'
 
 <Meta of={SHighlightFieldStories} />
 
-# s-highlight-field
+# s-highlight-field (поле з підсвіткою)
+Спеціалізоване поле, яке дозволяє користувачам вводити текст з **можливістю виділення** певних слів або фраз у **різних стилях**. <br />
+Поле використовується для **підкреслення важливих термінів**, **фраз** або **символів**, що покращує візуальне сприйняття та взаємодію з даними. <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[material colors palette](https://vuetifyjs.com/en/styles/colors) <br />
+
+---
+---
+---
+<br />
 
 ```js
 import SHighlightField from 'shared/SHighlightField'
@@ -20,5 +45,7 @@ function handler(text) {
     .replace(/ДД/g, '<span class="text-green">ДД</span>')
 }
 ```
-
+## Example
+### базовий приклад поля
 <Canvas of={SHighlightFieldStories.Default} />
+<br />
