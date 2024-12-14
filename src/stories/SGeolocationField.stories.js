@@ -1,5 +1,5 @@
 import SGeolocationField from "@/components/SGeolocationField.vue"
-import SGeolocationFieldDefault from "./examples/SGeolocationField-default.vue?raw"
+import SGeolocationFieldCode from "./examples/SGeolocationField.vue?raw"
 
 export default {
   title: 'SLON/INPUTS/s-geolocation-field',
@@ -16,12 +16,12 @@ export const Default = {
       <s-geolocation-field v-bind="args" />
     `
   }),
-  name: 'Default',
+  name: 'Example',
   args: {
     modelValue: ''
   },
   parameters: {
-    docs: { source: { code: SGeolocationFieldDefault, format: true, language: 'html' } },
+    docs: { source: { code: SGeolocationFieldCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
