@@ -25,7 +25,11 @@ function clear() {
   <v-text-field
     label="Електронна пошта"
     type="email"
+    inputmode="email"
     autocapitalize="off"
+    spellcheck="false"
+    autocorrect="off"
+    autocomplete="false"
     maxlength="254"
     :model-value="modelValue"
     :rules="rules"

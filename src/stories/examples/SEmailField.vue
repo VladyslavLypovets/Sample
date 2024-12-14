@@ -6,5 +6,7 @@ const email = ref('')
 </script>
 
 <template>
-  <s-email-field v-model="email" />
+
+  <s-email-field v-model="email" max-width="56ch" />
+  
 </template>
