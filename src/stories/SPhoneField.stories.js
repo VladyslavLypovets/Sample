@@ -1,4 +1,6 @@
 import SPhoneField from '@/components/SPhoneField.vue'
+import SPhoneFieldDefault from "./examples/SPhoneField-default.vue?raw"
+import SPhoneFieldShort from "./examples/SPhoneField-short.vue?raw"
 
 export default {
   title: 'SLON/INPUTS/s-phone-field',
@@ -17,8 +19,7 @@ export const Desktop = {
       return { args }
     },
     template: `
-        <s-phone-field v-bind="args">
-        </s-phone-field>
+        <s-phone-field v-bind="args"> </s-phone-field>
       `
   }),
   name: 'Desktop',
@@ -30,6 +31,10 @@ export const Desktop = {
     clearable: true,
     disabled: false,
     readonly: false
+  },
+  parameters: {
+    docs: { source: { code: SPhoneFieldDefault, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
   }
 }
 
@@ -48,6 +53,10 @@ export const Short = {
     ...Desktop.args,
     clipboard: false,
     clearable: false
+  },
+  parameters: {
+    docs: { source: { code: SPhoneFieldShort, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
   }
 }
 
