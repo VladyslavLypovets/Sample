@@ -152,7 +152,7 @@ function searchPhoneVariations(phone) {
   formattedNumbers.forEach(async (number) => {
     const url = `https://www.google.com/search?q=${encodeURIComponent(number)}`
     window.open(url, '_blank')
-    await delay(200)
+    await delay(400)
   })
 }
 

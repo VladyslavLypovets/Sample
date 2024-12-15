@@ -5,7 +5,7 @@ import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { useElementHover } from '@vueuse/core'
 
 const model = defineModel()
-const specialUrlRegex = /^[\w-]+\.[a-zA-Z]{2,}(\/[\w-:?#]*)?$/
+const specialUrlRegex = /^([\w-]+\.)+[\w-]+(:\d+)?(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(\?[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(#[\w\-]*)?$/
 
 const props = defineProps({
   label: {
@@ -23,13 +23,13 @@ const props = defineProps({
   rules: {
     type: Array,
     default: () => [
-      (v) => (v.length >= 2 && v.length <= 255) || 'Довжина URL повинна бути від 2 до 255 символів',
-      (v) => /^[\w-]+\.[a-zA-Z]{2,}(\/[\w-:?#]*)?$/.test(v) || 'Неправильний формат URL'
+      (v) => ((v.length >= 2 && v.length <= 255) || v.length === 0) || 'Довжина URL повинна бути від 2 до 255 символів',
+      (v) => /^([\w-]+\.)+[\w-]+(:\d+)?(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(\?[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(#[\w\-]*)?$/.test(v) || v.length === 0 || 'Неправильний формат URL'
     ]
   },
   validateOn: {
     type: String,
-    default: 'lazy'
+    default: 'blur'
   }
 })
 
@@ -49,7 +49,7 @@ const appendInnerIcon = computed(() => {
     }
   }
 
-  if (isHovered.value || isFocused.value) {
+  if (isHovered.value || isFocused.value || mobile.value) {
     return model.value ? 'mdi-close' : 'mdi-clipboard-arrow-down-outline'
   }
 
@@ -58,11 +58,14 @@ const appendInnerIcon = computed(() => {
 
 function inputFormat() {
   isFocused.value = false
-
-  try {
-    const url = new URL(model.value)
-    model.value = url.hostname
-  } catch {}
+  model.value = model.value?.toLowerCase()
+    .replace('www.', '') // Видаляємо префікс 'www.'
+    .replaceAll('https://', '') // Видаляємо протокол 'https://'
+    .replaceAll('http://', '') // Видаляємо протокол 'http://'
+    .replace(/[а-яА-ЯёЁїЇєЄіІґҐ]/g, "") // Видаляємо кирилічні літери
+    .trim() // Видаляємо зайві пробіли та переноси
+    .replace(/(\r\n|\n|\r)/gm, ""); // Видаляємо символи нового рядка (\r, \n)
+    
 }
 
 function clearField() {
