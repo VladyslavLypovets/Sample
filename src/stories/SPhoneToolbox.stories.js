@@ -1,4 +1,5 @@
 import SPhoneToolbox from "@/components/SPhoneToolbox.vue"
+import SPhoneToolboxCode from "./examples/SPhoneToolbox.vue?raw"
 
 export default {
   title: 'SLON/INPUTS/s-phone-toolbox',
@@ -20,7 +21,7 @@ export const Desktop = {
     modelValue: '+380985777777'
   },
   parameters: {
-    //docs: { source: { code: STimeFieldExample, format: true, language: 'html' } },
+    docs: { source: { code: SPhoneToolboxCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
