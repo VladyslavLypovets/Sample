@@ -4688,6 +4688,8 @@ const shortenPhrases = [
   <v-text-field
     v-model="model"
     label="Назва компанії"
+    max-width="50ch"
+    maxlength="200"
     type="text"
     inputmode="text"
     autocapitalize="characters"

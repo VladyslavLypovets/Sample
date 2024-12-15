@@ -1,0 +1,42 @@
+import { Canvas, Meta } from '@storybook/blocks'
+import * as SPhoneToolboxStories from './SPhoneToolbox.stories.js'
+
+<Meta of={SPhoneToolboxStories} />
+
+# s-phone-toolbox (поле номера телефону)
+Спеціалізоване поле, призначене для **роботи** з **телефонними номерами**. <br />
+Доступна функціональність: **робота з месенджерами** та **пошук номера** у **інтернеті**. <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+- **clipboard** додає іконку, яка дозволяє роботу з буфером обміну (напр. clipboard="true"); <br />
+- **clearable** додає іконку, яка дозволяє очищати значення поля (напр. clearable="true"); <br />
+- **disabled** вимикає поле вводу, повністю забороняючи взаємодію з ним (напр. disabled="true"); <br />
+- **readonly** забороняє змінювати значення поля, але дозволяє його виділення або копіювання (напр. readonly="true"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+---
+---
+---
+<br />
+
+```js
+import SPhoneToolbox.vue from 'shared/SPhoneToolbox.vue'
+```
+## Example
+### базовий приклад поля
+<Canvas of={SPhoneToolboxStories.Desktop} />
+<br />

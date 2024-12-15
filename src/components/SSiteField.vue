@@ -5,7 +5,7 @@ import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { useElementHover } from '@vueuse/core'
 
 const model = defineModel()
-const specialUrlRegex = /^[\w-]+\.[a-zA-Z]{2,}(\/[\w-]*)?$/
+const specialUrlRegex = /^[\w-]+\.[a-zA-Z]{2,}(\/[\w-:?#]*)?$/
 
 const props = defineProps({
   label: {
@@ -23,13 +23,13 @@ const props = defineProps({
   rules: {
     type: Array,
     default: () => [
-      (v) => (v.length >= 2 && v.length <= 255) || 'довжина URL повинна бути від 2 до 255 символів',
-      (v) => /^[\w-]+\.[a-zA-Z]{2,}(\/[\w-]*)?$/.test(v) || 'неправильний формат URL'
+      (v) => (v.length >= 2 && v.length <= 255) || 'Довжина URL повинна бути від 2 до 255 символів',
+      (v) => /^[\w-]+\.[a-zA-Z]{2,}(\/[\w-:?#]*)?$/.test(v) || 'Неправильний формат URL'
     ]
   },
   validateOn: {
     type: String,
-    default: 'blur'
+    default: 'lazy'
   }
 })
 

@@ -78,14 +78,14 @@ function clearField() {
 
 const fieldWidth = computed(() => {
   if (props.clearable) {
-    return !props.width ? '20ch' : props.width
+    return !props.width ? '20.4ch' : props.width
   }
 
   if (props.width) {
     return props.width
   }
 
-  return '17ch'
+  return '17.4ch'
 })
 
 const isActive = ref(false)

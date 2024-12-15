@@ -30,10 +30,11 @@ function clear() {
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
+    max-width="56ch"
     maxlength="254"
     :model-value="modelValue"
     :rules="rules"
-    validate-on="blur"
+    validate-on="lazy"
     @update:modelValue="emit('update:modelValue', $event)"
   >
     <template #append-inner>

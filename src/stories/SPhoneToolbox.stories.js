@@ -5,7 +5,7 @@ export default {
   component: SPhoneToolbox
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { SPhoneToolbox },
     setup() {
@@ -15,7 +15,7 @@ export const Default = {
       <s-phone-toolbox v-bind="args"></s-phone-toolbox>
     `
   }),
-  name: 'Default',
+  name: 'Desktop',
   args: {
     modelValue: '+380985777777'
   },
@@ -26,7 +26,7 @@ export const Default = {
 }
 
 export const Mobile = {
-  ...Default,
+  ...Desktop,
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   }

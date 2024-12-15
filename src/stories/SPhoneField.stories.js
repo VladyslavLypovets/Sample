@@ -8,10 +8,9 @@ export default {
       type: 'string'
     }
   },
-  tags: ['autodocs']
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { SPhoneField },
     setup() {
@@ -22,13 +21,11 @@ export const Default = {
         </s-phone-field>
       `
   }),
-  name: 'По замовчуванню',
+  name: 'Desktop',
   args: {
-    modelValue: '',
+    modelValue: '+380985777777',
     label: 'Телефон',
-    color: 'primary',
     width: '',
-    density: 'default',
     clipboard: true,
     clearable: true,
     disabled: false,
@@ -36,20 +33,29 @@ export const Default = {
   }
 }
 
+export const Mobile = {
+  ...Desktop,
+  name: 'Mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}
+
 /** Вигляд без іконок та з мінімальною шириною */
 export const Short = {
-  name: 'Компактний',
+  name: 'Short',
   args: {
-    ...Default.args,
+    ...Desktop.args,
     clipboard: false,
     clearable: false
   }
 }
 
-export const Filled = {
-  name: 'Заповнене поле',
-  args: {
-    ...Default.args,
-    modelValue: '+380987775588'
-  },
+/** Вигляд без іконок та з мінімальною шириною для мобілки */
+export const ShortMobile = {
+  ...Short.args,
+  name: 'ShortMobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
 }
