@@ -50,11 +50,24 @@ export const Desktop = {
       { title: 'Вафлі', tags: ['солодощі', 'бежевий'], selected: false, id: 28 },
       { title: 'Карамель', tags: ['солодощі', 'бурштиновий'], selected: false, id: 29 },
       { title: 'Пастила', tags: ['солодощі', 'білий'], selected: false, id: 30 },
-      { title: 'Пряник', tags: ['солодощі', 'коричневий'], selected: false, id: 31 }
+      { title: 'Пряник', tags: ['солодощі', 'коричневий'], selected: false, id: 31 },
+      { title: 'Лосось', tags: ['морепродукти', 'рожевий'], selected: false, id: 32 },
+      { title: 'Креветки', tags: ['морепродукти', 'помаранчевий'], selected: false, id: 33 },
+      { title: 'Кальмари', tags: ['морепродукти', 'білий'], selected: false, id: 34 },
+      { title: 'Ікра', tags: ['морепродукти', 'червоний'], selected: false, id: 35 },
+      { title: 'Тунець', tags: ['морепродукти', 'рожевий'], selected: false, id: 36 },
+      { title: 'Мідії', tags: ['морепродукти', 'чорний'], selected: false, id: 37 },
+      { title: 'Гребінці', tags: ['морепродукти', 'білий'], selected: false, id: 38 },
+      { title: 'Краб', tags: ['морепродукти', 'червоний'], selected: false, id: 39 },
+      { title: 'Омар', tags: ['морепродукти', 'червоний'], selected: false, id: 40 },
+      { title: 'Раки', tags: ['морепродукти', 'червоний'], selected: false, id: 41 },
+      { title: 'Оселедець', tags: ['морепродукти', 'сірий'], selected: false, id: 42 },
+      { title: 'Камбала', tags: ['морепродукти', 'білий'], selected: false, id: 43 },
+      { title: 'Хек', tags: ['морепродукти', 'білий'], selected: false, id: 44 }
     ],
     closable: true,
     rows: 2,
-    filtersMenu: ['овочі', 'фрукти', 'солодощі'],
+    filtersMenu: ['овочі', 'фрукти', 'солодощі', 'морепродукти'],
     maxWidth: '60ch'
   },
   parameters: {

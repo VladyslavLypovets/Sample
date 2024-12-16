@@ -6,7 +6,7 @@ const model = defineModel()
 </script>
 
 <template>
-  <s-phone-field v-model="model" width="23ch">
+  <s-phone-field v-model="model" max-width="23ch">
     <template #prepend-inner>
       <phone-field-menu :phone="model">
         <template #activator="{ props }">

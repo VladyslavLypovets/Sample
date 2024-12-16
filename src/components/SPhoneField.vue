@@ -1,8 +1,9 @@
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import { vMaska } from 'maska/vue'
 import { useElementHover } from '@vueuse/core'
+import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 
 const model = defineModel()
 
@@ -23,7 +24,7 @@ const props = defineProps({
     default: true
   },
   /** Ширина поля бажано задавати в ch */
-  width: {
+  maxWidth: {
     type: String || Number
   }
 })
@@ -55,16 +56,25 @@ watch(unmaskedValue, (newPhone) => {
     return
   }
 
-  if (model.value != '') {
-    model.value = ''
-    maskedValue.value = ''
-  }
+  // if (model.value != '') {
+  //   model.value = ''
+  //   maskedValue.value = ''
+  // }
 })
 
 function pasteFromClipboard() {
   navigator.clipboard.readText().then((text) => {
-    maskedValue.value = text
+    if (text?.length > 13) {
+      maskedValue.value = text?.trim().replace('+38', '');
+    }
+    phoneField.value?.blur();
   })
+}
+
+function inputHandler(event) {
+  if (event.data?.length > 13) {
+    maskedValue.value = event.data?.trim().replace('+38', '');
+  }
 }
 
 function pasteCtrlV(event) {
@@ -72,17 +82,18 @@ function pasteCtrlV(event) {
 }
 
 function clearField() {
+  maskedValue.value = ''
   unmaskedValue.value = ''
   emit('click:clear')
 }
 
-const fieldWidth = computed(() => {
+const fieldMaxWidth = computed(() => {
   if (props.clearable) {
-    return !props.width ? '20.4ch' : props.width
+    return !props.maxWidth ? '20.4ch' : props.maxWidth
   }
 
-  if (props.width) {
-    return props.width
+  if (props.maxWidth) {
+    return props.maxWidth
   }
 
   return '17.4ch'
@@ -103,14 +114,14 @@ function setActive(value) {
     v-model="maskedValue"
     v-maska:unmaskedValue.unmasked="'+38 (###) ### ## ##'"
     :label="props.label"
-    :width="fieldWidth"
-    :max-width="fieldWidth"
+    :max-width="convertToUnit(fieldMaxWidth)"
     type="tel"
     inputmode="tel"
     autocapitalize="off"
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
+    @input="inputHandler"
     @focus="setActive(true)"
     @blur="setActive(false)"
     @paste="pasteCtrlV"
@@ -120,7 +131,7 @@ function setActive(value) {
     </template>
     
     <template v-if="mobile || isActive || isHovered" #append-inner>
-      <v-icon v-if="props.clearable && unmaskedValue?.length == 10" @click="clearField">mdi-close</v-icon>
+      <v-icon v-if="props.clearable && maskedValue?.length" @click="clearField">mdi-close</v-icon>
       <v-icon v-else-if="props.clipboard" @click="pasteFromClipboard">
         mdi-clipboard-arrow-down-outline
       </v-icon>
