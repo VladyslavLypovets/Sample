@@ -1,7 +1,12 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, useTemplateRef } from 'vue'
+import { useElementHover } from '@vueuse/core'
+import { useDisplay } from 'vuetify'
 
 const model = defineModel()
+const companyNameField = useTemplateRef('company-name-field')
+const isHovered = useElementHover(companyNameField)
+const { mobile } = useDisplay()
 
 const autoFormat = ref(true)
 const prependInnerIcon = computed(() => {
@@ -12,11 +17,11 @@ function toggleAutoFormat() {
 }
 
 const appendInnerIcon = computed(() => {
-  if (isActive.value) {
+  if (isActive.value || isHovered.value || mobile.value) {
     return model.value ? 'mdi-close' : 'mdi-clipboard-arrow-down-outline'
   }
 
-  return model.value ? 'mdi-close' : ''
+  return ''
 })
 function appendInnerHandler() {
   if (model.value) {
@@ -40,6 +45,7 @@ function setActive(state) {
 function pasteFromClipboard() {
   navigator.clipboard.readText().then((text) => {
     model.value = text
+    companyNameField.value?.blur()
   })
 }
 
@@ -4688,6 +4694,7 @@ const shortenPhrases = [
   <v-text-field
     v-model="model"
     label="Назва компанії"
+    ref="company-name-field"
     max-width="50ch"
     maxlength="200"
     type="text"
