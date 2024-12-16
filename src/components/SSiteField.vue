@@ -72,6 +72,17 @@ function clearField() {
   model.value = null
 }
 
+// функція скидування поля у стані помилки
+function resetValidation() {
+  siteField.value?.resetValidation()
+}
+
+// об'єднаний обробник події focus
+function handleFocus() {
+  resetValidation()
+  isFocused.value = true
+}
+
 function prependInnerOnClick() {
   if (model.value && specialUrlRegex.test(model.value)) {
     try {
@@ -122,7 +133,7 @@ async function pasteHandler(event) {
     :append-inner-icon="appendInnerIcon"
     :rules="props.rules"
     :validate-on="validateOn"
-    @focus="isFocused = true"
+    @focus="handleFocus"
     @blur="inputFormat"
     @paste="pasteHandler"
     @click:prepend-inner="prependInnerOnClick"
