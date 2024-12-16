@@ -1,4 +1,16 @@
 import SNumberInput from "@/components/SNumberInput.vue"
+import SNumberInputQuantityCode from './examples/SNumberInput-quantity.vue?raw'
+import SNumberInputDistanceCode from './examples/SNumberInput-distance.vue?raw'
+import SNumberInputVolumeCode from './examples/SNumberInput-volume.vue?raw'
+import SNumberInputCoefficientCode from './examples/SNumberInput-coefficient.vue?raw'
+import SNumberInputPercentageCode from './examples/SNumberInput-percentage.vue?raw'
+import SNumberInputDeltaCode from './examples/SNumberInput-delta.vue?raw'
+import SNumberInputPriceCode from './examples/SNumberInput-price.vue?raw'
+import SNumberInputPriceDecimalCode from './examples/SNumberInput-priceDecimal.vue?raw'
+import SNumberInputPriceRounded10Code from './examples/SNumberInput-priceRounded10.vue?raw'
+import SNumberInputPriceRounded10DecimalCode from './examples/SNumberInput-priceRounded10Decimal.vue?raw'
+import SNumberInputTotalCode from './examples/SNumberInput-total.vue?raw'
+import SNumberInputTotalDecimalCode from './examples/SNumberInput-totalDecimal.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-number-input',
@@ -52,3 +64,389 @@ export const Default = {
     viewport: { defaultViewport: 'responsive' }
   }
 }
+
+export const Quantity = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Quantity',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputQuantityCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Distance = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Distance',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputDistanceCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Volume = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Volume',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputVolumeCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Coefficient = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Coefficient',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputCoefficientCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Percentage = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Percentage',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputPercentageCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Delta = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Delta',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputDeltaCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Price = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Price',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputPriceCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const PriceDecimal = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'PriceDecimal',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputPriceDecimalCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const PriceRounded10 = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'PriceRounded10',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputPriceRounded10Code, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const PriceRounded10Decimal = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'PriceRounded10Decimal',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputPriceRounded10DecimalCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Total = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'Total',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputTotalCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const TotalDecimal = {
+  render: (args) => ({
+    components: { SNumberInput },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-number-input 
+        label="КІЛЬК"
+        suffix="шт"
+        max-width="12ch"
+        maxlength="2"
+        :min="0"
+        :max="99"
+        :step="1"
+        :displayPrecision="0"
+        :roundingValue="1"
+        roundingMethod="nearest"
+        inputmode="numeric"
+        modelValue="99"
+      />
+    `
+  }),
+  name: 'TotalDecimal',
+  args: {},
+  argTypes: {},
+  parameters: {
+    docs: { source: { code: SNumberInputTotalDecimalCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+
