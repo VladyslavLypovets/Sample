@@ -5,7 +5,7 @@ export default {
   component: SCombobox
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { SCombobox },
     setup() {
@@ -15,7 +15,7 @@ export const Default = {
       <s-combobox v-bind="args"></s-combobox>
     `
   }),
-  name: 'Default',
+  name: 'Desktop',
   args: {
     modelValue: null,
     label: 'Комбобокс',
@@ -64,7 +64,7 @@ export const Default = {
 }
 
 export const Mobile = {
-  ...Default,
+  ...Desktop,
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   }

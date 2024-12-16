@@ -1,0 +1,60 @@
+import { Canvas, Meta } from '@storybook/blocks'
+import * as SComboboxStories from './SCombobox.stories.js'
+
+<Meta of={SComboboxStories} />
+
+# s-combobox (супер-комбобокс)
+Кастомний компонент, який поєднує в собі функціональність текстового поля та випадаючого списку. <br />
+В порівнянні зі звичайним комбобоксом має функціональність **виділення** та **сортування чіпів**. <br />
+Він дозволяє користувачам **обирати варіанти зі списку**, як у v-select, або **вводити власні значення**, якщо це потрібно. <br />
+Такий підхід надає велику гнучкість для випадків, коли користувачам може знадобитися ввести значення, якого ще немає в запропонованому списку. <br />
+
+---
+---
+<br />
+#### рекомендація по використанню схожих компонентів:
+- вибір одного фіксованого значення – **v-select** <br />
+- мультивибір фіксованих значень – **multi-select (v-select + chips)** <br />
+- вибір одного значення з можливістю додавання кастомного значення – **v-combobox** <br />
+- мультивибір з можливістю додавання кастомного значення **multi-combobox (v-combobox + chips)** <br />
+- мультивибір з можливістю додавання кастомного значення, драг та акцентування **s-combobox (v-combobox + s-chips + draggable + accent)** <br />
+
+---
+---
+<br />
+#### популярні властивості та класи:
+- **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+- **maxlength** регулює максимальну кількість символів у полі (напр. maxlength="100"); <br />
+- **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
+- **clear-on-select** очищує введене значення в полі після вибору елемента зі списку; <br />
+- **open-on-clear** відкриває випадаючий список, якщо поле було очищене; <br />
+- **filter-keys** масив ключів для пошуку в об'єктах списку (якщо не вказано, використовується весь текст елемента); <br />
+- **persistent-hint** регулює видімість підказки (буде завжди видимою); <br />
+- **placeholder** додає текст-підказку (коли поле порожнє та не має фокусу); <br />
+- **clearable** додає іконку очищення (хрестик) для швидкого очищення вибраного значення; <br />
+- **eager** форсує завантаження випадаючого меню одразу при рендері компонента, а не під час першого відкриття; <br />
+
+
+<br />
+---
+---
+
+#### vuetify документація:
+[combobox](https://vuetifyjs.com/en/components/combobox/) <br />
+[v-combobox api](https://vuetifyjs.com/en/api/v-combobox/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[icons](https://vuetifyjs.com/en/components/icons/) <br />
+[v-icon api](https://vuetifyjs.com/en/api/v-icon/) <br />
+[material design icons (mdi)](https://pictogrammers.com/library/mdi/) <br />
+[]() <br />
+
+---
+---
+---
+<br />
+
+## Basic Example
+### приклад поля
+<Canvas of={SComboboxStories.Desktop} />
+<br />
