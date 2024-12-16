@@ -105,18 +105,18 @@ export const Distance = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ВІДСТ"
+        suffix="км"
         max-width="12ch"
-        maxlength="2"
-        :min="0"
-        :max="99"
+        maxlength="3"
+        :min="1"
+        :max="999"
         :step="1"
         :displayPrecision="0"
         :roundingValue="1"
         roundingMethod="nearest"
         inputmode="numeric"
-        modelValue="99"
+        modelValue="999"
       />
     `
   }),
@@ -137,18 +137,18 @@ export const Volume = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ОБ’ЄМ"
+        suffix="м³"
         max-width="12ch"
-        maxlength="2"
-        :min="0"
-        :max="99"
+        maxlength="9"
+        :min="0.01"
+        :max="99999.99"
         :step="1"
-        :displayPrecision="0"
-        :roundingValue="1"
+        :displayPrecision="2"
+        :roundingValue="0.01"
         roundingMethod="nearest"
-        inputmode="numeric"
-        modelValue="99"
+        inputmode="decimal"
+        modelValue="99999.99"
       />
     `
   }),
@@ -169,18 +169,17 @@ export const Coefficient = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="КФЦНТ"
         max-width="12ch"
-        maxlength="2"
+        maxlength="5"
         :min="0"
-        :max="99"
-        :step="1"
-        :displayPrecision="0"
-        :roundingValue="1"
+        :max="99.99"
+        :step="0.01"
+        :displayPrecision="2"
+        :roundingValue="0.01"
         roundingMethod="nearest"
-        inputmode="numeric"
-        modelValue="99"
+        inputmode="decimal"
+        modelValue="99.99"
       />
     `
   }),
@@ -201,18 +200,18 @@ export const Percentage = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ВІДСОТ"
+        suffix="%"
         max-width="12ch"
-        maxlength="2"
-        :min="0"
-        :max="99"
-        :step="1"
-        :displayPrecision="0"
-        :roundingValue="1"
+        maxlength="6"
+        :min="-99.99"
+        :max="99.99"
+        :step="0.1"
+        :displayPrecision="2"
+        :roundingValue="0.01"
         roundingMethod="nearest"
         inputmode="numeric"
-        modelValue="99"
+        modelValue="-99.99"
       />
     `
   }),
@@ -233,18 +232,18 @@ export const Delta = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ДЕЛЬТА"
+        suffix="Δ"
         max-width="12ch"
-        maxlength="2"
-        :min="0"
-        :max="99"
-        :step="1"
+        maxlength="7"
+        :min="-99999"
+        :max="99999"
+        :step="10"
         :displayPrecision="0"
         :roundingValue="1"
         roundingMethod="nearest"
         inputmode="numeric"
-        modelValue="99"
+        modelValue="-99999"
       />
     `
   }),
@@ -265,18 +264,18 @@ export const Price = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ЦІНА"
+        suffix="грн/м³"
         max-width="12ch"
-        maxlength="2"
+        maxlength="6"
         :min="0"
-        :max="99"
-        :step="1"
+        :max="99999"
+        :step="10"
         :displayPrecision="0"
         :roundingValue="1"
-        roundingMethod="nearest"
+        roundingMethod="ceil"
         inputmode="numeric"
-        modelValue="99"
+        modelValue="99999"
       />
     `
   }),
@@ -297,18 +296,18 @@ export const PriceDecimal = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ЦІНА + КОП"
+        suffix="грн/м³"
         max-width="12ch"
-        maxlength="2"
+        maxlength="9"
         :min="0"
-        :max="99"
-        :step="1"
-        :displayPrecision="0"
-        :roundingValue="1"
-        roundingMethod="nearest"
-        inputmode="numeric"
-        modelValue="99"
+        :max="99999.99"
+        :step="10"
+        :displayPrecision="2"
+        :roundingValue="0.01"
+        roundingMethod="ceil"
+        inputmode="decimal"
+        modelValue="99999.99"
       />
     `
   }),
@@ -329,18 +328,18 @@ export const PriceRounded10 = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ЦІНА КРТН 10"
+        suffix="грн/м³"
         max-width="12ch"
-        maxlength="2"
+        maxlength="6"
         :min="0"
-        :max="99"
-        :step="1"
+        :max="99999"
+        :step="10"
         :displayPrecision="0"
-        :roundingValue="1"
-        roundingMethod="nearest"
+        :roundingValue="10"
+        roundingMethod="ceil"
         inputmode="numeric"
-        modelValue="99"
+        modelValue="99990"
       />
     `
   }),
@@ -361,18 +360,18 @@ export const PriceRounded10Decimal = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
+        label="ЦІНА КРТН 10 + КОП"
+        suffix="грн/м³"
         max-width="12ch"
-        maxlength="2"
+        maxlength="9"
         :min="0"
-        :max="99"
-        :step="1"
-        :displayPrecision="0"
-        :roundingValue="1"
-        roundingMethod="nearest"
-        inputmode="numeric"
-        modelValue="99"
+        :max="99999.99"
+        :step="10"
+        :displayPrecision="2"
+        :roundingValue="10"
+        roundingMethod="ceil"
+        inputmode="decimal"
+        modelValue="99990.00"
       />
     `
   }),
@@ -393,18 +392,18 @@ export const Total = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
-        max-width="12ch"
-        maxlength="2"
+        label="СУМА"
+        suffix="грн"
+        max-width="16ch"
+        maxlength="11"
         :min="0"
-        :max="99"
-        :step="1"
+        :max="999999999"
+        :step="100"
         :displayPrecision="0"
         :roundingValue="1"
         roundingMethod="nearest"
         inputmode="numeric"
-        modelValue="99"
+        modelValue="999999999"
       />
     `
   }),
@@ -425,18 +424,18 @@ export const TotalDecimal = {
     },
     template: `
       <s-number-input 
-        label="КІЛЬК"
-        suffix="шт"
-        max-width="12ch"
-        maxlength="2"
+        label="СУМА + КОП"
+        suffix="грн"
+        max-width="18ch"
+        maxlength="14"
         :min="0"
-        :max="99"
-        :step="1"
-        :displayPrecision="0"
-        :roundingValue="1"
+        :max="999999999.99"
+        :step="100"
+        :displayPrecision="2"
+        :roundingValue="0.01"
         roundingMethod="nearest"
-        inputmode="numeric"
-        modelValue="99"
+        inputmode="decimal"
+        modelValue="999999999.99"
       />
     `
   }),
