@@ -1,1 +1,14 @@
-ДОДАТИ ПРИКЛАД КОДУ
+<s-number-input 
+    label="Кільк"
+    suffix="шт"
+    max-width="auto"
+    maxlength="2"
+    :min="0"
+    :max="99"
+    :step="1"
+    :displayPrecision="0"
+    :roundingValue="1"
+    roundingMethod="nearest"
+    inputmode="numeric"
+    modelValue="99"
+/>

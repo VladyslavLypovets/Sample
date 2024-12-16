@@ -1,1 +1,14 @@
-ДОДАТИ ПРИКЛАД КОДУ
+<s-number-input 
+    label="Дельта"
+    suffix="Δ"
+    max-width="auto"
+    maxlength="7"
+    :min="-99999"
+    :max="99999"
+    :step="10"
+    :displayPrecision="0"
+    :roundingValue="1"
+    roundingMethod="nearest"
+    inputmode="numeric"
+    modelValue="-99999"
+/>

@@ -75,7 +75,7 @@ export const Quantity = {
       <s-number-input 
         label="КІЛЬК"
         suffix="шт"
-        max-width="12ch"
+        max-width="6ch"
         maxlength="2"
         :min="0"
         :max="99"
@@ -107,7 +107,7 @@ export const Distance = {
       <s-number-input 
         label="ВІДСТ"
         suffix="км"
-        max-width="12ch"
+        max-width="6ch"
         maxlength="3"
         :min="1"
         :max="999"
@@ -139,7 +139,7 @@ export const Volume = {
       <s-number-input 
         label="ОБ’ЄМ"
         suffix="м³"
-        max-width="12ch"
+        max-width="11ch"
         maxlength="9"
         :min="0.01"
         :max="99999.99"
@@ -170,7 +170,7 @@ export const Coefficient = {
     template: `
       <s-number-input 
         label="КФЦНТ"
-        max-width="12ch"
+        max-width="7ch"
         maxlength="5"
         :min="0"
         :max="99.99"
@@ -202,7 +202,7 @@ export const Percentage = {
       <s-number-input 
         label="ВІДСОТ"
         suffix="%"
-        max-width="12ch"
+        max-width="8ch"
         maxlength="6"
         :min="-99.99"
         :max="99.99"
@@ -210,7 +210,7 @@ export const Percentage = {
         :displayPrecision="2"
         :roundingValue="0.01"
         roundingMethod="nearest"
-        inputmode="numeric"
+        inputmode="decimal"
         modelValue="-99.99"
       />
     `
@@ -234,7 +234,7 @@ export const Delta = {
       <s-number-input 
         label="ДЕЛЬТА"
         suffix="Δ"
-        max-width="12ch"
+        max-width="9ch"
         maxlength="7"
         :min="-99999"
         :max="99999"
@@ -298,7 +298,7 @@ export const PriceDecimal = {
       <s-number-input 
         label="ЦІНА + КОП"
         suffix="грн/м³"
-        max-width="12ch"
+        max-width="14ch"
         maxlength="9"
         :min="0"
         :max="99999.99"
@@ -362,7 +362,7 @@ export const PriceRounded10Decimal = {
       <s-number-input 
         label="ЦІНА КРТН 10 + КОП"
         suffix="грн/м³"
-        max-width="12ch"
+        max-width="14ch"
         maxlength="9"
         :min="0"
         :max="99999.99"
@@ -394,7 +394,7 @@ export const Total = {
       <s-number-input 
         label="СУМА"
         suffix="грн"
-        max-width="16ch"
+        max-width="14ch"
         maxlength="11"
         :min="0"
         :max="999999999"
@@ -426,7 +426,7 @@ export const TotalDecimal = {
       <s-number-input 
         label="СУМА + КОП"
         suffix="грн"
-        max-width="18ch"
+        max-width="16ch"
         maxlength="14"
         :min="0"
         :max="999999999.99"

@@ -1,1 +1,13 @@
-ДОДАТИ ПРИКЛАД КОДУ
+<s-number-input 
+    label="Кфцнт"
+    max-width="auto"
+    maxlength="5"
+    :min="0"
+    :max="99.99"
+    :step="0.01"
+    :displayPrecision="2"
+    :roundingValue="0.01"
+    roundingMethod="nearest"
+    inputmode="decimal"
+    modelValue="99.99"
+/>
