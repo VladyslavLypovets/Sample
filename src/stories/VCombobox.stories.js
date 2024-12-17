@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import VComboboxBasic from './examples/VCombobox-basic.vue?raw'
 import VComboboxPrependIcon from './examples/VCombobox-prependIcon.vue?raw'
 import VComboboxAppendIcon from './examples/VCombobox-appendIcon.vue?raw'
+import VComboboxTagsSearchExample from './examples/VCombobox-tagsSearchExample.vue'
+import VComboboxTagsSearch from './examples/VCombobox-tagsSearch.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/v-combobox',
@@ -235,6 +237,23 @@ export const AppendIcon = {
   name: 'AppendIcon',
   parameters: {
     docs: { source: { code: VComboboxAppendIcon, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const TagsSearch = {
+  render: (args) => ({
+    components: { VComboboxTagsSearchExample },
+    setup() {
+      return { args }
+    },
+    template: `
+      <VComboboxTagsSearchExample v-bind="args"></VComboboxTagsSearchExample>
+    `
+  }),
+  name: 'TagsSearch',
+  parameters: {
+    docs: { source: { code: VComboboxTagsSearch, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

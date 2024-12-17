@@ -2,6 +2,8 @@ import { VCombobox, VIcon, VMenu, VList, VListItem } from 'vuetify/lib/component
 import { ref } from 'vue'
 import MultiComboboxAutoGrow from './examples/MultiCombobox-autoGrow.vue?raw'
 import MultiComboboxFixed from './examples/MultiCombobox-fixed.vue?raw'
+import MultiComboboxTagsSearchExample from './examples/MultiCombobox-tagsSearchExample.vue'
+import MultiComboboxTagsSearch from './examples/MultiCombobox-tagsSearch.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/multi-combobox',
@@ -139,6 +141,23 @@ export const AutoGrow = {
   name: 'AutoGrow',
   parameters: {
     docs: { source: { code: MultiComboboxAutoGrow, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const TagsSearch = {
+  render: (args) => ({
+    components: { MultiComboboxTagsSearchExample },
+    setup() {
+      return { args }
+    },
+    template: `
+      <MultiComboboxTagsSearchExample v-bind="args"></MultiComboboxTagsSearchExample>
+    `
+  }),
+  name: 'TagsSearch',
+  parameters: {
+    docs: { source: { code: MultiComboboxTagsSearch, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
