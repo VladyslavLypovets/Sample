@@ -1,6 +1,7 @@
 import SChips from "@/components/SChips.vue";
 import { VContainer } from "vuetify/lib/components/index.mjs";
-import SChipsCode from './examples/SChips.vue?raw'
+import SChipsDefaultCode from './examples/SChips-default.vue?raw'
+import SChipsSmallCode from './examples/SChips-small.vue?raw'
 
 export default {
   title: 'SLON/DISPLAY/s-chips',
@@ -14,7 +15,7 @@ export const DefaultDesktop = {
       return { args }
     },
     template: `
-    <v-container width="600">
+    <v-container max-width="600">
       <s-chips v-bind="args" />
     </v-container>
     `
@@ -79,7 +80,7 @@ export const DefaultDesktop = {
     }
   },
   parameters: {
-    docs: { source: { code: SChipsCode, format: true, language: 'html' } },
+    docs: { source: { code: SChipsDefaultCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -149,9 +150,9 @@ export const SmallDesktop = {
       },
     ],
     size: 'x-small',
-    closable: true,
-    draggable: true,
-    readonly: false,
+    closable: false,
+    draggable: false,
+    readonly: true,
     filter: true
   },
   argTypes: {
@@ -164,7 +165,7 @@ export const SmallDesktop = {
     }
   },
   parameters: {
-    docs: { source: { code: SChipsCode, format: true, language: 'html' } },
+    docs: { source: { code: SChipsSmallCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
