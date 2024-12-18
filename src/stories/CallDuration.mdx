@@ -1,0 +1,45 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as CallDurationStories from './CallDuration.stories.js'
+
+<Meta of={CallDurationStories} />
+
+# callDuration (тривалість дзвінка)
+Composable функція бере **час розмови** як вхідний параметр і **повертає строку** у **певному форматі**, яка відповідає нашим умовам. <br />
+Використовуємо для спрощеного та більш зрозумілого відображення тривалості дзвінка (напр. у віджеті телефонії). <br />
+
+---
+---
+<br />
+#### популярні властивості та класи:
+- **text-uppercase** перетворює весь текст у верхній регістр (ВЕЛИКІ ЛІТЕРИ); <br />
+- **text-lowercase** перетворює весь текст у нижній регістр (маленькі літери); <br />
+- **text-capitalize** робить першу літеру кожного слова великою, решта залишаються без змін; <br />
+- **text-start** вирівнює текст за початком (ліворуч у мовах з ліворуч-направо); <br />
+- **text-center** центрує текст; <br />
+- **text-end** вирівнює текст за кінцем (праворуч у мовах з ліворуч-направо); <br />
+- **text-justify** вирівнює текст по ширині (розтягує між лівим і правим краєм); <br />
+- **text-left** вирівнює текст ліворуч, незалежно від напрямку мови; <br />
+- **text-right** вирівнює текст праворуч, незалежно від напрямку мови; <br />
+- **text-truncate** обрізає текст, додаючи три крапки (...), якщо текст перевищує ширину контейнера; <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text & typography](https://vuetifyjs.com/en/styles/text-and-typography/) <br />
+[spacing](https://vuetifyjs.com/en/styles/spacing/) <br />
+[flex](https://vuetifyjs.com/en/styles/flex/) <br />
+[overflow](https://vuetifyjs.com/en/styles/overflow/) <br />
+[opacity](https://vuetifyjs.com/en/styles/opacity/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+```js
+import CallDuration from 'shared/???????'
+```
+
+## Example
+### типовий приклад
+<Canvas of={CallDurationStories.Example} />
+<br />
