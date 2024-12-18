@@ -23,6 +23,9 @@ importers:
       dompurify:
         specifier: ^3.2.3
         version: 3.2.3
+      geo-coordinates-parser:
+        specifier: ^1.7.4
+        version: 1.7.4
       maska:
         specifier: ^3.0.4
         version: 3.0.4
@@ -1511,6 +1514,9 @@ packages:
 
   function-bind@1.1.2:
     resolution: {integrity: sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==}
+
+  geo-coordinates-parser@1.7.4:
+    resolution: {integrity: sha512-gVGxBW+s1csexXVMf5bIwz3TH9n4sCEglOOOqmrPk8YazUI5f79jCowKjTw05m/0h1//3+Z2m/nv8IIozgZyUw==}
 
   get-caller-file@2.0.5:
     resolution: {integrity: sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==}
@@ -3934,6 +3940,8 @@ snapshots:
     optional: true
 
   function-bind@1.1.2: {}
+
+  geo-coordinates-parser@1.7.4: {}
 
   get-caller-file@2.0.5: {}
 
