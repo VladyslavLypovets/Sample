@@ -4,14 +4,9 @@ import * as SHighlightFieldStories from './SHighlightField.stories.js'
 <Meta of={SHighlightFieldStories} />
 
 # s-highlight-field (поле з підсвіткою)
-Спеціалізоване поле, яке дозволяє користувачам вводити текст з **можливістю виділення** певних слів або фраз у **різних стилях**. <br />
-Поле використовується для **підкреслення важливих термінів**, **фраз** або **символів**, що покращує візуальне сприйняття та взаємодію з даними. <br />
-
----
----
-<br />
-#### рекомендації та пояснення:
-- **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+Спеціалізована функція **highlightHtml** забезпечує **стилізацію та підсвічування тексту** згідно з заданими правилами форматування для v-text-field, v-select, v-combobox, v-textarea тощо. <br />
+Вона приймає текст та список правил, а потім повертає структуру, яка включає відформатований текст. <br />
+Функція використовується для **підкреслення важливих термінів**, **фраз** або **символів**, що покращує візуальне сприйняття та взаємодію з даними. <br />
 
 <br />
 ---
@@ -31,21 +26,56 @@ import * as SHighlightFieldStories from './SHighlightField.stories.js'
 <br />
 
 ```js
-import SHighlightField from 'shared/SHighlightField'
+import highlightHtml from '@/utils/highlightHtml''
 ```
+## VTextField
+### базовий приклад підсвітки v-text-field
+<Canvas of={SHighlightFieldStories.TextField} />
+<br />
 
-Для форматування вводу потрібно передати функцію обробник prop.handler, яка має повернути html розмітку, приклад
+## VSelect
+### базовий приклад підсвітки v-text-field
+<Canvas of={SHighlightFieldStories.Select} />
+<br />
+
+## VTextArea
+### базовий приклад підсвітки v-text-field
+<Canvas of={SHighlightFieldStories.TextArea} />
+<br />
+
+
+Для **стилізації поля вводу** потрібно загорнути у таку **конструкцію**:
 
 ```js
-function handler(text) {
-  return text
-    .replace(/ББ/g, '<strong>ББ</strong>')
-    .replace(/ВВВ/g, '<em>ВВВ</em>')
-    .replace(/ГГ/g, '<span class="text-red">ГГ</span>')
-    .replace(/ДД/g, '<span class="text-green">ДД</span>')
-}
+<div class="highlight-field">
+
+    <v-text-field></v-text-field>
+
+    <div v-show="!isFocused" @click="focusOnField">
+        <component
+            :is="highlightHtml(
+                model,
+                highlightRules
+            )" 
+        />
+    </div>
+</div>
 ```
-## Example
-### базовий приклад поля
-<Canvas of={SHighlightFieldStories.Default} />
-<br />
+
+І також **визначитись** з **правилами** стилізації:
+```js
+const highlightRules = [
+{
+    regx: /ББ/g,
+    replacement: '<strong>ББ</strong>'
+},
+{
+    regx: /ВВВ/g,
+    replacement: '<em>ВВВ</em>'
+},
+{
+    regx: /ГГ/g,
+    replacement: '<span class="text-yellow-darken-2">ГГ</span>'
+},
+]
+```
