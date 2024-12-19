@@ -99,13 +99,12 @@ function cleanGeoUrl(url) {
 // Форматування введення після втрати фокусу
 function inputFormat() {
   isFocused.value = false
-  var input = model.value ?? ''
+  const input = model.value ?? ''
   if (!input) {
     model.value = null
     return
   }
 
-  input.trim()
   if (isURL(model.value)) {
     model.value = formatURL(input) // Форматування, якщо це URL
   } else {
@@ -129,8 +128,9 @@ function tryToFormatCoordinates(str) {
     .replace('сх.', 'E')   // замінюємо 'сх.' на 'E'
     .replace('д.', '')     // видаляємо 'д.'
     .replace('ш.', '')     // видаляємо 'ш.'
+    .trim()   // прибираємо зайві пробіли
     .replaceAll('. ', ' ');  // видаляємо можливу точку після цифри
-
+  
     if (utmRegex.test(clearStr)) {
       const { latitude, longitude } = UTMCordinateToFormat(clearStr);
       return {latitude, longitude};
