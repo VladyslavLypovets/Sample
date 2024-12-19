@@ -1,5 +1,7 @@
 import { VBtn, VBtnGroup, VBottomNavigation, VTooltip, VContainer, VIcon, VDivider } from 'vuetify/lib/components/index.mjs'
-import VBottomNavigationHorizontal from './examples/VBottomNavigation-threeButtons.vue?raw'
+import VBottomNavigationOneButton from './examples/VBottomNavigation-oneButton.vue?raw'
+import VBottomNavigationTwoButtons from './examples/VBottomNavigation-twoButtons.vue?raw'
+import VBottomNavigationThreeButtons from './examples/VBottomNavigation-threeButtons.vue?raw'
 
 export default {
   title: 'SLON/NAVIGATION/v-bottom-navigation',
@@ -7,47 +9,93 @@ export default {
   subcomponents: { VBtn, VBtnGroup, VTooltip, VContainer, VIcon, VDivider }
 }
 
-export const ThreeButtons = {
+export const OneButton = {
   render: (args) => ({
-    components: { VBtn, VBtnGroup, VTooltip, VContainer, VIcon, VBottomNavigation },
+    components: { VBtn, VBtnGroup, VTooltip, VContainer, VIcon, VBottomNavigation, VDivider },
     setup() {
       return { args }
     },
     template: `
-    <!-- горизонтальна група кнопок (висота регулюється у контейнері) -->
-    <v-container height="300">
-      <!-- дод.класи для рамок: border-t, border-b, border-s, border-e -->
-      <v-btn-group divided class="fill-height">
+      <v-bottom-navigation>
 
-        <v-tooltip>
-          <template #activator="{ props }">
-            <s-btn v-bind="props" icon="mdi-numeric-1-circle-outline" class="fill-height"></s-btn>
-          </template>
-          <span>Підказка 1</span>
-        </v-tooltip>
+          <v-btn value="first">
+            <v-icon>mdi-numeric-1-circle-outline</v-icon>
+          </v-btn>
+          
+      </v-bottom-navigation>
+      
+    `
+  }),
+  name: '1 Button',
+  parameters: {
+    docs: { source: { code: VBottomNavigationOneButton, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}
 
-        <v-tooltip>
-          <template #activator="{ props }">
-            <s-btn v-bind="props" icon="mdi-numeric-2-circle-outline" class="fill-height"></s-btn>
-          </template>
-          <span>Підказка 2</span>
-        </v-tooltip>
+export const TwoButtons = {
+  render: (args) => ({
+    components: { VBtn, VBtnGroup, VTooltip, VContainer, VIcon, VBottomNavigation, VDivider },
+    setup() {
+      return { args }
+    },
+    template: `
+      <v-bottom-navigation>
 
-        <v-tooltip>
-          <template #activator="{ props }">
-            <s-btn v-bind="props" icon="mdi-numeric-3-circle-outline" class="fill-height"></s-btn>
-          </template>
-          <span>Підказка 3</span>
-        </v-tooltip>
-        
-      </v-btn-group>
-    </v-container>
+          <v-btn value="first">
+            <v-icon>mdi-numeric-1-circle-outline</v-icon>
+          </v-btn>
+
+          <v-divider vertical/>
+
+          <v-btn value="second">
+            <v-icon>mdi-numeric-2-circle-outline</v-icon>
+          </v-btn>
+          
+      </v-bottom-navigation>
+      
+    `
+  }),
+  name: '2 Buttons',
+  parameters: {
+    docs: { source: { code: VBottomNavigationTwoButtons, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'mobile1' }
+  }
+}
+
+export const ThreeButtons = {
+  render: (args) => ({
+    components: { VBtn, VBtnGroup, VTooltip, VContainer, VIcon, VBottomNavigation, VDivider },
+    setup() {
+      return { args }
+    },
+    template: `
+      <v-bottom-navigation>
+
+          <v-btn value="first">
+            <v-icon>mdi-numeric-1-circle-outline</v-icon>
+          </v-btn>
+
+          <v-divider vertical/>
+
+          <v-btn value="second">
+            <v-icon>mdi-numeric-2-circle-outline</v-icon>
+          </v-btn>
+
+          <v-divider vertical/>
+
+          <v-btn value="third">
+            <v-icon>mdi-numeric-3-circle-outline</v-icon>
+          </v-btn>
+
+      </v-bottom-navigation>
+      
     `
   }),
   name: '3 Buttons',
   parameters: {
-    docs: { source: { code: VBottomNavigationHorizontal, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'responsive' }
+    docs: { source: { code: VBottomNavigationThreeButtons, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'mobile1' }
   }
 }
 

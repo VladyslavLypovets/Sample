@@ -1,0 +1,13 @@
+<v-bottom-navigation>
+
+  <v-btn value="first">
+    <v-icon>mdi-numeric-1-circle-outline</v-icon>
+  </v-btn>
+
+  <v-divider vertical/>
+
+  <v-btn value="second">
+    <v-icon>mdi-numeric-2-circle-outline</v-icon>
+  </v-btn>
+    
+</v-bottom-navigation>

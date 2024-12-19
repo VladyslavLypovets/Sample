@@ -10,6 +10,7 @@ import { createVuetify } from 'vuetify'
 // Components
 import { VBtn } from 'vuetify/components/VBtn'
 import { ru, uk } from 'vuetify/locale'
+import { VBottomNavigation } from 'vuetify/lib/components/index.mjs'
 
 const slonBlueprint = {
   aliases: {
@@ -146,6 +147,14 @@ const slonBlueprint = {
       VBtn: {
         color: null
       }
+    },
+
+    VBottomNavigation: {
+      height: 60,
+      VIcon: {
+        size: 32
+      },
+      grow: true,
     },
 
     VSlider: {
