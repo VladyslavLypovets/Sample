@@ -51,6 +51,7 @@ const highlightRules = [
 
 const items = ref([
   'ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ',
+  'ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ ААА ББ ВВВ Г',
   'ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ',
   'ААА ББ ВВВ ГГ ҐҐҐ ДД',
   'ААА ББ ВВВ ГГ ҐҐҐ',
@@ -58,8 +59,9 @@ const items = ref([
 ])
 
 const isFocused = ref(false)
-// const model = ref("ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ")
+const model = ref("ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ")
 const highlightFieldRef = useTemplateRef('highlight-field')
+const maxWidth = "36ch;"
 
 
 function focusOnField() {
@@ -69,26 +71,29 @@ function focusOnField() {
 
 </script>
 <template>
-    <div class="highlight-field">
+    <div class="highlight-field" :style="`max-width: ${maxWidth}`">
         <v-select
             ref="highlight-field"
             label="Лейбл"
             hint="Текст підказки"
-            max-width="36ch"
+            :max-width="maxWidth"
+            v-model="model"
             clearable
             :items="items"
             @focus="isFocused = true"
             @blur="isFocused = false"
             :class="{ 'hide-input': !isFocused }"
         >
-        </v-select>
-        <div v-show="!isFocused" @click="focusOnField">
+        <template v-slot:selection="{ item, index }">
             <component
                 :is="highlightHtml(
-                    model,
-                    highlightRules
+                    item.value,
+                    highlightRules,
+                    'text-truncate select'
                 )" 
             />
-        </div>
+        </template>
+
+        </v-select>
     </div>
 </template>

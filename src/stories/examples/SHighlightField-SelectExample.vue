@@ -84,15 +84,16 @@ function focusOnField() {
             @blur="isFocused = false"
             :class="{ 'hide-input': !isFocused }"
         >
-        </v-select>
-        <div v-show="!isFocused" @click="focusOnField">
+        <template v-slot:selection="{ item, index }">
             <component
                 :is="highlightHtml(
-                    model,
+                    item.value,
                     highlightRules,
                     'text-truncate select'
                 )" 
             />
-        </div>
+        </template>
+
+        </v-select>
     </div>
 </template>

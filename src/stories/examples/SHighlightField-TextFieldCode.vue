@@ -50,8 +50,9 @@ const highlightRules = [
 ]
 
 const isFocused = ref(false)
-const model = ref("ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ ")
+const model = ref("ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ")
 const highlightFieldRef = useTemplateRef('highlight-field')
+const maxWidth = "36ch;"
 
 
 function focusOnField() {
@@ -61,11 +62,11 @@ function focusOnField() {
 
 </script>
 <template>
-    <div class="highlight-field">
+    <div class="highlight-field" :style="`width: ${maxWidth}`">
         <v-text-field
             ref="highlight-field"
             label="Лейбл"
-            max-width="36ch"
+            :max-width="maxWidth"
             maxlength="100"
             clearable
             type="text"

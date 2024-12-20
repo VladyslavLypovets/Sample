@@ -1,5 +1,5 @@
 import {h} from 'vue';
-const highlight = (text, highlightRules = []) => {
+const highlight = (text, highlightRules = [], additionalClasses = 'text-truncate') => {
 
     const rules = highlightRules;
     let finalHTML = text || '';
@@ -10,7 +10,7 @@ const highlight = (text, highlightRules = []) => {
 
     return  h(
         'div',
-        {class: "colorize-title text-truncate"},
+        {class: `colorize-title ${additionalClasses}`},
         [
             h(
                 'span',

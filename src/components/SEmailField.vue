@@ -1,8 +1,13 @@
 <script setup>
-import { useTemplateRef, nextTick } from 'vue'
+import { useTemplateRef, ref } from 'vue'
+import { useDisplay } from 'vuetify'
+import { useElementHover } from '@vueuse/core'
 
 const model = defineModel()
 const emailField = useTemplateRef('email-field')
+const isHovered = useElementHover(emailField)
+const { mobile } = useDisplay()
+const isFocused = ref(false)
 
 const validRegex = /^(?!.*\.\.)([a-zA-Z0-9._%+-]+)@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
 
@@ -11,6 +16,11 @@ const rules = [
   (v) => (v.length < 6 && v.length > 0 ? 'Електронна пошта повинна містити щонайменше 6 символів' : true),
   (v) => (v.length > 256 && v.length > 0 ? 'Електронна пошта повинна містити не більше 256 символів' : true),
 ]
+
+function focusHandle() {
+  isFocused.value = true
+  emailField.value?.resetValidation()
+}
 
 async function pasteFromClipboard() {
   const text = await navigator.clipboard.readText();
@@ -29,6 +39,16 @@ function blurHandle(text) {
     .toLowerCase();
 
   model.value = clearText;
+  isFocused.value = false;
+}
+
+function isCloseVisible () {
+  if (mobile.value) {
+    return model.value ? true : false
+  } else if (model.value) {
+    return isHovered.value || isFocused.value ? true : false
+  }
+  return false
 }
 
 function clear() {
@@ -50,10 +70,11 @@ function clear() {
     :rules="rules"
     validate-on="blur"
     @blur="blurHandle(model)"
+    @focus="focusHandle()"
     >
     <template #append-inner>
-      <v-icon v-if="model" @click.stop="clear">mdi-close</v-icon>
-      <v-icon v-else @click.stop="pasteFromClipboard">mdi-email-outline</v-icon>
+      <v-icon v-if="isCloseVisible()" @click.stop="clear">mdi-close</v-icon>
+      <v-icon v-else-if="!model" @click.stop="pasteFromClipboard">mdi-email-outline</v-icon>
     </template>
   </v-text-field>
 </template>

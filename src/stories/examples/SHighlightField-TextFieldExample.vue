@@ -50,7 +50,7 @@ const highlightRules = [
 ]
 
 const isFocused = ref(false)
-const model = ref("ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ ")
+const model = ref("ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ")
 const highlightFieldRef = useTemplateRef('highlight-field')
 const maxWidth = "36ch;"
 

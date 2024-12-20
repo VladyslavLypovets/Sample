@@ -47,19 +47,17 @@ import highlightHtml from '@/utils/highlightHtml''
 Для **стилізації поля вводу** потрібно загорнути у таку **конструкцію**:
 
 ```js
-<div class="highlight-field">
-
-    <v-text-field></v-text-field>
-
-    <div v-show="!isFocused" @click="focusOnField">
-        <component
-            :is="highlightHtml(
-                model,
-                highlightRules
-            )" 
-        />
+    <div class="highlight-field" :style="`width: ${maxWidth}`">
+        <v-text-field> </v-text-field>
+        <div v-show="!isFocused" @click="focusOnField">
+            <component
+                :is="highlightHtml(
+                    model,
+                    highlightRules
+                )" 
+            />
+        </div>
     </div>
-</div>
 ```
 
 І також **визначитись** з **правилами** стилізації:
@@ -76,6 +74,38 @@ const highlightRules = [
 {
     regx: /ГГ/g,
     replacement: '<span class="text-yellow-darken-2">ГГ</span>'
+},
+{
+    regx: /ҐҐҐ/g,
+    replacement: '<span class="text-orange-darken-3">ҐҐҐ</span>'
+},
+{
+    regx: /ДД/g,
+    replacement: '<span class="text-green-darken-3">ДД</span>'
+},
+{
+    regx: /ЕЕЕ/g,
+    replacement: '<span class="text-light-blue-darken-2">ЕЕЕ</span>'
+},
+{
+    regx: /ЄЄ/g,
+    replacement: '<span class="text-orange-darken-2">ЄЄ</span>'
+},
+{
+    regx: /ЖЖЖ/g,
+    replacement: '<span class="text-purple-darken-1">ЖЖЖ</span>'
+},
+{
+    regx: /ИИ/g,
+    replacement: '<span class="text-pink-darken-1">ИИ</span>'
+},
+{
+    regx: /ІІІ/g,
+    replacement: '<span class="text-lime-darken-3">ІІІ</span>'
+},
+{
+    regx: /ЇЇ/g,
+    replacement: '<span class="text-brown-darken-1">ЇЇ</span>'
 },
 ]
 ```

@@ -245,11 +245,10 @@
       top: 14px;
       padding-top: 6px;
       max-height: calc(100% - 37px);
-      overflow: hidden;
-    }
-
-    &.select {
-      width: calc(100% - 26px);
+      overflow-y: auto;
+      white-space: pre-line;
     }
   }
 }
+
+
