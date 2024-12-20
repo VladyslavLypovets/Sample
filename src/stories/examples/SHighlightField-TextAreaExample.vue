@@ -52,6 +52,7 @@ const highlightRules = [
 const isFocused = ref(false)
 const model = ref("ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ ")
 const highlightFieldRef = useTemplateRef('highlight-field')
+const maxWidth = "36ch;"
 
 
 function focusOnField() {
@@ -61,12 +62,12 @@ function focusOnField() {
 
 </script>
 <template>
-    <div class="highlight-field">
+    <div class="highlight-field" :style="`max-width: ${maxWidth}`">
         <v-textarea
             ref="highlight-field"
             label="Лейбл"
             hint="Текст підказки"
-            max-width="40ch"
+            :max-width="maxWidth"
             rows="7"
             maxlength="1000"
             counter
@@ -86,7 +87,8 @@ function focusOnField() {
             <component
                 :is="highlightHtml(
                     model,
-                    highlightRules
+                    highlightRules,
+                    'text-area'
                 )" 
             />
         </div>
