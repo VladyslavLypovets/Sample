@@ -1,44 +1,58 @@
 <script setup>
-const emit = defineEmits(['update:modelValue'])
+import { useTemplateRef, nextTick } from 'vue'
 
-const props = defineProps({
-  modelValue: {
-    type: String
-  }
-})
+const model = defineModel()
+const emailField = useTemplateRef('email-field')
 
-var validRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/
-const rules = [(v) => (!v?.match(validRegex) ? 'Некоректна електронна адреса' : true)]
+const validRegex = /^(?!.*\.\.)([a-zA-Z0-9._%+-]+)@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
 
-function pasteFromClipboard() {
-  navigator.clipboard.readText().then((text) => {
-    emit('update:modelValue', text)
-  })
+const rules = [
+  (v) => (!v?.match(validRegex) && v.length > 0 ? 'Некоректна електронна адреса' : true),
+  (v) => (v.length < 6 && v.length > 0 ? 'Електронна пошта повинна містити щонайменше 6 символів' : true),
+  (v) => (v.length > 256 && v.length > 0 ? 'Електронна пошта повинна містити не більше 256 символів' : true),
+]
+
+async function pasteFromClipboard() {
+  const text = await navigator.clipboard.readText();
+  blurHandle(text)
+  emailField.value.blur()
+}
+
+function blurHandle(text) {
+  // видалення всього окрім латиниці, цифр і спецсимволів
+  const cleanUpRegex = /[^\w\s!@#$%^&*()_+{}\[\]:;"'<>,.?\/\\|`~\-]/g;
+  const clearText = text
+    .slice(0, 256)
+    .replace(/\s+/g, '')
+    .replace(cleanUpRegex, "")
+    .trim()
+    .toLowerCase();
+
+  model.value = clearText;
 }
 
 function clear() {
-  emit('update:modelValue', '')
+  model.value = ''
 }
 </script>
 
 <template>
   <v-text-field
     label="Електронна пошта"
+    ref="email-field"
     type="email"
-    inputmode="email"
     autocapitalize="off"
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
     max-width="56ch"
-    maxlength="254"
-    :model-value="modelValue"
+    v-model="model"
     :rules="rules"
-    validate-on="lazy"
-    @update:modelValue="emit('update:modelValue', $event)"
-  >
+    validate-on="blur"
+    @blur="blurHandle(model)"
+    >
     <template #append-inner>
-      <v-icon v-if="modelValue" @click.stop="clear">mdi-close</v-icon>
+      <v-icon v-if="model" @click.stop="clear">mdi-close</v-icon>
       <v-icon v-else @click.stop="pasteFromClipboard">mdi-email-outline</v-icon>
     </template>
   </v-text-field>
