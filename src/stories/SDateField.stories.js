@@ -4,6 +4,7 @@ import SDateFieldMultiple from './examples/SDateField-multiple.vue?raw'
 import SDateFieldRange from './examples/SDateField-range.vue?raw'
 import SDateAllowedDates from './examples/SDateField-allowedDates.vue?raw'
 
+
 export default {
   title: 'SLON/INPUTS/s-date-field',
   component: SDateField
@@ -267,7 +268,10 @@ export const AllowedDates = {
       'in-month',
       'in-two-months',
       'in-year'
-    ]
+    ],
+    min: "2024-09-01",
+    max: "2025-06-15",
+    allowedDates: ['2024-12-16', '2024-12-17' , '2024-12-18', '2024-12-19', '2024-12-20', '2024-12-21', '2024-12-22', '2024-12-23'],
   },
   argTypes: {
     modelValue: {

@@ -66,7 +66,10 @@ const props = defineProps({
       )
     }
   },
-  multiple: [Number, Boolean, String]
+  multiple: [Number, Boolean, String],
+  allowedDates: [Array],
+  min: [String],
+  max: [String]
 })
 
 const { mobile } = useDisplay()
@@ -141,7 +144,14 @@ const fieldWidth = computed(() => {
 </script>
 
 <template>
-  <s-date-picker v-model="date" :quickDates="quickDates" :multiple="multiple">
+  <s-date-picker
+    v-model="date"
+    :quickDates="quickDates"
+    :multiple="multiple"
+    :allowedDates="allowedDates"
+    :min="min"
+    :max="max"
+  >
     <template #activator="{ props: { onClick: activatorFn } }">
       <v-text-field
         ref="dateField"
