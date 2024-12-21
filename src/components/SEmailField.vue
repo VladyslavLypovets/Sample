@@ -75,7 +75,7 @@ function clear() {
     >
     <template #append-inner>
       <v-icon v-if="isCloseVisible()" @click.stop="clear">mdi-close</v-icon>
-      <v-icon v-else-if="!model" @click.stop="pasteFromClipboard">mdi-clipboard-arrow-down-outline</v-icon>
+      <v-icon v-else-if="isHovered || isFocused || mobile" @click.stop="pasteFromClipboard">mdi-clipboard-arrow-down-outline</v-icon>
     </template>
   </v-text-field>
 </template>
