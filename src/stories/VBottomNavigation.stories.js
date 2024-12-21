@@ -18,7 +18,7 @@ export const OneButton = {
     template: `
       <v-bottom-navigation>
 
-          <v-btn value="first" class="w-100" block>
+          <v-btn value="first" class="max-width-100">
             <v-icon>mdi-numeric-1-circle-outline</v-icon>
           </v-btn>
           
