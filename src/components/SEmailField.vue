@@ -59,6 +59,7 @@ function clear() {
 <template>
   <v-text-field
     label="Електронна пошта"
+    prepend-inner-icon="mdi-email-outline"
     ref="email-field"
     type="email"
     autocapitalize="off"
@@ -74,7 +75,7 @@ function clear() {
     >
     <template #append-inner>
       <v-icon v-if="isCloseVisible()" @click.stop="clear">mdi-close</v-icon>
-      <v-icon v-else-if="!model" @click.stop="pasteFromClipboard">mdi-email-outline</v-icon>
+      <v-icon v-else-if="!model" @click.stop="pasteFromClipboard">mdi-clipboard-arrow-down-outline</v-icon>
     </template>
   </v-text-field>
 </template>
