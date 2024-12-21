@@ -15,57 +15,57 @@ export const Example = {
       return { args }
     },
     template: `
-      <div class="d-flex flex-column opacity-60"> 
+      <div class="d-flex flex-column"> 
         <div>
-          <span class="mr-4">14.10.2024 09:55</span>
+          <span class="mr-4 opacity-60">14.10.2024 09:55</span>
           <span>${timeAgo('2024-10-14T09:55:00')}</span>
         </div>
         <div>
-          <span class="mr-4">14.10.2024 09:45</span>
+          <span class="mr-4 opacity-60">14.10.2024 09:45</span>
           <span>${timeAgo('2024-10-14T09:45:00')}</span>
         </div>
         <div>
-          <span class="mr-4">14.10.2024 09:25</span>
+          <span class="mr-4 opacity-60">14.10.2024 09:25</span>
           <span>${timeAgo('2024-10-14T09:25:00')}</span>
         </div>
         <div>
-          <span class="mr-4">14.10.2024 09:10</span>
+          <span class="mr-4 opacity-60">14.10.2024 09:10</span>
           <span>${timeAgo('2024-10-14T09:10:00')}</span>
         </div>
         <div>
-          <span class="mr-4">14.10.2024 08:00</span>
+          <span class="mr-4 opacity-60">14.10.2024 08:00</span>
           <span>${timeAgo('2024-10-14T08:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">14.10.2024 00:00</span>
+          <span class="mr-4 opacity-60">14.10.2024 00:00</span>
           <span>${timeAgo('2024-10-14T00:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">13.10.2024 12:00</span>
+          <span class="mr-4 opacity-60">13.10.2024 12:00</span>
           <span>${timeAgo('2024-10-13T12:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">09.10.2024 12:00</span>
+          <span class="mr-4 opacity-60">09.10.2024 12:00</span>
           <span>${timeAgo('2024-10-13T12:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">25.09.2024 12:00</span>
+          <span class="mr-4 opacity-60">25.09.2024 12:00</span>
           <span>${timeAgo('2024-09-25T12:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">30.08.2024 12:00</span>
+          <span class="mr-4 opacity-60">30.08.2024 12:00</span>
           <span>${timeAgo('2024-08-30T12:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">17.04.2024 12:00</span>
+          <span class="mr-4 opacity-60">17.04.2024 12:00</span>
           <span>${timeAgo('2024-04-17T12:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">09.09.2023 12:00</span>
+          <span class="mr-4 opacity-60">09.09.2023 12:00</span>
           <span>${timeAgo('2023-09-09T12:00:00')}</span>
         </div>
         <div>
-          <span class="mr-4">09.09.2022 12:00</span>
+          <span class="mr-4 opacity-60">09.09.2022 12:00</span>
           <span>${timeAgo('2022-09-09T12:00:00')}</span>
         </div>
       </div>
