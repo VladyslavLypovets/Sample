@@ -1,8 +1,8 @@
 <s-number-input 
     label="Відсот"
     suffix="%"
-    max-width="auto"
-    maxlength="6"
+    max-width="8ch"
+    :maxLength="6"
     :min="-99.99"
     :max="99.99"
     :step="0.1"

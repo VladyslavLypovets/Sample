@@ -1,8 +1,8 @@
 <s-number-input 
     label="Сума"
     suffix="грн"
-    max-width="auto"
-    maxlength="11"
+    max-width="13"
+    :maxLength="9"
     :min="0"
     :max="999999999"
     :step="100"

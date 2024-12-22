@@ -1,8 +1,8 @@
 <s-number-input 
     label="Ціна"
     suffix="грн/м³"
-    max-width="auto"
-    maxlength="6"
+    max-width="11"
+    :maxLength="5"
     :min="0"
     :max="99999"
     :step="10"

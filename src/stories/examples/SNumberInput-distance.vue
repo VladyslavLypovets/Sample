@@ -1,8 +1,8 @@
 <s-number-input 
     label="Відст"
     suffix="км"
-    max-width="auto"
-    maxlength="3"
+    max-width="6ch"
+    :maxLength="3"
     :min="1"
     :max="999"
     :step="1"

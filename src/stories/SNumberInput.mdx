@@ -10,7 +10,8 @@ import * as SNumberInputStories from './SNumberInput.stories.js'
 ---
 <br />
 #### рекомендації та пояснення:
-- **max-width** регулює візуальну довжину поля, по дефолту **auto** (напр. max-width="14ch"); <br />
+- **max-width** регулює візуальну довжину поля (напр. max-width="14ch"); <br />
+- **maxLength** регулює максимальну кількість символів у полі (напр. :maxLength="12"); <br />
 - **prefix** додає текст перед введеним значенням (напр. prefix="[x]"); <br />
 - **suffix** додає текст після введеного значення (валюта або одиниця виміру, напр. suffix="шт"); <br />
 - **min** мінімально допустиме значення для вводу (напр. :min="0.99"); <br />
@@ -42,11 +43,6 @@ import * as SNumberInputStories from './SNumberInput.stories.js'
 ```js
 import SNumberInput from 'shared/SNumberInput'
 ```
-
-## Example
-### базовий приклад поля
-<Canvas of={SNumberInputStories.Default} />
-<br />
 
 ## Quantity
 ### кількість (ціле)

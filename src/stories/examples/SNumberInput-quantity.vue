@@ -1,8 +1,8 @@
 <s-number-input 
     label="Кільк"
     suffix="шт"
-    max-width="auto"
-    maxlength="2"
+    max-width="5ch"
+    :maxLength="2"
     :min="0"
     :max="99"
     :step="1"

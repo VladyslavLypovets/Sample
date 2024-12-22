@@ -1,8 +1,8 @@
 <s-number-input 
     label="Об'єм"
     suffix="м³"
-    max-width="auto"
-    maxlength="9"
+    max-width="11"
+    :maxLength="8"
     :min="0.01"
     :max="99999.99"
     :step="1"

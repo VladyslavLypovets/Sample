@@ -1,8 +1,8 @@
 <s-number-input 
     label="Дельта"
     suffix="Δ"
-    max-width="auto"
-    maxlength="7"
+    max-width="9"
+    :maxLength="6"
     :min="-99999"
     :max="99999"
     :step="10"
