@@ -17,6 +17,6 @@ function allowedMinutes(minutes) {
 
 <template>
 
-  <s-time-field :allowedHours="allowedHours" min="09:00" max="22:30" :allowedMinutes="allowedMinutes"></s-time-field>
+  <s-time-field min="09:00" max="22:30" :allowedHours="allowedHours" :allowedMinutes="allowedMinutes"></s-time-field>
 
 </template>
