@@ -8,6 +8,10 @@ const props = defineProps({
   closable: {
     type: Boolean
   },
+  textField: {
+    type: String,
+    default: 'title'
+  },
   size: {
     type: String,
     default: 'default',
@@ -118,7 +122,7 @@ function comparator(a, b) {
         @click="updateChip(chipIndex)"
         @click:close.stop="deleteChip(chip)"
       >
-        <span class="s-chip text-truncate">{{ chip.title }}</span>
+        <span class="s-chip text-truncate">{{ chip[props.textField] }}</span>
         <v-tooltip
           v-if="chip.title.length > 20"
           activator="parent"

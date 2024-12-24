@@ -1,13 +1,24 @@
 <script setup>
-import { ref, watch, useTemplateRef, onMounted } from 'vue'
+import { ref, watch, useTemplateRef, onMounted, inject, nextTick} from 'vue'
 import { useDisplay } from 'vuetify'
 import SChips from './SChips.vue'
+
+
+const notify = inject('notify')
 
 const model = defineModel()
 const props = defineProps({
   items: {
     type: Array,
     required: true
+  },
+  optionField: {
+    type: String,
+    default: 'title'
+  },
+  selectedField: {
+    type: String,
+    default: 'title',
   },
   closable: {
     type: Boolean,
@@ -38,12 +49,10 @@ const props = defineProps({
   }
 })
 
+
 const { mobile } = useDisplay()
 
 const menu = ref(false)
-function toggleMenu() {
-  menu.value = !menu.value
-}
 watch(menu, (nv) => {
   if (!nv) {
     clearFiltered()
@@ -52,13 +61,20 @@ watch(menu, (nv) => {
 
 const selected = ref([])
 function selectItem(item) {
-  console.log('selectItem ', item)
-
   clearFiltered()
 
   const index = selected.value.findIndex((v) => v.id == item.id)
   if (index == -1) {
     selected.value.push(item)
+    if (item.warning) {
+      notify({
+        text: item.warning,
+        color: 'warning',
+        timeout: 2000,
+        lowercase: true,
+        width: 300
+      })
+    }
     return
   }
 
@@ -79,6 +95,7 @@ function isSelected(item) {
   return Boolean(selected.value.find((v) => v.id == item.id))
 }
 
+
 const query = ref()
 const filteredItems = ref([])
 function filter(query) {
@@ -86,31 +103,55 @@ function filter(query) {
 
   const searchQuery = query.toLowerCase()
 
-  filteredItems.value.length = 0
   filteredItems.value = props.items.filter((item) => {
     const inTitle = item.title.toLowerCase().includes(searchQuery)
+    const inText = item.text.toLowerCase().includes(searchQuery)
     const inTags = item.tags.some((tag) => tag.toLowerCase().includes(searchQuery))
 
-    return inTitle || inTags
+    return inTitle || inTags || inText
   })
 }
 
+const delimiters = [' ', ',']
 function handleEnter() {
   if (query.value) {
-    selected.value.push({
-      id: self.crypto.randomUUID(),
-      title: query.value,
-      selected: false
-    })
+    if (props.sentences) {
+      const formatedStr = delimiters.reduce((acc, delimiter) => {
+        return acc.replaceAll(delimiter, ';')
+      }, query.value)
+
+      const items = formatedStr
+        .replace(/;+/g, ";")
+        .split(';');
+
+      items.forEach(item => {
+        if (item.length) {
+          selected.value.push({
+            id: self.crypto.randomUUID(),
+            title: item,
+            selected: false
+          })
+        }
+      })
+    } else {
+      selected.value.push({
+        id: self.crypto.randomUUID(),
+        title: query.value,
+        selected: false
+      })
+    }
   }
 
   clearFiltered()
 }
 
+function toggleMenu() {
+  menu.value = true
+}
+
 function clearFiltered() {
   query.value = ''
   filteredItems.value.length = 0
-  menu.value = false
 }
 
 const filterMenu = ref(false)
@@ -166,7 +207,7 @@ onMounted(() => {
 <template>
   <v-text-field
     ref="combobox"
-    class="s-combobox"
+    class="s-combobox rows-3"
     v-model="query"
     :width="props.width"
     :min-width="props.minWidth"
@@ -174,11 +215,12 @@ onMounted(() => {
     density="comfortable"
     @update:modelValue="filter"
     @keyup.enter="handleEnter"
-  >
-    <s-chips v-model="selected" :force="!mobile" :closable="props.closable"></s-chips>
+    @click="toggleMenu"
+    >
+    <s-chips v-model="selected" :force="!mobile" :closable="props.closable" :textField="selectedField"></s-chips>
 
     <template v-if="prependIcon" #prepend-inner>
-      <v-icon @click="showFilterMenu">{{ props.prependIcon }} </v-icon>
+      <v-icon  @click.stop="showFilterMenu">{{ props.prependIcon }} </v-icon>
       <v-menu v-model="filterMenu" :target="menuPosition">
         <v-list class="s-list">
           <v-list-item
@@ -192,7 +234,7 @@ onMounted(() => {
     </template>
 
     <template #append-inner>
-      <div @click="toggleMenu">
+      <div class="carret">
         <v-icon v-show="!menu">mdi-menu-down</v-icon>
         <v-icon v-show="menu">mdi-menu-up</v-icon>
       </div>
@@ -204,7 +246,8 @@ onMounted(() => {
       :close-on-content-click="false"
       max-height="192"
       content-class="v-combobox__content"
-    >
+      transition="fade-transition"
+      >
       <v-list class="ma-0" color="success" select-strategy="independent" selectable>
         <v-list-item
           v-for="item in query ? filteredItems : items"
@@ -213,15 +256,14 @@ onMounted(() => {
           :height="48"
           @click="selectItem(item)"
         >
-          <v-checkbox
+        <v-checkbox
             color="success"
             defaults-target="parent"
             :model-value="isSelected(item)"
             :ripple="false"
-            he
           >
             <template #label>
-              <div class="title-color text-truncate" style="max-width: 30ch;" v-html="highlightResult(item.title)"></div>
+              <div class="title-color text-truncate text-capitalize" style="max-width: 30ch;" v-html="highlightResult(item[props.optionField])"></div>
             </template>
           </v-checkbox>
         </v-list-item>
@@ -241,6 +283,7 @@ onMounted(() => {
   .v-field__prepend-inner,
   .v-field__append-inner {
     align-items: center !important;
+    cursor: pointer;
   }
 
   .v-field__input {
@@ -265,10 +308,16 @@ onMounted(() => {
     width: 100%;
     overflow-y: auto;
     scrollbar-width: thin;
+    max-height: unset !important;
+    padding-bottom: 6px;
   }
   .v-slide-group {
     width: 100%;
   }
+}
+
+.carret {
+  cursor: pointer;
 }
 
 .s-combobox-filter {
