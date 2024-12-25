@@ -263,7 +263,11 @@ onMounted(() => {
             :ripple="false"
           >
             <template #label>
-              <div class="title-color text-truncate text-capitalize" style="max-width: 30ch;" v-html="highlightResult(item[props.optionField])"></div>
+              <div
+                class="title-color text-truncate text-label"
+                style="max-width: 30ch;"
+                v-html="highlightResult(item[props.optionField])"
+                @click="menu=false"></div>
             </template>
           </v-checkbox>
         </v-list-item>
@@ -324,5 +328,9 @@ onMounted(() => {
   .v-label {
     opacity: unset;
   }
+}
+
+.text-label {
+  text-transform: lowercase !important;
 }
 </style>
