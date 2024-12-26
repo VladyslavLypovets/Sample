@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, useTemplateRef, onMounted, inject, nextTick} from 'vue'
+import { ref, watch, useTemplateRef, onMounted, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 import SChips from './SChips.vue'
 
@@ -46,6 +46,14 @@ const props = defineProps({
   },
   maxWidth: {
     type: [String, Number]
+  },
+  draggable: {
+    type: Boolean,
+    default: true
+  },
+  selectable: {
+    type: Boolean,
+    default: true
   }
 })
 
@@ -217,7 +225,14 @@ onMounted(() => {
     @keyup.enter="handleEnter"
     @click="toggleMenu"
     >
-    <s-chips v-model="selected" :force="!mobile" :closable="props.closable" :textField="selectedField"></s-chips>
+    <s-chips
+      v-model="selected"
+      :force="!mobile"
+      :closable="props.closable"
+      :textField="selectedField"
+      :draggable="draggable"
+      :filter="selectable"
+    ></s-chips>
 
     <template v-if="prependIcon" #prepend-inner>
       <v-icon  @click.stop="showFilterMenu">{{ props.prependIcon }} </v-icon>
@@ -258,6 +273,7 @@ onMounted(() => {
         >
         <v-checkbox
             color="success"
+            class="s-combobox__checkbox"
             defaults-target="parent"
             :model-value="isSelected(item)"
             :ripple="false"
@@ -330,7 +346,7 @@ onMounted(() => {
   }
 }
 
-.text-label {
-  text-transform: lowercase !important;
+.s-combobox__checkbox .v-label {
+  text-transform: unset !important;
 }
 </style>
