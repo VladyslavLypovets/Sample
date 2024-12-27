@@ -26,7 +26,7 @@ import * as SComboboxStories from './SCombobox.stories.js'
 - **draggable** дозволяє сортування чіпів; <br />
 - **selectable** дозволяє виділення чіпів; <br />
 - **closable** дозволяє згортання чіпів; <br />
-- **sentences** регулює можливість додавання чіпів з фразами або словами; <br />
+- **keywords** регулює можливість додавання чіпів з фразами або словами; <br />
 - **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
 - **maxlength** регулює максимальну кількість символів у полі (напр. maxlength="100"); <br />
 - **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
@@ -63,17 +63,12 @@ import * as SComboboxStories from './SCombobox.stories.js'
 <Canvas of={SComboboxStories.Desktop} />
 <br />
 
-## DragSelect
-### поле з функціональністю сортування та виділення (draggable + selectable)
-<Canvas of={SComboboxStories.DragSelect} />
-<br />
-
-## Draggable
+## Draggable Only
 ### поле з функціональністю сортування (draggable)
 <Canvas of={SComboboxStories.Draggable} />
 <br />
 
 ## Keywords
-### приклад поля з ключовими словами (draggable + :sentences="false")
+### приклад поля з ключовими словами (draggable + :keywords="true")
 <Canvas of={SComboboxStories.Keywords} />
 <br />

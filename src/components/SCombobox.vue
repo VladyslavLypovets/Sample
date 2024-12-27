@@ -34,7 +34,7 @@ const props = defineProps({
     type: [Number, String],
     validator: v => !isNaN(parseFloat(v))
   },
-  sentences: {
+  keywords: {
     type: Boolean,
     default: true
   },
@@ -54,6 +54,10 @@ const props = defineProps({
   selectable: {
     type: Boolean,
     default: true
+  },
+  rows: {
+    type: Number,
+    default: 3
   }
 })
 
@@ -123,7 +127,7 @@ function filter(query) {
 const delimiters = [' ', ',']
 function handleEnter() {
   if (query.value) {
-    if (props.sentences) {
+    if (props.keywords) {
       const formatedStr = delimiters.reduce((acc, delimiter) => {
         return acc.replaceAll(delimiter, ';')
       }, query.value)
@@ -215,7 +219,7 @@ onMounted(() => {
 <template>
   <v-text-field
     ref="combobox"
-    class="s-combobox rows-3"
+    :class="`s-combobox rows-${props.rows}`"
     v-model="query"
     :width="props.width"
     :min-width="props.minWidth"
