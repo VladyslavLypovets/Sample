@@ -120,6 +120,21 @@
   background-color: rgba(0, 0, 0, 0.12) !important; 
 }
 
+.v-theme--dark.f-btn { 
+
+  .v-btn__content {
+    color: #b3b3b3;
+  }
+
+  i {
+    color: #b3b3b3;
+  }
+
+  .v-btn__underlay, .v-btn__overlay {
+    background-color: rgba(255, 255, 255, 0.5) !important;
+  }
+}
+
 .f-btn {
   i {
     color: #757575;
@@ -256,5 +271,3 @@
 .max-width-100 {
   max-width: 100% !important;
 }
-
-
