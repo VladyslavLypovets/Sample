@@ -1,7 +1,8 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 
-const items = ref([
+const tags = ['овочі', 'фрукти', 'солодощі', 'морепродукти', 'помаранчевий', 'червоний']
+const initialItems = [
   { title: 'Морква', text: 'Солодка морква', tags: ['овочі', 'помаранчевий'], id: 1 },
   { title: 'Картопля', text: 'Ніжна картопля', tags: ['овочі', 'коричневий'], id: 2 },
   { title: 'Огірок', text: 'Свіжий огірок', tags: ['овочі', 'зелений'], id: 4 },
@@ -42,47 +43,79 @@ const items = ref([
   { title: 'Тунець', text: 'Ніжний тунець', tags: ['морепродукти', 'рожевий'], id: 39 },
   { title: 'Скумбрія', text: 'Соковита скумбрія', tags: ['морепродукти', 'сріблястий'], id: 40 },
   { title: 'Оселедець', text: 'Солоний оселедець', tags: ['морепродукти', 'сірий'], id: 41 }
-]);
+];
+const items = ref(JSON.parse(JSON.stringify(initialItems)))
+const menu = ref(false)
+const model = ref('')
+const shouldRerenderCombobox = ref(false)
 
-const filteredItems = ref(items.value)
+function searchByTag(tag) {
+  model.value = tag
+  updateHandle(model.value)
+}
 
-// function onInput(value) {
-//   filteredItems.value = items.value.filter(item => {
-//     const searchValue = value.toLowerCase()
-//     return item.title.toLowerCase().includes(searchValue) || item.tags.some(tag => tag.toLowerCase().includes(searchValue))
-//   })
-// }
+async function updateHandle(search) {
+  if(search) {
+    items.value = []
+    const result = initialItems.filter(obj => {
+      const searchStr = typeof search === 'string' ? search?.toLowerCase() : search.title.toLowerCase()
+      return (
+        obj.title.toLowerCase().includes(searchStr) ||
+        obj.text.toLowerCase().includes(searchStr) ||
+        obj.tags.some(tag => tag.toLowerCase().includes(searchStr))
+      )
+    })
+    items.value = result
+  } else {
+    items.value = JSON.parse(JSON.stringify(initialItems))
+  }
+  menu.value = true
+}
+
+
+function highlightMatch (item, query) {
+  const { text } = item.raw
+  if (!query) return text
+  const regex = new RegExp(`(${query})`, 'gi')
+  return `<span>${text.replace(
+    regex,
+    '<span class="v-combobox__mask">$1</span>'
+  )}</span>`
+}
 </script>
 
 <template>
   <v-combobox
+    v-if="!shouldRerenderCombobox"
     label="Лейбл"
+    v-model:menu="menu"
+    :custom-filter="() => true"
+    v-model="model"
     hint="Текст підказки"
+    @update:modelValue="updateHandle"
     max-width="48ch"
     clearable
-    :items="filteredItems"
-    @update:model-value="onInput"
-    filter-keys="title, text, tags"
+    :searchable="false"
+    return-object
+    :items="items"
+    item-value="title"
+    item-title="title"
   >
     <template #append>
       <v-icon id="show-tags-menu" class="cursor-pointer">mdi-help-box</v-icon>
+    </template>
+    <template v-slot:item="{ item, props }">
+      <v-list-item
+        v-bind="props"
+        v-html="highlightMatch(item, model)"
+      ></v-list-item>
     </template>
   </v-combobox>
 
   <!-- однорівневе меню -->
   <v-menu activator="#show-tags-menu" location="end">
     <v-list class="text-lowercase s-list cursor-pointer" max-height="384" width="160">
-      <v-list-item>Овочі</v-list-item>
-      <v-list-item>Фрукти</v-list-item>
-      <v-list-item>Солодощі</v-list-item>
-      <v-list-item>Білий</v-list-item>
-      <v-list-item>Помаранчевий</v-list-item>
-      <v-list-item>Червоний</v-list-item>
-      <v-list-item>Зелений</v-list-item>
-      <v-list-item>Жовтий</v-list-item>
-      <v-list-item>Рожевий</v-list-item>
-      <v-list-item>Золотистий</v-list-item>
-      <v-list-item>Чорний</v-list-item>
+      <v-list-item v-for="(tag, index) in tags" :key="index" @click="searchByTag(tag)">{{ tag }}</v-list-item>
     </v-list>
   </v-menu>
 </template>

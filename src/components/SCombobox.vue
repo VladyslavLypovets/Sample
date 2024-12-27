@@ -116,9 +116,9 @@ function filter(query) {
   const searchQuery = query.toLowerCase()
 
   filteredItems.value = props.items.filter((item) => {
-    const inTitle = item.title.toLowerCase().includes(searchQuery)
-    const inText = item.text.toLowerCase().includes(searchQuery)
-    const inTags = item.tags.some((tag) => tag.toLowerCase().includes(searchQuery))
+    const inTitle = item.title?.toLowerCase().includes(searchQuery)
+    const inText = item.text?.toLowerCase().includes(searchQuery)
+    const inTags = item.tags?.some((tag) => tag.toLowerCase().includes(searchQuery))
 
     return inTitle || inTags || inText
   })
