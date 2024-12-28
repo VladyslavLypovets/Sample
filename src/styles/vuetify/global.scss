@@ -75,7 +75,7 @@
 }
 
 // колір фону та тексту Активного класу у Списку
-.v-list-item--active {
+.v-theme--light.v-list-item--active {
   background-color: #f2f2f2 !important; /* змінюємо фон */
   color: #616161 !important; /* змінюємо колір тексту */
 }
@@ -123,15 +123,18 @@
 .v-theme--dark.f-btn { 
 
   .v-btn__content {
-    color: #b3b3b3;
+    // колір тексту в f-btn dark theme
+    color: #fff;
   }
 
   i {
-    color: #b3b3b3;
+    // колір іконки в f-btn dark theme
+    color: #fafafa;
   }
 
   .v-btn__underlay, .v-btn__overlay {
-    background-color: rgba(255, 255, 255, 0.5) !important;
+    // колір фону в f-btn dark theme (на цьому елементі стоїть прозорість 0.12)
+    background-color: rgba(255, 255, 255, 0.966) !important;
   }
 }
 

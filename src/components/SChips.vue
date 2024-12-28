@@ -102,7 +102,7 @@ function comparator(a, b) {
       @start="isDraggable = true"
       @end="isDraggable = false"
       @update="updateSelected"
-    >
+      >
       <v-chip
         v-for="(chip, chipIndex) in model"
         class="handle"
@@ -121,7 +121,7 @@ function comparator(a, b) {
         :draggable="props.draggable"
         @click="updateChip(chipIndex)"
         @click:close.stop="deleteChip(chip)"
-      >
+        >
         <span class="s-chip text-truncate">{{ chip[props.textField] }}</span>
         <v-tooltip
           v-if="chip.title.length > 20"
@@ -144,11 +144,14 @@ function comparator(a, b) {
 .chip-ghost {
   opacity: 1 !important;
 }
+.sortable-drag {
+  display: none;
+}
 </style>
 
 <style lang="scss">
 .s-chip-readonly {
-  opacity: 100 !important;
+  opacity: 1 !important;
 }
 
 .s-chips.v-chip-group {

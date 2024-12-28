@@ -75,7 +75,7 @@ async function updateHandle(search) {
 
 function highlightMatch (item, query) {
   const { text } = item.raw
-  if (!query) return text
+  if (!query || typeof query !== 'string') return text
   const regex = new RegExp(`(${query})`, 'gi')
   return `<span>${text.replace(
     regex,
