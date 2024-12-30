@@ -27,7 +27,7 @@ const props = defineProps({
   prependIcon: {
     type: String
   },
-  filtersMenu: {
+  filters: {
     type: Array
   },
   rows: {
@@ -169,7 +169,7 @@ function clearFiltered() {
 const filterMenu = ref(false)
 const menuPosition = ref([])
 function showFilterMenu(e) {
-  if (!props.filtersMenu?.length) return
+  if (!props.filters?.length) return
 
   menuPosition.value.length = 0
   menuPosition.value.push(e.clientX)
@@ -243,7 +243,7 @@ onMounted(() => {
       <v-menu v-model="filterMenu" :target="menuPosition">
         <v-list class="s-list">
           <v-list-item
-            v-for="filter in props.filtersMenu"
+            v-for="filter in props.filters"
             :key="filter"
             @click="applyFilter(filter)"
             >{{ filter }}</v-list-item
