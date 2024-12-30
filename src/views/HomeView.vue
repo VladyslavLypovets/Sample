@@ -1,7 +1,7 @@
 <script setup>
 import { inject, onMounted, ref, watch } from 'vue'
 import SCombobox from '@/components/SCombobox.vue'
-import PhoneFieldMenu from '@/components/PhoneFieldMenu.vue'
+import PhoneContextMenu from '@/components/PhoneContextMenu.vue'
 import SPhoneField from '@/components/SPhoneField.vue'
 import SPhoneToolbox from '@/components/SPhoneToolbox.vue'
 import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
@@ -141,11 +141,11 @@ const site = ref()
     <!-- <ua-company-name-field></ua-company-name-field> -->
     <!-- <s-phone-field class="ma-2" :clipboard="true"></s-phone-field>
     <s-phone-toolbox class="ma-2"></s-phone-toolbox> -->
-    <!-- <phone-field-menu :phone="phone">
+    <!-- <phone-context-menu :phone="phone">
       <template #activator="{ props }">
         <v-btn v-bind="props">ТЕСТ</v-btn>
       </template>
-    </phone-field-menu> -->
+    </phone-context-menu> -->
 
     <!-- <v-combobox max-width="30ch" :items="['California', 'Colorado', 'Florida', 'Georgia', 'Texas', 'Wyoming', 'California1', 'Colorado1', 'Florida1', 'Georgia1', 'Texas1', 'Wyoming1']" chips multiple></v-combobox> -->
     <!-- <s-combobox
