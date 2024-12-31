@@ -18,8 +18,11 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: '',
-    maxWidth: '20ch'
+    modelValue: '0123456789',
+    maxWidth: '18ch',
+    maxLength: 12,
+    prependInnerIcon: 'mdi-numeric',
+    minLength: 8
   },
   parameters: {
     docs: { source: { code: SNumericFieldExample, format: true, language: 'html' } },

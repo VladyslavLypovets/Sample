@@ -2,41 +2,60 @@
 import { useTemplateRef, ref } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
+import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
+
+const props = defineProps({
+  label: {
+    type: String,
+    default: 'Номер'
+  },
+  minLength: {
+    type: Number,
+    default: 8
+  },
+  maxLength: {
+    type: Number,
+    default: 12
+  },
+  maxWidth: {
+    type: String,
+    default: '20ch'
+  },
+  prependInnerIcon: {
+    type: String,
+    default: ''
+  }
+})
 
 const model = defineModel()
-const emailField = useTemplateRef('email-field')
-const isHovered = useElementHover(emailField)
+const numericField = useTemplateRef('numeric-field')
+const isHovered = useElementHover(numericField)
 const { mobile } = useDisplay()
 const isFocused = ref(false)
 
-const validRegex = /^(?!.*\.\.)([a-zA-Z0-9._%+-]+)@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
-
 const rules = [
-  (v) => (!v?.match(validRegex) && v.length > 0 ? 'Некоректна електронна адреса' : true),
-  (v) => (v.length < 6 && v.length > 0 ? 'Електронна пошта повинна містити щонайменше 6 символів' : true),
-  (v) => (v.length > 256 && v.length > 0 ? 'Електронна пошта повинна містити не більше 256 символів' : true),
+  (v) => (v.length > 0 && v.length <= props.minLength ? `Мін. ${props.minLength} символів` : true),
+  (v) => (v.length > 0 && v.length >= props.maxLength ? `Макс. ${props.maxLength} символів` : true),
 ]
+
 
 function focusHandle() {
   isFocused.value = true
-  emailField.value?.resetValidation()
+  numericField.value?.resetValidation()
 }
 
 async function pasteFromClipboard() {
   const text = await navigator.clipboard.readText();
   blurHandle(text)
-  emailField.value.blur()
+  numericField.value.blur()
 }
 
 function blurHandle(text) {
-  // видалення всього окрім латиниці, цифр і спецсимволів
-  const cleanUpRegex = /[^\w\s!@#$%^&*()_+{}\[\]:;"'<>,.?\/\\|`~\-]/g;
   const clearText = text
-    .slice(0, 256)
-    .replace(/\s+/g, '')
-    .replace(cleanUpRegex, "")
     .trim()
-    .toLowerCase();
+    .replace(/\s+/g, '')
+    // видаляєм всі символи окрім цифр . ,
+    .replace(/[^0-9.,]+/g, "");
 
   model.value = clearText;
   isFocused.value = false;
@@ -58,10 +77,13 @@ function clear() {
 
 <template>
   <v-text-field
-    label="Електронна пошта"
-    prepend-inner-icon="mdi-numeric"
-    ref="email-field"
-    type="email"
+    :label="props.label"
+    :maxlength="props.maxlength"
+    :max-width="convertToUnit(props.maxWidth)"
+    :prepend-inner-icon="props.prependInnerIcon"
+    ref="numeric-field"
+    type="text"
+    inputmode="numeric"
     autocapitalize="off"
     spellcheck="false"
     autocorrect="off"
