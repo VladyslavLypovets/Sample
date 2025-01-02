@@ -14,7 +14,7 @@ export const Example = {
       setup() {},
       template: `
             <VToolbar color="white">
-                <ExchangeRates v-bind="args" />
+                <exchange-rates v-bind="args" />
             </VToolbar>
         `
     }),

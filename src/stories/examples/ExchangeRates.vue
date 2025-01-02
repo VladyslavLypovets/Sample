@@ -1,1 +1,1 @@
-<ExchangeRates />
+<exchange-rates />
