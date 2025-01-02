@@ -1,0 +1,27 @@
+import ExchangeRates from '@/components/ExchangeRates.vue'
+import { VToolbar} from 'vuetify/lib/components/index.mjs'
+import ExchangeRatesExample from './examples/ExchangeRates.vue?raw'
+
+export default {
+    title: 'SLON/DISPLAY/ExchangeRates',
+    component: ExchangeRates,
+    subcomponents: { VToolbar }
+}
+
+export const Default = {
+    render: (args) => ({
+      components: { ExchangeRates, VToolbar },
+      setup() {},
+      template: `
+            <VToolbar color="white">
+                <ExchangeRates v-bind="args" />
+            </VToolbar>
+        `
+    }),
+    name: 'Default',
+    args: {},
+    parameters: {
+      docs: { source: { code: ExchangeRatesExample, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
