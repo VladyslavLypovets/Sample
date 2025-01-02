@@ -8,7 +8,7 @@ export default {
     subcomponents: { VToolbar }
 }
 
-export const Default = {
+export const Example = {
     render: (args) => ({
       components: { ExchangeRates, VToolbar },
       setup() {},
@@ -18,7 +18,7 @@ export const Default = {
             </VToolbar>
         `
     }),
-    name: 'Default',
+    name: 'Example',
     args: {},
     parameters: {
       docs: { source: { code: ExchangeRatesExample, format: true, language: 'html' } },

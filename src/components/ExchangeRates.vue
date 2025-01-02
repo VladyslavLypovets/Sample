@@ -30,7 +30,7 @@ function copyToClipboard(rate) {
     .writeText(text)
     .then(() => {
         notify({
-            text: 'курс скопійовано до буферу обміну',
+            text: 'Курс скопійовано до буферу обміну',
             color: 'primary',
             timeout: 2000,
             lowercase: true,
@@ -52,7 +52,7 @@ onMounted(fetchRates);
         >
             {{ symbols[rate.ccy] }} {{ rate.optimal }}
         </div>
-        <v-tooltip activator="#rates" location="bottom" open-delay="0">
+        <v-tooltip activator="#rates" location="bottom" open-delay="1000">
             <div
                 v-for="rate in rates"
                 :key="rate.ccy"
