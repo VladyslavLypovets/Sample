@@ -34,8 +34,8 @@ const { mobile } = useDisplay()
 const isFocused = ref(false)
 
 const rules = [
-  (v) => (v.length > 0 && v.length <= props.minLength ? `Номер має містити щонайменше ${props.minLength} символів` : true),
-  (v) => (v.length > 0 && v.length >= props.maxLength ? `Номер має містити не більше ${props.maxLength} символів` : true),
+  (v) => (v.length > 0 && v.length <= props.minLength ? `Не менше ${props.minLength} символів` : true),
+  (v) => (v.length > 0 && v.length > props.maxLength ? `Не більше ${props.maxLength} символів` : true),
 ]
 
 

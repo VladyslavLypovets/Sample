@@ -1,6 +1,6 @@
 
 <s-numeric-field
-    label="Лейбл"
+    label="Номер"
     prependInnerIcon="mdi-numeric"
     maxWidth="18ch"
     :minLength="8"
