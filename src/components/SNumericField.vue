@@ -34,8 +34,8 @@ const { mobile } = useDisplay()
 const isFocused = ref(false)
 
 const rules = [
-  (v) => (v.length > 0 && v.length <= props.minLength ? `Мін. ${props.minLength} символів` : true),
-  (v) => (v.length > 0 && v.length >= props.maxLength ? `Макс. ${props.maxLength} символів` : true),
+  (v) => (v.length > 0 && v.length <= props.minLength ? `Номер має містити щонайменше ${props.minLength} символів` : true),
+  (v) => (v.length > 0 && v.length >= props.maxLength ? `Номер має містити не більше ${props.maxLength} символів` : true),
 ]
 
 
@@ -78,12 +78,11 @@ function clear() {
 <template>
   <v-text-field
     :label="props.label"
-    :maxlength="props.maxlength"
+    :maxlength="props.maxLength"
     :max-width="convertToUnit(props.maxWidth)"
     :prepend-inner-icon="props.prependInnerIcon"
     ref="numeric-field"
     type="text"
-    inputmode="numeric"
     autocapitalize="off"
     spellcheck="false"
     autocorrect="off"

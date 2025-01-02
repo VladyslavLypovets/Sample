@@ -20,7 +20,7 @@ export const Desktop = {
   args: {
     modelValue: '0123456789',
     maxWidth: '18ch',
-    maxLength: 12,
+    maxLength: 10,
     prependInnerIcon: 'mdi-numeric',
     minLength: 8
   },
