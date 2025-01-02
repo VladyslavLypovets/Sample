@@ -1,0 +1,63 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as PhoneTextParser from './PhoneTextParser.stories.js'
+
+<Meta name='Docs' of={PhoneTextParser} />
+
+# PhoneTextParser (текстовий парсер телефонів)
+Сервіс для відображення тексту, в якому **телефонні номери** автоматично **розпізнаються** та **стають інтерактивними**. <br />
+Аналізує фрагменти тексту на наявність **валідного телефонного номера** та **відображає контекстне меню з діями**, які можна виконати з цим номером. Інші частини тексту залишаються статичними. <br />
+Для відображення контекстного меню використовує PhoneContextMenu. <br />
+
+---
+---
+<br />
+#### популярні властивості та класи:
+- **text-uppercase** перетворює весь текст у верхній регістр (ВЕЛИКІ ЛІТЕРИ); <br />
+- **text-lowercase** перетворює весь текст у нижній регістр (маленькі літери); <br />
+- **text-capitalize** робить першу літеру кожного слова великою, решта залишаються без змін; <br /> <br />
+- **text-start** вирівнює текст за початком (ліворуч у мовах з ліворуч-направо); <br />
+- **text-center** центрує текст; <br />
+- **text-end** вирівнює текст за кінцем (праворуч у мовах з ліворуч-направо); <br />
+- **text-justify** вирівнює текст по ширині (розтягує між лівим і правим краєм); <br />
+- **text-left** вирівнює текст ліворуч, незалежно від напрямку мови; <br />
+- **text-right** вирівнює текст праворуч, незалежно від напрямку мови; <br /> <br />
+- **text-truncate** обрізає текст, додаючи три крапки (...), якщо текст перевищує ширину контейнера; <br />
+- **text-no-wrap** забороняє перенесення тексту на новий рядок; <br />
+- **text-break** дозволяє перенесення довгих слів на новий рядок; <br /> <br />
+- **font-italic** надає тексту курсивний стиль; <br />
+- **font-weight-black** дуже жирний шрифт; <br />
+- **font-weight-bold** жирний шрифт; <br />
+- **font-weight-medium** середня товщина шрифту; <br />
+- **font-weight-regular** звичайна товщина шрифту; <br />
+- **font-weight-light** легкий (тонший) шрифт; <br />
+- **font-weight-thin** дуже тонкий шрифт; <br /> <br />
+- **text-decoration-none** забирає всі стилі підкреслення чи надкреслення; <br />
+- **text-decoration-overline** додає надкреслення тексту; <br />
+- **text-decoration-underline** додає підкреслення тексту; <br /> <br />
+- **text-high-emphasis** текст з високим акцентом, використовується для найважливішого вмісту; <br />
+- **text-medium-emphasis** текст із середнім акцентом, для допоміжної інформації; <br />
+- **text-disabled:** текст із зниженою видимістю, наприклад, для вимкнених елементів; <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text & typography](https://vuetifyjs.com/en/styles/text-and-typography/) <br />
+[spacing](https://vuetifyjs.com/en/styles/spacing/) <br />
+[flex](https://vuetifyjs.com/en/styles/flex/) <br />
+[overflow](https://vuetifyjs.com/en/styles/overflow/) <br />
+[opacity](https://vuetifyjs.com/en/styles/opacity/) <br />
+
+---
+---
+---
+<br />
+
+
+```js
+import PhoneTextParser from 'shared/PhoneTextParser'
+```
+## Example
+### приклад парсингу текста
+<Canvas of={PhoneTextParser.Example} />
