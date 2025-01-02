@@ -34,7 +34,7 @@ function copyToClipboard(rate) {
             color: 'primary',
             timeout: 2000,
             lowercase: true,
-            width: 340
+            width: 300
         })
     })
 }
