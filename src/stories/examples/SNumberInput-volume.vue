@@ -1,0 +1,14 @@
+<s-number-input 
+    label="Об'єм"
+    suffix="м³"
+    max-width="11"
+    :maxLength="8"
+    :min="0.01"
+    :max="99999.99"
+    :step="1"
+    :displayPrecision="2"
+    :roundingValue="0.01"
+    roundingMethod="nearest"
+    inputmode="decimal"
+    modelValue="99999.99"
+/>

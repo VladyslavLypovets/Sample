@@ -10,8 +10,10 @@ defineProps({
     type: [String, Array, Object],
     default: null
   },
-  allowedHours: [Function, Array],
-  allowedMinutes: [Function, Array],
+  allowedHours: Function,
+  allowedMinutes: Function,
+  min: String,
+  max: String,
   disabled: {
     type: Boolean,
     default: false
@@ -74,10 +76,17 @@ const shouldShowCloseIcon = computed(() => {
 
   return ''
 })
+
 </script>
 
 <template>
-  <s-time-picker v-model="time">
+  <s-time-picker
+    v-model="time"
+    :max="max"
+    :min="min"
+    :allowedHours="allowedHours"
+    :allowedMinutes="allowedMinutes"
+  >
     <template #activator="{ props: { onClick: activatorFn } }">
       <v-text-field class="s-time-field" v-model="time" label="Час" width="8.2ch" :disabled="disabled" readonly
         @click="activator(activatorFn)" @focus="setActive(true)" @blur="setActive(false)" @mouseenter="setHover(true)"

@@ -1,0 +1,14 @@
+<s-number-input 
+    label="Кільк"
+    suffix="шт"
+    max-width="5ch"
+    :maxLength="2"
+    :min="0"
+    :max="99"
+    :step="1"
+    :displayPrecision="0"
+    :roundingValue="1"
+    roundingMethod="nearest"
+    inputmode="numeric"
+    modelValue="99"
+/>

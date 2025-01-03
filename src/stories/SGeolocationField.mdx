@@ -3,10 +3,36 @@ import * as SGeolocationFieldStories from './SGeolocationField.stories.js'
 
 <Meta of={SGeolocationFieldStories} />
 
-# s-geolocation-field
+# s-geolocation-field (поле геолокації)
+Спеціалізоване поле, призначене для **вводу**, **відображення** чи **формування посилань** на **геолокацію**.  <br />
+При вводі валідного формату геоокординат, перетворює його на **url-посилання**.  <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="24ch"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+---
+---
+---
+<br />
 
 ```js
 import SGeolocationField from 'shared/SGeolocationField'
 ```
-
-<Canvas of={SGeolocationFieldStories.Default} />
+## Example
+### базовий приклад поля
+<Canvas of={SGeolocationFieldStories.Desktop} />
+<br />

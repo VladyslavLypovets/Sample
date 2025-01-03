@@ -3,10 +3,103 @@ import * as SNumberInputStories from './SNumberInput.stories.js'
 
 <Meta of={SNumberInputStories} />
 
-# s-number-input
+# s-number-input (числове поле)
+Спеціалізоване поле, яке дозволяє користувачам вводити **числові значення** та конфігурувати формат введення та відображення чисел. <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="14ch"); <br />
+- **maxLength** регулює максимальну кількість символів у полі (напр. :maxLength="12"); <br />
+- **prefix** додає текст перед введеним значенням (напр. prefix="[x]"); <br />
+- **suffix** додає текст після введеного значення (валюта або одиниця виміру, напр. suffix="шт"); <br />
+- **min** мінімально допустиме значення для вводу (напр. :min="0.99"); <br />
+- **max** максимально допустиме значення для вводу (напр. :max="99.99"); <br />
+- **step** крок, з яким можна змінювати значення (напр. :step="0.1"); <br />
+- **displayPrecision** кількість знаків після коми, які повинні відображатися (0 до цілих, 1 до десятих, 2 до сотих, напр. :displayPrecision="0"); <br />
+- **roundingValue** значення для округлення при введенні (1 до цілих, 0.1 до десятих, 0.01 до сотих, напр. :roundingValue="1"); <br />
+- **roundingMethod** спосіб округлення до кратного (: nearest — найближч.кратн.,  floor — вниз., 'ceil' — вгору, напр. roundingMethod="nearest"); <br />
+- **inputmode** варіант клавіатури для вводу числових значень (numeric для цілих, decimal для десяткових, напр. inputmode="numeric"); <br />
+
+
+<br />
+---
+---
+
+#### vuetify документація:
+[number-inputs](https://vuetifyjs.com/en/components/number-inputs/) <br />
+[v-number-input api](https://vuetifyjs.com/en/api/v-number-input/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+
+---
+---
+---
+<br />
 
 ```js
 import SNumberInput from 'shared/SNumberInput'
 ```
 
-<Canvas of={SNumberInputStories.Default} />
+## Quantity
+### кількість (ціле)
+<Canvas of={SNumberInputStories.Quantity} />
+<br />
+
+## Distance
+### відстань (ціле)
+<Canvas of={SNumberInputStories.Distance} />
+<br />
+
+## Volume
+### об'єм
+<Canvas of={SNumberInputStories.Volume} />
+<br />
+
+## Coefficient
+### коефіцієнт
+<Canvas of={SNumberInputStories.Coefficient} />
+<br />
+
+## Percentage
+### відстотки
+<Canvas of={SNumberInputStories.Percentage} />
+<br />
+
+## Delta
+### дельта (ціле)
+<Canvas of={SNumberInputStories.Delta} />
+<br />
+
+## Price
+### ціна (ціле)
+<Canvas of={SNumberInputStories.Price} />
+<br />
+
+## PriceDecimal
+### ціна з копійками
+<Canvas of={SNumberInputStories.PriceDecimal} />
+<br />
+
+## PriceRounded10
+### ціна кратна 10 (ціле)
+<Canvas of={SNumberInputStories.PriceRounded10} />
+<br />
+
+## PriceRounded10Decimal
+### ціна кратна 10 з копійками
+<Canvas of={SNumberInputStories.PriceRounded10Decimal} />
+<br />
+
+## Total
+### сума (ціле)
+<Canvas of={SNumberInputStories.Total} />
+<br />
+
+## TotalDecimal
+### сума з копійками
+<Canvas of={SNumberInputStories.TotalDecimal} />
+<br />

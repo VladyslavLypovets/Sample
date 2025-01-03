@@ -47,14 +47,14 @@ const modelValue = [
 
 <template>
 
-    <v-container width="600">
+    <v-container max-width="600">
         <s-chips
-            closable
-            draggable
+            :closable="false"
+            :draggable="false"
             filter
-            :readonly="false"
+            readonly
+            size="x-small"
             :modelValue="modelValue"
-            size="default"
         />
     </v-container>
 

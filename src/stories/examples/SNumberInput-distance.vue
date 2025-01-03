@@ -1,0 +1,14 @@
+<s-number-input 
+    label="Відст"
+    suffix="км"
+    max-width="6ch"
+    :maxLength="3"
+    :min="1"
+    :max="999"
+    :step="1"
+    :displayPrecision="0"
+    :roundingValue="1"
+    roundingMethod="nearest"
+    inputmode="numeric"
+    modelValue="999"
+/>

@@ -16,7 +16,7 @@ export const Default = {
       <s-search-field v-bind="args" />
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Example',
   args: {
     modelValue: 'пошук',
   },

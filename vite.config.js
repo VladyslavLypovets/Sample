@@ -48,7 +48,7 @@ export default defineConfig({
           './SPasswordField': './src/components/SPasswordField.vue',
           './SEmailField': './src/components/SEmailField.vue',
           './UaCompanyNameField': './src/components/UaCompanyNameField.vue',
-          './SHighlightField': './src/components/SHighlightField.vue',
+          // './SHighlightField': './src/components/SHighlightField.vue',
           './SGeolocationField': './src/components/SGeolocationField.vue',
           './SSiteField': './src/components/SSiteField.vue',
         },

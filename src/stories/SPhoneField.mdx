@@ -1,0 +1,46 @@
+import { Canvas, Meta } from '@storybook/blocks'
+import * as SPhoneFieldStories from './SPhoneField.stories.js'
+
+<Meta of={SPhoneFieldStories} />
+
+# s-phone-field (поле номера телефону)
+Спеціалізоване поле, призначене для **введення телефонних номерів**. <br />
+
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="20.4ch"); <br />
+- **clipboard** додає іконку, яка дозволяє роботу з буфером обміну (напр. clipboard="true"); <br />
+- **clearable** додає іконку, яка дозволяє очищати значення поля (напр. clearable="true"); <br />
+- **disabled** вимикає поле вводу, повністю забороняючи взаємодію з ним (напр. disabled="true"); <br />
+- **readonly** забороняє змінювати значення поля, але дозволяє його виділення або копіювання (напр. readonly="true"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+---
+---
+---
+<br />
+
+```js
+import SPhoneField from 'shared/SPhoneField'
+```
+## Example
+### базовий приклад поля
+<Canvas of={SPhoneFieldStories.Desktop} />
+<br />
+
+## Short
+### короткий варіант (без іконок)
+<Canvas of={SPhoneFieldStories.Short} />
+<br />

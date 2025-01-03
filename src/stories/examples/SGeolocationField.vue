@@ -6,5 +6,7 @@ const geo = ref()
 </script>
 
 <template>
-  <s-geolocation-field v-model="geo" />
+
+  <s-geolocation-field v-model="geo" max-width="50ch" />
+  
 </template>

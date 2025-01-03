@@ -1,5 +1,5 @@
 <!-- обгортка s-form (пропс titleOff прибирає заголовок у формі) -->
-<s-form cardTextClass="pa-2 ma-2" width="600" height="520" variant="submit" titleOff>
+<s-form cardTextClass="pa-2 ma-2" width="600" height="auto" variant="submit" titleOff>
   
   <!-- шаблон для активатора -->
   <template #activator="{ props }">

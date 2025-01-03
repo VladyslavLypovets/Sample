@@ -6,11 +6,16 @@ import * as VSelectStories from './VSelect.stories.js'
 # v-select (поле вибору)
 Компонент, який дозволяє користувачам **обирати** значення зі **списку варіантів**. <br />
 Зручний спосіб **створення випадаючих списків**, що дозволяє легко вибирати один або декілька елементів з набору варіантів. <br />
-Рекомендація по використанню схожих компонентів: <br />
+
+---
+---
+<br />
+#### рекомендація по використанню схожих компонентів:
 - вибір одного фіксованого значення – **v-select** <br />
-- вибір декількох фіксованих значень – **multiSelect (v-select + chips)** <br />
-- вибір одного значення  з можливістю додавання кастомного значення – **v-combobox** <br />
-- вибір декількох значень з можливістю додавання кастомного значення **s-combobox (v-combobox + s-chips)** <br />
+- мультивибір фіксованих значень – **multi-select (v-select + chips)** <br />
+- вибір одного значення з можливістю додавання кастомного значення – **v-combobox** <br />
+- мультивибір з можливістю додавання кастомного значення **multi-combobox (v-combobox + chips)** <br />
+- кастомний мультивибір з максимальною функціональністю **s-combobox (draggable + selectable + warning)** <br />
 
 ---
 ---
@@ -21,9 +26,6 @@ import * as VSelectStories from './VSelect.stories.js'
 - **autofocus** встановлює фокус на поле при завантаженні сторінки або після ініціалізації компонента; <br />
 - **persistent-hint** регулює видімість підказки (буде завжди видимою); <br />
 - **placeholder** додає текст-підказку (коли поле порожнє та не має фокусу); <br />
-- **multiple** дозволяє вибирати кілька елементів одночасно; <br />
-- **chips** відображає вибрані елементи у вигляді міток (працює разом із пропсом multiple); <br />
-- **closable-chips** додає кнопку закриття (хрестик) до кожного чипа, що дозволяє видаляти вибрані елементи; <br />
 - **clearable** додає іконку очищення (хрестик) для швидкого очищення вибраного значення; <br />
 - **eager** форсує завантаження випадаючого меню одразу при рендері компонента, а не під час першого відкриття; <br />
 
@@ -40,7 +42,6 @@ import * as VSelectStories from './VSelect.stories.js'
 [icons](https://vuetifyjs.com/en/components/icons/) <br />
 [v-icon api](https://vuetifyjs.com/en/api/v-icon/) <br />
 [material design icons (mdi)](https://pictogrammers.com/library/mdi/) <br />
-[]() <br />
 
 ---
 ---
@@ -60,9 +61,4 @@ import * as VSelectStories from './VSelect.stories.js'
 ## Append Icon
 ### приклад поля з задньою іконкою, меню та очисткою
 <Canvas of={VSelectStories.AppendIcon} />
-<br />
-
-## MultiSelect (v-select with chips)
-### приклад поля мультивибору (з чіпами)
-<Canvas of={VSelectStories.MultiSelect} />
 <br />

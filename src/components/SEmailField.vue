@@ -1,40 +1,81 @@
 <script setup>
-const emit = defineEmits(['update:modelValue'])
+import { useTemplateRef, ref } from 'vue'
+import { useDisplay } from 'vuetify'
+import { useElementHover } from '@vueuse/core'
 
-const props = defineProps({
-  modelValue: {
-    type: String
+const model = defineModel()
+const emailField = useTemplateRef('email-field')
+const isHovered = useElementHover(emailField)
+const { mobile } = useDisplay()
+const isFocused = ref(false)
+
+const validRegex = /^(?!.*\.\.)([a-zA-Z0-9._%+-]+)@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
+
+const rules = [
+  (v) => (!v?.match(validRegex) && v.length > 0 ? 'Некоректна електронна адреса' : true),
+  (v) => (v.length < 6 && v.length > 0 ? 'Електронна пошта повинна містити щонайменше 6 символів' : true),
+  (v) => (v.length > 256 && v.length > 0 ? 'Електронна пошта повинна містити не більше 256 символів' : true),
+]
+
+function focusHandle() {
+  isFocused.value = true
+  emailField.value?.resetValidation()
+}
+
+async function pasteFromClipboard() {
+  const text = await navigator.clipboard.readText();
+  blurHandle(text)
+  emailField.value.blur()
+}
+
+function blurHandle(text) {
+  // видалення всього окрім латиниці, цифр і спецсимволів
+  const cleanUpRegex = /[^\w\s!@#$%^&*()_+{}\[\]:;"'<>,.?\/\\|`~\-]/g;
+  const clearText = text
+    .slice(0, 256)
+    .replace(/\s+/g, '')
+    .replace(cleanUpRegex, "")
+    .trim()
+    .toLowerCase();
+
+  model.value = clearText;
+  isFocused.value = false;
+}
+
+function isCloseVisible () {
+  if (mobile.value) {
+    return model.value ? true : false
+  } else if (model.value) {
+    return isHovered.value || isFocused.value ? true : false
   }
-})
-
-var validRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/
-const rules = [(v) => (!v?.match(validRegex) ? 'Некоректна електронна адреса' : true)]
-
-function pasteFromClipboard() {
-  navigator.clipboard.readText().then((text) => {
-    emit('update:modelValue', text)
-  })
+  return false
 }
 
 function clear() {
-  emit('update:modelValue', '')
+  model.value = ''
 }
 </script>
 
 <template>
   <v-text-field
     label="Електронна пошта"
+    prepend-inner-icon="mdi-email-outline"
+    ref="email-field"
     type="email"
     autocapitalize="off"
-    maxlength="254"
-    :model-value="modelValue"
+    spellcheck="false"
+    autocorrect="off"
+    autocomplete="false"
+    max-width="56ch"
+    v-model="model"
     :rules="rules"
     validate-on="blur"
-    @update:modelValue="emit('update:modelValue', $event)"
-  >
+    @blur="blurHandle(model)"
+    @focus="focusHandle()"
+    >
     <template #append-inner>
-      <v-icon v-if="modelValue" @click.stop="clear">mdi-close</v-icon>
-      <v-icon v-else @click.stop="pasteFromClipboard">mdi-email-outline</v-icon>
+      <v-icon v-if="isCloseVisible()" @click.stop="clear">mdi-close</v-icon>
+      <v-icon v-else-if="isHovered || isFocused || mobile" @click.stop="pasteFromClipboard">mdi-clipboard-arrow-down-outline</v-icon>
     </template>
   </v-text-field>
 </template>

@@ -80,7 +80,7 @@ export const Variants = {
     <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
 
       <!-- обгортка s-form (варіанти: default, save, add, send, submit, close, edit, warning, confirm ) -->
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="default">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="default">
         
         <!-- шаблон для активатора -->
         <template #activator="{ props }">
@@ -95,7 +95,7 @@ export const Variants = {
 
       </s-form>
 
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="save">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="save">
         <template #activator="{ props }">
           <s-btn v-bind="props" prepend-icon="mdi-content-save" width="160" color="success">Save</s-btn>
         </template>
@@ -105,7 +105,7 @@ export const Variants = {
         </div>
       </s-form>
 
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="add">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="add">
         <template #activator="{ props }">
           <s-btn v-bind="props" prepend-icon="mdi-plus" width="160" color="success">Add</s-btn>
         </template>
@@ -115,7 +115,7 @@ export const Variants = {
         </div>
       </s-form>      
 
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="send">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="send">
         <template #activator="{ props }">
           <s-btn v-bind="props" prepend-icon="mdi-send" width="160" color="success">Send</s-btn>
         </template>
@@ -129,7 +129,7 @@ export const Variants = {
 
     <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;" class="mt-4">
 
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="submit">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="submit">
         <template #activator="{ props }">
           <s-btn v-bind="props" prepend-icon="mdi-check" width="160" color="primary">Submit</s-btn>
         </template>
@@ -139,7 +139,7 @@ export const Variants = {
         </div>
       </s-form>
 
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="close">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="close">
         <template #activator="{ props }">
           <s-btn v-bind="props" prepend-icon="mdi-close" width="160" color="primary">Close</s-btn>
         </template>
@@ -149,7 +149,7 @@ export const Variants = {
         </div>
       </s-form>
       
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="edit">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="edit">
         <template #activator="{ props }">
           <s-btn v-bind="props" prepend-icon="mdi-content-save" width="160" color="success">Edit</s-btn>
         </template>
@@ -159,7 +159,7 @@ export const Variants = {
         </div>
       </s-form>
       
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="520" variant="warning">
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="warning">
         <template #activator="{ props }">
           <s-btn v-bind="props" prepend-icon="mdi-check" width="160" color="warning">Warning</s-btn>
         </template>
@@ -189,7 +189,7 @@ export const TitleOff = {
     template: `
 
     <!-- обгортка s-form (варіанти: default, save, add, send, submit, close, edit, warning, confirm ) -->
-    <s-form cardTextClass="pa-2 ma-2" width="600" height="520" variant="submit" titleOff>
+    <s-form cardTextClass="pa-2 ma-2" width="600" height="auto" variant="submit" titleOff>
       
       <!-- шаблон для активатора -->
       <template #activator="{ props }">

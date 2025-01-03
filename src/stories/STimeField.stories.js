@@ -44,15 +44,28 @@ export const AllowedTime = {
   render: (args) => ({
     components: { STimeField },
     setup() {
-      return { args }
+      function allowedHours(hour) {
+        const allowed = [3, 5, 9, 17, 18, 19, 20, 21, 22, 23];
+
+        return allowed.includes(hour)
+      }
+
+      function allowedMinutes(minutes) {
+        const allowed = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+
+        return allowed.includes(minutes)
+      }
+      return { args, allowedMinutes, allowedHours }
     },
     template: `
-      <s-time-field v-bind="args"></s-time-field>
+      <s-time-field v-bind="args" :allowedHours="allowedHours" :allowedMinutes="allowedMinutes"></s-time-field>
     `
   }),
   name: 'AllowedTime',
   args: {
-    modelValue: undefined
+    modelValue: undefined,
+    min: '09:00',
+    max: '22:30'
   },
   argTypes: {
     modelValue: {

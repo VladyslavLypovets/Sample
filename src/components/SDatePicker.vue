@@ -58,7 +58,10 @@ const props = defineProps({
       )
     }
   },
-  multiple: [Number, Boolean, String]
+  multiple: [Number, Boolean, String],
+  allowedDates: [Array],
+  min: [String],
+  max: [String]
 })
 
 const { mobile } = useDisplay()
@@ -396,6 +399,9 @@ function getDateRange(startDate, endDate) {
         rounded="0"
         :show-adjacent-months="false"
         :multiple="multiple"
+        :allowedDates="allowedDates"
+        :min="min"
+        :max="max"
       >
         <template #header>
           <div class="d-flex justify-space-between align-center px-3 h-100 text-uppercase">

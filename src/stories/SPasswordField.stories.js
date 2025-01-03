@@ -16,7 +16,7 @@ export const Default = {
       <s-password-field v-bind="args" />
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Example',
   args: {
     modelValue: 'password',
     maxWidth: '24ch',

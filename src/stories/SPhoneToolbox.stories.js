@@ -1,11 +1,12 @@
 import SPhoneToolbox from "@/components/SPhoneToolbox.vue"
+import SPhoneToolboxCode from "./examples/SPhoneToolbox.vue?raw"
 
 export default {
   title: 'SLON/INPUTS/s-phone-toolbox',
   component: SPhoneToolbox
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { SPhoneToolbox },
     setup() {
@@ -15,18 +16,18 @@ export const Default = {
       <s-phone-toolbox v-bind="args"></s-phone-toolbox>
     `
   }),
-  name: 'Default',
+  name: 'Desktop',
   args: {
     modelValue: '+380985777777'
   },
   parameters: {
-    //docs: { source: { code: STimeFieldExample, format: true, language: 'html' } },
+    docs: { source: { code: SPhoneToolboxCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
 export const Mobile = {
-  ...Default,
+  ...Desktop,
   parameters: {
     viewport: { defaultViewport: 'mobile1' }
   }

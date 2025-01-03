@@ -6,7 +6,7 @@ export default {
   component: SEmailField
 }
 
-export const Default = {
+export const Desktop = {
   render: (args) => ({
     components: { SEmailField },
     setup() {
@@ -16,13 +16,21 @@ export const Default = {
       <s-email-field v-bind="args" />
     `
   }),
-  name: 'По замовчуванню',
+  name: 'Desktop',
   args: {
     modelValue: '',
-    maxWidth: '24ch'
+    maxWidth: '56ch'
   },
   parameters: {
     docs: { source: { code: SEmailFieldExample, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Mobile = {
+  ...Desktop,
+  name: 'Mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
   }
 }

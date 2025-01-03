@@ -4,6 +4,7 @@ import { useDisplay } from 'vuetify'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { useElementHover } from '@vueuse/core'
 import { toLatLon } from '@/utils/utm.js'
+import { convert } from 'geo-coordinates-parser'
 
 const model = defineModel()
 
@@ -28,9 +29,12 @@ const isHovered = useElementHover(geolocationField)
 const { mobile } = useDisplay()
 const isFocused = ref(false)
 
+// Логіка для іконки перед текстовим полем
 const prependInnerIcon = computed(() => {
   return model.value ? 'mdi-open-in-new' : 'mdi-map-marker-outline'
 })
+
+// Логіка для іконки після текстового поля
 const appendInnerIcon = computed(() => {
   if (mobile.value) {
     if (model.value && !isFocused.value) {
@@ -38,19 +42,21 @@ const appendInnerIcon = computed(() => {
     }
   }
 
-  if (isHovered.value || isFocused.value) {
+  if (isHovered.value || isFocused.value || mobile.value) {
     return model.value ? 'mdi-close' : 'mdi-clipboard-arrow-down-outline'
   }
 
   return null
 })
 
+// Відкриття посилання у новій вкладці
 function prependInnerOnClick() {
   if (model.value) {
     window.open(model.value, '_blank')
   }
 }
 
+// Дії для іконки після текстового поля
 function appendInnerOnClick() {
   if (model.value) {
     clearField()
@@ -64,349 +70,101 @@ function clearField() {
   model.value = null
 }
 
+// Функція для вставки тексту з буфера обміну
 function pasteFromClipboard() {
   navigator.clipboard.readText().then(async (text) => {
     model.value = text
     await nextTick()
-    geolocationField.value?.blur()
+    geolocationField.value?.blur() // Зняття фокусу після вставки
   })
 }
 
+// Обробка вставки тексту через подію paste
 async function pasteHandler(event) {
   model.value = event.clipboardData.getData('text/plain')
   await nextTick()
   geolocationField.value?.blur()
 }
 
+// Очищення зайвих пробілів у тексті
 function cleanString(input) {
   return input.replace(/\s+/g, ' ').trim()
 }
 
+// Очищення URL від непотрібних символів
 function cleanGeoUrl(url) {
   return url.replace(/,%20/g, '').replace(/, /g, ',')
 }
 
+// Форматування введення після втрати фокусу
 function inputFormat() {
   isFocused.value = false
-  var input = model.value ?? ''
+  const input = model.value ?? ''
   if (!input) {
     model.value = null
     return
   }
 
-  input.trim()
-
-  if (isGeoCoordinates(input)) {
-    const { latitude, longitude } = parseGeoCoordinates(input)
-    console.log('cleanGeoUrl ', cleanGeoUrl(`https://google.com/maps?q=${latitude},${longitude}`))
-    model.value = cleanGeoUrl(`https://google.com/maps?q=${latitude},${longitude}`)
-  } else if (isURL(model.value)) {
-    model.value = formatURL(input)
+  if (isURL(model.value)) {
+    model.value = formatURL(input) // Форматування, якщо це URL
   } else {
-    model.value = `https://google.com/search?q=${encodeURIComponent(cleanString(input))}`
+    try {
+      const {latitude, longitude} = tryToFormatCoordinates(input);
+      model.value = cleanGeoUrl(`https://google.com/maps?q=${latitude},${longitude}`)
+    } catch(e) {
+      // Обробка інших варіантів (адреса чи текст)
+      model.value = `https://google.com/search?q=${encodeURIComponent(cleanString(input))}`
+    }
   }
 }
 
-// function isGeoCoordinates(input) {
-//   const decimalDegreesRegex =
-//     /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?),\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)$/
-
-//   return decimalDegreesRegex.test(input)
-// }
-
-// function isGeoCoordinates(input) {
-//   // Перевірка десяткових градусів з опціональним символом °
-//   const decimalDegreesRegex =
-//     /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?)[°\s]*,\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)[°\s]*$/
-
-//   // Перевірка формату з напрямками (N, S, E, W) з опціональним символом °
-//   const directionalRegex =
-//     /^([0-8]?\d(\.\d+)?|90(\.0+)?)[\s°]*([NS]),?\s*([0-1]?[0-7]?\d(\.\d+)?|180(\.0+)?)[\s°]*([EW])$/i
-
-//   // Перевірка формату градуси-хвилини-секунди (DMS)
-//   const dmsRegex =
-//     /^(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([пнс]\.? [шд]\.?|[NSWE]),?\s*(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([схз]\.? [д]\.?|[NSWE])$/i
-
-//   const normalizedInput = input
-//     .replace(/'/g, '′') // Заміна апострофа на хвилину
-//     .replace(/"/g, '″') // Заміна подвійної лапки на секунду
-//     .replace(/[\s]+/g, ' ') // Прибираємо зайві пробіли
-//     .trim() // Прибираємо пробіли на початку і в кінці
-//   return (
-//     decimalDegreesRegex.test(input.trim()) ||
-//     directionalRegex.test(input.trim()) ||
-//     dmsRegex.test(normalizedInput)
-//   )
-// }
-
-// function isGeoCoordinates(input) {
-//   const decimalDegreesRegex =
-//     /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?)[°\s]*,\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)[°\s]*$/;
-
-//   const directionalRegex =
-//     /^([0-8]?\d(\.\d+)?|90(\.0+)?)[\s°]*([NS]),?\s*([0-1]?[0-7]?\d(\.\d+)?|180(\.0+)?)[\s°]*([EW])$/i;
-
-//   const dmsRegex =
-//     /^(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([пнс]\.? [шд]\.?|[NSWE]),?\s*(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([схз]\.? [д]\.?|[NSWE])$/i;
-
-//   // Виділяємо координати з тексту чи URL
-//   const coordinateMatch = input.match(/[-+]?[0-9]*\.?[0-9]+,\s*[-+]?[0-9]*\.?[0-9]+/);
-//   if (!coordinateMatch) {
-//     return false;
-//   }
-
-//   // Нормалізуємо знайдені координати
-//   const normalizedCoordinates = coordinateMatch[0].replace(/\s+/g, '');
-
-//   // Перевіряємо координати за допомогою регулярних виразів
-//   return (
-//     decimalDegreesRegex.test(normalizedCoordinates) ||
-//     directionalRegex.test(normalizedCoordinates) ||
-//     dmsRegex.test(normalizedCoordinates)
-//   );
-// }
-
-function isGeoCoordinates(input) {
-  const decimalDegreesRegex =
-    /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?)[°\s]*,\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)[°\s]*$/
-
-  const directionalRegex =
-    /^([0-8]?\d(\.\d+)?|90(\.0+)?)[\s°]*([NS]),?\s*([0-1]?[0-7]?\d(\.\d+)?|180(\.0+)?)[\s°]*([EW])$/i
-
-  // const dmsRegex =
-  //   /^(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([пнс]\.? [шд]\.?|[NSWE]),?\s*(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([схз]\.? [д]\.?|[NSWE])$/i
-  const dmsRegex =
-    /^(\d{1,2})°\s*(\d{1,2})[′']\s*(\d{1,2}(\.\d+)?)?[″"]?\s*([NSПнСШпнш])[\s,]*([\d°\s]*\d{1,2})°\s*(\d{1,2})[′']\s*(\d{1,2}(\.\d+)?)?[″"]?\s*([EWСХЗДСхЗД])$/i
-
-  const utmRegex = /^\d{1,2}[C-Xc-x]\s+\d+\s+\d+$/ // Формат UTM: зона (2 цифри + літера) і два числа
-
-  // Виділяємо координати з тексту чи URL
-  const coordinateMatch = input.match(/[-+]?[0-9]*\.?[0-9]+,\s*[-+]?[0-9]*\.?[0-9]+/)
-
-  // Перевіряємо, чи це UTM формат
-  if (utmRegex.test(input.trim())) {
-    return true
-  }
-
-  if (!coordinateMatch) {
-    return false
-  }
-
-  // Нормалізуємо знайдені координати
-  const normalizedCoordinates = coordinateMatch[0].replace(/\s+/g, '')
-
-  // Перевіряємо координати за допомогою регулярних виразів
-  return (
-    decimalDegreesRegex.test(normalizedCoordinates) ||
-    directionalRegex.test(normalizedCoordinates) ||
-    dmsRegex.test(normalizedCoordinates)
-  )
+// Спроба відформатувати координати
+function tryToFormatCoordinates(str) {
+  const utmRegex = /^\d{1,2}[C-Xc-x]\s+\d+\s+\d+$/; // UTM формат
+  const clearStr = str
+    .replace('пн.', 'N')   // замінюємо 'пн.' на 'N'
+    .replace('пд.', 'S')   // замінюємо 'пд.' на 'S'
+    .replace('зх.', 'W')   // замінюємо 'зх.' на 'W'
+    .replace('сх.', 'E')   // замінюємо 'сх.' на 'E'
+    .replace('д.', '')     // видаляємо 'д.'
+    .replace('ш.', '')     // видаляємо 'ш.'
+    .trim()   // прибираємо зайві пробіли
+    .replaceAll('. ', ' ');  // видаляємо можливу точку після цифри
+  
+    if (utmRegex.test(clearStr)) {
+      const { latitude, longitude } = UTMCordinateToFormat(clearStr);
+      return {latitude, longitude};
+    } else {
+      const coordinate = getCordinates(clearStr);
+      const {decimalLatitude: latitude, decimalLongitude: longitude } = convert(coordinate);
+      return {latitude, longitude};
+    }
 }
 
-// function parseGeoCoordinates(input) {
-//   const [latitude, longitude] = input.split(',').map((coord) => parseFloat(coord.trim()))
-//   return { latitude, longitude }
-// }
-// function parseGeoCoordinates(input) {
-//   const decimalDegreesRegex =
-//     /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?)[°\s]*,\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)[°\s]*$/
-//   const directionalRegex =
-//     /^([0-8]?\d(\.\d+)?|90(\.0+)?)[\s°]*([NS]),?\s*([0-1]?[0-7]?\d(\.\d+)?|180(\.0+)?)[\s°]*([EW])$/i
-//   const dmsRegex =
-//     /^(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([пнс]\.? [шд]\.?|[NSWE]),?\s*(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([схз]\.? [д]\.?|[NSWE])$/i
+// Отримання координат зі строки
+function getCordinates(str) {
+  const coordinateMatch = str.match(/[-+]?[0-9]*\.?[0-9]+,\s*[-+]?[0-9]*\.?[0-9]+/);
 
-//   const trimmedInput = input.trim()
-
-//   if (decimalDegreesRegex.test(trimmedInput)) {
-//     // Обробка десяткових градусів
-//     const cleanedInput = trimmedInput.replace(/°/g, '') // Прибираємо символ °
-//     const [latitude, longitude] = cleanedInput.split(',').map((coord) => parseFloat(coord.trim()))
-//     return { latitude, longitude }
-//   } else if (directionalRegex.test(trimmedInput)) {
-//     // Обробка формату з напрямками (N, S, E, W)
-//     const match = trimmedInput.match(directionalRegex)
-//     const latitude = parseFloat(match[1])
-//     const latDirection = match[4].toUpperCase()
-//     const longitude = parseFloat(match[5])
-//     const lonDirection = match[8].toUpperCase()
-
-//     // Конвертуємо у десяткові градуси
-//     const convertedLatitude = latDirection === 'S' ? -latitude : latitude
-//     const convertedLongitude = lonDirection === 'W' ? -longitude : longitude
-
-//     return { latitude: convertedLatitude, longitude: convertedLongitude }
-//   } else if (dmsRegex.test(trimmedInput)) {
-//     // Обробка формату градуси-хвилини-секунди (DMS)
-//     const match = trimmedInput.match(dmsRegex)
-
-//     // Широта
-//     const latDegrees = parseFloat(match[1])
-//     const latMinutes = parseFloat(match[2])
-//     const latSeconds = parseFloat(match[3])
-//     const latDirection = match[5].toLowerCase()
-//     const latitude =
-//       (latDegrees + latMinutes / 60 + latSeconds / 3600) *
-//       (latDirection.includes('с') || latDirection === 's' ? -1 : 1)
-
-//     // Довгота
-//     const lonDegrees = parseFloat(match[6])
-//     const lonMinutes = parseFloat(match[7])
-//     const lonSeconds = parseFloat(match[8])
-//     const lonDirection = match[10].toLowerCase()
-//     const longitude =
-//       (lonDegrees + lonMinutes / 60 + lonSeconds / 3600) *
-//       (lonDirection.includes('з') || lonDirection === 'w' ? -1 : 1)
-
-//     return { latitude, longitude }
-//   } else {
-//     throw new Error('Некоректний формат координат')
-//   }
-// }
-
-// function parseGeoCoordinates(input) {
-//   const decimalDegreesRegex =
-//     /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?)[°\s]*,\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)[°\s]*$/
-//   const directionalRegex =
-//     /^([0-8]?\d(\.\d+)?|90(\.0+)?)[\s°]*([NS]),?\s*([0-1]?[0-7]?\d(\.\d+)?|180(\.0+)?)[\s°]*([EW])$/i
-//   const dmsRegex =
-//     /^(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([пнс]\.?[шд]\.?|[NSWE]),?\s*(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([схз]\.?[д]\.?|[NSWE])$/i
-
-//   // Нормалізуємо введення: прибираємо %20, зайві пробіли та обробляємо URL
-//   const normalizedInput = input
-//     .replace(/%20/g, '') // Видаляємо %20
-//     .replace(/\s+/g, ' ') // Зайві пробіли
-//     .trim()
-
-//   // Виділяємо координати, якщо це URL
-//   const coordinateMatch = normalizedInput.match(/[-+]?[0-9]*\.?[0-9]+,\s*[-+]?[0-9]*\.?[0-9]+/)
-//   const trimmedInput = coordinateMatch ? coordinateMatch[0].replace(/\s+/g, '') : normalizedInput
-
-//   if (decimalDegreesRegex.test(trimmedInput)) {
-//     // Обробка десяткових градусів
-//     const cleanedInput = trimmedInput.replace(/°/g, '') // Прибираємо символ °
-//     const [latitude, longitude] = cleanedInput.split(',').map((coord) => parseFloat(coord.trim()))
-//     return { latitude, longitude }
-//   } else if (directionalRegex.test(trimmedInput)) {
-//     // Обробка формату з напрямками (N, S, E, W)
-//     const match = trimmedInput.match(directionalRegex)
-//     const latitude = parseFloat(match[1])
-//     const latDirection = match[4].toUpperCase()
-//     const longitude = parseFloat(match[5])
-//     const lonDirection = match[8].toUpperCase()
-
-//     // Конвертуємо у десяткові градуси
-//     const convertedLatitude = latDirection === 'S' ? -latitude : latitude
-//     const convertedLongitude = lonDirection === 'W' ? -longitude : longitude
-
-//     return { latitude: convertedLatitude, longitude: convertedLongitude }
-//   } else if (dmsRegex.test(trimmedInput)) {
-//     // Обробка формату градуси-хвилини-секунди (DMS)
-//     const match = trimmedInput.match(dmsRegex)
-
-//     // Широта
-//     const latDegrees = parseFloat(match[1])
-//     const latMinutes = parseFloat(match[2])
-//     const latSeconds = parseFloat(match[3])
-//     const latDirection = match[5].toLowerCase()
-//     const latitude =
-//       (latDegrees + latMinutes / 60 + latSeconds / 3600) *
-//       (latDirection.includes('с') || latDirection === 's' ? -1 : 1)
-
-//     // Довгота
-//     const lonDegrees = parseFloat(match[6])
-//     const lonMinutes = parseFloat(match[7])
-//     const lonSeconds = parseFloat(match[8])
-//     const lonDirection = match[10].toLowerCase()
-//     const longitude =
-//       (lonDegrees + lonMinutes / 60 + lonSeconds / 3600) *
-//       (lonDirection.includes('з') || lonDirection === 'w' ? -1 : 1)
-
-//     return { latitude, longitude }
-//   } else {
-//     throw new Error('Некоректний формат координат')
-//   }
-// }
-
-function parseGeoCoordinates(input) {
-  const decimalDegreesRegex =
-    /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?)[°\s]*,\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)[°\s]*$/
-  const directionalRegex =
-    /^([0-8]?\d(\.\d+)?|90(\.0+)?)[\s°]*([NS]),?\s*([0-1]?[0-7]?\d(\.\d+)?|180(\.0+)?)[\s°]*([EW])$/i
-  const dmsRegex =
-    /^(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([пнс]\.?[шд]\.?|[NSWE]),?\s*(\d{1,2})°\s*(\d{1,2})′\s*(\d{1,2}(\.\d+)?)″\s*([схз]\.?[д]\.?|[NSWE])$/i
-  const utmRegex = /^\d{1,2}[C-Xc-x]\s+\d+\s+\d+$/ // Формат UTM: зона (2 цифри + літера) і два числа
-
-  // Нормалізуємо введення: прибираємо %20, зайві пробіли та обробляємо URL
-  const normalizedInput = input
-    .replace(/%20/g, '') // Видаляємо %20
-    .replace(/\s+/g, ' ') // Зайві пробіли
-    .trim()
-
-  // Виділяємо координати, якщо це URL
-  const coordinateMatch = normalizedInput.match(/[-+]?[0-9]*\.?[0-9]+,\s*[-+]?[0-9]*\.?[0-9]+/)
-  const trimmedInput = coordinateMatch ? coordinateMatch[0].replace(/\s+/g, '') : normalizedInput
-
-  if (decimalDegreesRegex.test(trimmedInput)) {
-    // Обробка десяткових градусів
-    const cleanedInput = trimmedInput.replace(/°/g, '') // Прибираємо символ °
-    const [latitude, longitude] = cleanedInput.split(',').map((coord) => parseFloat(coord.trim()))
-    return { latitude, longitude }
-  } else if (directionalRegex.test(trimmedInput)) {
-    // Обробка формату з напрямками (N, S, E, W)
-    const match = trimmedInput.match(directionalRegex)
-    const latitude = parseFloat(match[1])
-    const latDirection = match[4].toUpperCase()
-    const longitude = parseFloat(match[5])
-    const lonDirection = match[8].toUpperCase()
-
-    // Конвертуємо у десяткові градуси
-    const convertedLatitude = latDirection === 'S' ? -latitude : latitude
-    const convertedLongitude = lonDirection === 'W' ? -longitude : longitude
-
-    return { latitude: convertedLatitude, longitude: convertedLongitude }
-  } else if (dmsRegex.test(trimmedInput)) {
-    // Обробка формату градуси-хвилини-секунди (DMS)
-    const match = trimmedInput.match(dmsRegex)
-
-    // Широта
-    const latDegrees = parseFloat(match[1])
-    const latMinutes = parseFloat(match[2])
-    const latSeconds = parseFloat(match[3])
-    const latDirection = match[5].toLowerCase()
-    const latitude =
-      (latDegrees + latMinutes / 60 + latSeconds / 3600) *
-      (latDirection.includes('с') || latDirection === 's' ? -1 : 1)
-
-    // Довгота
-    const lonDegrees = parseFloat(match[6])
-    const lonMinutes = parseFloat(match[7])
-    const lonSeconds = parseFloat(match[8])
-    const lonDirection = match[10].toLowerCase()
-    const longitude =
-      (lonDegrees + lonMinutes / 60 + lonSeconds / 3600) *
-      (lonDirection.includes('з') || lonDirection === 'w' ? -1 : 1)
-
-    return { latitude, longitude }
-  } else if (utmRegex.test(trimmedInput)) {
-    // Обробка UTM координат
-    const [zone, easting, northing] = normalizedInput.split(/\s+/)
-    const zoneNumber = parseInt(zone.slice(0, -1), 10)
-    const zoneLetter = zone.slice(-1).toUpperCase()
-
-    // Використовуємо пакет utm для конвертації
-    const { latitude, longitude } = toLatLon(
-      parseFloat(easting),
-      parseFloat(northing),
-      zoneNumber,
-      zoneLetter
-    )
-
-    return { latitude, longitude }
-  } else {
-    throw new Error('Некоректний формат координат')
-  }
+  return coordinateMatch ? coordinateMatch[0].replace(/\s+/g, '') : str;
 }
 
+// Конвертація UTM координат у широту і довготу
+function UTMCordinateToFormat(normalizedInput) {
+  const [zone, easting, northing] = normalizedInput.split(/\s+/)
+  const zoneNumber = parseInt(zone.slice(0, -1), 10)
+  const zoneLetter = zone.slice(-1).toUpperCase()
+
+  const { latitude, longitude } = toLatLon(
+    parseFloat(easting),
+    parseFloat(northing),
+    zoneNumber,
+    zoneLetter
+  );
+
+  return { latitude, longitude };
+}
+
+// Перевірка, чи є строка URL
 function isURL(input) {
   try {
     const url = new URL(input)
@@ -416,6 +174,7 @@ function isURL(input) {
   }
 }
 
+// Форматування URL
 function formatURL(input) {
   let url
   try {

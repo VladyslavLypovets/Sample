@@ -1,0 +1,14 @@
+<s-number-input 
+    label="Сума"
+    suffix="грн"
+    max-width="13"
+    :maxLength="9"
+    :min="0"
+    :max="999999999"
+    :step="100"
+    :displayPrecision="0"
+    :roundingValue="1"
+    roundingMethod="nearest"
+    inputmode="numeric"
+    modelValue="999999999"
+/>

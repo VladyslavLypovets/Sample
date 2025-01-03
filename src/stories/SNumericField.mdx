@@ -1,0 +1,33 @@
+import { Canvas, Meta } from '@storybook/blocks'
+import * as SNumericFieldStories from './SNumericField.stories.js'
+
+<Meta of={SNumericFieldStories} />
+
+# s-numeric-field (номерне поле)
+Спеціалізоване поле, призначене для введення **цифрових послідовностостей**, які можуть починатися з нулів (наприклад, 00123, 000567). <br />
+Зазвичай використовується для введення **номерів документів**, **кодів**, або інших **цифрових ідентифікаторів**, де важлива точна кількість символів і збереження початкових нулів. <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+---
+---
+---
+<br />
+
+```js
+import SNumericField from 'shared/SNumericField'
+```
+
+## Example
+### базовий приклад поля
+<Canvas of={SNumericFieldStories.Desktop} />
+<br />

@@ -1,49 +1,62 @@
-import SHighlightField from '@/components/SHighlightField.vue'
-import SHighlightFieldDefault from './examples/SHighlightField-default.vue?raw'
+import SHighlightFieldTextFieldExample from './examples/SHighlightField-TextFieldExample.vue'
+import SHighlightFieldTextFieldCode from './examples/SHighlightField-TextFieldCode.vue?raw'
+import SHighlightFieldSelectExample from './examples/SHighlightField-SelectExample.vue'
+import SHighlightFieldSelectCode from './examples/SHighlightField-SelectCode.vue?raw'
+import SHighlightFieldTextAreaExample from './examples/SHighlightField-TextAreaExample.vue'
+import SHighlightFieldTextAreaCode from './examples/SHighlightField-TextAreaCode.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-highlight-field',
-  component: SHighlightField,
-  argTypes: {
-    handler: {
-      type: 'function',
-      description:
-        'Функція яка на вхід отримує text, а на виході видає html з форматуванням кольорами, наприклад span class="text-red"'
-    }
-  }
+  component: SHighlightFieldTextFieldExample,
 }
 
-export const Default = {
+export const TextField = {
   render: (args) => ({
-    components: { SHighlightField },
+    components: { SHighlightFieldTextFieldExample },
     setup() {
       return { args }
     },
     template: `
-      <s-highlight-field v-bind="args" />
+      <SHighlightFieldTextFieldExample></SHighlightFieldTextFieldExample>
     `
   }),
-  name: 'Default',
-  args: {
-    modelValue: 'ББ ВВВ ГГ ДД',
-    maxWidth: '40ch',
-    handler: (text) => {
-      return text
-        .replace(/ББ/g, '<strong>ББ</strong>')
-        .replace(/ВВВ/g, '<em>ВВВ</em>')
-        .replace(/ГГ/g, '<span class="text-red">ГГ</span>')
-        .replace(/ДД/g, '<span class="text-green">ДД</span>')
-    }
-  },
+  name: 'TextField',
   parameters: {
-    docs: { source: { code: SHighlightFieldDefault, format: true, language: 'html' } },
+    docs: { source: { code: SHighlightFieldTextFieldCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
 
-export const Mobile = {
-  ...Default,
+export const Select = {
+  render: (args) => ({
+    components: { SHighlightFieldSelectExample },
+    setup() {
+      return { args }
+    },
+    template: `
+      <SHighlightFieldSelectExample></SHighlightFieldSelectExample>
+    `
+  }),
+  name: 'Select',
   parameters: {
-    viewport: { defaultViewport: 'mobile1' }
+    docs: { source: { code: SHighlightFieldSelectCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const TextArea = {
+  render: (args) => ({
+    components: { SHighlightFieldTextAreaExample },
+    setup() {
+      return { args }
+    },
+    template: `
+      <SHighlightFieldTextAreaExample></SHighlightFieldTextAreaExample>
+    `
+  }),
+  name: 'TextArea',
+  parameters: {
+    docs: { source: { code: SHighlightFieldTextAreaCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
   }
 }
