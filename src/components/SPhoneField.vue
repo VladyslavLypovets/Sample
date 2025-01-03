@@ -65,7 +65,11 @@ watch(unmaskedValue, (newPhone) => {
 function pasteFromClipboard() {
   navigator.clipboard.readText().then((text) => {
     if (text?.length > 13) {
-      maskedValue.value = text?.trim().replace('+38', '');
+      maskedValue.value = text?.trim()
+        .replace('+38', '')
+        .replace('380', '0');
+    } else {
+      maskedValue.value = text
     }
     phoneField.value?.blur();
   })
@@ -73,7 +77,9 @@ function pasteFromClipboard() {
 
 function inputHandler(event) {
   if (event.data?.length > 13) {
-    maskedValue.value = event.data?.trim().replace('+38', '');
+    maskedValue.value = event.data?.trim()
+    .replace('+38', '')
+    .replace('380', '0');
   }
 }
 
@@ -84,6 +90,7 @@ function pasteCtrlV(event) {
 function clearField() {
   maskedValue.value = ''
   unmaskedValue.value = ''
+  model.value = ''
   emit('click:clear')
 }
 
