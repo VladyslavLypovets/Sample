@@ -17,7 +17,8 @@ async function fetchRates() {
             optimal: (+rate.buy - 0.3).toFixed(1).replace('.', ','),
             buy: (+rate.buy).toFixed(1).replace('.', ','),
             sale: (+rate.sale).toFixed(1).replace('.', ',')
-        }));
+        }))
+        .sort((a, b) => (b.ccy === 'USD') - (a.ccy === 'USD'));
     } catch(e) {
     }
 }
@@ -30,9 +31,9 @@ function copyToClipboard(rate) {
     .writeText(text)
     .then(() => {
         notify({
-            text: 'Курс скопійовано до буферу обміну',
+            text: 'курс скопійовано до буферу обміну',
             color: 'primary',
-            timeout: 2000,
+            timeout: 1500,
             lowercase: true,
             width: 300
         })
