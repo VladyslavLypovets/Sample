@@ -37,6 +37,10 @@ provide('confirmDialog', confirmDialog)
   <v-app>
     <v-app-bar name="app-bar" app>
       <v-app-bar-title>Demo App</v-app-bar-title>
+      
+      <!-- Teleport zone "slon-menu-toolbar" -->
+      <div id="slon-menu-toolbar"></div>
+
       <v-btn :to="{ name: 'main' }">Main</v-btn>
       <v-btn :to="{ name: 'shared' }">Shared</v-btn>
       <template v-slot:append>
