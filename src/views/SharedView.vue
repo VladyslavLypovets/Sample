@@ -1,19 +1,26 @@
-<script>
-export default {
-  data: () => ({
-    labels: { 0: 'SU', 1: 'MO', 2: 'TU', 3: 'WED', 4: 'TH', 5: 'FR', 6: 'SA' },
-    expand: false,
-    time: 0,
-    forecast: [
-      { day: 'Tuesday', icon: 'mdi-white-balance-sunny', temp: '24\xB0/12\xB0' },
-      { day: 'Wednesday', icon: 'mdi-white-balance-sunny', temp: '22\xB0/14\xB0' },
-      { day: 'Thursday', icon: 'mdi-cloud', temp: '25\xB0/15\xB0' }
-    ]
-  })
+<script setup>
+import { ref, reactive } from 'vue'
+
+const labels = ref({ 0: 'SU', 1: 'MO', 2: 'TU', 3: 'WED', 4: 'TH', 5: 'FR', 6: 'SA' })
+const expand = ref(false)
+const time = ref(0)
+const forecast = reactive([
+  { day: 'Tuesday', icon: 'mdi-white-balance-sunny', temp: '24\xB0/12\xB0' },
+  { day: 'Wednesday', icon: 'mdi-white-balance-sunny', temp: '22\xB0/14\xB0' },
+  { day: 'Thursday', icon: 'mdi-cloud', temp: '25\xB0/15\xB0' }
+])
+
+function exampleHandler() {
+  console.log("Hello")
 }
 </script>
 
 <template>
+  <!-- Код фрагменту, який має відобразитись в menu-toolbar основного шаблону -->
+  <Teleport to="#slon-menu-toolbar">
+    <v-btn @click="exampleHandler">Magic</v-btn>
+  </Teleport>
+
   <v-container class="d-flex" fluid>
     <v-card class="mx-auto" max-width="368" title="REMOTE SHAREDCARD">
       <v-card-item title="Сан Франциско">
