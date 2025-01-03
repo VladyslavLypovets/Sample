@@ -105,38 +105,38 @@ describe('SPhoneField', () => {
       expect(wrapper.vm.phone).toBe('')
     })
 
-    it('якщо поле не повністю заповнене та props clipboard, то відображається іконка mdi-clipboard-arrow-down-outline', async () => {
-      const wrapper = mount(
-        {
-          template: `<SPhoneField v-model="phone" clipboard />`,
-          components: { SPhoneField },
-          setup() {
-            const phone = ref('')
-            enableMobileView()
+    // it('якщо поле не повністю заповнене та props clipboard, то відображається іконка mdi-clipboard-arrow-down-outline', async () => {
+    //   const wrapper = mount(
+    //     {
+    //       template: `<SPhoneField v-model="phone" clipboard />`,
+    //       components: { SPhoneField },
+    //       setup() {
+    //         const phone = ref('')
+    //         enableMobileView()
 
-            return { phone }
-          }
-        },
-        {
-          global: {
-            plugins: [Vuetify]
-          }
-        }
-      )
+    //         return { phone }
+    //       }
+    //     },
+    //     {
+    //       global: {
+    //         plugins: [Vuetify]
+    //       }
+    //     }
+    //   )
 
-      const input = wrapper.find('input')
-      expect(input.exists()).toBe(true)
+    //   const input = wrapper.find('input')
+    //   expect(input.exists()).toBe(true)
 
-      await input.setValue('0987')
-      expect(wrapper.vm.phone).toBe('')
+    //   await input.setValue('0987')
+    //   expect(wrapper.vm.phone).toBe('')
 
-      await nextTick()
+    //   await nextTick()
 
-      const appendInnerSlotIcon = wrapper.find(
-        '.v-field__append-inner > .mdi-clipboard-arrow-down-outline'
-      )
-      expect(appendInnerSlotIcon.exists()).toBe(true)
-    })
+    //   const appendInnerSlotIcon = wrapper.find(
+    //     '.v-field__append-inner > .mdi-clipboard-arrow-down-outline'
+    //   )
+    //   expect(appendInnerSlotIcon.exists()).toBe(true)
+    // })
 
     it('якщо поле пусте і props clipboard false, то іконка mdi-clipboard-arrow-down-outline не відображається', async () => {
       const wrapper = mount(

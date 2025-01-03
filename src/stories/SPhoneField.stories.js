@@ -1,6 +1,6 @@
 import SPhoneField from '@/components/SPhoneField.vue'
-import SPhoneFieldDefault from "./examples/SPhoneField-default.vue?raw"
-import SPhoneFieldShort from "./examples/SPhoneField-short.vue?raw"
+import SPhoneFieldDefault from './examples/SPhoneField-default.vue?raw'
+import SPhoneFieldShort from './examples/SPhoneField-short.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-phone-field',
@@ -9,7 +9,7 @@ export default {
     width: {
       type: 'string'
     }
-  },
+  }
 }
 
 export const Desktop = {
@@ -24,7 +24,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: '+380985777777',
+    modelValue: '+38098577777',
     label: 'Телефон',
     width: '',
     clipboard: true,

@@ -1,0 +1,37 @@
+import { Meta, Markdown } from '@storybook/blocks'
+
+<Meta title="SLON/OVERVIEW/Layout" />
+
+# Робота з шаблоном
+
+В основі роботи з шаблоном покладено механізм [Vue3 Teleport](https://vuejs.org/guide/built-ins/teleport.html).
+
+У всіх додатків у компоненті App.vue є певні визначені зони телепортації, наприклад #slon-menu-toolbar
+```html
+<!-- Teleport zone "slon-menu-toolbar" -->
+<div id="slon-menu-toolbar"></div>
+```
+
+Приклад взаємодії Module Federation сторінки і шаблону App.vue, виводимо кнопку в тулбар #slon-menu-toolbar
+```html
+<script setup>
+import { ref, reactive } from 'vue'
+
+function exampleHandler() {
+  console.log("Hello")
+}
+</script>
+
+<template>
+  <!-- Код фрагменту, який має відобразитись в menu-toolbar основного шаблону -->
+  <Teleport to="#slon-menu-toolbar">
+    <v-btn @click="exampleHandler">Magic</v-btn>
+  </Teleport>
+
+  <v-container class="d-flex" fluid>
+    Приклад роботи з тулбаром
+  </v-container>
+</template>
+```
+
+Таким чином у template сторінки можна контролювати взаємодію з головним шаблоном додатку.
