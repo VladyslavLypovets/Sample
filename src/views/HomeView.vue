@@ -122,7 +122,13 @@ const site = ref()
   <v-container class="d-flex" fluid>
     <!-- <s-geolocation-field v-model="geo" /> -->
     <!-- <s-site-field v-model="site" /> -->
-    <s-number-input label="Числове поле" suffix="грн" width="40ch" rounding-method="nearest" :rounding-value="0.05"></s-number-input>
+    <s-number-input
+      label="Числове поле"
+      suffix="грн"
+      width="40ch"
+      rounding-method="nearest"
+      :rounding-value="0.10"
+    ></s-number-input>
 
     <!-- <f-btn prepend-icon="mdi-elephant">Filled Кнопка</f-btn>
     <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
@@ -136,7 +142,6 @@ const site = ref()
 
     <!-- <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
     <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->
-
 
     <!-- <ua-company-name-field></ua-company-name-field> -->
     <!-- <s-phone-field class="ma-2" :clipboard="true"></s-phone-field>
