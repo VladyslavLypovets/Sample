@@ -84,5 +84,12 @@ export default defineConfig({
         inline: ['vuetify']
       }
     }
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler'
+      }
+    }
   }
 })
