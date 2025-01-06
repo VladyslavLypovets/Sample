@@ -16,7 +16,7 @@ steps:
       - build-tags.sh --development
 
   - name: build
-    image: node:20-alpine
+    image: node:20
     commands:
       - npm i -g pnpm
       - pnpm install
@@ -91,7 +91,7 @@ steps:
       - build-tags.sh
 
   - name: build
-    image: node:20-alpine
+    image: node:20
     commands:
       - npm i -g pnpm
       - pnpm install
@@ -155,6 +155,6 @@ get:
   name: password
 ---
 kind: signature
-hmac: 1b0e54e8e6d3ea876b2f677e0d2be2ba7b896ac9d1a3a5956df83e4c8ddff6ee
+hmac: fff94a8e99dfe738a6f7730baed4701246d87a470da69471a6de384f3c097ab1
 
 ...
