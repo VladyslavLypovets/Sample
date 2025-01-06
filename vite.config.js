@@ -70,6 +70,8 @@ export default defineConfig({
     modulePreload: false,
     minify: false,
     cssCodeSplit: true,
+    sourcemap: false,
+    brotliSize: false,
     rollupOptions: {
       output: {
         minifyInternalExports: false
@@ -85,4 +87,16 @@ export default defineConfig({
       }
     }
   },
+  optimizeDeps: {
+    include: ['vue', 'vuetify', 'sass-embedded']
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        quietDeps: true,
+        precision: 8
+      }
+    }
+  }
 })
