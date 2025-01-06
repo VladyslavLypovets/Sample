@@ -50,7 +50,7 @@ export default defineConfig({
           './UaCompanyNameField': './src/components/UaCompanyNameField.vue',
           // './SHighlightField': './src/components/SHighlightField.vue',
           './SGeolocationField': './src/components/SGeolocationField.vue',
-          './SSiteField': './src/components/SSiteField.vue',
+          './SSiteField': './src/components/SSiteField.vue'
         },
         shared: ['vue', 'vuetify', '@vueuse/core']
       }),
@@ -82,13 +82,6 @@ export default defineConfig({
     server: {
       deps: {
         inline: ['vuetify']
-      }
-    }
-  },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        api: 'modern-compiler'
       }
     }
   }
