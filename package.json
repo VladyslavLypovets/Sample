@@ -46,7 +46,7 @@
     "cross-env": "^7.0.3",
     "jsdom": "^25.0.1",
     "prettier": "^3.4.2",
-    "sass": "^1.83.1",
+    "sass-embedded": "^1.83.1",
     "storybook": "^8.4.7",
     "storybook-addon-vue-mdx": "^1.0.5",
     "storybook-vue-addon": "^0.6.2",
