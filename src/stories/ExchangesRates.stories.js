@@ -13,7 +13,7 @@ export const Example = {
       components: { ExchangeRates, VToolbar },
       setup() {},
       template: `
-            <VToolbar color="white">
+            <VToolbar>
                 <exchange-rates v-bind="args" />
             </VToolbar>
         `
