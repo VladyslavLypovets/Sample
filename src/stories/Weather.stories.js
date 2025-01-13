@@ -16,9 +16,9 @@ export const Example = {
       },
       template: `
             <VContainer fluid height="600">
+                <Weather v-bind="args">
                 <VToolbar>
                     <VSpacer></VSpacer>
-                    <Weather v-bind="args">
                 </VToolbar>
             </VContainer>
         `
