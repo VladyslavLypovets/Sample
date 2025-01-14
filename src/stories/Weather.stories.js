@@ -20,7 +20,7 @@ export const MiniWidget = {
             <VContainer fluid height="200">
                 <VToolbar>
                     <VSpacer></VSpacer>
-                    <Weather v-bind="args">
+                    <Weather v-bind="args" />
                 </VToolbar>
             </VContainer>
         `
@@ -43,7 +43,7 @@ export const WeatherBlock = {
       },
       template: `
             <VContainer fluid>
-                <Weather v-bind="args" mode="block">
+                <Weather v-bind="args" mode="block" />
             </VContainer>
         `
     }),
@@ -70,7 +70,7 @@ export const WeatherBlockLviv = {
                     mode="block"
                     :latitude="49.842957"
                     :longitude="24.031111"
-                >
+                />
             </VContainer>
         `
     }),
