@@ -197,7 +197,7 @@ function isNight() {
     });
 }
 
-const weatherIconUrl = '../assets/weather-icon/'
+const weatherIconUrl = '/icons/weather-icon/'
 function getImage(img, isCurrentWeatherIcon = false) {
     const imgWithNightTheme = [0, 1, 2];
     if (imgWithNightTheme.includes(img) && isNight() && isCurrentWeatherIcon) {
