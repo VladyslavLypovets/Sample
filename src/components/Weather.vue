@@ -1,15 +1,20 @@
 <script setup>
 import { onMounted, ref, computed } from 'vue'
 import { fetchWeatherApi } from 'openmeteo';
-import { useTheme } from 'vuetify'
-import WeatherCharts from './WeatherCharts.vue'
+import { useTheme, useDisplay } from 'vuetify'
+import WeatherContent from './WeatherContent.vue'
+import { parse, isWithinInterval } from 'date-fns';
 
 const hour = 1000 * 60 * 60
 const day = 1000 * 60 * 60 * 24
 const theme = useTheme()
 const model = defineModel()
 const props = defineProps({
-    // частота оновлення даних, дефолт 8 годин
+    mode: {
+        type: String,
+        default: 'menu'
+    },
+    // частота оновлення даних, дефолт 1 година
     refreshRate: {
         type: Number,
         default: hour
@@ -25,17 +30,26 @@ const props = defineProps({
     timezone: {
         type: String,
         default: "Europe/Kiev"
-    }
+    },
+    hotThreshold: {
+        type: Number,
+        default: 28
+    },
+    coldThreshold: {
+        type: Number,
+        default: -7
+    },
+    precipitationThreshold: {
+        type: Number,
+        default: 70
+    },
+    color: String
 })
+const { mobile } = useDisplay()
 const temperatureNow = ref();
+const defaultActiveChart = ref('weather');
 
-const daysNames = ref([
-    `сьогодні, ${new Date().toLocaleDateString('ua', {weekday: 'short'})}`,
-    `завтра, ${new Date(+new Date() + day).toLocaleDateString('ua', {weekday: 'short'})}`,
-    `${new Date(+new Date() + day * 2).toLocaleDateString('ua', {weekday: 'long'})}`,
-    `${new Date(+new Date() + day * 3).toLocaleDateString('ua', {weekday: 'long'})}`,
-    `${new Date(+new Date() + day * 4).toLocaleDateString('ua', {weekday: 'long'})}`,
-]);
+const daysNames = ref();
 
 onMounted(updateDataIfNeeded)
 
@@ -43,18 +57,38 @@ function updateDataIfNeeded() {
     const lastUpdateTimeAgo = +(new Date()) - (model.value?.timestamp || 0)
     const isDataShouldBeUpdated = lastUpdateTimeAgo >= props.refreshRate
     let nextUpdateTime = 0
+    setDaysNames()
     // перевіряємо чи дані не застаріли
     if(isDataShouldBeUpdated) {
         fetchNewData()
         nextUpdateTime = props.refreshRate
     } else {
         nextUpdateTime = props.refreshRate - lastUpdateTimeAgo
-        setCurrentTemperature()
+        setCurrentTemperatureAndActiveChart()
     }
     setTimeout(updateDataIfNeeded, nextUpdateTime)
 }
 
+function setDaysNames() {
+    if (mobile.value) {
+        daysNames.value = [
+            `сьогодні, ${new Date().toLocaleDateString('ua', {weekday: 'short'})}`,
+            `завтра, ${new Date(+new Date() + day).toLocaleDateString('ua', {weekday: 'short'})}`,
+            `${new Date(+new Date() + day * 2).toLocaleDateString('ua', {weekday: 'long'})}`,
+        ]
+    } else {
+        daysNames.value = [
+            `сьогодні, ${new Date().toLocaleDateString('ua', {weekday: 'short'})}`,
+            `завтра, ${new Date(+new Date() + day).toLocaleDateString('ua', {weekday: 'short'})}`,
+            `${new Date(+new Date() + day * 2).toLocaleDateString('ua', {weekday: 'long'})}`,
+            `${new Date(+new Date() + day * 3).toLocaleDateString('ua', {weekday: 'long'})}`,
+            `${new Date(+new Date() + day * 4).toLocaleDateString('ua', {weekday: 'long'})}`,
+        ]
+    }
+}
+
 async function fetchNewData() {
+    console.log('update')
     const params = {
 	"latitude": props.latitude,
 	"longitude": props.longitude,
@@ -126,18 +160,20 @@ async function fetchNewData() {
         sunrise: Number(weatherData.daily.sunrise) * 1000,
         sunset: Number(weatherData.daily.sunset) * 1000,
     }
-    setCurrentTemperature()
+    setCurrentTemperatureAndActiveChart()
 }
 
-function setCurrentTemperature() {
+function setCurrentTemperatureAndActiveChart() {
     if(model.value?.hourly) {
-        temperatureNow.value = model.value.hourly.find(item => +(new Date()) - item.timestamp <= hour)
+        const tempNow =  model.value.hourly.find(item => +(new Date()) - item.timestamp <= hour)
+        temperatureNow.value = {
+            ...tempNow,
+            weatherCode: tempNow.weatherCode !== undefined ? tempNow.weatherCode : model.value.daily[0].weatherCode
+        }
     }
-}
-
-function getTimeInFormat(timestamp) {
-    const date = new Date(timestamp);
-    return `${date.getHours()}:${date.getMinutes()}`
+    if (model.value?.daily[0].precipitationProbabilityMax >= props.precipitationThreshold) {
+        defaultActiveChart.value = 'precipitation'
+    }
 }
 
 function temperatureFormat(temperature) {
@@ -151,114 +187,79 @@ const textColor = computed(() => {
   return theme.global.current.value.dark ? 'text-white' : 'text-grey-darken-1'
 })
 
-function getColor(temperature) {
-    if (temperature >= 28) {
-        return 'hot'
-    }
-    if(temperature <= -7) {
-        return 'cold'
-    }
-    return textColor.value
+function isNight() {
+    const now = new Date();
+    const sunrise = model.value.sunrise
+    const sunset = model.value.sunset
+    return !isWithinInterval(now, {
+        start: sunrise,
+        end: sunset,
+    });
 }
 
-function getColorForPrecipitationProbability(rainSum) {
-    if (rainSum >= 70) {
-        return 'heavy-precipitation'
+const weatherIconUrl = '../assets/weather-icon/'
+function getImage(img, isCurrentWeatherIcon = false) {
+    const imgWithNightTheme = [0, 1, 2];
+    if (imgWithNightTheme.includes(img) && isNight() && isCurrentWeatherIcon) {
+        return new URL(`${weatherIconUrl}${img}-moon-${theme.name.value}.svg`, import.meta.url).href;
     }
-    return textColor.value
+    return new URL(`${weatherIconUrl}${img}-${theme.name.value}.svg`, import.meta.url).href;
 }
 
-
-const test = ref(true)
 </script>
 <template>
-        <!-- :open-on-hover="true" -->
+        
     <v-menu
-        v-if="temperatureNow"
+        v-if="temperatureNow && mode === 'menu'"
+        :open-on-hover="true"
         location="bottom"
-        v-model="test"
         :close-on-content-click="false"
     >
         <template v-slot:activator="{ props }">
             <div class="position-relative pt-2 pl-2 weather-wrap" v-bind="props">
                 <div
-                    :class="`position-absolute top-0 left-0 text-body-2 ${textColor}`"
+                    :class="`position-absolute top-1 left-1 text-body-1 ${textColor}`"
                 >
                     {{ temperatureFormat(temperatureNow.temperature) }} °C
                 </div>
-                <div class="icon-placeholder"></div>
+                <img :src="getImage(temperatureNow.weatherCode, true)" alt="weather-icon" class="weather-icon">
             </div>
         </template>
-        <VCard width="620" max-width="100%" class="py-4" v-if="model">
-            <VRow class="mb-3">
-                <VCol
-                    sm="3"
-                    class="d-flex justify-center align-center"
-                >
-                    <span :class="`text-h6 ${textColor}`">
-                        {{ getTimeInFormat(model.sunrise) }}
-                    </span>
-                </VCol>
-                <VCol
-                    sm="6"
-                    class="d-flex justify-center align-center"
-                >
-                    <span :class="`text-h4 ${textColor}`">
-                        {{ temperatureNow.temperature.toFixed(0) }}°C
-                    </span>
-                    
-                </VCol>
-                <VCol
-                    sm="3"
-                    class="d-flex justify-center align-center"
-                >
-                    <span :class="`text-h6 ${textColor}`">
-                        {{ getTimeInFormat(model.sunset) }}
-                    </span>
-                </VCol>
-            </VRow>
-            <div class="d-flex mb-3">
-                <div class="w-100 d-flex flex-column align-center" v-for="(day, index) in daysNames" :key="index">
-                    <span :class="`text-caption text-uppercase ${textColor}`">{{ day }}</span>
-                    <div class="icon my-2"></div>
-                    <p>
-                        <span :class="`text-h6 ${getColor(model.daily[index].temperatureMax)}`">
-                            {{ temperatureFormat(model.daily[index].temperatureMax) + ' ' }}
-                        </span>
-                        <span :class="`text-h6 ${getColor(model.daily[index].temperatureMax)}`">
-                            {{temperatureFormat(model.daily[index].temperatureMin)}}
-                        </span>
-                    </p>
-                    <!-- <p :class="`d-flex align-center ${getColorForPrecipitationProbability(model.daily[index].rainSum)}`"> -->
-                    <p :class="`d-flex align-center ${getColorForPrecipitationProbability(model.daily[index].precipitationProbabilityMax)}`">
-                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 2.82715L8.4375 3.45715C8.4375 3.45715 7.4775 4.54465 6.51 5.95465C5.5425 7.36465 4.5 9.05215 4.5 10.6721C4.5 11.8656 4.97411 13.0102 5.81802 13.8541C6.66193 14.698 7.80653 15.1721 9 15.1721C10.1935 15.1721 11.3381 14.698 12.182 13.8541C13.0259 13.0102 13.5 11.8656 13.5 10.6721C13.5 9.05215 12.4575 7.36465 11.49 5.95465C10.5225 4.54465 9.5625 3.45715 9.5625 3.45715L9 2.82715ZM9 5.17465C9.33 5.56465 9.63 5.88715 10.26 6.80215C11.1675 8.12215 12 9.80215 12 10.6721C12 12.3371 10.665 13.6721 9 13.6721C7.335 13.6721 6 12.3371 6 10.6721C6 9.80215 6.8325 8.12215 7.74 6.80215C8.37 5.88715 8.67 5.56465 9 5.17465Z" fill="currentColor"/>
-                        </svg>
-                        {{ model.daily[index].precipitationProbabilityMax.toFixed(0) }}%
-                    </p>
-                </div>
-            </div>
-            <WeatherCharts :data="model.hourly"/>
-        </VCard>
+        <WeatherContent
+            :data="model"
+            width="620"
+            :daysNames="daysNames"
+            :temperatureNow="temperatureNow"
+            :textColor="textColor"
+            :precipitationThreshold="props.precipitationThreshold"
+            :hotThreshold="props.hotThreshold"
+            :coldThreshold="props.coldThreshold"
+            :defaultActiveChart="defaultActiveChart"
+            :getImage="getImage"
+        />
     </v-menu>
+
+    <WeatherContent
+        v-if="model && mode === 'block'"
+        :data="model"
+        width="100%"
+        :daysNames="daysNames"
+        :temperatureNow="temperatureNow"
+        :textColor="textColor"
+        :precipitationThreshold="props.precipitationThreshold"
+        :hotThreshold="props.hotThreshold"
+        :coldThreshold="props.coldThreshold"
+        :defaultActiveChart="defaultActiveChart"
+        :getImage="getImage"
+    />
     
     
 </template>
 <style lang="scss">
-.icon-placeholder {
-    width: 80px;
-    height: 50px;
-    border-radius: 100px;
-    background: grey;
-}
-
-.hot {
-    color: #FFA800;
-}
-.cold {
-    color: #36B9FF;
-}
-.heavy-precipitation {
-    color: #EB2DCB;
+.weather-icon {
+    width: 100px;
+    @media(max-width: 767px) {
+        width: 75px;
+    }
 }
 </style>

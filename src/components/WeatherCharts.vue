@@ -9,8 +9,10 @@ import {
 } from 'echarts/components';
 import VChart from 'vue-echarts';
 import * as echarts from 'echarts';
+import { useDisplay } from 'vuetify'
 
 const hour = 1000 * 60 * 60
+const { mobile } = useDisplay()
 const props = defineProps({
     data: Object,
     defaultActiveChart: {
@@ -23,58 +25,6 @@ use([
   CanvasRenderer,
   TooltipComponent,
 ]);
-
-
-// const fakeData = [
-//     {
-//         temperature: 29,
-//         date: "11:00"
-//     },
-//     {
-//         temperature: 28,
-//         date: "12:00"
-//     },
-//     {
-//         temperature: 25,
-//         date: "13:00"
-//     },
-//     {
-//         temperature: 17,
-//         date: "14:00"
-//     },
-//     {
-//         temperature: 3,
-//         date: "15:00"
-//     },
-//     {
-//         temperature: -5,
-//         date: "16:00"
-//     },
-//     {
-//         temperature: -20,
-//         date: "17:00"
-//     },
-//     {
-//         temperature: -25,
-//         date: "18:00"
-//     },
-//     {
-//         temperature: -15,
-//         date: "19:00"
-//     },
-//     {
-//         temperature: -4,
-//         date: "20:00"
-//     },
-//     {
-//         temperature: 0,
-//         date: "21:00"
-//     },
-//     {
-//         temperature: 12,
-//         date: "22:00"
-//     },
-// ]
 
 const activeChart = ref(props.defaultActiveChart)
 
@@ -96,8 +46,8 @@ const optionsTemperature = ref({
     grid: {
         top: 10,
         bottom: 30,
-        left: 50,
-        right: 0
+        left: mobile.value ? 35 : 50,
+        right: mobile.value ? 10 : 0
     },
     xAxis: {
         data: chartsValues.value.map(function (item) {
@@ -117,7 +67,7 @@ const optionsTemperature = ref({
     tooltip: {
         trigger: 'axis',
         formatter: function (params) {
-            let result = `<b>${params[0].axisValue}</b><br/>`; // Відображення значення осі
+            let result = `${params[0].axisValue} `; // Відображення значення осі
             params.forEach(item => {
                 result += (item.value > 0 ? '+' : '') + item.value.toFixed(1) + '°C';
             });
@@ -190,7 +140,7 @@ const optionsPrecipitation = ref({
     tooltip: {
         trigger: 'axis',
         formatter: function (params) {
-            let result = `<b>${params[0].axisValue}</b><br/>`; // Відображення значення осі
+            let result = `<b>${params[0].axisValue}</b> `; // Відображення значення осі
             params.forEach(item => {
                 result += item.value.toFixed(0) + '%';
             });
@@ -253,7 +203,7 @@ const optionsWind = ref({
     tooltip: {
         trigger: 'axis',
         formatter: function (params) {
-            let result = `<b>${params[0].axisValue}</b><br/>`; // Відображення значення осі
+            let result = `<b>${params[0].axisValue}</b> `; // Відображення значення осі
             params.forEach(item => {
                 result += item.value.toFixed(0) + 'м/с'
             });
@@ -300,7 +250,7 @@ const optionsWind = ref({
         <VChart v-if="activeChart === 'wind'" :option="optionsWind" autoresize />
     </VContainer>
     <VContainer>
-    <div class="d-flex justify-space-around mt-4">
+    <div class="d-flex justify-space-around mt-4 flex-wrap">
         <div class="d-flex align-center text-subtitle-2 cursor-pointer" @click="activeChart = 'weather'">
             <span class="indicator bg-light-green-darken-1 mr-2"></span>
             температура
