@@ -213,7 +213,7 @@ function isNight() {
 //     }
 //     return new URL(`${weatherIconUrl}${img}-${theme.name.value}.svg`, import.meta.url).href;
 // }
-const weatherIconUrl = '/icons/weather-icon/' // Зверніть увагу на початковий слеш
+const weatherIconUrl = './icons/weather-icon/'
 
 function getImage(img, isCurrentWeatherIcon = false) {
   const imgWithNightTheme = [0, 1, 2]
