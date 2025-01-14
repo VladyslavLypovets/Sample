@@ -1,0 +1,11 @@
+import { Canvas, Meta } from '@storybook/blocks'
+import * as WeatherStories from './Weather.stories.js'
+
+<Meta of={WeatherStories} />
+
+Віджет в тулбарі
+<Canvas of={WeatherStories.MiniWidget} />
+Віджет mode="block"
+<Canvas of={WeatherStories.WeatherBlock} />
+Віджет mode="block" прогноз в м. Львів
+<Canvas of={WeatherStories.WeatherBlockLviv} />
