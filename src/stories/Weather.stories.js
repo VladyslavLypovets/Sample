@@ -193,6 +193,115 @@ export const WeatherRainy = {
   }
 }
 
+export const WeatherRainy2 = {
+  render: (args) => ({
+    components: { Weather, VSpacer, VContainer },
+    setup() {
+      return args
+    },
+    template: `
+          <VContainer fluid max-width="560">
+              <Weather
+                  v-bind="args"
+                  mode="block"
+                  :latitude="-0.1807"
+                  :longitude="-78.4678"
+              />
+          </VContainer>
+      `
+  }),
+  name: 'Rainy 2',
+  args: {
+      modelValue: null,
+  },
+  parameters: {
+    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const WeatherRainy3 = {
+  render: (args) => ({
+    components: { Weather, VSpacer, VContainer },
+    setup() {
+      return args
+    },
+    template: `
+          <VContainer fluid max-width="560">
+              <Weather
+                  v-bind="args"
+                  mode="block"
+                  :latitude="60.39299"
+                  :longitude="5.32415"
+              />
+          </VContainer>
+      `
+  }),
+  name: 'Rainy 3',
+  args: {
+      modelValue: null,
+  },
+  parameters: {
+    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const WeatherRainy4 = {
+  render: (args) => ({
+    components: { Weather, VSpacer, VContainer },
+    setup() {
+      return args
+    },
+    template: `
+          <VContainer fluid max-width="560">
+              <Weather
+                  v-bind="args"
+                  mode="block"
+                  :latitude="0.4162"
+                  :longitude="9.4673"
+              />
+          </VContainer>
+      `
+  }),
+  name: 'Rainy 4',
+  args: {
+      modelValue: null,
+  },
+  parameters: {
+    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+
+export const WeatherFogy = {
+  render: (args) => ({
+    components: { Weather, VSpacer, VContainer },
+    setup() {
+      return args
+    },
+    template: `
+          <VContainer fluid max-width="560">
+              <Weather
+                  v-bind="args"
+                  mode="block"
+                  :latitude="-22.9068"
+                  :longitude="-43.1729"
+              />
+          </VContainer>
+      `
+  }),
+  name: 'Fogy',
+  args: {
+      modelValue: null,
+  },
+  parameters: {
+    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
 export const WeatherContrast = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
