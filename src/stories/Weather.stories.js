@@ -42,7 +42,7 @@ export const WeatherBlock = {
         return args
       },
       template: `
-            <VContainer fluid>
+            <VContainer fluid max-width="640">
                 <Weather v-bind="args" mode="block" />
             </VContainer>
         `
@@ -64,7 +64,7 @@ export const WeatherBlockLviv = {
         return args
       },
       template: `
-            <VContainer fluid>
+            <VContainer fluid max-width="640">
                 <Weather
                     v-bind="args"
                     mode="block"
@@ -91,7 +91,7 @@ export const WeatherHot = {
       return args
     },
     template: `
-          <VContainer fluid>
+          <VContainer fluid max-width="640">
               <Weather
                   v-bind="args"
                   mode="block"
@@ -119,7 +119,7 @@ export const WeatherCold = {
       return args
     },
     template: `
-          <VContainer fluid>
+          <VContainer fluid max-width="640">
               <Weather
                   v-bind="args"
                   mode="block"
@@ -146,7 +146,7 @@ export const WeatherSnowy = {
       return args
     },
     template: `
-          <VContainer fluid>
+          <VContainer fluid max-width="640">
               <Weather
                   v-bind="args"
                   mode="block"
@@ -173,7 +173,7 @@ export const WeatherRainy = {
       return args
     },
     template: `
-          <VContainer fluid>
+          <VContainer fluid max-width="640">
               <Weather
                   v-bind="args"
                   mode="block"
@@ -200,7 +200,7 @@ export const WeatherContrast = {
       return args
     },
     template: `
-          <VContainer fluid>
+          <VContainer fluid max-width="640">
               <Weather
                   v-bind="args"
                   mode="block"
