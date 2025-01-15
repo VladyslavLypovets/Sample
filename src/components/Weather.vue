@@ -264,10 +264,8 @@ function getImage(img, isCurrentWeatherIcon = false) {
   >
     <template v-slot:activator="{ props }">
       <div class="position-relative pt-xs-2 pl-xs-2 weather-wrap" v-bind="props">
-          <!-- :src="getImage(temperatureNow.weatherCode, true)" -->
-
         <img
-          :src="getImage(55, true)"
+          :src="getImage(temperatureNow.weatherCode, true)"
           alt="weather-icon"
           class="weather-icon"
         />
