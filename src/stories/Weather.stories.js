@@ -166,6 +166,60 @@ export const WeatherSnowy = {
   }
 }
 
+export const WeatherSnowy2 = {
+  render: (args) => ({
+    components: { Weather, VSpacer, VContainer },
+    setup() {
+      return args
+    },
+    template: `
+          <VContainer fluid max-width="560">
+              <Weather
+                  v-bind="args"
+                  mode="block"
+                  :latitude="43.0618"
+                  :longitude="141.3545"
+              />
+          </VContainer>
+      `
+  }),
+  name: 'Snowy 2',
+  args: {
+      modelValue: null,
+  },
+  parameters: {
+    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const WeatherSnowy3 = {
+  render: (args) => ({
+    components: { Weather, VSpacer, VContainer },
+    setup() {
+      return args
+    },
+    template: `
+          <VContainer fluid max-width="560">
+              <Weather
+                  v-bind="args"
+                  mode="block"
+                  :latitude="43.65107"
+                  :longitude="-79.347015"
+              />
+          </VContainer>
+      `
+  }),
+  name: 'Snowy 3',
+  args: {
+      modelValue: null,
+  },
+  parameters: {
+    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
 export const WeatherRainy = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
