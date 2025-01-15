@@ -18,7 +18,7 @@ export const MiniWidget = {
       },
       template: `
             <VContainer fluid height="200">
-                <VToolbar>
+                <VToolbar :elevation="2" color="white">
                     <VSpacer></VSpacer>
                     <Weather v-bind="args" />
                 </VToolbar>
@@ -42,7 +42,7 @@ export const WeatherBlock = {
         return args
       },
       template: `
-            <VContainer fluid max-width="560">
+            <VContainer fluid max-width="460">
                 <Weather v-bind="args" mode="block" />
             </VContainer>
         `
@@ -55,6 +55,37 @@ export const WeatherBlock = {
       docs: { source: { code: WeatherWidgetBlock, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
+}
+
+export const WeatherBlockMobile = {
+  render: (args) => ({
+    components: { Weather, VSpacer, VContainer },
+    setup() {
+      return args
+    },
+    template: `
+          <VContainer max-width="460">
+              <Weather v-bind="args" mode="block" />
+          </VContainer>
+      `
+  }),
+  name: 'Mobile Default',
+  args: {
+      modelValue: null,
+  },
+  argTypes: {
+    size: {
+      control: 'select',
+      options: [
+        'default',
+        'x-small'
+      ]
+    }
+  },
+  parameters: {
+    docs: { source: { code: WeatherWidgetBlock, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'mobile1' }
+  },
 }
 
 export const WeatherBlockLviv = {
@@ -70,6 +101,11 @@ export const WeatherBlockLviv = {
                     mode="block"
                     :latitude="49.842957"
                     :longitude="24.031111"
+                    :refreshRate="1000 * 60 * 60 * 2"
+                    :hotThreshold="25"
+                    :coldThreshold="-10"
+                    :precipitationThreshold="80"
+                    :defaultTextColorClass="'text-green-lighten-1'"
                 />
             </VContainer>
         `

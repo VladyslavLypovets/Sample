@@ -69,7 +69,7 @@ const optionsTemperature = ref({
         formatter: function (params) {
             let result = `${params[0].axisValue} `; // Відображення значення осі
             params.forEach(item => {
-                result += (item.value > 0 ? '+' : '') + item.value.toFixed(1) + '°C';
+                result += ' <b  class="ml-1">' + (item.value > 0 ? '+' : '') + item.value.toFixed(1) + '°C</b>';
             });
             return result;
         }
@@ -140,9 +140,9 @@ const optionsPrecipitation = ref({
     tooltip: {
         trigger: 'axis',
         formatter: function (params) {
-            let result = `<b>${params[0].axisValue}</b> `; // Відображення значення осі
+            let result = params[0].axisValue; // Відображення значення осі
             params.forEach(item => {
-                result += item.value.toFixed(0) + '%';
+                result += ' <b class="ml-1">' + item.value.toFixed(0) + '%</b>';
             });
             return result;
         }
@@ -203,9 +203,9 @@ const optionsWind = ref({
     tooltip: {
         trigger: 'axis',
         formatter: function (params) {
-            let result = `<b>${params[0].axisValue}</b> `; // Відображення значення осі
+            let result = params[0].axisValue // Відображення значення осі
             params.forEach(item => {
-                result += item.value.toFixed(0) + 'м/с'
+                result += ' <b class="ml-1">' + item.value.toFixed(0) + 'м/с</b>'
             });
             return result;
         }
@@ -244,27 +244,25 @@ const optionsWind = ref({
 </script>
 
 <template>
-    <VContainer height="200">
+    <VContainer height="200" class="py-1">
         <VChart v-if="activeChart === 'weather'" :option="optionsTemperature" autoresize />
         <VChart v-if="activeChart === 'precipitation'" :option="optionsPrecipitation" autoresize />
         <VChart v-if="activeChart === 'wind'" :option="optionsWind" autoresize />
     </VContainer>
-    <VContainer>
-    <div class="d-flex justify-space-around mt-4 flex-wrap">
+    <div class="d-flex justify-space-around flex-wrap">
         <div class="d-flex align-center text-subtitle-2 cursor-pointer" @click="activeChart = 'weather'">
-            <span class="indicator bg-light-green-darken-1 mr-2"></span>
+            <span class="indicator indicator-temperature mr-2"></span>
             температура
         </div>
         <div class="d-flex align-center text-subtitle-2 cursor-pointer" @click="activeChart = 'precipitation'">
-            <span class="indicator bg-pink-darken-1 mr-2"></span>
+            <span class="indicator indicator-precipitation mr-2"></span>
             опади
         </div>
         <div class="d-flex align-center text-subtitle-2 cursor-pointer" @click="activeChart = 'wind'">
-            <span class="indicator bg-blue-lighten-2 mr-2"></span>
+            <span class="indicator indicator-wind mr-2"></span>
             вітер
         </div>
     </div>
-    </VContainer>
 </template>
 
 <style lang="scss">
@@ -274,5 +272,20 @@ const optionsWind = ref({
     width: 34px;
     height: 3px;
     display: block;
+    @media (max-width: 767px) {
+        width: 24px;
+    }
+
+    &.indicator-temperature {
+        background: #99CC33;
+    }
+
+    &.indicator-precipitation {
+        background: #FF00D4 ;
+    }
+    
+    &.indicator-wind {
+        background: #00E5FF;
+    }
 }
 </style>

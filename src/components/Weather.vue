@@ -5,6 +5,7 @@ import { useTheme, useDisplay } from 'vuetify'
 import WeatherContent from './WeatherContent.vue'
 import { parse, isWithinInterval } from 'date-fns'
 
+const timezone = 'Europe/Kiev'
 const hour = 1000 * 60 * 60
 const day = 1000 * 60 * 60 * 24
 const theme = useTheme()
@@ -27,10 +28,6 @@ const props = defineProps({
     type: Number,
     default: 30.644694
   },
-  timezone: {
-    type: String,
-    default: 'Europe/Kiev'
-  },
   hotThreshold: {
     type: Number,
     default: 28
@@ -43,7 +40,7 @@ const props = defineProps({
     type: Number,
     default: 70
   },
-  color: String
+  defaultTextColorClass: String
 })
 const { mobile } = useDisplay()
 const temperatureNow = ref()
@@ -70,25 +67,56 @@ function updateDataIfNeeded() {
 }
 
 function setDaysNames() {
-  if (mobile.value) {
-    daysNames.value = [
-      `сьогодні, ${new Date().toLocaleDateString('ua', { weekday: 'short' })}`,
-      `завтра, ${new Date(+new Date() + day).toLocaleDateString('ua', { weekday: 'short' })}`,
-      `${new Date(+new Date() + day * 2).toLocaleDateString('ua', { weekday: 'long' })}`
-    ]
-  } else {
-    daysNames.value = [
-      `сьогодні, ${new Date().toLocaleDateString('ua', { weekday: 'short' })}`,
-      `завтра, ${new Date(+new Date() + day).toLocaleDateString('ua', { weekday: 'short' })}`,
-      `${new Date(+new Date() + day * 2).toLocaleDateString('ua', { weekday: 'long' })}`,
-      `${new Date(+new Date() + day * 3).toLocaleDateString('ua', { weekday: 'long' })}`,
-      `${new Date(+new Date() + day * 4).toLocaleDateString('ua', { weekday: 'long' })}`
-    ]
+  const weekDays = {
+    Mon: {
+      short: 'пн',
+      long: 'понеділок'
+    },
+    Tue: {
+      short: 'вт',
+      long: 'вівторок'
+    },
+    Wed: {
+      short: 'ср',
+      long: 'середа'
+    },
+    Thu: {
+      short: 'чт',
+      long: 'четвер'
+    },
+    Fri: {
+      short: 'пт',
+      long: 'пʼятниця'
+    },
+    Sat: {
+      short: 'сб',
+      long: 'субота'
+    },
+    Sun: {
+      short: 'нд',
+      long: 'неділя'
+    }
   }
+  const nextFiveDaysEnShort = [
+      new Date().toLocaleDateString('en', { weekday: 'short' }),
+      new Date(+new Date() + day).toLocaleDateString('en', { weekday: 'short' }),
+      new Date(+new Date() + day * 2).toLocaleDateString('en', { weekday: 'short' }),
+      new Date(+new Date() + day * 3).toLocaleDateString('en', { weekday: 'short' }),
+      new Date(+new Date() + day * 4).toLocaleDateString('en', { weekday: 'short' }),
+  ]
+
+  daysNames.value = nextFiveDaysEnShort.map((name, index) => {
+    if (index === 0) {
+      return `сьогодні, ${weekDays[name].short}`
+    }
+    if (index === 1) {
+      return `завтра, ${weekDays[name].short}`
+    }
+    return weekDays[name].long
+  })
 }
 
 async function fetchNewData() {
-  console.log('update')
   const params = {
     latitude: props.latitude,
     longitude: props.longitude,
@@ -101,7 +129,7 @@ async function fetchNewData() {
       'sunset',
       'precipitation_probability_max'
     ],
-    timezone: props.timezone,
+    timezone,
     forecast_days: 5,
     daily_units: {
       sunrise: 'iso8601',
@@ -189,8 +217,8 @@ function temperatureFormat(temperature) {
 }
 
 const textColor = computed(() => {
-  if (props.color) {
-    return props.color
+  if (props.defaultTextColorClass) {
+    return props.defaultTextColorClass
   }
   return theme.global.current.value.dark ? 'text-white' : 'text-grey-darken-1'
 })
@@ -230,25 +258,27 @@ function getImage(img, isCurrentWeatherIcon = false) {
 <template>
   <v-menu
     v-if="temperatureNow && mode === 'menu'"
-    :open-on-hover="true"
+    :open-on-hover="!mobile"
     location="bottom"
     :close-on-content-click="false"
   >
     <template v-slot:activator="{ props }">
-      <div class="position-relative pt-2 pl-2 weather-wrap" v-bind="props">
-        <div :class="`position-absolute top-1 left-1 text-body-1 ${textColor}`">
-          {{ temperatureFormat(temperatureNow.temperature) }} °C
-        </div>
+      <div class="position-relative pt-xs-2 pl-xs-2 weather-wrap" v-bind="props">
+          <!-- :src="getImage(temperatureNow.weatherCode, true)" -->
+
         <img
-          :src="getImage(temperatureNow.weatherCode, true)"
+          :src="getImage(55, true)"
           alt="weather-icon"
           class="weather-icon"
         />
+        <div :class="`temperature left-0 text-body-1 ${textColor}`">
+          {{ temperatureFormat(temperatureNow.temperature) }} °C
+        </div>
       </div>
     </template>
     <WeatherContent
       :data="model"
-      width="620"
+      width="460"
       :daysNames="daysNames"
       :temperatureNow="temperatureNow"
       :textColor="textColor"
@@ -275,10 +305,19 @@ function getImage(img, isCurrentWeatherIcon = false) {
   />
 </template>
 <style lang="scss">
-.weather-icon {
-  width: 100px;
+.temperature {
+  position: absolute;
+  top: 0px;
   @media (max-width: 767px) {
-    width: 75px;
+    position: static;
+    text-align: center;
+    margin-top: -12px;
+  }
+}
+.weather-icon {
+  width: 70px;
+  @media (max-width: 767px) {
+    width: 48px;
   }
 }
 </style>

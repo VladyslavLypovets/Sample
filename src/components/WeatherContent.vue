@@ -1,7 +1,7 @@
 <script setup>
 import WeatherCharts from './WeatherCharts.vue'
 import {precipitationText, hotDayText, coldDayText} from '@/utils/weatherTexts.js'
-import { useTheme } from 'vuetify'
+import { format } from 'date-fns'
 import { computed, inject } from 'vue'
 const props = defineProps({
     data: Object,
@@ -18,15 +18,14 @@ const props = defineProps({
 
 const notify = inject('notify')
 
-const theme = useTheme()
-
 function temperatureFormat(temperature) {
-    return temperature > 0 ? `+${+temperature.toFixed(0)}` : +temperature.toFixed(0)
+    const temp = +(temperature.toFixed(0))
+    return temp > 0 ? `+${temp}` : temp
 }
 
 function getTimeInFormat(timestamp) {
     const date = new Date(timestamp);
-    return `${date.getHours()}:${date.getMinutes()}`
+    return format(date, 'HH:mm')
 }
 
 function getColorForPrecipitationProbability(rainSum) {
@@ -73,58 +72,56 @@ function clickOnWeatherDay(data) {
             })
         })
 }
-
 </script>
 
 
 <template>
-    <VCard :width="width" max-width="100%" class="py-4" v-if="data">
-        <VRow class="mb-3">
-            <VCol
-                xs="3"
+    <VCard :width="width" max-width="100%" class="py-4 px-1 px-sm-3 card" v-if="data">
+        <div class="d-flex justify-space-between align-center px-2">
+            <div
+                cols="3"
                 class="d-flex justify-center align-center"
             >   
                 <img :src="getImage('sunrise')" alt="sunrise" class="sunrise-sunset-icon">
-                <span :class="`text-h6 ${textColor}`">
+                <span :class="`text-subtitle-1 ${textColor}`">
                     {{ getTimeInFormat(data.sunrise) }}
                 </span>
-            </VCol>
-            <VCol
-                xs="6"
+            </div>
+            <div
+                cols="6"
                 class="d-flex justify-center align-center"
             >
-                <img :src="getImage(temperatureNow.weatherCode, true)" alt="weather-icon" class="weather-icon">
-                <span :class="`text-h4 ${getColor(temperatureNow.temperature)}`">
+                <img :src="getImage(temperatureNow.weatherCode, true)" alt="weather-icon" class="weather-icon-main">
+                <span :class="`text-sm-h4 text-subtitle-1 ${getColor(temperatureNow.temperature)}`">
                     {{ temperatureFormat(temperatureNow.temperature) }}°C
                 </span>
                 
-            </VCol>
-            <VCol
-                xs="3"
+            </div>
+            <div
                 class="d-flex justify-center align-center"
             >
                 <img :src="getImage('sunset')" alt="sunset" class="sunrise-sunset-icon">
-                <span :class="`text-h6 ${textColor}`">
+                <span :class="`text-subtitle-1 ${textColor}`">
                     {{ getTimeInFormat(data.sunset) }}
                 </span>
-            </VCol>
-        </VRow>
+            </div>
+        </div>
         <div class="d-flex mb-3">
             <div
-                class="w-100 d-flex flex-column align-center cursor-pointer"
                 v-for="(day, index) in daysNames"
+                :class="`w-100 d-flex flex-column align-center cursor-pointer day-${index}`"
                 :key="index"
                 @click="clickOnWeatherDay(data.daily[index])"
             >
                 <span :class="`text-caption text-uppercase ${textColor}`">{{ day }}</span>
                 <div class="icon">
-                    <img :src="getImage(data.daily[index].weatherCode)" alt="weather-icon" class="weather-icon">
+                    <img :src="getImage(data.daily[index].weatherCode)" alt="weather-icon" class="weather-icon-for-next-days">
                 </div>
-                <p>
-                    <span :class="`text-h6 ${getColor(data.daily[index].temperatureMax)}`">
+                <p class="negative-margin">
+                    <span :class="`text-h6 mr-3 ${getColor(data.daily[index].temperatureMax)}`">
                         {{ temperatureFormat(data.daily[index].temperatureMax) + ' ' }}
                     </span>
-                    <span :class="`text-h6 ${getColor(data.daily[index].temperatureMax)}`">
+                    <span :class="`text-h6 opacity ${getColor(data.daily[index].temperatureMin)}`">
                         {{temperatureFormat(data.daily[index].temperatureMin)}}
                     </span>
                 </p>
@@ -147,26 +144,50 @@ function clickOnWeatherDay(data) {
     border-radius: 100px;
     background: grey;
 }
-
+.opacity {
+    opacity: 0.7;
+}
 .hot {
     color: #FFA800;
+    opacity: 1;
 }
 .cold {
     color: #36B9FF;
+    opacity: 1;
 }
 .heavy-precipitation {
     color: #EB2DCB;
+    opacity: 1;
 }
 .sunrise-sunset-icon {
-    width: 64px;
+    width: 60px;
     @media(max-width: 767px) {
-        width: 48px;
+        width: 40px;
     }
 }
-.weather-icon {
+.weather-icon-for-next-days {
+    width: 80px;
+    @media(max-width: 767px) {
+        width: 60px;
+    }
+}
+.weather-icon-main {
     width: 100px;
     @media(max-width: 767px) {
-        width: 75px;
+        width: 55px;
     }
+}
+.negative-margin {
+    margin-top: -12px;
+}
+.day-3,
+.day-4 {
+    @media (max-width: 767px) {
+        display: none !important;
+    }
+}
+
+.v-theme--dark.card {
+    background: #000;
 }
 </style>
