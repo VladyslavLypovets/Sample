@@ -3,9 +3,69 @@ import * as WeatherStories from './Weather.stories.js'
 
 <Meta of={WeatherStories} />
 
-Віджет в тулбарі
+# weather (прогноз погоди)
+Компонент, використовується для відображення інформації про **прогноз погоди для заданої місцевості**. <br />
+Компонент інтегрується з API прогнозу погоди, показуючи основні метеорологічні дані, такі як **температура**, **ймовірність опадів** та **вітер**. <br />
+Для встановлення потрібного місця слідкування за погодою оберіть відповідну довготу та широту (напр. :latitude="49.842957" :longitude="24.031111") <br />
+
+<br />
+---
+---
+
+#### додаткова документація:
+[open-meteo.com api](https://open-meteo.com/en/docs) <br />
+
+---
+---
+<br />
+
+#### імпорт:
+```js
+import Weather from 'shared/Weather
+```
+
+<br />
+---
+---
+---
+<br />
+
+## Widget in Toolbar
+### міні-віджет у тулбарі
 <Canvas of={WeatherStories.MiniWidget} />
-Віджет mode="block"
+<br />
+
+## Weather Київ (Україна)
+### приклад прогноза погоди за замовчуванням (mode="block")
 <Canvas of={WeatherStories.WeatherBlock} />
-Віджет mode="block" прогноз в м. Львів
+<br />
+
+## Weather Львів (Україна)
+### приклад прогноза погоди для м.Львів (mode="block")
 <Canvas of={WeatherStories.WeatherBlockLviv} />
+<br />
+
+## Weather Даллол (Ефіопія)
+### приклад жаркого регіону
+<Canvas of={WeatherStories.WeatherHot} />
+<br />
+
+## Weather Оймякон (Якутія)
+### приклад холодного регіону
+<Canvas of={WeatherStories.WeatherCold} />
+<br />
+
+## Weather Мон-Тремблан (Канада)
+### приклад сніжного регіону
+<Canvas of={WeatherStories.WeatherSnowy} />
+<br />
+
+## Weather Белен (Бразилія)
+### приклад дощового регіону
+<Canvas of={WeatherStories.WeatherRainy} />
+<br />
+
+## Weather Фінікс (США)
+### приклад контрастного регіону
+<Canvas of={WeatherStories.WeatherContrast} />
+<br />

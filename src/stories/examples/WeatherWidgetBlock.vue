@@ -1,5 +1,3 @@
-<template>
-    <VContainer fluid>
-        <Weather mode="block">
-    </VContainer>
-</template>
+<v-container fluid>
+    <weather mode="block" />
+</v-container>

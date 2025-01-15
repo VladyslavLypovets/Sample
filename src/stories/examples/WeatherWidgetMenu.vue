@@ -1,8 +1,6 @@
-<template>
-    <VContainer fluid height="200">
-        <VToolbar>
-            <VSpacer></VSpacer>
-            <Weather />
-        </VToolbar>
-    </VContainer>
-</template>
+<v-container fluid height="200">
+    <v-toolbar>
+        <v-spacer></v-spacer>
+        <weather />
+    </v-toolbar>
+</v-container>
