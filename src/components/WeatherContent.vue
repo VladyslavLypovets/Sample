@@ -188,6 +188,6 @@ function clickOnWeatherDay(data) {
 }
 
 .v-theme--dark.card {
-    background: #000;
+    background: #000 !important;
 }
 </style>
