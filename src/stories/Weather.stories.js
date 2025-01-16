@@ -1,6 +1,6 @@
 import Weather from '@/components/Weather.vue'
 import WeatherMini from './examples/Weather-Mini.vue?raw'
-import WeatherWidgetBlock from './examples/WeatherWidgetBlock.vue?raw'
+import WeatherBlock from './examples/Weather-Block.vue?raw'
 import WeatherConfiguration from './examples/Weather-Configuration.vue?raw'
 import { VToolbar, VSpacer, VContainer } from 'vuetify/lib/components/index.mjs'
 
@@ -43,7 +43,7 @@ export const MiniMobile = {
   }
 }
 
-export const WeatherBlock = {
+export const BlockDesktopDefault = {
     render: (args) => ({
       components: { Weather, VSpacer, VContainer },
       setup() {
@@ -60,12 +60,12 @@ export const WeatherBlock = {
         modelValue: null,
     },
     parameters: {
-      docs: { source: { code: WeatherWidgetBlock, format: true, language: 'html' } },
+      docs: { source: { code: WeatherBlock, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
 }
 
-export const WeatherBlockMobile = {
+export const BlockMobileDefault = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -91,12 +91,12 @@ export const WeatherBlockMobile = {
     }
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlock, format: true, language: 'html' } },
+    docs: { source: { code: WeatherBlock, format: true, language: 'html' } },
     viewport: { defaultViewport: 'mobile1' }
   },
 }
 
-export const WeatherBlockLviv = {
+export const ConfigurationLviv = {
     render: (args) => ({
       components: { Weather, VSpacer, VContainer },
       setup() {
@@ -110,9 +110,9 @@ export const WeatherBlockLviv = {
                     :latitude="49.842957"
                     :longitude="24.031111"
                     :refreshRate="1000 * 60 * 60 * 2"
-                    :hotThreshold="25"
-                    :coldThreshold="-10"
-                    :precipitationThreshold="80"
+                    :hotThreshold="28"
+                    :coldThreshold="-7"
+                    :precipitationThreshold="70"
                 />
             </VContainer>
         `
@@ -127,8 +127,7 @@ export const WeatherBlockLviv = {
     }
 }
 
-
-export const WeatherContrast = {
+export const ConfigurationContrast = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -155,7 +154,7 @@ export const WeatherContrast = {
   }
 }
 
-export const WeatherContrast2 = {
+export const ConfigurationContrast2 = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -182,7 +181,7 @@ export const WeatherContrast2 = {
   }
 }
 
-export const WeatherHot = {
+export const ConfigurationHot = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -210,7 +209,7 @@ export const WeatherHot = {
 }
 
 
-export const WeatherCold = {
+export const ConfigurationCold = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -237,7 +236,7 @@ export const WeatherCold = {
   }
 }
 
-export const WeatherFogy = {
+export const ConfigurationFogy = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -264,7 +263,7 @@ export const WeatherFogy = {
   }
 }
 
-export const WeatherSnowy = {
+export const ConfigurationSnowy = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -291,7 +290,7 @@ export const WeatherSnowy = {
   }
 }
 
-export const WeatherSnowy2 = {
+export const ConfigurationSnowy2 = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -318,7 +317,7 @@ export const WeatherSnowy2 = {
   }
 }
 
-export const WeatherSnowy3 = {
+export const ConfigurationSnowy3 = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -345,7 +344,7 @@ export const WeatherSnowy3 = {
   }
 }
 
-export const WeatherRainy = {
+export const ConfigurationRainy = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -372,7 +371,7 @@ export const WeatherRainy = {
   }
 }
 
-export const WeatherRainy2 = {
+export const ConfigurationRainy2 = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -399,7 +398,7 @@ export const WeatherRainy2 = {
   }
 }
 
-export const WeatherRainy3 = {
+export const ConfigurationRainy3 = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -426,7 +425,7 @@ export const WeatherRainy3 = {
   }
 }
 
-export const WeatherRainy4 = {
+export const ConfigurationRainy4 = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
@@ -453,7 +452,7 @@ export const WeatherRainy4 = {
   }
 }
 
-export const WeatherRainy5 = {
+export const ConfigurationRainy5 = {
   render: (args) => ({
     components: { Weather, VSpacer, VContainer },
     setup() {
