@@ -1,7 +1,7 @@
 import Weather from '@/components/Weather.vue'
-import WeatherWidgetMenu from './examples/WeatherWidgetMenu.vue?raw'
+import WeatherMini from './examples/Weather-Mini.vue?raw'
 import WeatherWidgetBlock from './examples/WeatherWidgetBlock.vue?raw'
-import WeatherWidgetBlockInLviv from './examples/WeatherWidgetBlockInLviv.vue?raw'
+import WeatherConfiguration from './examples/Weather-Configuration.vue?raw'
 import { VToolbar, VSpacer, VContainer } from 'vuetify/lib/components/index.mjs'
 
 export default {
@@ -10,7 +10,7 @@ export default {
     subcomponents: { VToolbar, VSpacer, VContainer }
 }
 
-export const MiniWidget = {
+export const MiniDesktop = {
     render: (args) => ({
       components: { Weather, VToolbar, VSpacer, VContainer },
       setup() {
@@ -25,14 +25,22 @@ export const MiniWidget = {
             </VContainer>
         `
     }),
-    name: 'Mini Widget',
+    name: 'Mini Desktop',
     args: {
         modelValue: null
     },
     parameters: {
-      docs: { source: { code: WeatherWidgetMenu, format: true, language: 'html' } },
+      docs: { source: { code: WeatherMini, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
+}
+
+export const MiniMobile = {
+  ...MiniDesktop,
+  name: 'Mini Mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
 }
 
 export const WeatherBlock = {
@@ -114,7 +122,7 @@ export const WeatherBlockLviv = {
         modelValue: null,
     },
     parameters: {
-      docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+      docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
 }
@@ -142,7 +150,7 @@ export const WeatherContrast = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -169,7 +177,7 @@ export const WeatherContrast2 = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -196,7 +204,7 @@ export const WeatherHot = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -224,7 +232,7 @@ export const WeatherCold = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -251,7 +259,7 @@ export const WeatherFogy = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -278,7 +286,7 @@ export const WeatherSnowy = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -305,7 +313,7 @@ export const WeatherSnowy2 = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -332,7 +340,7 @@ export const WeatherSnowy3 = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -359,7 +367,7 @@ export const WeatherRainy = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -386,7 +394,7 @@ export const WeatherRainy2 = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -413,7 +421,7 @@ export const WeatherRainy3 = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -440,7 +448,7 @@ export const WeatherRainy4 = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
@@ -467,7 +475,7 @@ export const WeatherRainy5 = {
       modelValue: null,
   },
   parameters: {
-    docs: { source: { code: WeatherWidgetBlockInLviv, format: true, language: 'html' } },
+    docs: { source: { code: WeatherConfiguration, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
