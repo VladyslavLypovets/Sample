@@ -8,7 +8,7 @@ export default {
     subcomponents: { VToolbar }
 }
 
-export const Example = {
+export const Desktop = {
     render: (args) => ({
       components: { ExchangeRates, VToolbar },
       setup() {},
@@ -18,10 +18,19 @@ export const Example = {
             </VToolbar>
         `
     }),
-    name: 'Example',
+    name: 'Desktop',
     args: {},
     parameters: {
       docs: { source: { code: ExchangeRatesExample, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
+}
+
+
+export const Mobile = {
+  ...Desktop,
+  name: 'Mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
+  }
 }
