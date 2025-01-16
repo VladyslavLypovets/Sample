@@ -18,7 +18,7 @@ export const MiniWidget = {
       },
       template: `
             <VContainer fluid height="200">
-                <VToolbar :elevation="2" color="white">
+                <VToolbar :elevation="2" class="custom-toolbar">
                     <VSpacer></VSpacer>
                     <Weather v-bind="args" />
                 </VToolbar>
@@ -58,30 +58,7 @@ export const WeatherBlock = {
 }
 
 export const WeatherBlockMobile = {
-  render: (args) => ({
-    components: { Weather, VSpacer, VContainer },
-    setup() {
-      return args
-    },
-    template: `
-          <VContainer max-width="460">
-              <Weather v-bind="args" mode="block" />
-          </VContainer>
-      `
-  }),
-  name: 'Mobile Default',
-  args: {
-      modelValue: null,
-  },
-  argTypes: {
-    size: {
-      control: 'select',
-      options: [
-        'default',
-        'x-small'
-      ]
-    }
-  },
+  ...WeatherBlock,
   parameters: {
     docs: { source: { code: WeatherWidgetBlock, format: true, language: 'html' } },
     viewport: { defaultViewport: 'mobile1' }
