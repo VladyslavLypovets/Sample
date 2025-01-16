@@ -1,5 +1,6 @@
 <script setup>
-import { ref, onMounted, inject } from 'vue'
+import { ref, onMounted, inject, computed } from 'vue'
+import { useTheme, useDisplay } from 'vuetify'
 const apiUrl = 'https://api.privatbank.ua/p24api/pubinfo?exchange&coursid=5';
 const symbols = {
     'EUR': '€',
@@ -8,6 +9,11 @@ const symbols = {
 
 const rates = ref();
 const notify = inject('notify')
+
+const { mobile } = useDisplay()
+const show = ref(false)
+const theme = useTheme()
+const textColor = computed(() => theme.global.current.value.dark ? 'text-white' : 'text-grey-darken-1')
 
 async function fetchRates() {
     try {
@@ -38,6 +44,9 @@ function copyToClipboard(rate) {
             width: 300
         })
     })
+    if (mobile.value) {
+        show.value = !show.value
+    }
 }
 
 onMounted(fetchRates);
@@ -48,12 +57,17 @@ onMounted(fetchRates);
         <div
             v-for="rate in rates"
             :key="rate.ccy"
-            class="text-grey-darken-1 px-3 py-1 cursor-pointer"
+            :class="`${textColor} px-3 py-1 cursor-pointer`"
             @click="copyToClipboard(rate)"
         >
             {{ symbols[rate.ccy] }} {{ rate.optimal }}
         </div>
-        <v-tooltip activator="#rates" location="bottom" open-delay="1000">
+        <v-tooltip
+            activator="#rates"
+            location="bottom"
+            open-delay="1000"
+            v-model="show"
+        >
             <div
                 v-for="rate in rates"
                 :key="rate.ccy"

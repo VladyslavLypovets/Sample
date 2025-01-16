@@ -1,19 +1,20 @@
 import ExchangeRates from '@/components/ExchangeRates.vue'
-import { VToolbar} from 'vuetify/lib/components/index.mjs'
+import { VToolbar, VSpacer } from 'vuetify/lib/components/index.mjs'
 import ExchangeRatesExample from './examples/ExchangeRates.vue?raw'
 
 export default {
     title: 'SLON/DISPLAY/exchange-rates',
     component: ExchangeRates,
-    subcomponents: { VToolbar }
+    subcomponents: { VToolbar, VSpacer }
 }
 
 export const Desktop = {
     render: (args) => ({
-      components: { ExchangeRates, VToolbar },
+      components: { ExchangeRates, VToolbar, VSpacer },
       setup() {},
       template: `
-            <VToolbar :elevation="2" color="white">
+            <VToolbar :elevation="2" class="custom-toolbar">
+                <VSpacer></VSpacer>
                 <exchange-rates v-bind="args" />
             </VToolbar>
         `

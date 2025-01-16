@@ -40,7 +40,8 @@ const props = defineProps({
     type: Number,
     default: 70
   },
-  defaultTextColorClass: String
+  defaultTextColorClass: String,
+  placeName: String
 })
 const { mobile } = useDisplay()
 const temperatureNow = ref()
@@ -254,12 +255,15 @@ function getImage(img, isCurrentWeatherIcon = false) {
 
   return weatherIconUrl + iconName
 }
+const menu = ref(false)
 </script>
 <template>
   <v-menu
     v-if="temperatureNow && mode === 'menu'"
     :open-on-hover="!mobile"
+    v-model="menu"
     location="bottom"
+    :attach="mobile ? 'div.fullscreen-menu-content' : undefined"
     :close-on-content-click="false"
   >
     <template v-slot:activator="{ props }">
@@ -277,6 +281,7 @@ function getImage(img, isCurrentWeatherIcon = false) {
     <WeatherContent
       :data="model"
       width="460"
+      height="100%"
       :daysNames="daysNames"
       :temperatureNow="temperatureNow"
       :textColor="textColor"
@@ -285,8 +290,17 @@ function getImage(img, isCurrentWeatherIcon = false) {
       :coldThreshold="props.coldThreshold"
       :defaultActiveChart="defaultActiveChart"
       :getImage="getImage"
+      :placeName="placeName"
     />
   </v-menu>
+  <div class="fullscreen-menu" v-show="menu">
+    <div class="fullscreen-menu-content"></div>
+    <f-btn
+      icon="mdi-close"
+      block
+      style="font-size: 20px"
+    />
+  </div>
 
   <WeatherContent
     v-if="model && mode === 'block'"
@@ -300,6 +314,7 @@ function getImage(img, isCurrentWeatherIcon = false) {
     :coldThreshold="props.coldThreshold"
     :defaultActiveChart="defaultActiveChart"
     :getImage="getImage"
+    :placeName="placeName"
   />
 </template>
 <style lang="scss">
@@ -317,5 +332,41 @@ function getImage(img, isCurrentWeatherIcon = false) {
   @media (max-width: 767px) {
     width: 48px;
   }
+}
+
+.fullscreen-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: white;
+  z-index: 1000;
+  overflow: auto;
+  display: none;
+  flex-direction: column;
+  
+  @media (max-width: 767px) {
+    display: flex;
+  }
+
+  .fullscreen-menu-content {
+    .v-card {
+      box-shadow: none;
+    }
+  }
+  
+  .v-overlay__content,
+  .v-overlay-container,
+  .v-overlay {
+    position: static;
+    max-width: 100% !important;
+    max-height: calc(100vh - 48px);
+    height: calc(100vh - 48px);
+  }
+}
+.v-theme--dark .fullscreen-menu{
+  background: #212121;
+  
 }
 </style>

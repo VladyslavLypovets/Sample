@@ -13,7 +13,8 @@ const props = defineProps({
     coldThreshold: Number,
     width: String,
     defaultActiveChart: String,
-    getImage: Function
+    getImage: Function,
+    placeName: String
 })
 
 const notify = inject('notify')
@@ -92,9 +93,12 @@ function clickOnWeatherDay(data) {
                 class="d-flex justify-center align-center"
             >
                 <img :src="getImage(temperatureNow.weatherCode, true)" alt="weather-icon" class="weather-icon-main">
-                <span :class="`text-sm-h4 text-subtitle-1 ${getColor(temperatureNow.temperature)}`">
-                    {{ temperatureFormat(temperatureNow.temperature) }}°C
-                </span>
+                <div>
+                    <span :class="`text-sm-h4 text-subtitle-1 ${getColor(temperatureNow.temperature)}`">
+                        {{ temperatureFormat(temperatureNow.temperature) }}°C
+                    </span>
+                    <p :class="`text-caption m-0 text-center text-uppercase ${textColor}`">{{placeName}}</p>
+                </div>
                 
             </div>
             <div

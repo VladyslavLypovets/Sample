@@ -20,7 +20,7 @@ export const MiniDesktop = {
             <VContainer fluid height="200">
                 <VToolbar :elevation="2" class="custom-toolbar">
                     <VSpacer></VSpacer>
-                    <Weather v-bind="args" />
+                    <Weather v-bind="args" placeName="Київ"/>
                 </VToolbar>
             </VContainer>
         `
@@ -51,7 +51,7 @@ export const BlockDesktopDefault = {
       },
       template: `
             <VContainer fluid max-width="500">
-                <Weather v-bind="args" mode="block" />
+                <Weather v-bind="args" mode="block" placeName="Київ" />
             </VContainer>
         `
     }),
