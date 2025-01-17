@@ -84,6 +84,7 @@ export const ConfigurationLviv = {
             <VContainer fluid max-width="500">
                 <Weather
                     v-bind="args"
+                    placeName="Львів"
                     mode="block"
                     :latitude="49.842957"
                     :longitude="24.031111"
@@ -116,6 +117,7 @@ export const ConfigurationContrast = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Фінікс"
                   :latitude="33.4484"
                   :longitude="-112.0740"
               />
@@ -143,6 +145,7 @@ export const ConfigurationContrast2 = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Улан-Батор"
                   :latitude="47.9167"
                   :longitude="106.9170"
               />
@@ -170,6 +173,7 @@ export const ConfigurationHot = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Даллол"
                   :latitude="14.2417"
                   :longitude="40.3000"
               />
@@ -198,6 +202,7 @@ export const ConfigurationCold = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Оймякон"
                   :latitude="63.4641"
                   :longitude="142.7737"
               />
@@ -225,6 +230,7 @@ export const ConfigurationFogy = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Ріо-де-Жанейро"
                   :latitude="-22.9068"
                   :longitude="-43.1729"
               />
@@ -252,6 +258,7 @@ export const ConfigurationSnowy = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Мон-Тремблан"
                   :latitude="46.1180"
                   :longitude="-74.5962"
               />
@@ -279,6 +286,7 @@ export const ConfigurationSnowy2 = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Саппоро"
                   :latitude="43.0618"
                   :longitude="141.3545"
               />
@@ -306,6 +314,7 @@ export const ConfigurationSnowy3 = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Торонто"
                   :latitude="43.65107"
                   :longitude="-79.347015"
               />
@@ -333,6 +342,7 @@ export const ConfigurationRainy = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Белен"
                   :latitude="-1.4558"
                   :longitude="-48.5044"
               />
@@ -360,6 +370,7 @@ export const ConfigurationRainy2 = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Кіто"
                   :latitude="-0.1807"
                   :longitude="-78.4678"
               />
@@ -387,6 +398,7 @@ export const ConfigurationRainy3 = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Берген"
                   :latitude="60.39299"
                   :longitude="5.32415"
               />
@@ -414,6 +426,7 @@ export const ConfigurationRainy4 = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Лібревіль"
                   :latitude="0.4162"
                   :longitude="9.4673"
               />
@@ -441,6 +454,7 @@ export const ConfigurationRainy5 = {
               <Weather
                   v-bind="args"
                   mode="block"
+                  placeName="Флоре"
                   :latitude="61.6030" 
                   :longitude="5.0314"
               />
