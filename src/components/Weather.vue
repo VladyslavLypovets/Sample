@@ -258,49 +258,50 @@ function getImage(img, isCurrentWeatherIcon = false) {
 const menu = ref(false)
 </script>
 <template>
-  <v-menu
-    v-if="temperatureNow && mode === 'menu'"
-    :open-on-hover="!mobile"
-    v-model="menu"
-    location="bottom"
-    :attach="mobile ? 'div.fullscreen-menu-content' : undefined"
-    :close-on-content-click="false"
-  >
-    <template v-slot:activator="{ props }">
-      <div class="position-relative pt-xs-2 pl-xs-2 weather-wrap" v-bind="props">
-        <img
-          :src="getImage(temperatureNow.weatherCode, true)"
-          alt="weather-icon"
-          class="weather-icon"
-        />
-        <div :class="`temperature left-0 text-body-1 ${textColor}`">
-          {{ temperatureFormat(temperatureNow.temperature) }} °C
+  <template v-if="temperatureNow && mode === 'menu'">
+    <v-menu
+      :open-on-hover="!mobile"
+      v-model="menu"
+      location="bottom"
+      :attach="mobile ? 'div.fullscreen-menu-content' : undefined"
+      :close-on-content-click="false"
+    >
+      <template v-slot:activator="{ props }">
+        <div class="position-relative pt-xs-2 pl-xs-2 weather-wrap" v-bind="props">
+          <img
+            :src="getImage(temperatureNow.weatherCode, true)"
+            alt="weather-icon"
+            class="weather-icon"
+          />
+          <div :class="`temperature left-0 text-body-1 ${textColor}`">
+            {{ temperatureFormat(temperatureNow.temperature) }} °C
+          </div>
         </div>
-      </div>
-    </template>
-    <WeatherContent
-      :data="model"
-      width="460"
-      height="100%"
-      :daysNames="daysNames"
-      :temperatureNow="temperatureNow"
-      :textColor="textColor"
-      :precipitationThreshold="props.precipitationThreshold"
-      :hotThreshold="props.hotThreshold"
-      :coldThreshold="props.coldThreshold"
-      :defaultActiveChart="defaultActiveChart"
-      :getImage="getImage"
-      :placeName="placeName"
-    />
-  </v-menu>
-  <div class="fullscreen-menu" v-show="menu">
-    <div class="fullscreen-menu-content"></div>
-    <f-btn
-      icon="mdi-close"
-      block
-      style="font-size: 20px"
-    />
-  </div>
+      </template>
+      <WeatherContent
+        :data="model"
+        width="460"
+        height="100%"
+        :daysNames="daysNames"
+        :temperatureNow="temperatureNow"
+        :textColor="textColor"
+        :precipitationThreshold="props.precipitationThreshold"
+        :hotThreshold="props.hotThreshold"
+        :coldThreshold="props.coldThreshold"
+        :defaultActiveChart="defaultActiveChart"
+        :getImage="getImage"
+        :placeName="placeName"
+      />
+    </v-menu>
+    <div class="fullscreen-menu" v-show="menu && mode === 'menu'">
+      <div class="fullscreen-menu-content"></div>
+      <f-btn
+        icon="mdi-close"
+        block
+        style="font-size: 20px"
+      />
+    </div>
+  </template>
 
   <WeatherContent
     v-if="model && mode === 'block'"

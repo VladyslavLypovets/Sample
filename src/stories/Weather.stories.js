@@ -66,7 +66,7 @@ export const BlockDesktopDefault = {
 }
 
 export const WeatherBlockMobile = {
-  ...WeatherBlock,
+  ...BlockDesktopDefault,
   name: 'Mobile Default',
   parameters: {
     docs: { source: { code: WeatherBlock, format: true, language: 'html' } },
