@@ -78,10 +78,9 @@ function clickOnWeatherDay(data) {
 
 <template>
     <VCard :width="width" max-width="100%" class="py-4 px-1 px-sm-3 card" v-if="data">
-        <div class="d-flex justify-space-between align-center px-2">
+        <div class="d-flex justify-space-between align-center px-2 flex-wrap">
             <div
-                cols="3"
-                class="d-flex justify-center align-center"
+                class="d-flex justify-center align-center sunrise-sunset"
             >   
                 <img :src="getImage('sunrise')" alt="sunrise" class="sunrise-sunset-icon">
                 <span :class="`text-subtitle-1 ${textColor}`">
@@ -89,8 +88,7 @@ function clickOnWeatherDay(data) {
                 </span>
             </div>
             <div
-                cols="6"
-                class="d-flex justify-center align-center"
+                class="d-flex justify-center align-center today-info"
             >
                 <img :src="getImage(temperatureNow.weatherCode, true)" alt="weather-icon" class="weather-icon-main">
                 <div>
@@ -102,7 +100,7 @@ function clickOnWeatherDay(data) {
                 
             </div>
             <div
-                class="d-flex justify-center align-center"
+                class="d-flex justify-center align-center sunrise-sunset"
             >
                 <img :src="getImage('sunset')" alt="sunset" class="sunrise-sunset-icon">
                 <span :class="`text-subtitle-1 ${textColor}`">
@@ -193,5 +191,18 @@ function clickOnWeatherDay(data) {
 
 .v-theme--dark.card {
     background: #000 !important;
+}
+@media (max-width: 767px) {
+    .today-info {
+        width: 100%;
+        order: 1;
+        margin-bottom: 4px;
+    }
+    
+    .sunrise-sunset {
+        width: 50%;
+        order: 2;
+        margin-bottom: 4px;
+    }
 }
 </style>
