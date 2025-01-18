@@ -62,6 +62,7 @@ function updateChip(index) {
 }
 
 function deleteChip(chip) {
+  console.log(chip)
   model.value = model.value.filter((v) => v.id != chip.id)
 }
 
@@ -144,8 +145,8 @@ function comparator(a, b) {
 .chip-ghost {
   opacity: 1 !important;
 }
-.sortable-drag {
-  display: none;
+span.sortable-drag {
+  opacity: 0 !important;
 }
 </style>
 
