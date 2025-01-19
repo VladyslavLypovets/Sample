@@ -3,7 +3,7 @@ import SDateFieldDefault from './examples/SDateField-default.vue?raw'
 import SDateFieldMultiple from './examples/SDateField-multiple.vue?raw'
 import SDateFieldRange from './examples/SDateField-range.vue?raw'
 import SDateAllowedDates from './examples/SDateField-allowedDates.vue?raw'
-
+import SDateFieldMessages from './examples/SDateField-messages.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-date-field',
@@ -298,6 +298,63 @@ export const AllowedDates = {
   },
   parameters: {
     docs: { source: { code: SDateAllowedDates, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Messages = {
+  render: (args) => ({
+    components: { SDateField },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-date-field v-bind="args"></s-date-field>
+    `
+  }),
+  name: 'Messages',
+  args: {
+    modelValue: undefined,
+    quickDates: [
+      'day-before-yesterday',
+      'yesterday',
+      'today',
+      'tomorrow',
+      'day-after-tomorrow',
+      'day-after-after-tomorrow',
+      'in-week',
+      'in-two-weeks',
+      'in-three-weeks',
+      'in-month',
+      'in-two-months',
+      'in-year'
+    ]
+  },
+  argTypes: {
+    modelValue: {
+      type: 'text',
+      control: 'text'
+    },
+    quickDates: {
+      control: 'multi-select',
+      options: [
+        'day-before-yesterday',
+        'yesterday',
+        'today',
+        'tomorrow',
+        'day-after-tomorrow',
+        'day-after-after-tomorrow',
+        'in-week',
+        'in-two-weeks',
+        'in-three-weeks',
+        'in-month',
+        'in-two-months',
+        'in-year'
+      ]
+    }
+  },
+  parameters: {
+    docs: { source: { code: SDateFieldMessages, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

@@ -1,6 +1,7 @@
 import STimeField from '@/components/STimeField.vue'
 import STimeFieldCode from './examples/STimeField-default.vue?raw'
 import STimeFieldAllowedTimeCode from './examples/STimeField-allowedTime.vue?raw'
+import STimeFieldMessagesCode from './examples/STimeField-messages.vue?raw'
 
 export default {
   title: 'SLON/INPUTS/s-time-field',
@@ -75,6 +76,32 @@ export const AllowedTime = {
   },
   parameters: {
     docs: { source: { code: STimeFieldAllowedTimeCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Messages = {
+  render: (args) => ({
+    components: { STimeField },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-time-field v-bind="args"></s-time-field>
+    `
+  }),
+  name: 'Messages',
+  args: {
+    modelValue: undefined
+  },
+  argTypes: {
+    modelValue: {
+      type: 'text',
+      control: 'text'
+    }
+  },
+  parameters: {
+    docs: { source: { code: STimeFieldMessagesCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
