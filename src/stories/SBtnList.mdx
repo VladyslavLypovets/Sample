@@ -1,0 +1,43 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as SBtnListStories from './SBtnList.stories.js'
+
+<Meta of={SBtnListStories} />
+
+# s-btn-list (кнопка зі списком)
+Компонент, який комбінує функціональність випадаючого списку та кнопки. <br />
+Він **дозволяє вибирати один елемент із набору значень**, автоматично **змінюючи вибраний елемент** та його **колір** у кнопці. <br />
+
+---
+---
+<br />
+#### популярні властивості та класи:
+- **hide-selected** приховувує вже вибране значення; <br />
+- **icon-size** задає розмір іконки всередині кнопки (напр. icon-size="32"); <br />
+- **block** робить кнопку блоковим елементом, що займає всю ширину контейнера; <br />
+- **width**, **max-width**, **min-width** регулюють ширину (напр. width="120px", max-width="200px", min-width="100px", width="50%"); <br />
+- **height**, **max-height**, **min-height** регулюють висоту (напр. height="48px", max-height="80px", min-height="40px", height="100%"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[buttons](https://vuetifyjs.com/en/components/buttons) <br />
+[v-btn api](https://vuetifyjs.com/en/api/v-btn/) <br />
+[lists](https://vuetifyjs.com/en/components/lists/) <br />
+[v-list api](https://vuetifyjs.com/en/api/v-list/) <br />
+[v-list-group api](https://vuetifyjs.com/en/api/v-list-group/) <br />
+[v-list-item api](https://vuetifyjs.com/en/api/v-list-item/) <br />
+[v-list-item-title api](https://vuetifyjs.com/en/api/v-list-item-title/) <br />
+[overflow-btns](https://v2.vuetifyjs.com/en/components/overflow-btns/) <br />
+[v-overflow-btn api](https://v2.vuetifyjs.com/en/api/v-overflow-btn/) <br />
+
+---
+---
+---
+<br />
+
+## Example
+### приклади
+<Canvas of={SBtnListStories.Example} />
+<br />
