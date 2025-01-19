@@ -191,7 +191,7 @@ export const Range = {
       'previous-six-months',
       'previous-year'
     ],
-    multiple: 'range'
+    multiple: 'range',
   },
   argTypes: {
     modelValue: {
@@ -328,7 +328,8 @@ export const Messages = {
       'in-month',
       'in-two-months',
       'in-year'
-    ]
+    ],
+    messages: true
   },
   argTypes: {
     modelValue: {

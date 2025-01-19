@@ -3,8 +3,9 @@ import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import SDatePicker from './SDatePicker.vue'
-import { format } from 'date-fns'
+import { format, parse, isToday, isYesterday, isTomorrow } from 'date-fns'
 import { uk, ru } from 'date-fns/locale'
+import { getWeekdayName } from '@/utils/weekdays.js'
 
 const model = defineModel()
 const props = defineProps({
@@ -69,7 +70,11 @@ const props = defineProps({
   multiple: [Number, Boolean, String],
   allowedDates: [Array],
   min: [String],
-  max: [String]
+  max: [String],
+  messages: {
+    type: Boolean,
+    default: false
+  }
 })
 
 const { mobile } = useDisplay()
@@ -141,6 +146,38 @@ const fieldSufix = computed(() => {
 const fieldWidth = computed(() => {
   return props.multiple == 'range' ? '24ch' : '12.6ch'
 })
+
+const message = computed(() => {
+  if(!model.value){
+    return {
+      text: '',
+      color: ''
+    }
+  }
+  const date = parse(model.value, 'dd.MM.yyyy', new Date())
+  if (isToday(date)) {
+    return {
+      text: '',
+      color: ''
+    }
+  }
+  if (isTomorrow(date)) {
+    return {
+      text: 'завтра',
+      color: 'grey-darken-1'
+    }
+  }
+  if (isYesterday(date)) {
+    return {
+      text: 'вчора',
+      color: 'primary'
+    }
+  }
+  return {
+    text: getWeekdayName(date, 'long'),
+    color: 'warning'
+  }
+})
 </script>
 
 <template>
@@ -169,6 +206,9 @@ const fieldWidth = computed(() => {
         <template v-if="mobile || isActive || isHovered || !date" #append-inner>
           <v-icon v-if="date != null" @click.stop="clearField">mdi-close</v-icon>
           <v-icon v-else>{{ fieldIcon }}</v-icon>
+        </template>
+        <template #details v-if="messages && model">
+          <span :class="`text-${message.color}`">{{ message.text }}</span>
         </template>
       </v-text-field>
     </template>

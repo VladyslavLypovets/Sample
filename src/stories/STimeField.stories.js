@@ -92,7 +92,8 @@ export const Messages = {
   }),
   name: 'Messages',
   args: {
-    modelValue: undefined
+    modelValue: undefined,
+    messages: true
   },
   argTypes: {
     modelValue: {

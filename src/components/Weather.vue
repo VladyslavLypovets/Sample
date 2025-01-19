@@ -3,7 +3,8 @@ import { onMounted, ref, computed } from 'vue'
 import { fetchWeatherApi } from 'openmeteo'
 import { useTheme, useDisplay } from 'vuetify'
 import WeatherContent from './WeatherContent.vue'
-import { parse, isWithinInterval } from 'date-fns'
+import { isWithinInterval } from 'date-fns'
+import { getWeekdayName } from '@/utils/weekdays.js'
 
 const timezone = 'Europe/Kiev'
 const hour = 1000 * 60 * 60
@@ -98,22 +99,22 @@ function setDaysNames() {
       long: 'неділя'
     }
   }
-  const nextFiveDaysEnShort = [
-      new Date().toLocaleDateString('en', { weekday: 'short' }),
-      new Date(+new Date() + day).toLocaleDateString('en', { weekday: 'short' }),
-      new Date(+new Date() + day * 2).toLocaleDateString('en', { weekday: 'short' }),
-      new Date(+new Date() + day * 3).toLocaleDateString('en', { weekday: 'short' }),
-      new Date(+new Date() + day * 4).toLocaleDateString('en', { weekday: 'short' }),
+  const nextFiveDays = [
+      new Date(),
+      new Date(+new Date() + day),
+      new Date(+new Date() + day * 2),
+      new Date(+new Date() + day * 3),
+      new Date(+new Date() + day * 4),
   ]
 
-  daysNames.value = nextFiveDaysEnShort.map((name, index) => {
+  daysNames.value = nextFiveDays.map((day, index) => {
     if (index === 0) {
-      return `сьогодні, ${weekDays[name].short}`
+      return `сьогодні, ${getWeekdayName(day, 'short')}`
     }
     if (index === 1) {
-      return `завтра, ${weekDays[name].short}`
+      return `завтра, ${getWeekdayName(day, 'short')}`
     }
-    return weekDays[name].long
+    return getWeekdayName(day, 'long')
   })
 }
 

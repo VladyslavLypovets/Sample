@@ -1,30 +1,47 @@
-import { VBtn, VList } from 'vuetify/lib/components/index.mjs'
 import SBtnListCode from './examples/SBtnList.vue?raw'
+import SBtnList from '@/components/SBtnList.vue'
 
 export default {
   title: 'SLON/BUTTONS/s-btn-list',
-  component: VBtn
+  component: SBtnList
 }
 
 export const Example = {
   render: (args) => ({
-    components: { VBtn },
+    components: { SBtnList },
     setup() {
       return { args }
     },
     template: `
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;">
-        <s-btn icon="mdi-elephant" />
-        <s-btn icon="mdi-elephant" color="primary" />
-        <s-btn icon="mdi-elephant" color="success" />
-        <s-btn icon="mdi-elephant" color="warning" />
-        <s-btn icon="mdi-elephant" color="error" />
-      </div>
+      <s-btn-list v-bind="args" />
     `
   }),
   name: 'Example',
   args: {
-    icon: 'mdi-elephant'
+    modelValue: {
+      icon: 'mdi-numeric-1-box-outline',
+      color: 'primary'
+    },
+    hideSelected: false,
+    items: [
+      {
+        icon: 'mdi-numeric-1-box-outline',
+        color: 'primary',
+        text: 'Text 1'
+      },
+      {
+        icon: 'mdi-numeric-2-box-outline',
+        color: 'warning',
+        text: 'Text 2'
+      },
+      {
+        icon: 'mdi-numeric-3-box-outline',
+        color: 'error',
+        text: 'Text 3'
+      },
+    ],
+    readOnly: false,
+    disabled: false
   },
   parameters: {
     docs: { source: { code: SBtnListCode, format: true, language: 'html' } },

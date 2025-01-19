@@ -23,6 +23,7 @@ import SDateField from 'shared/SDateField'
       'in-two-months',
       'in-year',
     ]"
+    :messages="true"
   ></s-date-field>
 
 </template>
