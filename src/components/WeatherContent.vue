@@ -92,7 +92,7 @@ function clickOnWeatherDay(data) {
             >
                 <img :src="getImage(temperatureNow.weatherCode, true)" alt="weather-icon" class="weather-icon-main">
                 <div>
-                    <span :class="`text-sm-h4 text-subtitle-1 ${getColor(temperatureNow.temperature)}`">
+                    <span :class="`text-h4 ${getColor(temperatureNow.temperature)}`">
                         {{ temperatureFormat(temperatureNow.temperature) }}°C
                     </span>
                     <p :class="`text-caption m-0 text-center text-uppercase ${textColor}`">{{placeName}}</p>
@@ -176,7 +176,7 @@ function clickOnWeatherDay(data) {
 .weather-icon-main {
     width: 100px;
     @media(max-width: 767px) {
-        width: 55px;
+        width: 86px;
     }
 }
 .negative-margin {
@@ -196,13 +196,13 @@ function clickOnWeatherDay(data) {
     .today-info {
         width: 100%;
         order: 1;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
     }
     
     .sunrise-sunset {
         width: 50%;
         order: 2;
-        margin-bottom: 4px;
+        margin-bottom: 12px;
     }
 }
 </style>
