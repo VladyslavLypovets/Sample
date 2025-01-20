@@ -4,6 +4,9 @@ import SDateFieldMultiple from './examples/SDateField-multiple.vue?raw'
 import SDateFieldRange from './examples/SDateField-range.vue?raw'
 import SDateAllowedDates from './examples/SDateField-allowedDates.vue?raw'
 import SDateFieldMessages from './examples/SDateField-messages.vue?raw'
+import {computed, ref} from 'vue'
+import { parse, isToday, isYesterday, isTomorrow } from 'date-fns'
+import { getWeekdayName } from '@/utils/weekdays.js'
 
 export default {
   title: 'SLON/INPUTS/s-date-field',
@@ -306,15 +309,55 @@ export const Messages = {
   render: (args) => ({
     components: { SDateField },
     setup() {
-      return { args }
+      const model = ref()
+      const message = computed(() => {
+        if(!model.value){
+          return {
+            text: '',
+            color: ''
+          }
+        }
+        const date = parse(model.value, 'dd.MM.yyyy', new Date())
+        if (isToday(date)) {
+          return {
+            text: '',
+            color: ''
+          }
+        }
+        if (isTomorrow(date)) {
+          return {
+            text: 'завтра',
+            color: 'grey-darken-1'
+          }
+        }
+        if (isYesterday(date)) {
+          return {
+            text: 'вчора',
+            color: 'primary'
+          }
+        }
+        return {
+          text: getWeekdayName(date, 'long'),
+          color: 'warning'
+        }
+      })
+
+      return { args, model, message }
     },
     template: `
-      <s-date-field v-bind="args"></s-date-field>
+      <s-date-field v-bind="args" v-model="model">
+        <template #details>
+          <div class="position-absolute">
+            <div class="s-messages-custom">
+              <span :class="'text-' + message.color">{{ message.text }}</span>
+            </div>
+          </div>
+        </template>
+      </s-date-field>
     `
   }),
   name: 'Messages',
   args: {
-    modelValue: undefined,
     quickDates: [
       'day-before-yesterday',
       'yesterday',

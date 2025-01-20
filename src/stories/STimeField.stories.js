@@ -2,6 +2,7 @@ import STimeField from '@/components/STimeField.vue'
 import STimeFieldCode from './examples/STimeField-default.vue?raw'
 import STimeFieldAllowedTimeCode from './examples/STimeField-allowedTime.vue?raw'
 import STimeFieldMessagesCode from './examples/STimeField-messages.vue?raw'
+import {computed, ref} from 'vue'
 
 export default {
   title: 'SLON/INPUTS/s-time-field',
@@ -84,15 +85,48 @@ export const Messages = {
   render: (args) => ({
     components: { STimeField },
     setup() {
-      return { args }
+      const model = ref()
+      const message = computed(() => {
+        if(!model.value) {
+          return {}
+        }
+        const hour = +model.value.split(':')[0]
+        if (hour < 8) {
+          return {
+            text: 'рано',
+            color: 'grey-darken-1',
+          }
+        }
+        if (hour >= 12 && hour < 14) {
+          return {
+            text: 'перерва',
+            color: 'warning',
+          }
+        }
+        if (hour >= 19) {
+          return {
+            text: 'пізно',
+            color: 'error',
+          }
+        }
+        return {}
+      })
+      return { args, message, model }
     },
     template: `
-      <s-time-field v-bind="args"></s-time-field>
+      <s-time-field v-bind="args" v-model="model">
+        <template #details>
+          <div class="position-absolute">
+            <div class="s-messages-custom">
+              <span :class="'text-' + message.color">{{ message.text }}</span>
+            </div>
+          </div>
+        </template>
+      </s-time-field>
     `
   }),
   name: 'Messages',
   args: {
-    modelValue: undefined,
     messages: true
   },
   argTypes: {

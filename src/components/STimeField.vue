@@ -17,10 +17,6 @@ defineProps({
   disabled: {
     type: Boolean,
     default: false
-  },
-  messages: {
-    type: Boolean,
-    default: false
   }
 })
 
@@ -81,31 +77,6 @@ const shouldShowCloseIcon = computed(() => {
   return ''
 })
 
-const message = computed(() => {
-  if(!time.value) {
-    return {}
-  }
-  const hour = +time.value.split(':')[0]
-  if (hour < 8) {
-    return {
-      text: 'рано',
-      color: 'grey-darken-1',
-    }
-  }
-  if (hour >= 12 && hour < 14) {
-    return {
-      text: 'перерва',
-      color: 'warning',
-    }
-  }
-  if (hour >= 19) {
-    return {
-      text: 'пізно',
-      color: 'error',
-    }
-  }
-})
-
 </script>
 
 <template>
@@ -124,8 +95,8 @@ const message = computed(() => {
           <v-icon v-if="time != null" @click.stop="clearField" :icon="shouldShowCloseIcon" />
           <v-icon v-else>mdi-clock-outline</v-icon>
         </template>
-        <template #details v-if="messages && time">
-          <span :class="`text-${message.color}`">{{ message.text }}</span>
+        <template #details>
+          <slot name="details" />
         </template>
       </v-text-field>
     </template>
