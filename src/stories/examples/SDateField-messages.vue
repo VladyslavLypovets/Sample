@@ -55,7 +55,6 @@ const message = computed(() => {
       'in-two-months',
       'in-year',
     ]"
-    :messages="true"
   >
     <template #details>
       <div class="position-absolute">
