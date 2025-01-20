@@ -20,24 +20,32 @@ export const Example = {
   args: {
     modelValue: {
       icon: 'mdi-numeric-1-box-outline',
-      color: 'primary'
     },
     hideSelected: false,
     items: [
       {
         icon: 'mdi-numeric-1-box-outline',
-        color: 'primary',
-        text: 'Text 1'
+        text: 'Текст 1'
       },
       {
         icon: 'mdi-numeric-2-box-outline',
-        color: 'warning',
-        text: 'Text 2'
+        color: 'primary',
+        text: 'Текст 2'
       },
       {
         icon: 'mdi-numeric-3-box-outline',
+        color: 'success',
+        text: 'Текст 3'
+      },
+      {
+        icon: 'mdi-numeric-4-box-outline',
+        color: 'warning',
+        text: 'Текст 4'
+      },
+      {
+        icon: 'mdi-numeric-5-box-outline',
         color: 'error',
-        text: 'Text 3'
+        text: 'Текст 5'
       },
     ],
     readOnly: false,
