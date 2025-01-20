@@ -93,7 +93,11 @@ function selectItem(item, onMounted=false) {
           :value="index"
            @click="selectItem(item)"
         >
-            <s-btn :prepend-icon="item.icon" :color="item.color">{{item.text}}</s-btn>
+            <template #prepend>
+                <v-icon :color="item.color"> {{ item.icon }} </v-icon>
+            </template>
+            {{ item.text }}
+            <!-- <s-btn :prepend-icon="item.icon" :color="item.color">{{item.text}}</s-btn> -->
         </v-list-item>
         </template>
       </v-list>
