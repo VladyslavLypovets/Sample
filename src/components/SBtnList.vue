@@ -86,7 +86,7 @@ function selectItem(item, onMounted=false) {
                 :disabled="disabled"
             ></s-btn>
       </template>
-      <v-list class="text-uppercase s-list" max-height="284">
+      <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
         <template v-for="(item, index) in items" :key="index"> 
         <v-list-item
           v-if="!hideSelected || model.icon + model.color !== item.icon + item.color"
@@ -94,7 +94,7 @@ function selectItem(item, onMounted=false) {
            @click="selectItem(item)"
         >
             <template #prepend>
-                <v-icon :color="item.color"> {{ item.icon }} </v-icon>
+                <v-icon :color="item.color" class="opacity-100"> {{ item.icon }} </v-icon>
             </template>
             {{ item.text }}
         </v-list-item>
