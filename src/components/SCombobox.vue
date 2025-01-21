@@ -24,7 +24,7 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
-  prependIcon: {
+  appendIcon: {
     type: String
   },
   filters: {
@@ -238,8 +238,8 @@ onMounted(() => {
       :filter="selectable"
     ></s-chips>
 
-    <template v-if="prependIcon" #prepend-inner>
-      <v-icon  @click.stop="showFilterMenu">{{ props.prependIcon }} </v-icon>
+    <template v-if="appendIcon" #append>
+      <v-icon  @click.stop="showFilterMenu">{{ props.appendIcon }} </v-icon>
       <v-menu v-model="filterMenu" :target="menuPosition">
         <v-list class="s-list">
           <v-list-item

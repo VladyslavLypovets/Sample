@@ -22,7 +22,7 @@ export const Desktop = {
   args: {
     modelValue: null,
     label: 'Комбобокс',
-    prependIcon: 'mdi-elephant',
+    appendIcon: 'mdi-elephant',
     optionField: 'text',
     keywords: false,
     draggable: true,
@@ -101,7 +101,7 @@ export const Draggable = {
   args: {
     modelValue: null,
     label: 'Комбобокс',
-    prependIcon: 'mdi-elephant',
+    appendIcon: 'mdi-elephant',
     optionField: 'text',
     keywords: false,
     draggable: true,
