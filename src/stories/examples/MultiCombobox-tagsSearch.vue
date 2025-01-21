@@ -107,7 +107,7 @@ function highlightMatch (item, query) {
     @update:search="updateHandle"
     @update:model-value="clearFilters"
   >
-    <template #prepend>
+    <template #append>
         <v-icon id="show-tags-menu" class="cursor-pointer">mdi-help-box</v-icon>
     </template>
     <template v-slot:item="{ item, props }">
