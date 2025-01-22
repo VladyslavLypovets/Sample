@@ -305,7 +305,8 @@ onMounted(() => {
 <style lang="scss">
 .s-combobox {
   .v-field__prepend-inner,
-  .v-field__append-inner {
+  .v-field__append-inner,
+  .v-input__append {
     align-items: center !important;
     cursor: pointer;
   }
