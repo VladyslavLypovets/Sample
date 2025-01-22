@@ -94,7 +94,7 @@ function selectItem(item, onMounted=false) {
            @click="selectItem(item)"
         >
             <template #prepend>
-                <v-icon :color="item.color" class="opacity-100"> {{ item.icon }} </v-icon>
+                <v-icon :color="item.color" :class="item.color ? 'opacity-100' : ''"> {{ item.icon }} </v-icon>
             </template>
             {{ item.text }}
         </v-list-item>
