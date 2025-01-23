@@ -28,6 +28,8 @@ export default defineConfig({
         name: 'shared',
         filename: 're.js',
         exposes: {
+          './SharedView': './src/views/SharedView.vue',
+          
           './AudioPlayer': './src/components/AudioPlayer.vue',
           './CallsHistoryWidget': './src/components/CallsHistoryWidget.vue',
           './ConfirmDialog': './src/components/ConfirmDialog.vue',
@@ -35,10 +37,6 @@ export default defineConfig({
           './LanguageSwitch': './src/components/LanguageSwitch.vue',
           './PhoneContextMenu': './src/components/PhoneContextMenu.vue',
           './PhoneTextParser': './src/components/PhoneTextParser.vue',
-          './SharedView': './src/views/SharedView.vue',
-          './SPhoneField': './src/components/SPhoneField.vue',
-          './SPhoneToolbox': './src/components/SPhoneToolbox.vue',
-          './SSnackbarQueue': './src/components/SSnackbarQueue.vue',
           './SBottomMenu': './src/components/SBottomMenu.vue',
           './SBtnList': './src/components/SBtnList.vue',
           './SChips': './src/components/SChips.vue',
