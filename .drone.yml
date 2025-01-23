@@ -17,6 +17,9 @@ steps:
 
   - name: build
     image: node:20
+    environment:
+      VITE_RESOURCE_URL: dev.taxi-beton.ua/shared/components
+      VITE_STORYBOOK_RESOURCE_URL: dev.taxi-beton.ua/storybook
     commands:
       - npm i -g pnpm
       - pnpm install
@@ -92,6 +95,9 @@ steps:
 
   - name: build
     image: node:20
+    environment:
+      VITE_RESOURCE_URL: dev.taxi-beton.ua/shared/components
+      VITE_STORYBOOK_RESOURCE_URL: dev.taxi-beton.ua/storybook
     commands:
       - npm i -g pnpm
       - pnpm install
@@ -155,6 +161,6 @@ get:
   name: password
 ---
 kind: signature
-hmac: fff94a8e99dfe738a6f7730baed4701246d87a470da69471a6de384f3c097ab1
+hmac: 76b011ffd68d190733f85553c24d71b76a31bfa943b41a22edc8e88327f53c6e
 
 ...
