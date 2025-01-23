@@ -1,6 +1,7 @@
 <script setup>
 import { ref, provide, useTemplateRef } from 'vue'
 import { useTheme } from 'vuetify'
+import SlonLogo from './components/SlonLogo.vue'
 import SSnackbarQueue from '@/components/SSnackbarQueue.vue'
 import AudioPlayer from './components/AudioPlayer.vue'
 import ConfirmDialog from './components/ConfirmDialog.vue'
@@ -36,15 +37,17 @@ provide('confirmDialog', confirmDialog)
 <template>
   <v-app>
     <v-app-bar name="app-bar" app>
-      <v-app-bar-title>Demo App</v-app-bar-title>
+      <template #prepend>
+        <slon-logo />
+      </template>
       
       <!-- Teleport zone "slon-menu-toolbar" -->
       <div id="slon-menu-toolbar" class="w-100 fill-height"></div>
 
-      <v-btn :to="{ name: 'main' }">Main</v-btn>
-      <v-btn :to="{ name: 'shared' }">Shared</v-btn>
-      <template v-slot:append>
-        <v-btn-icon class="mr-2" icon="mdi-theme-light-dark" flat @click="toggleTheme" />
+      <template #append>
+        <v-avatar class="mx-4" color="grey-darken-1" size="32" @click="toggleTheme">
+          <v-img src="https://randomuser.me/api/portraits/men/81.jpg"></v-img>
+        </v-avatar>
       </template>
     </v-app-bar>
     <v-main>
