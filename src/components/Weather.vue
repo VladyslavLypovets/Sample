@@ -235,15 +235,7 @@ function isNight() {
   })
 }
 
-// const weatherIconUrl = '/icons/weather-icon/'
-// function getImage(img, isCurrentWeatherIcon = false) {
-//     const imgWithNightTheme = [0, 1, 2];
-//     if (imgWithNightTheme.includes(img) && isNight() && isCurrentWeatherIcon) {
-//         return new URL(`${weatherIconUrl}${img}-moon-${theme.name.value}.svg`, import.meta.url).href;
-//     }
-//     return new URL(`${weatherIconUrl}${img}-${theme.name.value}.svg`, import.meta.url).href;
-// }
-const weatherIconUrl = './icons/weather-icon/'
+const weatherIconUrl = `${import.meta.env.BASE_URL}/icons/weather-icon/`
 
 function getImage(img, isCurrentWeatherIcon = false) {
   const imgWithNightTheme = [0, 1, 2]
