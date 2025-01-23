@@ -9,6 +9,7 @@ import SGeolocationField from '@/components/SGeolocationField.vue'
 import SSiteField from '@/components/SSiteField.vue'
 import SNumberInput from '@/components/SNumberInput.vue'
 import VTextareaLabelIconsExample from '@/stories/examples/VTextarea-labelIconsExample.vue'
+import Weather from '@/components/Weather.vue'
 
 const selected = ref()
 const search = ref()
@@ -112,7 +113,7 @@ const itemsFruits = ref([
   { title: 'Пряник', tags: ['солодощі', 'коричневий'], selected: false, id: 31 }
 ])
 
-const phone = ref('+380507370163')
+const phone = ref('+380507370065')
 const geo = ref()
 
 const site = ref()
@@ -120,6 +121,7 @@ const site = ref()
 
 <template>
   <v-container class="d-flex" fluid>
+    <Weather />
     <!-- <s-geolocation-field v-model="geo" /> -->
     <!-- <s-site-field v-model="site" /> -->
     <s-number-input
