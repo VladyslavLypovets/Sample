@@ -311,6 +311,9 @@ const slonBlueprint = {
       hideDetails: true
     },
 
+    VAppBar: {
+      height: 72,
+    },
   }
 }
 
