@@ -50,7 +50,15 @@ export default defineConfig({
           './UaCompanyNameField': './src/components/UaCompanyNameField.vue',
           // './SHighlightField': './src/components/SHighlightField.vue',
           './SGeolocationField': './src/components/SGeolocationField.vue',
-          './SSiteField': './src/components/SSiteField.vue'
+          './SSiteField': './src/components/SSiteField.vue',
+
+          // від 23.01.2025
+          './ExchangeRates': './src/components/ExchangeRates.vue',
+          './PhoneContextMenu': './src/components/PhoneContextMenu.vue',
+          './PhoneTextParser': './src/components/PhoneTextParser.vue',
+          './Weather': './src/components/Weather.vue',
+          './WeatherCharts': './src/components/WeatherCharts.vue',
+          './WeatherContent': './src/components/WeatherContent.vue'
         },
         shared: ['vue', 'vuetify', '@vueuse/core']
       }),
