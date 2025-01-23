@@ -5,6 +5,7 @@ import { useTheme, useDisplay } from 'vuetify'
 import WeatherContent from './WeatherContent.vue'
 import { isWithinInterval } from 'date-fns'
 import { getWeekdayName } from '@/utils/weekdays.js'
+import { getResourceUrl } from '@/utils/helpers.js'
 
 const timezone = 'Europe/Kiev'
 const hour = 1000 * 60 * 60
@@ -100,11 +101,11 @@ function setDaysNames() {
     }
   }
   const nextFiveDays = [
-      new Date(),
-      new Date(+new Date() + day),
-      new Date(+new Date() + day * 2),
-      new Date(+new Date() + day * 3),
-      new Date(+new Date() + day * 4),
+    new Date(),
+    new Date(+new Date() + day),
+    new Date(+new Date() + day * 2),
+    new Date(+new Date() + day * 3),
+    new Date(+new Date() + day * 4)
   ]
 
   daysNames.value = nextFiveDays.map((day, index) => {
@@ -235,7 +236,7 @@ function isNight() {
   })
 }
 
-const weatherIconUrl = `${import.meta.env.BASE_URL}/icons/weather-icon/`
+const weatherIconUrl = `${ getResourceUrl() }/icons/weather-icon/`
 
 function getImage(img, isCurrentWeatherIcon = false) {
   const imgWithNightTheme = [0, 1, 2]
@@ -288,11 +289,7 @@ const menu = ref(false)
     </v-menu>
     <div class="fullscreen-menu" v-show="menu && mode === 'menu'">
       <div class="fullscreen-menu-content"></div>
-      <f-btn
-        icon="mdi-close"
-        block
-        style="font-size: 20px"
-      />
+      <f-btn icon="mdi-close" block style="font-size: 20px" />
     </div>
   </template>
 
@@ -339,7 +336,7 @@ const menu = ref(false)
   overflow: auto;
   display: none;
   flex-direction: column;
-  
+
   @media (max-width: 767px) {
     display: flex;
   }
@@ -349,7 +346,7 @@ const menu = ref(false)
       box-shadow: none;
     }
   }
-  
+
   .v-overlay__content,
   .v-overlay-container,
   .v-overlay {
@@ -359,8 +356,7 @@ const menu = ref(false)
     height: calc(100vh - 48px);
   }
 }
-.v-theme--dark .fullscreen-menu{
+.v-theme--dark .fullscreen-menu {
   background: #212121;
-  
 }
 </style>
