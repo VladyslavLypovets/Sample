@@ -10,7 +10,6 @@ import { createVuetify } from 'vuetify'
 // Components
 import { VBtn } from 'vuetify/components/VBtn'
 import { ru, uk } from 'vuetify/locale'
-import { VBottomNavigation } from 'vuetify/lib/components/index.mjs'
 
 const slonBlueprint = {
   aliases: {
