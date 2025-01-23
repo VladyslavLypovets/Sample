@@ -1,5 +1,6 @@
 <script setup>
 import { inject, onMounted, ref, watch } from 'vue'
+import { useTitle } from '@vueuse/core'
 import SCombobox from '@/components/SCombobox.vue'
 import PhoneContextMenu from '@/components/PhoneContextMenu.vue'
 import SPhoneField from '@/components/SPhoneField.vue'
@@ -10,6 +11,9 @@ import SSiteField from '@/components/SSiteField.vue'
 import SNumberInput from '@/components/SNumberInput.vue'
 import VTextareaLabelIconsExample from '@/stories/examples/VTextarea-labelIconsExample.vue'
 import Weather from '@/components/Weather.vue'
+
+
+useTitle('Демо сторінка')
 
 const selected = ref()
 const search = ref()
