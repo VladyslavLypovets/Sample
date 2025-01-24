@@ -59,7 +59,7 @@ export const Fixed = {
         hint="Текст підказки"
         max-width="40ch"
         clearable
-        class="center-affix rows-3"
+        class="center-affix rows-1"
         :items="items"
         chips
         closable-chips
