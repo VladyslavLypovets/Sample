@@ -80,7 +80,7 @@ export default defineConfig({
     modulePreload: false,
     minify: false,
     cssCodeSplit: true,
-    sourcemap: false,
+    sourcemap: true,
     brotliSize: false,
     rollupOptions: {
       output: {
