@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, useTemplateRef, onMounted, inject } from 'vue'
+import { ref, watch, onMounted, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 import SChips from './SChips.vue'
 
@@ -197,28 +197,10 @@ function highlightResult(text) {
 
   return `<span class="v-combobox__unmask">${text}</span>`
 }
-
-const combobox = useTemplateRef('combobox')
-onMounted(() => {
-  const slideContent = combobox.value?.$el.querySelector('.v-slide-group__content')
-  const input = combobox.value?.$el.querySelector('input')
-
-  if (slideContent) {
-    const innerDiv = slideContent.querySelector('div')
-    if (innerDiv && input) {
-      innerDiv.classList.add('s-field__input')
-      if (props?.rows) {
-        innerDiv.style = `max-height: ${props.rows * 28}px;`
-      }
-      innerDiv.appendChild(input)
-    }
-  }
-})
 </script>
 
 <template>
   <v-text-field
-    ref="combobox"
     :class="`s-combobox rows-${props.rows}`"
     v-model="query"
     :width="props.width"
@@ -311,10 +293,6 @@ onMounted(() => {
     cursor: pointer;
   }
 
-  .v-field__input {
-    min-height: 50px;
-  }
-
   .v-chip {
     max-height: 24px;
   }
@@ -333,7 +311,6 @@ onMounted(() => {
     width: 100%;
     overflow-y: auto;
     scrollbar-width: thin;
-    max-height: unset !important;
     padding-bottom: 6px;
   }
   .v-slide-group {
