@@ -22,6 +22,7 @@ steps:
       VITE_STORYBOOK_RESOURCE_URL: dev.taxi-beton.ua/storybook
     commands:
       - npm i -g pnpm
+      - pnpm set registry https://npm.taxi-beton.ua
       - pnpm install
       - pnpm build
 
@@ -100,6 +101,7 @@ steps:
       VITE_STORYBOOK_RESOURCE_URL: dev.taxi-beton.ua/storybook
     commands:
       - npm i -g pnpm
+      - pnpm set registry https://npm.taxi-beton.ua
       - pnpm install
       - pnpm build-storybook
   
@@ -161,6 +163,6 @@ get:
   name: password
 ---
 kind: signature
-hmac: 76b011ffd68d190733f85553c24d71b76a31bfa943b41a22edc8e88327f53c6e
+hmac: 5a05830bff2951c4b9d89d8c660b23590a570384c4d0fbcf2077db6f9a48d77c
 
 ...
