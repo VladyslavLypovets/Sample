@@ -284,17 +284,17 @@ export const MaxFeatures = {
                       <v-list class="s-list cursor-pointer">
                         <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                           </template>
                         </v-list-item>
                       </v-list>
@@ -308,17 +308,17 @@ export const MaxFeatures = {
                       <v-list class="s-list cursor-pointer">
                         <v-list-item title="Тайтл 1">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 2">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 3">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                           </template>
                         </v-list-item>
                       </v-list>
@@ -367,19 +367,19 @@ export const MaxFeatures = {
                       <v-list class="s-list cursor-pointer">
                         <v-list-item title="Тайтл 1" subtitle="Сабтайтл 1">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                             <v-icon>mdi-numeric-1-box-outline</v-icon>
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 2" subtitle="Сабтайтл 2">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                             <v-icon>mdi-numeric-2-box-outline</v-icon>
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 3" subtitle="Сабтайтл 3">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                             <v-icon class="opacity-100" color="error"
                               >mdi-numeric-3-box-outline</v-icon
                             >
@@ -396,19 +396,19 @@ export const MaxFeatures = {
                       <v-list class="s-list cursor-pointer">
                         <v-list-item title="Тайтл 1">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                             <v-icon>mdi-numeric-1-box-outline</v-icon>
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 2">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                             <v-icon>mdi-numeric-2-box-outline</v-icon>
                           </template>
                         </v-list-item>
                         <v-list-item title="Тайтл 3">
                           <template #prepend>
-                            <v-switch class="mr-3" density="compact" @click.stop="" />
+                            <v-switch class="ml-2 mr-3" density="compact" @click.stop="" />
                             <v-icon class="opacity-100" color="error"
                               >mdi-numeric-3-box-outline</v-icon
                             >
