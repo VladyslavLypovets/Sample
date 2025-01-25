@@ -23,7 +23,7 @@ const toggle = ref(false)
     </v-card-title>
     <template v-if="toggle">
       <v-card-text class="pa-0">
-        <v-list class="s-list" v-model="selected">
+        <v-list class="s-list">
           <v-list-group value="group1">
             <template v-slot:activator="{ props }">
               <v-list-item v-bind="props" title="ГРУПА 1"> </v-list-item>

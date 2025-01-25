@@ -3,18 +3,27 @@ import { Meta, Canvas } from '@storybook/blocks'
 <Meta title="SLON/OVERVIEW/ComponentsImport" />
 
 # Components Import (імпорт компонентів)
-Перелік усіх кастомних компонентів, які використовуються у проекті.. <br />
+Перелік усіх кастомних компонентів, які використовуються у проекті. <br />
 
 ---
 ---
 <br />
 
-#### імпорт усіх кастомних компонентів:
+#### імпорт усіх кастомних компонентів з спільної бібліотеки:
 ```js
+
+аbsolute-menu // ругається тайпскрипт
+import AudioPlayer from 'shared/AudioPlayer'
+import PhoneContextMenu from 'shared/PhoneContextMenu.vue' //не знаходить
+import PhoneTextParser from 'shared/PhoneTextParser' //не відпрацьовує
+import ConfirmDialog from 'shared/ConfirmDialog' //не вдалося запустити
+import SBottomMenu from 'shared/SBottomMenu' //не ховається меню при кліку на айтем
+import LanguageSwitch from 'shared/LanguageSwitch' //проблема з іконкою на світлій темі
+import SForm from 'shared/SForm'
 import SChips from 'shared/SChips'
-
-
-
+import ExchangeRates from 'shared/ExchangeRates' //проблема cors, notify?
+import Weather from 'shared/Weather' //поки непрацює
+import PhoneContextMenu from 'shared/PhoneContextMenu.vue' //чи треба?
 
 
 ```
