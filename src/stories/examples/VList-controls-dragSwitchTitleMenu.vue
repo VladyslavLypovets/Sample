@@ -9,7 +9,7 @@
       </template>
       Тайтл 1
       <template #append>
-        <v-icon>mdi-dots-vertical</v-icon>
+        <v-icon size="24">mdi-dots-vertical</v-icon>
       </template>
     </v-list-item>
     <v-list-item>
