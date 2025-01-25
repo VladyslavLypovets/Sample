@@ -886,7 +886,7 @@ export const IconGroupExpansionList = {
           </v-card-title>
           <template v-if="toggle">
             <v-card-text class="pa-0">
-              <v-list class="s-list" v-model="selected">
+              <v-list class="s-list">
                 <v-list-group value="group1">
                   <template v-slot:activator="{ props }">
                     <v-list-item v-bind="props" title="ГРУПА 1">
@@ -999,7 +999,7 @@ export const GroupExpansionList = {
           </v-card-title>
           <template v-if="toggle">
             <v-card-text class="pa-0">
-              <v-list class="s-list" v-model="selected">
+              <v-list class="s-list">
                 <v-list-group value="group1">
                   <template v-slot:activator="{ props }">
                     <v-list-item v-bind="props" title="ГРУПА 1"> </v-list-item>
@@ -1087,7 +1087,7 @@ export const ExpansionsListWithoutCardTitle = {
        
         <v-card class="mx-4" width="320" height="fit-content">
           <v-card-text class="pa-0">
-            <v-list class="s-list" v-model="selected">
+            <v-list class="s-list">
               <v-list-group value="group1">
                 <template v-slot:activator="{ props }">
                   <v-list-item v-bind="props" title="ГРУПА 1">
