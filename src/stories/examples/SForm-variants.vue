@@ -3,7 +3,7 @@
   
   <!-- шаблон для активатора -->
   <template #activator="{ props }">
-    <s-btn v-bind="props">Default</s-btn>
+    <s-btn v-bind="props">Кнопка</s-btn>
   </template>
 
   <!--контейнер вмісту форми -->
