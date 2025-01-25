@@ -5,9 +5,12 @@
 Перед початком роботи потрібно створити файл .env та додати адресу VITE_RESOURCE_URL та VITE_STORYBOOK_RESOURCE_URL
 Важливо! Непотрібно додавати URL_SCHEME (http чи https) до адреси
 
+Для роботи компоненту ExchangeRates необхідно задати адресу VITE_EXCHAGE_RATES_URL
+
 ```.env
 VITE_RESOURCE_URL=localhost:5100/shared/components
 VITE_STORYBOOK_RESOURCE_URL=localhost:6006
+VITE_EXCHAGE_RATES_URL=http://dev.taxi-beton.ua/api/utils/exchange-rates
 ```
 
 ## Recommended IDE Setup
