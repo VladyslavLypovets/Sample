@@ -2,21 +2,52 @@ import { Meta, Canvas } from '@storybook/blocks'
 
 <Meta title="SLON/OVERVIEW/ComponentsImport" />
 
-# Components Import (імпорт компонентів)
+# Components Import (пакетний імпорт компонентів)
 Перелік усіх кастомних компонентів, які використовуються у проекті. <br />
 
 ---
 ---
 <br />
 
-#### імпорт у app.vue зі спільної бібліотеки:
+#### імпорт сервісів зі спільної бібліотеки (в app.vue, у script):
 ```js
 import { ref, provide, useTemplateRef } from 'vue'
 import AudioPlayer from 'shared/AudioPlayer'
 import ConfirmDialog from 'shared/ConfirmDialog'
 import SSnackbarQueue from 'shared/SSnackbarQueue'
 ```
+#### провайдинг функцій для глобального використання сервісів (в app.vue, у script):
+```js
+//провайдинг функції playAudio
+const audioPlayer = useTemplateRef('audio-player')
+function playAudio(url) {
+  audioPlayer.value.playAudio(url)
+}
+provide('playAudio', playAudio)
 
+//провайдинг функції confirmDialog
+const confirmDialogRef = useTemplateRef('confirm-dialog')
+function confirmDialog(payload) {
+  return confirmDialogRef.value.show(payload)
+}
+provide('confirmDialog', confirmDialog)
+
+//провайдинг функції notify
+const messages = ref([])
+function notify(msg) {
+  messages.value.push(msg)
+}
+provide('notify', notify)
+```
+#### інтерфейсна реалізація сервісів (в app.vue, у v-app, у v-main):
+```js
+<AudioPlayer ref="audio-player" />
+<ConfirmDialog ref="confirm-dialog" />
+<SSnackbarQueue v-model="messages" />
+```
+
+
+<br />
 #### імпорт усіх кастомних компонентів з спільної бібліотеки:
 ```js
 
