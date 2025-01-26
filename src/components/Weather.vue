@@ -238,7 +238,7 @@ const menu = ref(false)
             class="weather-icon"
           />
           <div :class="`temperature left-0 text-body-1 ${textColor}`">
-            {{ temperatureFormat(temperatureNow.temperature) }} °C
+            {{ temperatureFormat(temperatureNow.temperature) }}°C
           </div>
         </div>
       </template>
@@ -289,7 +289,7 @@ const menu = ref(false)
   }
 }
 .weather-icon {
-  margin-top: 2px;
+  margin-top: 8px;
   width: 70px;
   @media (max-width: 767px) {
     width: 48px;

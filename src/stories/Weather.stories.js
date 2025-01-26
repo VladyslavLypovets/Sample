@@ -17,12 +17,10 @@ export const MiniDesktop = {
         return args
       },
       template: `
-            <VContainer fluid height="200">
-                <VToolbar :elevation="2" class="custom-toolbar">
-                    <VSpacer></VSpacer>
-                    <Weather v-bind="args" placeName="Київ"/>
-                </VToolbar>
-            </VContainer>
+          <VToolbar :elevation="2" height="70" class="custom-toolbar">
+              <VSpacer></VSpacer>
+              <Weather v-bind="args" placeName="Київ"/>
+          </VToolbar>
         `
     }),
     name: 'Mini Desktop',
