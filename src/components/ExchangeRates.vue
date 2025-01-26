@@ -58,8 +58,7 @@ onMounted(fetchRates)
 </script>
 
 <template>
-<<<<<<< HEAD
-  <div v-if="rates" id="rates">
+  <div v-if="rates" id="rates" :style="`max-width: ${maxWidth}`">
     <div
       v-for="rate in rates"
       :key="rate.ccy"
@@ -67,31 +66,6 @@ onMounted(fetchRates)
       @click="copyToClipboard(rate)"
     >
       {{ symbols[rate.ccy] }} {{ rate.optimal }}
-=======
-    <div v-if="rates" id="rates" :style="`max-width: ${maxWidth}`">
-        <div
-            v-for="rate in rates"
-            :key="rate.ccy"
-            :class="`${textColor} px-3 py-1 cursor-pointer`"
-            @click="copyToClipboard(rate)"
-        >
-            {{ symbols[rate.ccy] }} {{ rate.optimal }}
-        </div>
-        <v-tooltip
-            activator="#rates"
-            location="bottom"
-            open-delay="1000"
-            v-model="show"
-        >
-            <div
-                v-for="rate in rates"
-                :key="rate.ccy"
-                class="text-white py-1"
-            >
-                {{ symbols[rate.ccy] }}<span class="mx-2">{{ rate.buy }}</span>{{ rate.sale }}
-            </div>
-        </v-tooltip>
->>>>>>> 0202672 (fixes 1, 2, 3, 6)
     </div>
     <v-tooltip activator="#rates" location="bottom" open-delay="1000" v-model="show">
       <div v-for="rate in rates" :key="rate.ccy" class="text-white py-1">
