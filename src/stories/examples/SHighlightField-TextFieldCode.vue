@@ -61,7 +61,9 @@ function focusOnField() {
 }
 
 </script>
+
 <template>
+
     <div class="highlight-field" :style="`width: ${maxWidth}`">
         <v-text-field
             ref="highlight-field"
@@ -90,4 +92,5 @@ function focusOnField() {
             />
         </div>
     </div>
+    
 </template>

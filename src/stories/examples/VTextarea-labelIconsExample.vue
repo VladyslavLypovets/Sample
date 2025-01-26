@@ -1,4 +1,5 @@
 <script setup>
+
 import { useTemplateRef, ref } from 'vue'
 import { useElementHover } from '@vueuse/core'
 import { useDisplay } from 'vuetify'
@@ -37,6 +38,7 @@ function onBlur() {
 </script>
 
 <template>
+
   <v-textarea
     ref="field"
     v-model="model"
@@ -110,4 +112,5 @@ function onBlur() {
       </v-list-item>
     </v-list>
   </v-menu>
+  
 </template>

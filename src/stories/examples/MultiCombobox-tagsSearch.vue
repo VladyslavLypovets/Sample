@@ -88,6 +88,7 @@ function highlightMatch (item, query) {
 </script>
 
 <template>
+
   <v-combobox
     label="Лейбл"
     hint="Текст підказки"
@@ -124,4 +125,5 @@ function highlightMatch (item, query) {
       <v-list-item v-for="(tag, index) in filters" :key="index" @click="searchByTag(tag)">{{ tag }}</v-list-item>
     </v-list>
   </v-menu>
+  
 </template>

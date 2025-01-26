@@ -1,8 +1,10 @@
 <script setup>
+
 import { ref } from 'vue'
 import UaCompanyNameField from 'shared/UaCompanyNameField'
 
 const company = ref()
+
 </script>
 
 <template>

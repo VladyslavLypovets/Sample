@@ -17,5 +17,7 @@ function sendMessage() {
 </script>
 
 <template>
+
   <s-btn @click="sendMessage()">Сповіщення</s-btn>
+  
 </template>

@@ -39,6 +39,7 @@ function onBlur() {
 </script>
 
 <template>
+  
   <v-textarea 
     ref="field"
     v-model="model"

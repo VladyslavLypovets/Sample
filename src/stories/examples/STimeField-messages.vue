@@ -1,4 +1,5 @@
 <script setup>
+
 import STimeField from 'shared/STimeField'
 import {computed, ref} from 'vue'
 
@@ -28,9 +29,11 @@ const message = computed(() => {
   }
   return {}
 })
+
 </script>
 
 <template>
+
   <s-time-field v-model="model">
     <template #details>
       <div class="position-absolute">
@@ -40,4 +43,5 @@ const message = computed(() => {
       </div>
     </template>
   </s-time-field>
+  
 </template>

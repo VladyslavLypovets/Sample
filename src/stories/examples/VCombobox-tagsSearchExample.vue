@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref, nextTick } from 'vue'
 
 const filters = ['овочі', 'фрукти', 'солодощі', 'морепродукти', 'помаранчевий', 'червоний']
@@ -85,6 +86,7 @@ function highlightMatch (item, query) {
 </script>
 
 <template>
+  
   <v-combobox
     v-if="!shouldRerenderCombobox"
     label="Лейбл"
@@ -118,4 +120,5 @@ function highlightMatch (item, query) {
       <v-list-item v-for="(tag, index) in filters" :key="index" @click="searchByTag(tag)">{{ tag }}</v-list-item>
     </v-list>
   </v-menu>
+  
 </template>

@@ -18,5 +18,7 @@ function sendMultiMessage() {
 </script>
 
 <template>
+
   <s-btn @click="sendMultiMessage()">Мульти-сповіщення</s-btn>
+  
 </template>
