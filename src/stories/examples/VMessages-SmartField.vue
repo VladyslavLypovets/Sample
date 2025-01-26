@@ -50,7 +50,7 @@
     label="Розумне поле"
     :rules="rules"
     :hint="messages.length === 0 || !messages.some((msg) => msg.color === 'text-warning' || msg.color === 'text-success') ? hint : ''"
-    validate-on="submit"
+    validate-on="blur"
     @blur="handleBlur"
   >
     <template v-slot:details>
