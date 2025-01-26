@@ -3,7 +3,7 @@ import { VToolbar, VSpacer } from 'vuetify/lib/components/index.mjs'
 import ExchangeRatesExample from './examples/ExchangeRates.vue?raw'
 
 export default {
-    title: 'SLON/DISPLAY/exchange-rates',
+    title: 'SLON/WIDGETS/exchange-rates',
     component: ExchangeRates,
     subcomponents: { VToolbar, VSpacer }
 }

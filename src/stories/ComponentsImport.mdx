@@ -9,21 +9,24 @@ import { Meta, Canvas } from '@storybook/blocks'
 ---
 <br />
 
+#### імпорт у app.vue зі спільної бібліотеки:
+```js
+import { ref, provide, useTemplateRef } from 'vue'
+import AudioPlayer from 'shared/AudioPlayer'
+import ConfirmDialog from 'shared/ConfirmDialog'
+import SSnackbarQueue from 'shared/SSnackbarQueue'
+```
+
 #### імпорт усіх кастомних компонентів з спільної бібліотеки:
 ```js
 
-аbsolute-menu // ругається тайпскрипт
-import AudioPlayer from 'shared/AudioPlayer'
-import PhoneContextMenu from 'shared/PhoneContextMenu.vue' //не знаходить
-import PhoneTextParser from 'shared/PhoneTextParser' //не відпрацьовує
-import ConfirmDialog from 'shared/ConfirmDialog' //не вдалося запустити
+import PhoneTextParser from 'shared/PhoneTextParser' //не канонічний номер
 import SBottomMenu from 'shared/SBottomMenu' //не ховається меню при кліку на айтем
 import LanguageSwitch from 'shared/LanguageSwitch' //проблема з іконкою на світлій темі
 import SForm from 'shared/SForm'
 import SChips from 'shared/SChips'
-import ExchangeRates from 'shared/ExchangeRates' //проблема cors, notify?
-import Weather from 'shared/Weather' //поки непрацює
-import PhoneContextMenu from 'shared/PhoneContextMenu.vue' //чи треба?
+import ExchangeRates from 'shared/ExchangeRates' //проблема cors
+import Weather from 'shared/Weather' //проблема з графіками
 
 
 ```

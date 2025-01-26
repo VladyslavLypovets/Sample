@@ -5,7 +5,7 @@ import WeatherConfiguration from './examples/Weather-Configuration.vue?raw'
 import { VToolbar, VSpacer, VContainer } from 'vuetify/lib/components/index.mjs'
 
 export default {
-    title: 'SLON/DISPLAY/weather',
+    title: 'SLON/WIDGETS/weather',
     component: Weather,
     subcomponents: { VToolbar, VSpacer, VContainer }
 }
