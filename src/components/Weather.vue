@@ -70,36 +70,6 @@ function updateDataIfNeeded() {
 }
 
 function setDaysNames() {
-  const weekDays = {
-    Mon: {
-      short: 'пн',
-      long: 'понеділок'
-    },
-    Tue: {
-      short: 'вт',
-      long: 'вівторок'
-    },
-    Wed: {
-      short: 'ср',
-      long: 'середа'
-    },
-    Thu: {
-      short: 'чт',
-      long: 'четвер'
-    },
-    Fri: {
-      short: 'пт',
-      long: 'пʼятниця'
-    },
-    Sat: {
-      short: 'сб',
-      long: 'субота'
-    },
-    Sun: {
-      short: 'нд',
-      long: 'неділя'
-    }
-  }
   const nextFiveDays = [
     new Date(),
     new Date(+new Date() + day),

@@ -21,11 +21,11 @@ const props = defineProps({
   },
   draggable: {
     type: Boolean,
-    default: true
+    default: false
   },
   filter: {
     type: Boolean,
-    default: true
+    default: false
   },
   readonly: {
     type: Boolean

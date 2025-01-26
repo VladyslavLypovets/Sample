@@ -17,11 +17,25 @@ const textParts = computed(() => {
             isPhone: regex.test(part)
         }));
 })
+
+function phoneToFormat(phoneText) {
+    const clearPhone = phoneText.replace(/\D/g, "");
+    if (clearPhone.startsWith('38')) {
+        return `+${clearPhone}`
+    }
+    if (clearPhone.startsWith('80')) {
+        return `+3${clearPhone}`
+    }
+    if (clearPhone.startsWith('0')) {
+        return `+38${clearPhone}`
+    }
+    return phoneText
+}
 </script>
 
 <template>
     <span v-for="(part, index) in textParts" :key="index">
-        <phone-context-menu :phone="part.text" v-if="part.isPhone">
+        <phone-context-menu :phone="phoneToFormat(part.text)" v-if="part.isPhone">
             <template #activator="{ props }">
                 <span v-bind="props">
                     {{ ' ' + part.text }}
