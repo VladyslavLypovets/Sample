@@ -289,6 +289,7 @@ const menu = ref(false)
   }
 }
 .weather-icon {
+  margin-top: 2px;
   width: 70px;
   @media (max-width: 767px) {
     width: 48px;
