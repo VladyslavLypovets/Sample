@@ -15,7 +15,7 @@ const props = defineProps({
   },
   maxlength: {
     type: Number,
-    default: 200
+    default: 50
   },
   maxWidth: {
     type: [String, Number],
@@ -197,6 +197,10 @@ function formatURL(input) {
     v-model="model"
     ref="geolocation-field"
     inputmode="text"
+    autocapitalize="off"
+    spellcheck="false"
+    autocorrect="off"
+    autocomplete="false"
     :label="props.label"
     :maxlength="props.maxlength"
     :max-width="convertToUnit(props.maxWidth)"
