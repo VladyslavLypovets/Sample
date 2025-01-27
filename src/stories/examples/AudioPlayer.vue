@@ -10,5 +10,7 @@ function play() {
 </script>
 
 <template>
+
    <s-btn @click="play">Грати</s-btn>
+   
 </template>

@@ -18,7 +18,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: ''
+    modelValue: '50.412889, 30.644694'
   },
   parameters: {
     docs: { source: { code: SGeolocationFieldCode, format: true, language: 'html' } },

@@ -1,8 +1,10 @@
 <script setup>
+
 import { ref } from 'vue'
 import SEmailField from 'shared/SEmailField'
 
-const email = ref('')
+const email = ref('slonbeton@ukr.net')
+
 </script>
 
 <template>

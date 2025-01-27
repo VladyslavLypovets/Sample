@@ -1,4 +1,5 @@
 <script setup>
+
 import { inject } from 'vue'
 
 let confirmDialog = inject('confirmDialog')
@@ -16,8 +17,11 @@ async function confirmDelete() {
     console.log('Видаліть')
   }
 }
+
 </script>
 
 <template>
+
   <v-btn @click="confirmDelete()">Видалити</v-btn>
+  
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref } from 'vue'
 
 const menu = ref(false)
@@ -10,9 +11,11 @@ function openAbsoluteMenu(event) {
   y.value = event.clientY
   menu.value = true
 }
+
 </script>
 
 <template>
+
   <v-container fluid>
     <v-card width="240">
       <v-list class="s-list text-uppercase cursor-pointer">
@@ -57,4 +60,5 @@ function openAbsoluteMenu(event) {
       </v-card>
     </v-menu>
   </v-container>
+  
 </template>

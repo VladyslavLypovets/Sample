@@ -3,7 +3,7 @@
 import { ref } from 'vue'
 import UaCompanyNameField from 'shared/UaCompanyNameField'
 
-const company = ref()
+const company = ref('Товариство З Обмеженою Відповідальністю "СЛОН БЕТОН"')
 
 </script>
 

@@ -18,7 +18,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: '',
+    modelValue: 'slonbeton@ukr.net',
     maxWidth: '56ch'
   },
   parameters: {

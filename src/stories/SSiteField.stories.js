@@ -18,7 +18,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: ''
+    modelValue: 'https://slonbeton.com.ua'
   },
   parameters: {
     docs: { source: { code: SSiteFieldDefault, format: true, language: 'html' } },

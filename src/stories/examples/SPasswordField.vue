@@ -1,8 +1,10 @@
 <script setup>
+
 import { ref } from 'vue'
 import SPasswordField from 'shared/SPasswordField'
 
 const password = ref('')
+
 </script>
 
 <template>

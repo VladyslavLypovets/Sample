@@ -1,4 +1,5 @@
 <script setup>
+
 import { keywordChecker } from '@/utils/keywordChecker'
 
 // приклад тексту в якому здійснюється пошук
@@ -17,6 +18,7 @@ const hasBlabla = keywordChecker(text, ipsumKeywords)
 </script>
 
 <template>
+
     <p>{{ text }}</p>
     <p>
         Has Ipsum:
@@ -36,4 +38,5 @@ const hasBlabla = keywordChecker(text, ipsumKeywords)
             {{ hasBlabla }}
         </span>
     </p>
+    
 </template>

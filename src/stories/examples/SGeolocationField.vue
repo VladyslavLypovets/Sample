@@ -1,8 +1,10 @@
 <script setup>
+
 import { ref } from 'vue'
 import SGeolocationField from 'shared/SGeolocationField'
 
-const geo = ref()
+const geo = ref('50.412889, 30.644694')
+
 </script>
 
 <template>
