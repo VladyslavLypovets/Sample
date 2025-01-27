@@ -1,7 +1,7 @@
 <s-number-input 
     label="Сума + коп"
     suffix="грн"
-    max-width="15"
+    max-width="15ch"
     :maxLength="12"
     :min="0"
     :max="999999999.99"

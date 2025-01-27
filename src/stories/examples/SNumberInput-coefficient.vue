@@ -1,6 +1,6 @@
 <s-number-input 
     label="Кфцнт"
-    max-width="8"
+    max-width="8ch"
     :maxLength="5"
     :min="0"
     :max="99.99"

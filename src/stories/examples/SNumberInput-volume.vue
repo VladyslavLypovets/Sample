@@ -1,7 +1,7 @@
 <s-number-input 
     label="Об'єм"
     suffix="м³"
-    max-width="11"
+    max-width="11ch"
     :maxLength="8"
     :min="0.01"
     :max="99999.99"
