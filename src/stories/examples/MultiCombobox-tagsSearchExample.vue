@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref } from 'vue'
 
 const filters = ['овочі', 'фрукти', 'солодощі', 'морепродукти', 'помаранчевий', 'червоний']
@@ -85,6 +86,7 @@ function highlightMatch (item, query) {
     '<span class="v-combobox__mask">$1</span>'
   )}</span>`
 }
+
 </script>
 
 <template>

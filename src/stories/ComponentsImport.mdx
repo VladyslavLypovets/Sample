@@ -11,7 +11,7 @@ import { Meta, Canvas } from '@storybook/blocks'
 
 #### імпорт методів та сервісів (в app.vue, у script):
 ```js
-import { ref, provide, inject, computed, useTemplateRef } from 'vue'
+import { ref, provide, inject, computed, nextTick, useTemplateRef } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import { useTitle } from '@vueuse/core'
@@ -55,9 +55,11 @@ provide('notify', notify)
 #### імпорт усіх кастомних компонентів з спільної бібліотеки:
 ```js
 
-import PhoneTextParser from 'shared/PhoneTextParser' //не канонічний номер
+import STimeField from 'shared/STimeField' //сипле помилки
+import SCombobox from 'shared/SCombobox'
+import PhoneTextParser from 'shared/PhoneTextParser'
 import SBottomMenu from 'shared/SBottomMenu' //не ховається меню при кліку на айтем
-import LanguageSwitch from 'shared/LanguageSwitch' //проблема з іконкою на світлій темі
+import LanguageSwitch from 'shared/LanguageSwitch'
 import SForm from 'shared/SForm'
 import SChips from 'shared/SChips'
 import ExchangeRates from 'shared/ExchangeRates' //проблема cors

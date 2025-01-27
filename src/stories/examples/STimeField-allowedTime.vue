@@ -11,7 +11,6 @@ function allowedMinutes(minutes) {
     const allowed = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
     return allowed.includes(minutes)
     }
-    return { args, allowedMinutes, allowedHours }
 
 </script>
 

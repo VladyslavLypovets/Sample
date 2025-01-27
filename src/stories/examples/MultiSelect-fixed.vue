@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref } from 'vue'
 
 const items = ref([
@@ -36,6 +37,7 @@ const items = ref([
   'Мідії',
   'Кальмари'
 ])
+
 </script>
 
 <template>
