@@ -4,7 +4,7 @@ import { timeAgo } from '@/utils/timeAgo';
 import { format } from 'date-fns'
 
 export default {
-  title: 'SLON/FUNCTIONS/timeAgo',
+  title: 'SLON/FUNCTIONS/TimeAgo',
   component: VIcon,
   subcomponents: { }
 }
