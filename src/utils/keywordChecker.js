@@ -1,5 +1,5 @@
 export function keywordChecker(text, keywords) {
-    const clearTextArr = text.replaceAll(',', ' ')
+    const clearTextArr = text?.replaceAll(',', ' ')
         .replaceAll('.', ' ')
         .replaceAll('!', ' ')
         .replaceAll('?', ' ')
