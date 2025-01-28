@@ -1,1 +1,1 @@
-<span>{{ new Date() - 6 * 60 * 60 * 1000 }}</span>
+<span>{{ timeAgo(new Date() - 6 * 60 * 60 * 1000) }}</span>
