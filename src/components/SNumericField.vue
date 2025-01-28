@@ -1,7 +1,6 @@
 <script setup>
-import { useTemplateRef, ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useDisplay } from 'vuetify'
-import { useElementHover } from '@vueuse/core'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 
 const props = defineProps({
@@ -18,7 +17,7 @@ const props = defineProps({
     default: 12
   },
   maxWidth: {
-    type: String,
+    type: [String, Number],
     default: '20ch'
   },
   prependInnerIcon: {
@@ -28,50 +27,49 @@ const props = defineProps({
 })
 
 const model = defineModel()
-const numericField = useTemplateRef('numeric-field')
-const isHovered = useElementHover(numericField)
 const { mobile } = useDisplay()
+const isHovered = ref(false)
 const isFocused = ref(false)
 
+const shouldShowCloseIcon = computed(() => {
+  return model.value && (mobile.value || isHovered.value || isFocused.value)
+})
+
+const shouldShowPasteIcon = computed(() => {
+  return !model.value && (mobile.value || isHovered.value || isFocused.value)
+})
+
 const rules = [
-  (v) => (v.length > 0 && v.length <= props.minLength ? `Не менше ${props.minLength} символів` : true),
-  (v) => (v.length > 0 && v.length > props.maxLength ? `Не більше ${props.maxLength} символів` : true),
+  (v) =>
+    v?.length > 0 && v?.length < props.minLength ? `Не менше ${props.minLength} символів` : true,
+  (v) => (v?.length > props.maxLength ? `Не більше ${props.maxLength} символів` : true)
 ]
 
-
-function focusHandle() {
-  isFocused.value = true
-  numericField.value?.resetValidation()
+function setHover(state) {
+  isHovered.value = state
 }
 
 async function pasteFromClipboard() {
-  const text = await navigator.clipboard.readText();
-  blurHandle(text)
-  numericField.value.blur()
+  try {
+    const text = await navigator.clipboard.readText()
+    blurHandle(text)
+  } catch (error) {
+    console.error('Помилка буфера обміну:', error)
+  }
 }
 
 function blurHandle(text) {
   const clearText = text
-    .trim()
+    ?.trim()
     .replace(/\s+/g, '')
-    // видаляєм всі символи окрім цифр . ,
-    .replace(/[^0-9.,]+/g, "");
+    .replace(/[^0-9.,]+/g, '')
 
-  model.value = clearText;
-  isFocused.value = false;
-}
-
-function isCloseVisible () {
-  if (mobile.value) {
-    return model.value ? true : false
-  } else if (model.value) {
-    return isHovered.value || isFocused.value ? true : false
-  }
-  return false
+  model.value = clearText
+  isFocused.value = false
 }
 
 function clear() {
-  model.value = ''
+  model.value = null
 }
 </script>
 
@@ -81,7 +79,6 @@ function clear() {
     :maxlength="props.maxLength"
     :max-width="convertToUnit(props.maxWidth)"
     :prepend-inner-icon="props.prependInnerIcon"
-    ref="numeric-field"
     type="text"
     autocapitalize="off"
     spellcheck="false"
@@ -91,11 +88,17 @@ function clear() {
     :rules="rules"
     validate-on="blur"
     @blur="blurHandle(model)"
-    @focus="focusHandle()"
-    >
+    @focus="isFocused = true"
+    @mouseenter="setHover(true)"
+    @mouseleave="setHover(false)"
+  >
     <template #append-inner>
-      <v-icon v-if="isCloseVisible()" @click.stop="clear">mdi-close</v-icon>
-      <v-icon v-else-if="isHovered || isFocused || mobile" @click.stop="pasteFromClipboard">mdi-clipboard-arrow-down-outline</v-icon>
+      <v-icon v-if="shouldShowCloseIcon" @click.stop="clear" icon="mdi-close" />
+      <v-icon
+        v-else-if="shouldShowPasteIcon"
+        @click.stop="pasteFromClipboard"
+        icon="mdi-clipboard-arrow-down-outline"
+      />
     </template>
   </v-text-field>
 </template>
