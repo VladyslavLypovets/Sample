@@ -54,19 +54,18 @@ provide('notify', notify)
 <br />
 #### імпорт усіх кастомних компонентів з спільної бібліотеки:
 ```js
-import CallDuration from 'shared/CallDuration'   //підключено?
+
+// Shared components
 import ConfirmDialog from 'shared/ConfirmDialog'
 import ExchangeRates from 'shared/ExchangeRates' //проблема cors
-import HighlightHtml from 'shared/HighlightHtml'   //підключено?
-import KeywordChecker from 'shared/KeywordChecker'   //підключено?
 import LanguageSwitch from 'shared/LanguageSwitch'
 import PhoneTextParser from 'shared/PhoneTextParser'
-import SBottomMenu from 'shared/SBottomMenu' //не ховається меню при кліку на айтем
-import SBtnList from 'shared/SBtnList'    //підключено?
+import SBottomMenu from 'shared/SBottomMenu'
+import SBtnList from 'shared/SBtnList'
 import SChips from 'shared/SChips'
 import SCombobox from 'shared/SCombobox'
-import SDateField from 'shared/SDateField' //ховер не працює
-import SEmailField from 'shared/SEmailField' //мабуть нема у шареді?
+import SDateField from 'shared/SDateField'
+import SEmailField from 'shared/SEmailField'
 import SForm from 'shared/SForm'
 import SGeolocationField from 'shared/SGeolocationField'
 import SNumberInput from 'shared/SNumberInput'
@@ -74,10 +73,15 @@ import SNumericField from 'shared/SNumericField'
 import SPasswordField from 'shared/SPasswordField'
 import SPhoneField from 'shared/SPhoneField'
 import SPhoneToolbox from 'shared/SPhoneToolbox'
-import SSearchField from 'shared/SSearchField' 
-import SSiteField from 'shared/SSiteField' //мабуть нема у шареді?
+import SSearchField from 'shared/SSearchField'
+import SSiteField from 'shared/SSiteField'
 import STimeField from 'shared/STimeField'
-import TimeAgo from 'shared/TimeAgo' //підключено?
 import UaCompanyNameField from 'shared/UaCompanyNameField'
-import Weather from 'shared/Weather' //проблема з графіками
+import Weather from 'shared/Weather'
+
+// Shared utils
+import callDuration from 'shared/callDuration'
+import highlightHtml from 'shared/highlightHtml'
+import keywordChecker from 'shared/keywordChecker'
+import timeAgo from 'shared/timeAgo'
 ```

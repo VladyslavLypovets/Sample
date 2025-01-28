@@ -2,7 +2,7 @@ import KeywordChecker from './examples/KeywordChecker.vue?raw'
 import { keywordChecker } from '@/utils/keywordChecker'
 
 export default {
-    title: 'SLON/FUNCTIONS/KeywordChecker'
+    title: 'SLON/FUNCTIONS/keywordChecker'
 }
 
 export const Example = {

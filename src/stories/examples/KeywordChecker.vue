@@ -12,8 +12,8 @@ const blablaKeywords = ["blabla", "search", "keyword", "text", "array", "functio
 
 // приклад використання функції keywordChecker
 const hasIpsum = keywordChecker(text, ipsumKeywords)
-const hasConsectetur = keywordChecker(text, ipsumKeywords)
-const hasBlabla = keywordChecker(text, ipsumKeywords)
+const hasConsectetur = keywordChecker(text, consecteturKeywords)
+const hasBlabla = keywordChecker(text, blablaKeywords)
 
 </script>
 
