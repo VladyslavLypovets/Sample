@@ -1,6 +1,6 @@
-export function timeAgo(eventDate) {
+export function timeAgo(timestamp) {
     const currentDate = new Date();
-    const diffInMs = currentDate - new Date(eventDate);
+    const diffInMs = currentDate - new Date(timestamp);
     const diffInMinutes = diffInMs / (1000 * 60);
     const diffInHours = diffInMinutes / 60;
     const diffInDays = diffInHours / 24;

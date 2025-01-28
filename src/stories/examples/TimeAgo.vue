@@ -1,1 +1,1 @@
-<span>${timeAgo('2024-10-14T08:00:00')}</span>
+<span>{{ new Date() - 6 * 60 * 60 * 1000 }}</span>
