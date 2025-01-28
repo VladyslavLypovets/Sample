@@ -1,11 +1,9 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
-import { useElementHover } from '@vueuse/core'
 import SDatePicker from './SDatePicker.vue'
-import { format} from 'date-fns'
+import { format } from 'date-fns'
 import { uk, ru } from 'date-fns/locale'
-import { getWeekdayName } from '@/utils/weekdays.js'
 
 const model = defineModel()
 const props = defineProps({
@@ -70,7 +68,7 @@ const props = defineProps({
   multiple: [Number, Boolean, String],
   allowedDates: [Array],
   min: [String],
-  max: [String],
+  max: [String]
 })
 
 const { mobile } = useDisplay()
@@ -83,8 +81,11 @@ watch(
       let startDate = value[0]
       let endDate = value[value.length - 1]
 
-      model.value = format(startDate, 'd.LL.yyyy', { locale: uk }) + ' – ' + format(endDate, 'd.LL.yyyy', { locale: uk })
-      return 
+      model.value =
+        format(startDate, 'd.LL.yyyy', { locale: uk }) +
+        ' – ' +
+        format(endDate, 'd.LL.yyyy', { locale: uk })
+      return
     }
 
     if (Array.isArray(value)) {
@@ -102,7 +103,14 @@ watch(
 )
 
 const dateField = ref()
-const isHovered = useElementHover(dateField)
+const isHovered = ref(false)
+function setHover(state) {
+  isHovered.value = state
+}
+
+const shouldShowCloseIcon = computed(() => {
+  return mobile.value || isActive.value || isHovered.value ? 'mdi-close' : ''
+})
 
 const isActive = ref(false)
 function setActive(value) {
@@ -119,7 +127,6 @@ function clearField() {
 }
 
 function activator(activator) {
-  //if (date.value) return
   activator()
 }
 
@@ -166,9 +173,11 @@ const fieldWidth = computed(() => {
         @click="activator(activatorFn)"
         @focus="setActive(true)"
         @blur="setActive(false)"
+        @mouseenter="setHover(true)"
+        @mouseleave="setHover(false)"
       >
-        <template v-if="mobile || isActive || isHovered || !date" #append-inner>
-          <v-icon v-if="date != null" @click.stop="clearField">mdi-close</v-icon>
+        <template #append-inner>
+          <v-icon v-if="date != null" @click.stop="clearField" :icon="shouldShowCloseIcon" />
           <v-icon v-else>{{ fieldIcon }}</v-icon>
         </template>
         <template #details>

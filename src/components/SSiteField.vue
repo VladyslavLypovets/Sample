@@ -1,11 +1,14 @@
+<script>
+export const specialUrlRegex =
+  /^([\w-]+\.)+[\w-]+(:\d+)?(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(\?[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(#[\w\-]*)?$/
+</script>
+
 <script setup>
-import { ref, computed, useTemplateRef, nextTick } from 'vue'
+import { ref, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
-import { useElementHover } from '@vueuse/core'
 
 const model = defineModel()
-const specialUrlRegex = /^([\w-]+\.)+[\w-]+(:\d+)?(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(\?[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(#[\w\-]*)?$/
 
 const props = defineProps({
   label: {
@@ -23,8 +26,11 @@ const props = defineProps({
   rules: {
     type: Array,
     default: () => [
-      (v) => ((v.length >= 2 && v.length <= 255) || v.length === 0) || 'Довжина URL повинна бути від 2 до 255 символів',
-      (v) => /^([\w-]+\.)+[\w-]+(:\d+)?(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(\?[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(#[\w\-]*)?$/.test(v) || v.length === 0 || 'Неправильний формат URL'
+      (v) =>
+        (v?.length >= 2 && v?.length <= 255) ||
+        !v?.length ||
+        'Довжина URL повинна бути від 2 до 255 символів',
+      (v) => specialUrlRegex.test(v) || !v?.length || 'Неправильний формат URL'
     ]
   },
   validateOn: {
@@ -33,39 +39,39 @@ const props = defineProps({
   }
 })
 
-const siteField = useTemplateRef('site-field')
-const isHovered = useElementHover(siteField)
-
 const { mobile } = useDisplay()
 const isFocused = ref(false)
+const isHovered = ref(false)
+
+const shouldShowCloseIcon = computed(() => {
+  return (mobile.value || isHovered.value || isFocused.value) && model.value
+})
+
+const shouldShowPasteIcon = computed(() => {
+  return (mobile.value || isHovered.value || isFocused.value) && !model.value
+})
 
 const prependInnerIcon = computed(() => {
   return model.value ? 'mdi-open-in-new' : 'mdi-web'
 })
-const appendInnerIcon = computed(() => {
-  if (mobile.value) {
-    if (model.value && !isFocused.value) {
-      return 'mdi-close'
-    }
-  }
 
-  if (isHovered.value || isFocused.value || mobile.value) {
-    return model.value ? 'mdi-close' : 'mdi-clipboard-arrow-down-outline'
-  }
-
-  return null
-})
+function setHover(state) {
+  isHovered.value = state
+}
 
 function inputFormat() {
   isFocused.value = false
-  model.value = model.value?.toLowerCase()
+  if (!model.value) return
+
+  model.value = model.value
+    ?.toLowerCase()
     .replace('www.', '') // Видаляємо префікс 'www.'
     .replaceAll('https://', '') // Видаляємо протокол 'https://'
     .replaceAll('http://', '') // Видаляємо протокол 'http://'
-    .replace(/[а-яА-ЯёЁїЇєЄіІґҐ]/g, "") // Видаляємо кирилічні літери
+    .replace(/[а-яА-ЯёЁїЇєЄіІґҐ]/g, '') // Видаляємо кирилічні літери
     .replace(/\s+/g, ' ') // Замінюємо послідовні пробіли одним пробілом
     .trim() // Видаляємо зайві пробіли та переноси
-    .replace(/(\r\n|\n|\r)/gm, ""); // Видаляємо символи нового рядка (\r, \n)
+    .replace(/(\r\n|\n|\r)/gm, '') // Видаляємо символи нового рядка (\r, \n)
 }
 
 function clearField() {
@@ -77,18 +83,24 @@ function resetValidation() {
   siteField.value?.resetValidation()
 }
 
-// об'єднаний обробник події focus
 function handleFocus() {
-  resetValidation()
   isFocused.value = true
 }
 
 function prependInnerOnClick() {
   if (model.value && specialUrlRegex.test(model.value)) {
     try {
-      const url = new URL(`https://${model.value}`)
-      window.open(url, '_blank')
+      window.open(`https://${model.value}`, '_blank')
     } catch {}
+  }
+}
+
+async function pasteFromClipboard() {
+  try {
+    const text = await navigator.clipboard.readText()
+    model.value = text
+  } catch (error) {
+    console.error('Помилка доступу до буфера обміну:', error)
   }
 }
 
@@ -100,26 +112,11 @@ function appendInnerOnClick() {
 
   pasteFromClipboard()
 }
-
-function pasteFromClipboard() {
-  navigator.clipboard.readText().then(async (text) => {
-    model.value = text
-    await nextTick()
-    siteField.value?.blur()
-  })
-}
-
-async function pasteHandler(event) {
-  model.value = event.clipboardData.getData('text/plain')
-  await nextTick()
-  siteField.value?.blur()
-}
 </script>
 
 <template>
   <v-text-field
     v-model="model"
-    ref="site-field"
     type="url"
     inputmode="url"
     autocapitalize="off"
@@ -130,15 +127,21 @@ async function pasteHandler(event) {
     :maxlength="props.maxlength"
     :max-width="convertToUnit(props.maxWidth)"
     :prepend-inner-icon="prependInnerIcon"
-    :append-inner-icon="appendInnerIcon"
     :rules="props.rules"
-    :validate-on="validateOn"
+    :validate-on="props.validateOn"
     @focus="handleFocus"
     @blur="inputFormat"
-    @paste="pasteHandler"
+    @mouseenter="setHover(true)"
+    @mouseleave="setHover(false)"
     @click:prepend-inner="prependInnerOnClick"
-    @click:append-inner="appendInnerOnClick"
-  />
+  >
+    <template #append-inner>
+      <v-icon v-if="shouldShowCloseIcon" @click.stop="clearField" icon="mdi-close" />
+      <v-icon
+        v-else-if="shouldShowPasteIcon"
+        @click.stop="pasteFromClipboard"
+        icon="mdi-clipboard-arrow-down-outline"
+      />
+    </template>
+  </v-text-field>
 </template>
-
-<style lang="scss" scoped></style>

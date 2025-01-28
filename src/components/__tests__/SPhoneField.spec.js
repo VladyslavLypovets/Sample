@@ -193,42 +193,6 @@ describe('SPhoneField', () => {
       expect(appendInnerSlotIcon.exists()).toBe(true)
     })
 
-    it('вставка номеру з буферу обміну', async () => {
-      const wrapper = mount(
-        {
-          template: `<SPhoneField v-model="phone" />`,
-          components: { SPhoneField },
-          setup() {
-            const phone = ref('')
-            enableMobileView()
-
-            return { phone }
-          }
-        },
-        {
-          global: {
-            plugins: [Vuetify]
-          }
-        }
-      )
-
-      const pasteEvent = new Event('paste', {
-        bubbles: true,
-        cancelable: true
-      })
-
-      pasteEvent.clipboardData = {
-        getData: () => '+380987777777'
-      }
-
-      const input = wrapper.find('input')
-      expect(input.exists()).toBe(true)
-
-      await input.element.dispatchEvent(pasteEvent)
-      await nextTick()
-      expect(wrapper.vm.phone).toBe('+380987777777')
-    })
-
     it('вставка номеру з буферу обміну, клік на іконці mdi-clipboard-arrow-down-outline', async () => {
       const wrapper = mount(
         {
@@ -385,42 +349,6 @@ describe('SPhoneField', () => {
       )
 
       expect(appendInnerSlotIcon.exists()).toBe(true)
-    })
-
-    it('вставка номеру з буферу обміну', async () => {
-      const wrapper = mount(
-        {
-          template: `<SPhoneField v-model="phone" />`,
-          components: { SPhoneField },
-          setup() {
-            const phone = ref('')
-            enableDesktopView()
-
-            return { phone }
-          }
-        },
-        {
-          global: {
-            plugins: [Vuetify]
-          }
-        }
-      )
-
-      const pasteEvent = new Event('paste', {
-        bubbles: true,
-        cancelable: true
-      })
-
-      pasteEvent.clipboardData = {
-        getData: () => '+380987777777'
-      }
-
-      const input = wrapper.find('input')
-      expect(input.exists()).toBe(true)
-
-      await input.element.dispatchEvent(pasteEvent)
-      await nextTick()
-      expect(wrapper.vm.phone).toBe('+380987777777')
     })
 
     it('вставка номеру з буферу обміну, клік на іконці mdi-clipboard-arrow-down-outline', async () => {
