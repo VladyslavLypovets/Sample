@@ -3,7 +3,7 @@ import CallDurationCode from './examples/CallDuration.vue?raw'
 import { callDuration } from '@/utils/callDuration'
 
 export default {
-  title: 'SLON/FUNCTIONS/сallDuration',
+  title: 'SLON/FUNCTIONS/callDuration',
   component: VIcon,
   subcomponents: { }
 }

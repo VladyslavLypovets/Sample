@@ -1,0 +1,111 @@
+import { Canvas, Meta, ArgTypes } from '@storybook/blocks'
+import * as SHighlightFieldStories from './SHighlightField.stories.js'
+
+<Meta title="SLON/FUNCTIONS/highlightHtml" />
+
+# highlightHtml (функція підсвітки)
+Спеціалізована функція **highlightHtml** забезпечує **стилізацію та підсвічування тексту** згідно з заданими правилами форматування для v-text-field, v-select, v-combobox, v-textarea тощо. <br />
+Вона приймає текст та список правил, а потім повертає структуру, яка включає відформатований текст. <br />
+Функція використовується для **підкреслення важливих термінів**, **фраз** або **символів**, що покращує візуальне сприйняття та взаємодію з даними. <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[material colors palette](https://vuetifyjs.com/en/styles/colors) <br />
+
+---
+---
+---
+<br />
+
+```js
+import highlightHtml from 'shared/highlightHtml'
+```
+## VTextField
+### базовий приклад підсвітки v-text-field
+<Canvas of={SHighlightFieldStories.TextField} />
+<br />
+
+## VSelect
+### базовий приклад підсвітки v-text-field
+<Canvas of={SHighlightFieldStories.Select} />
+<br />
+
+## VTextArea
+### базовий приклад підсвітки v-text-field
+<Canvas of={SHighlightFieldStories.TextArea} />
+<br />
+
+
+Для **стилізації поля вводу** потрібно загорнути у таку **конструкцію**:
+
+```js
+    <div class="highlight-field" :style="`width: ${maxWidth}`">
+        <v-text-field> </v-text-field>
+        <div v-show="!isFocused" @click="focusOnField">
+            <component
+                :is="highlightHtml(
+                    model,
+                    highlightRules
+                )" 
+            />
+        </div>
+    </div>
+```
+
+І також **визначитись** з **правилами** стилізації:
+```js
+const highlightRules = [
+{
+    regx: /ББ/g,
+    replacement: '<strong>ББ</strong>'
+},
+{
+    regx: /ВВВ/g,
+    replacement: '<em>ВВВ</em>'
+},
+{
+    regx: /ГГ/g,
+    replacement: '<span class="text-yellow-darken-2">ГГ</span>'
+},
+{
+    regx: /ҐҐҐ/g,
+    replacement: '<span class="text-orange-darken-3">ҐҐҐ</span>'
+},
+{
+    regx: /ДД/g,
+    replacement: '<span class="text-green-darken-3">ДД</span>'
+},
+{
+    regx: /ЕЕЕ/g,
+    replacement: '<span class="text-light-blue-darken-2">ЕЕЕ</span>'
+},
+{
+    regx: /ЄЄ/g,
+    replacement: '<span class="text-orange-darken-2">ЄЄ</span>'
+},
+{
+    regx: /ЖЖЖ/g,
+    replacement: '<span class="text-purple-darken-1">ЖЖЖ</span>'
+},
+{
+    regx: /ИИ/g,
+    replacement: '<span class="text-pink-darken-1">ИИ</span>'
+},
+{
+    regx: /ІІІ/g,
+    replacement: '<span class="text-lime-darken-3">ІІІ</span>'
+},
+{
+    regx: /ЇЇ/g,
+    replacement: '<span class="text-brown-darken-1">ЇЇ</span>'
+},
+]
+```
