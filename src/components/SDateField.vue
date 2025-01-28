@@ -1,11 +1,9 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
-import { useElementHover } from '@vueuse/core'
 import SDatePicker from './SDatePicker.vue'
 import { format } from 'date-fns'
 import { uk, ru } from 'date-fns/locale'
-import { getWeekdayName } from '@/utils/weekdays.js'
 
 const model = defineModel()
 const props = defineProps({
