@@ -60,7 +60,14 @@ export default defineConfig({
           './UaCompanyNameField': './src/components/UaCompanyNameField.vue',
           './Weather': './src/components/Weather.vue',
           './WeatherCharts': './src/components/WeatherCharts.vue',
-          './WeatherContent': './src/components/WeatherContent.vue'
+          './WeatherContent': './src/components/WeatherContent.vue',
+
+          // Utils
+          './callDuration': './src/utils/callDuration.js',
+          './highlightHtml': './src/utils/highlightHtml.js',
+          './timeAgo': './src/utils/timeAgo.js',
+          './keywordChecker': './src/utils/keywordChecker.js',
+
         },
         shared: ['vue', 'vuetify', '@vueuse/core']
       }),
