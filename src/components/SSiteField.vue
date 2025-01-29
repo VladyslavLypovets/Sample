@@ -1,6 +1,7 @@
 <script>
 export const specialUrlRegex =
   /^([\w-]+\.)+[\w-]+(:\d+)?(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(\?[\w\-._~:/?#[\]@!$&'()*+,;=]*)?(#[\w\-]*)?$/
+
 </script>
 
 <script setup>
@@ -41,23 +42,10 @@ const props = defineProps({
 
 const { mobile } = useDisplay()
 const isFocused = ref(false)
-const isHovered = ref(false)
-
-const shouldShowCloseIcon = computed(() => {
-  return (mobile.value || isHovered.value || isFocused.value) && model.value
-})
-
-const shouldShowPasteIcon = computed(() => {
-  return (mobile.value || isHovered.value || isFocused.value) && !model.value
-})
 
 const prependInnerIcon = computed(() => {
   return model.value ? 'mdi-open-in-new' : 'mdi-web'
 })
-
-function setHover(state) {
-  isHovered.value = state
-}
 
 function inputFormat() {
   isFocused.value = false
@@ -112,6 +100,14 @@ function appendInnerOnClick() {
 
   pasteFromClipboard()
 }
+
+const shouldShowCloseIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
+
+const shouldShowPasteIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
 </script>
 
 <template>
@@ -121,6 +117,7 @@ function appendInnerOnClick() {
     inputmode="url"
     autocapitalize="off"
     spellcheck="false"
+    class="field-hover-handle"
     autocorrect="off"
     autocomplete="false"
     :label="props.label"
@@ -131,14 +128,13 @@ function appendInnerOnClick() {
     :validate-on="props.validateOn"
     @focus="handleFocus"
     @blur="inputFormat"
-    @mouseenter="setHover(true)"
-    @mouseleave="setHover(false)"
     @click:prepend-inner="prependInnerOnClick"
   >
     <template #append-inner>
-      <v-icon v-if="shouldShowCloseIcon" @click.stop="clearField" icon="mdi-close" />
+      <v-icon v-if="model" :class="`field-hover-icon ${shouldShowCloseIcon ? 'd-block' : '' }`" @click.stop="clearField" icon="mdi-close" />
       <v-icon
-        v-else-if="shouldShowPasteIcon"
+        v-else
+        :class="`field-hover-icon ${shouldShowPasteIcon ? 'd-block' : '' }`"
         @click.stop="pasteFromClipboard"
         icon="mdi-clipboard-arrow-down-outline"
       />

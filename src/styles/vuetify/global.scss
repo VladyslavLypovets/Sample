@@ -283,3 +283,19 @@
 .v-theme--dark.v-toolbar.custom-toolbar {
   background: #000;
 }
+
+// розмір action кнопок у тулбарі сторінки
+.page-action-btn {
+  width: 56px !important;
+  height: 64px !important;
+}
+
+.field-hover-handle {
+  .field-hover-icon {
+    display: none;
+  }
+
+  &:hover .field-hover-icon {
+    display: block;
+  }
+}
