@@ -254,12 +254,12 @@ function removeEmojis(text) {
   display: inline-block;
   position: relative;
   padding-left: 16px;
-  padding-right: 48px;
+  padding-right: 36px;
 }
 .page-title {
   position: absolute;
   left: 65px;
-  top: 35px;
+  top: 36px;
   max-width: 128px;
   font-size: 10px;
 }
