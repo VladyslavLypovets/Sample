@@ -1,5 +1,5 @@
 <script setup>
-import { useTemplateRef, computed, toRef, provide, inject } from 'vue'
+import { ref, computed, toRef, provide, inject, onMounted } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { makeActivatorProps, useActivator } from 'vuetify/lib/components/VOverlay/useActivator.mjs'
 import { useStack } from 'vuetify/lib/composables/stack.mjs'
@@ -20,27 +20,35 @@ const isActive = computed({
 })
 
 const { localTop } = useStack(isActive, toRef(props, 'zIndex'), props._disableGlobalStack)
-const contentEl = useTemplateRef('contentEl')
-useActivator(props, {
-  isActive,
-  isTop: localTop,
-  contentEl
+
+const contentEl = ref(null)
+const sBottomMenu = ref(null)
+
+onMounted(() => {
+  useActivator(props, {
+    isActive,
+    isTop: localTop,
+    contentEl
+  })
+
+  // Обробник кліків
+  if (sBottomMenu) {
+    useEventListener(sBottomMenu, 'click', () => {
+      const closeTopMenu = inject('closeTopMenu', null)
+      if (props.submenu && closeTopMenu) {
+        closeTopMenu()
+      } else {
+        collapse()
+      }
+    })
+  }
 })
 
-const closeTopMenu = inject('closeTopMenu')
+// Ін'єкція closeTopMenu з безпечною перевіркою
+const closeTopMenu = inject('closeTopMenu', null)
 if (!props.submenu) {
   provide('closeTopMenu', collapse)
 }
-
-const list = useTemplateRef('s-bottom-menu')
-useEventListener(list, 'click', () => {
-  if (props.submenu) {
-    closeTopMenu()
-    return
-  }
-
-  collapse()
-})
 
 function collapse() {
   model.value = false
@@ -48,8 +56,8 @@ function collapse() {
 </script>
 
 <template>
-  <v-bottom-sheet ref="content-el" class="s-bottom-menu" v-model="model" persistent>
-    <v-list ref="s-bottom-menu" class="s-list cursor-pointer" slim>
+  <v-bottom-sheet ref="contentEl" class="s-bottom-menu" v-model="model" persistent>
+    <v-list ref="sBottomMenu" class="s-list cursor-pointer" slim>
       <slot />
     </v-list>
     <v-btn class="border-t" height="60px" block @click.stop="collapse()" flat>
