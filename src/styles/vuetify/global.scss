@@ -289,3 +289,13 @@
   width: 56px !important;
   height: 64px !important;
 }
+
+.field-hover-handle {
+  .field-hover-icon {
+    display: none;
+  }
+
+  &:hover .field-hover-icon {
+    display: block;
+  }
+}
