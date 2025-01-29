@@ -1,28 +1,34 @@
 <script setup>
-import { ref, computed, useTemplateRef } from 'vue'
-import { useElementHover } from '@vueuse/core'
+import { ref, computed, nextTick } from 'vue'
 import { useDisplay } from 'vuetify'
 
 const model = defineModel()
-const companyNameField = useTemplateRef('company-name-field')
-const isHovered = useElementHover(companyNameField)
 const { mobile } = useDisplay()
+
+const companyNameField = ref(null)
+const isFocused = ref(false)
+const isHovered = ref(false)
+function setHover(state) {
+  isHovered.value = state
+}
+
+const shouldShowCloseIcon = computed(() => {
+  return model.value && (mobile.value || isHovered.value || isFocused.value)
+})
+
+const shouldShowPasteIcon = computed(() => {
+  return !model.value && (mobile.value || isHovered.value || isFocused.value)
+})
 
 const autoFormat = ref(true)
 const prependInnerIcon = computed(() => {
   return autoFormat.value ? 'mdi-domain' : 'mdi-lock-outline'
 })
+
 function toggleAutoFormat() {
   autoFormat.value = !autoFormat.value
 }
 
-const appendInnerIcon = computed(() => {
-  if (isActive.value || isHovered.value || mobile.value) {
-    return model.value ? 'mdi-close' : 'mdi-clipboard-arrow-down-outline'
-  }
-
-  return ''
-})
 function appendInnerHandler() {
   if (model.value) {
     clear()
@@ -35,6 +41,7 @@ function appendInnerHandler() {
 const isActive = ref(false)
 function setActive(state) {
   isActive.value = state
+  isFocused.value = state
 
   if (!state && autoFormat.value && model.value) {
     model.value = inputFormat(model.value)
@@ -42,12 +49,17 @@ function setActive(state) {
   }
 }
 
-function pasteFromClipboard() {
-  navigator.clipboard.readText().then((text) => {
+async function pasteFromClipboard() {
+  try {
+    const text = await navigator.clipboard.readText()
     model.value = text
-    companyNameField.value?.blur()
-  })
+    await nextTick()
+    companyNameField.value?.$el?.blur()
+  } catch (error) {
+    console.error('Помилка доступу до буфера обміну:', error)
+  }
 }
+
 
 function clear() {
   model.value = null
@@ -4694,7 +4706,7 @@ const shortenPhrases = [
   <v-text-field
     v-model="model"
     label="Назва компанії"
-    ref="company-name-field"
+    ref="companyNameField"
     max-width="50ch"
     maxlength="200"
     type="text"
@@ -4704,11 +4716,25 @@ const shortenPhrases = [
     autocorrect="off"
     autocomplete="false"
     :prepend-inner-icon="prependInnerIcon"
-    :append-inner-icon="appendInnerIcon"
     @click:prependInner="toggleAutoFormat"
     @click:appendInner="appendInnerHandler"
     @focus="setActive(true)"
     @blur="setActive(false)"
+    @mouseenter="setHover(true)"
+    @mouseleave="setHover(false)"
   >
+    <template #append-inner>
+      <v-icon
+        v-if="shouldShowCloseIcon"
+        @mouseenter="setHover(true)"
+        @click.stop="clear"
+        icon="mdi-close"
+      />
+      <v-icon
+        v-else-if="shouldShowPasteIcon"
+        @click.stop="pasteFromClipboard"
+        icon="mdi-clipboard-arrow-down-outline"
+      />
+    </template>
   </v-text-field>
 </template>

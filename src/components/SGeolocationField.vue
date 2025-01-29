@@ -65,7 +65,6 @@ async function pasteFromClipboard() {
   }
 }
 
-// Оновлений обробник paste з обробкою помилок
 async function pasteHandler(event) {
   try {
     model.value = event.clipboardData.getData('text/plain')
