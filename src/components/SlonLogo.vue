@@ -241,7 +241,7 @@ function removeEmojis(text) {
             />
           </g>
         </svg>
-        <div class="page-title text-caption text-uppercase text-truncate text-medium-emphasis">
+        <div class="page-title text-uppercase text-truncate text-medium-emphasis">
           {{ logoTitle }}
         </div>
       </template>
