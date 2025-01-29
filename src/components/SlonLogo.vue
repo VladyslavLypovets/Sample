@@ -261,6 +261,7 @@ function removeEmojis(text) {
   left: 65px;
   top: 35px;
   max-width: 128px;
+  font-size: 10px;
 }
 .st0 {
   fill: #659cc1;
