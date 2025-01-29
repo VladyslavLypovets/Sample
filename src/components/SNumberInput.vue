@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, useTemplateRef, nextTick } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 const model = defineModel()
 
 const props = defineProps({
@@ -40,7 +40,7 @@ const props = defineProps({
   hint: String
 })
 
-const numberField = useTemplateRef('number-field')
+const numberField = ref(null)
 const isFocused = ref(false)
 
 async function startEdit() {
@@ -97,7 +97,7 @@ function roundNumber(value, precision) {
 <template>
   <v-number-input
     v-if="isFocused"
-    ref="number-field"
+    ref="numberField"
     control-variant="stacked"
     v-model="model"
     v-click-outside="stopEdit"
