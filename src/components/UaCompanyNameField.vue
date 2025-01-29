@@ -7,18 +7,6 @@ const { mobile } = useDisplay()
 
 const companyNameField = ref(null)
 const isFocused = ref(false)
-const isHovered = ref(false)
-function setHover(state) {
-  isHovered.value = state
-}
-
-const shouldShowCloseIcon = computed(() => {
-  return model.value && (mobile.value || isHovered.value || isFocused.value)
-})
-
-const shouldShowPasteIcon = computed(() => {
-  return !model.value && (mobile.value || isHovered.value || isFocused.value)
-})
 
 const autoFormat = ref(true)
 const prependInnerIcon = computed(() => {
@@ -4700,6 +4688,10 @@ const shortenPhrases = [
   'дитячий оздоровчий заклад',
   'оздоровчий заклад'
 ]
+
+const shouldShowIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
 </script>
 
 <template>
@@ -4712,6 +4704,7 @@ const shortenPhrases = [
     type="text"
     inputmode="text"
     autocapitalize="characters"
+    class="field-hover-handle"
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
@@ -4720,19 +4713,18 @@ const shortenPhrases = [
     @click:appendInner="appendInnerHandler"
     @focus="setActive(true)"
     @blur="setActive(false)"
-    @mouseenter="setHover(true)"
-    @mouseleave="setHover(false)"
   >
     <template #append-inner>
       <v-icon
-        v-if="shouldShowCloseIcon"
-        @mouseenter="setHover(true)"
+        v-if="model"
         @click.stop="clear"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         icon="mdi-close"
       />
       <v-icon
-        v-else-if="shouldShowPasteIcon"
+        v-else
         @click.stop="pasteFromClipboard"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         icon="mdi-clipboard-arrow-down-outline"
       />
     </template>

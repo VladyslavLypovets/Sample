@@ -5,7 +5,6 @@ import { useDisplay } from 'vuetify'
 const model = defineModel()
 const { mobile } = useDisplay()
 const isFocused = ref(false)
-const isHovered = ref(false)
 
 const validRegex = /^(?!.*\.\.)([a-zA-Z0-9._%+-]+)@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/
 
@@ -21,21 +20,9 @@ const rules = [
       : true
 ]
 
-function setHover(state) {
-  isHovered.value = state
-}
-
 function focusHandle() {
   isFocused.value = true
 }
-
-const shouldShowCloseIcon = computed(() => {
-  return (mobile.value || isHovered.value || isFocused.value) && model.value
-})
-
-const shouldShowPasteIcon = computed(() => {
-  return (mobile.value || isHovered.value || isFocused.value) && !model.value
-})
 
 async function pasteFromClipboard() {
   const text = await navigator.clipboard.readText()
@@ -57,14 +44,9 @@ function blurHandle(text) {
   isFocused.value = false
 }
 
-function isCloseVisible() {
-  if (mobile.value) {
-    return model.value ? true : false
-  } else if (model.value) {
-    return isHovered.value || isFocused.value ? true : false
-  }
-  return false
-}
+const shouldShowIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
 
 function clear() {
   model.value = ''
@@ -79,6 +61,7 @@ function clear() {
     autocapitalize="off"
     spellcheck="false"
     autocorrect="off"
+    class="field-hover-handle"
     autocomplete="false"
     max-width="56ch"
     v-model="model"
@@ -86,14 +69,13 @@ function clear() {
     validate-on="blur"
     @blur="blurHandle(model)"
     @focus="focusHandle()"
-    @mouseenter="setHover(true)"
-    @mouseleave="setHover(false)"
   >
     <template #append-inner>
-      <v-icon v-if="shouldShowCloseIcon" @click.stop="clear" icon="mdi-close" />
+      <v-icon v-if="model" @click.stop="clear" :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`" icon="mdi-close" />
       <v-icon
-        v-else-if="shouldShowPasteIcon"
+        v-else
         @click.stop="pasteFromClipboard"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         icon="mdi-clipboard-arrow-down-outline"
       />
     </template>

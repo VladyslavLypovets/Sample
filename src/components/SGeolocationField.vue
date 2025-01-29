@@ -22,18 +22,6 @@ const props = defineProps({
 })
 
 const geolocationField = ref(null)
-const isHovered = ref(false)
-function setHover(state) {
-  isHovered.value = state
-}
-
-const shouldShowCloseIcon = computed(() => {
-  return model.value && (mobile.value || isHovered.value || isFocused.value)
-})
-
-const shouldShowPasteIcon = computed(() => {
-  return !model.value && (mobile.value || isHovered.value || isFocused.value)
-})
 
 const { mobile } = useDisplay()
 const isFocused = ref(false)
@@ -179,6 +167,11 @@ function formatURL(input) {
   url.hostname = url.hostname.toLowerCase()
   return url.href
 }
+
+
+const shouldShowIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
 </script>
 
 <template>
@@ -187,6 +180,7 @@ function formatURL(input) {
     ref="geolocationField"
     inputmode="text"
     autocapitalize="off"
+    class="field-hover-handle"
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
@@ -197,20 +191,19 @@ function formatURL(input) {
     @focus="isFocused = true"
     @blur="inputFormat"
     @paste="pasteHandler"
-    @mouseenter="setHover(true)"
-    @mouseleave="setHover(false)"
     @click:prepend-inner="prependInnerOnClick"
   >
     <template #append-inner>
       <v-icon
-        v-if="shouldShowCloseIcon"
-        @mouseenter="setHover(true)"
+        v-if="model"
         @click.stop="clear"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         icon="mdi-close"
       />
       <v-icon
-        v-else-if="shouldShowPasteIcon"
+        v-else
         @click.stop="pasteFromClipboard"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         icon="mdi-clipboard-arrow-down-outline"
       />
     </template>

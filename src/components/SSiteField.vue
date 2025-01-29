@@ -101,11 +101,7 @@ function appendInnerOnClick() {
   pasteFromClipboard()
 }
 
-const shouldShowCloseIcon = computed(() => {
-  return (mobile.value  || isFocused.value)
-})
-
-const shouldShowPasteIcon = computed(() => {
+const shouldShowIcon = computed(() => {
   return (mobile.value  || isFocused.value)
 })
 </script>
@@ -131,10 +127,10 @@ const shouldShowPasteIcon = computed(() => {
     @click:prepend-inner="prependInnerOnClick"
   >
     <template #append-inner>
-      <v-icon v-if="model" :class="`field-hover-icon ${shouldShowCloseIcon ? 'd-block' : '' }`" @click.stop="clearField" icon="mdi-close" />
+      <v-icon v-if="model" :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`" @click.stop="clearField" icon="mdi-close" />
       <v-icon
         v-else
-        :class="`field-hover-icon ${shouldShowPasteIcon ? 'd-block' : '' }`"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         @click.stop="pasteFromClipboard"
         icon="mdi-clipboard-arrow-down-outline"
       />
