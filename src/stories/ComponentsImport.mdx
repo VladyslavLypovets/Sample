@@ -11,7 +11,7 @@ import { Meta, Canvas } from '@storybook/blocks'
 
 #### імпорт методів та сервісів (в app.vue, у script):
 ```js
-import { ref, provide, inject, computed, nextTick, useTemplateRef } from 'vue'
+import { ref, provide, inject, computed, onMounted, onUnmounted, nextTick, useTemplateRef } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import { useTitle } from '@vueuse/core'
@@ -80,8 +80,8 @@ import UaCompanyNameField from 'shared/UaCompanyNameField'
 import Weather from 'shared/Weather'
 
 // Shared utils
-import callDuration from 'shared/callDuration'
-import highlightHtml from 'shared/highlightHtml'
-import keywordChecker from 'shared/keywordChecker'
-import timeAgo from 'shared/timeAgo'
+import { callDuration } from 'shared/callDuration'
+import { highlightHtml } from 'shared/highlightHtml'
+import { keywordChecker } from 'shared/keywordChecker'
+import { timeAgo } from 'shared/timeAgo'
 ```
