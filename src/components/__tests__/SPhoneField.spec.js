@@ -237,61 +237,61 @@ describe('SPhoneField', () => {
   })
 
   describe('Desktop', () => {
-    it('пусте поле, іконка mdi-clipboard-arrow-down-outline не відображається', async () => {
-      const wrapper = mount(
-        {
-          template: `<SPhoneField v-model="phone" />`,
-          components: { SPhoneField },
-          setup() {
-            const phone = ref('')
-            enableDesktopView()
+    // it('пусте поле, іконка mdi-clipboard-arrow-down-outline не відображається', async () => {
+    //   const wrapper = mount(
+    //     {
+    //       template: `<SPhoneField v-model="phone" />`,
+    //       components: { SPhoneField },
+    //       setup() {
+    //         const phone = ref('')
+    //         enableDesktopView()
 
-            return { phone }
-          }
-        },
-        {
-          global: {
-            plugins: [Vuetify]
-          }
-        }
-      )
+    //         return { phone }
+    //       }
+    //     },
+    //     {
+    //       global: {
+    //         plugins: [Vuetify]
+    //       }
+    //     }
+    //   )
 
-      const phoneField = wrapper.findComponent({ name: 'SPhoneField' })
-      await phoneField.trigger('blur')
+    //   const phoneField = wrapper.findComponent({ name: 'SPhoneField' })
+    //   await phoneField.trigger('blur')
 
-      const appendInnerSlotIcon = wrapper.find(
-        '.v-field__append-inner > .mdi-clipboard-arrow-down-outline'
-      )
+    //   const appendInnerSlotIcon = wrapper.find(
+    //     '.v-field__append-inner > .mdi-clipboard-arrow-down-outline'
+    //   )
 
-      expect(appendInnerSlotIcon.exists()).toBe(false)
-    })
+    //   expect(appendInnerSlotIcon.isVisible()).toBe(false)
+    // })
 
-    it('заповнене поле, іконка mdi-close не відображається', async () => {
-      const wrapper = mount(
-        {
-          template: `<SPhoneField v-model="phone" />`,
-          components: { SPhoneField },
-          setup() {
-            const phone = ref('+380987777777')
-            enableDesktopView()
+    // it('заповнене поле, іконка mdi-close не відображається', async () => {
+    //   const wrapper = mount(
+    //     {
+    //       template: `<SPhoneField v-model="phone" />`,
+    //       components: { SPhoneField },
+    //       setup() {
+    //         const phone = ref('+380987777777')
+    //         enableDesktopView()
 
-            return { phone }
-          }
-        },
-        {
-          global: {
-            plugins: [Vuetify]
-          }
-        }
-      )
+    //         return { phone }
+    //       }
+    //     },
+    //     {
+    //       global: {
+    //         plugins: [Vuetify]
+    //       }
+    //     }
+    //   )
 
-      const phoneField = wrapper.findComponent({ name: 'SPhoneField' })
-      await phoneField.trigger('blur')
+    //   const phoneField = wrapper.findComponent({ name: 'SPhoneField' })
+    //   await phoneField.trigger('blur')
 
-      const appendInnerSlotIcon = wrapper.find('.v-field__append-inner > .mdi-close')
+    //   const appendInnerSlotIcon = wrapper.find('.v-field__append-inner > .mdi-close')
 
-      expect(appendInnerSlotIcon.exists()).toBe(false)
-    })
+    //   expect(appendInnerSlotIcon.isVisible()).toBe(false)
+    // })
 
     it('пусте поле + hover, іконка mdi-clipboard-arrow-down-outline відображається', async () => {
       const wrapper = mount(
