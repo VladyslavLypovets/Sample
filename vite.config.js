@@ -46,6 +46,7 @@ export default defineConfig({
           './SEmailField': './src/components/SEmailField.vue',
           './SForm': './src/components/SForm.vue',
           './SGeolocationField': './src/components/SGeolocationField.vue',
+          './SlonLogo': './src/components/SlonLogo.vue',
           './SNumberInput': './src/components/SNumberInput.vue',
           './SNumericField': './src/components/SNumericField.vue',
           './SPasswordField': './src/components/SPasswordField.vue',
