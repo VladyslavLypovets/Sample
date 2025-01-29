@@ -33,29 +33,8 @@ const { mobile } = useDisplay()
 
 const maskedValue = ref('')
 const unmaskedValue = ref('')
-const isHovered = ref(false)
 const isFocused = ref(false)
 defineExpose({ unmaskedValue })
-
-function setHover(state) {
-  isHovered.value = state
-}
-
-const shouldShowCloseIcon = computed(() => {
-  return (
-    props.clearable &&
-    maskedValue.value?.length &&
-    (mobile.value || isHovered.value || isFocused.value)
-  )
-})
-
-const shouldShowPasteIcon = computed(() => {
-  return (
-    props.clipboard &&
-    !maskedValue.value?.length &&
-    (mobile.value || isHovered.value || isFocused.value)
-  )
-})
 
 watch(
   model,
@@ -93,11 +72,15 @@ const fieldMaxWidth = computed(() => {
   if (props.clearable) return props.maxWidth || '20.4ch'
   return props.maxWidth || '17.4ch'
 })
+
+const shouldShowIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
 </script>
 
 <template>
   <v-text-field
-    class="s-phone-field"
+    class="s-phone-field field-hover-handle"
     v-model="maskedValue"
     v-maska:unmaskedValue.unmasked="'+38 (###) ### ## ##'"
     :label="props.label"
@@ -110,14 +93,16 @@ const fieldMaxWidth = computed(() => {
     autocomplete="false"
     @focus="isFocused = true"
     @blur="isFocused = false"
-    @mouseenter="setHover(true)"
-    @mouseleave="setHover(false)"
   >
+    <template v-if="$slots['prepend-inner']" #prepend-inner>
+      <slot name="prepend-inner" />
+    </template>
     <template #append-inner>
-      <v-icon v-if="shouldShowCloseIcon" @click.stop="clearField" icon="mdi-close" />
+      <v-icon v-if="props.clearable && maskedValue?.length" :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`" @click.stop="clearField" icon="mdi-close" />
       <v-icon
-        v-else-if="shouldShowPasteIcon"
+        v-else-if="props.clipboard"
         @click.stop="pasteFromClipboard"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         icon="mdi-clipboard-arrow-down-outline"
       />
     </template>
