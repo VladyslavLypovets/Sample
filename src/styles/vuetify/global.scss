@@ -290,11 +290,11 @@
   height: 64px !important;
 }
 
+// стиль onHover для input полей
 .field-hover-handle {
   .field-hover-icon {
     display: none;
   }
-
   &:hover .field-hover-icon {
     display: block;
   }
