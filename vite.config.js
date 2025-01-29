@@ -55,7 +55,6 @@ export default defineConfig({
           './SSearchField': './src/components/SSearchField.vue',
           './SSiteField': './src/components/SSiteField.vue',
           './SSnackbarQueue': './src/components/SSnackbarQueue.vue',
-          './STab': './src/components/STab.vue',
           './STimeField': './src/components/STimeField.vue',
           './STimePicker': './src/components/STimePicker.vue',
           './UaCompanyNameField': './src/components/UaCompanyNameField.vue',

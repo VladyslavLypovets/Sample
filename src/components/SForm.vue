@@ -1,6 +1,6 @@
 <script setup>
 import { ref, useTemplateRef } from 'vue'
-import { VBtn, VBtnGroup } from 'vuetify/lib/components/index.mjs'
+import { VBtnGroup } from 'vuetify/lib/components/index.mjs'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { useDisplay } from 'vuetify'
 import { useVirtualKeyboard } from '@/composables/useVirtualKeyboard'

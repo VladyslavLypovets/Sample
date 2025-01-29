@@ -143,8 +143,7 @@ const site = ref()
     <s-btn prepend-icon="mdi-elephant" filled>Filled Кнопка</s-btn>
     <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->
 
-    <!-- <TestField></TestField>
-    <VTextareaLabelIconsExample></VTextareaLabelIconsExample> -->
+    <!--<VTextareaLabelIconsExample></VTextareaLabelIconsExample> -->
 
     <!-- <f-btn prepend-icon="mdi-elephant" color="success">Filled Кнопка</f-btn>
     <s-btn prepend-icon="mdi-elephant" color="success" filled>Filled Кнопка</s-btn> -->

@@ -1,3 +1,9 @@
+<script setup>
+import { ref } from 'vue'
+
+const inputType = ref('password')
+</script>
+
 <template>
   <v-text-field
     v-bind="$props"
@@ -10,9 +16,3 @@
   >
   </v-text-field>
 </template>
-
-<script setup>
-import { ref } from 'vue'
-
-const inputType = ref('password')
-</script>

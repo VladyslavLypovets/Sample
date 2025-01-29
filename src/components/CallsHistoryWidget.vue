@@ -1,5 +1,5 @@
 <script setup>
-import { ref, mergeProps } from 'vue'
+import { ref } from 'vue'
 import { useAvailableHeight } from '@/composables/useAvailableHeight'
 
 const { availableHeight } = useAvailableHeight()

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onMounted, inject } from 'vue'
+import { ref, watch, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 import SChips from './SChips.vue'
 

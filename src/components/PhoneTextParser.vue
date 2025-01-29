@@ -3,46 +3,46 @@ import PhoneContextMenu from './PhoneContextMenu.vue'
 import { computed } from 'vue'
 
 const props = defineProps({
-    text: {
-        type: String,
-        default: ''
-    }
+  text: {
+    type: String,
+    default: ''
+  }
 })
 
 const textParts = computed(() => {
-    // Регулярний вираз для пошуку телефонних номерів
-    const regex = /\+?(\d[\d\s\-\(\)]{8,}\d)/g; 
-    return props.text.split(regex).map(part => ({
-            text: part.trim(),
-            isPhone: regex.test(part)
-        }));
+  // Регулярний вираз для пошуку телефонних номерів
+  const regex = /\+?(\d[\d\s\-\(\)]{8,}\d)/g
+  return props.text.split(regex).map((part) => ({
+    text: part.trim(),
+    isPhone: regex.test(part)
+  }))
 })
 
 function phoneToFormat(phoneText) {
-    const clearPhone = phoneText.replace(/\D/g, "");
-    if (clearPhone.startsWith('38')) {
-        return `+${clearPhone}`
-    }
-    if (clearPhone.startsWith('80')) {
-        return `+3${clearPhone}`
-    }
-    if (clearPhone.startsWith('0')) {
-        return `+38${clearPhone}`
-    }
-    return phoneText
+  const clearPhone = phoneText.replace(/\D/g, '')
+  if (clearPhone.startsWith('38')) {
+    return `+${clearPhone}`
+  }
+  if (clearPhone.startsWith('80')) {
+    return `+3${clearPhone}`
+  }
+  if (clearPhone.startsWith('0')) {
+    return `+38${clearPhone}`
+  }
+  return phoneText
 }
 </script>
 
 <template>
-    <span v-for="(part, index) in textParts" :key="index">
-        <phone-context-menu :phone="phoneToFormat(part.text)" v-if="part.isPhone">
-            <template #activator="{ props }">
-                <span v-bind="props">
-                    {{ ' ' + part.text }}
-                </span>
-            </template>
-        </phone-context-menu>
+  <span v-for="(part, index) in textParts" :key="index">
+    <phone-context-menu :phone="phoneToFormat(part.text)" v-if="part.isPhone">
+      <template #activator="{ props }">
+        <span v-bind="props">
+          {{ ' ' + part.text }}
+        </span>
+      </template>
+    </phone-context-menu>
 
-        <template v-else>{{ ' ' + part.text }}</template>
-    </span>
+    <template v-else>{{ ' ' + part.text }}</template>
+  </span>
 </template>
