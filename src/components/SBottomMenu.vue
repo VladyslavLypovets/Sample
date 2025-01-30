@@ -28,18 +28,8 @@ onMounted(() => {
   useActivator(props, {
     isActive,
     isTop: localTop,
-    contentEl
+    contentEl: contentEl.value
   })
-
-  if (sBottomMenu) {
-    useEventListener(sBottomMenu, 'click', () => {
-      if (props.submenu && closeTopMenu) {
-        closeTopMenu()
-      } else {
-        collapse()
-      }
-    })
-  }
 })
 
 const closeTopMenu = inject('closeTopMenu', null)
@@ -50,11 +40,19 @@ if (!props.submenu) {
 function collapse() {
   model.value = false
 }
+
+function collapseListHandler() {
+  if (props.submenu && closeTopMenu) {
+    closeTopMenu()
+  } else {
+    collapse()
+  }
+}
 </script>
 
 <template>
   <v-bottom-sheet ref="contentEl" class="s-bottom-menu" v-model="model" persistent>
-    <v-list ref="sBottomMenu" class="s-list cursor-pointer" slim>
+    <v-list ref="sBottomMenu" class="s-list cursor-pointer" slim @click="collapseListHandler">
       <slot />
     </v-list>
     <v-btn class="border-t" height="60px" block @click.stop="collapse()" flat>
