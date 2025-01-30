@@ -1,13 +1,16 @@
 <script setup>
 import { ref, onMounted, inject, computed } from 'vue'
 import { useTheme, useDisplay } from 'vuetify'
+import { getUtilsApiUrl } from '@/utils/helpers.js'
+
 const props = defineProps({
     maxWidth: {
         type: String,
         default: '70px'
     }
 })
-const apiUrl = import.meta.env.VITE_EXCHAGE_RATES_URL
+
+const apiUrl = `${getUtilsApiUrl()}/exchange-rates`
 const symbols = {
   EUR: '€',
   USD: '$'
