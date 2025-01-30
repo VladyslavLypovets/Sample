@@ -27,7 +27,6 @@ function focusHandle() {
 async function pasteFromClipboard() {
   const text = await navigator.clipboard.readText()
   blurHandle(text)
-  emailField.value.blur()
 }
 
 function blurHandle(text) {
@@ -45,7 +44,7 @@ function blurHandle(text) {
 }
 
 const shouldShowIcon = computed(() => {
-  return (mobile.value  || isFocused.value)
+  return mobile.value || isFocused.value
 })
 
 function clear() {
@@ -71,11 +70,16 @@ function clear() {
     @focus="focusHandle()"
   >
     <template #append-inner>
-      <v-icon v-if="model" @click.stop="clear" :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`" icon="mdi-close" />
+      <v-icon
+        v-if="model"
+        @click.stop="clear"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : ''}`"
+        icon="mdi-close"
+      />
       <v-icon
         v-else
         @click.stop="pasteFromClipboard"
-        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : ''}`"
         icon="mdi-clipboard-arrow-down-outline"
       />
     </template>
