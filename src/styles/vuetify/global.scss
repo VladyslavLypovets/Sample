@@ -299,3 +299,46 @@
     display: block;
   }
 }
+
+// невідомо?
+.v-select {
+  .v-field__input {
+    row-gap: 0px;
+  }
+}
+
+.two-rows {
+  .v-field__input {
+    row-gap: 0px !important;
+    max-height: 90px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.three-rows {
+  .v-field__input {
+    row-gap: 0px !important;
+    max-height: 124px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.four-rows {
+  .v-field__input {
+    row-gap: 0px !important;
+    max-height: 160px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.five-rows {
+  .v-field__input {
+    row-gap: 0px !important;
+    max-height: 194px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
