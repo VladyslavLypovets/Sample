@@ -31,10 +31,8 @@ onMounted(() => {
     contentEl
   })
 
-  // Обробник кліків
   if (sBottomMenu) {
     useEventListener(sBottomMenu, 'click', () => {
-      const closeTopMenu = inject('closeTopMenu', null)
       if (props.submenu && closeTopMenu) {
         closeTopMenu()
       } else {
@@ -44,7 +42,6 @@ onMounted(() => {
   }
 })
 
-// Ін'єкція closeTopMenu з безпечною перевіркою
 const closeTopMenu = inject('closeTopMenu', null)
 if (!props.submenu) {
   provide('closeTopMenu', collapse)
