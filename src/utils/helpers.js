@@ -16,11 +16,10 @@ export function getResourceUrl() {
   Функція допомагає отримати адресу Utils API для різних середовищ
 */
 export function getUtilsApiUrl() {
-  let url = window.location.href
-  url = new URL(url)
+  let hostname = window.location.hostname
 
-  if (url.hostname == 'taxi-beton.ua') {
-    return `${window.location.protocol}//${url.hostname}/api/utils`
+  if (hostname == 'taxi-beton.ua') {
+    return `${window.location.protocol}//${hostname}/api/utils`
   }
 
   return `${window.location.protocol}//dev.taxi-beton.ua/api/utils`
