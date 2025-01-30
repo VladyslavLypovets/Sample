@@ -55,7 +55,7 @@ watch(unmaskedValue, (newPhone) => {
 async function pasteFromClipboard() {
   try {
     const text = await navigator.clipboard.readText()
-    maskedValue.value = text?.replace('+38', '').replace('380', '0').slice(0, 13)
+    maskedValue.value = text?.replace('+38', '').replace('380', '0').replaceAll(' ', '').slice(0, 13)
   } catch (error) {
     console.error('Помилка буфера обміну:', error)
   }

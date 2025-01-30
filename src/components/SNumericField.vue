@@ -28,26 +28,13 @@ const props = defineProps({
 
 const model = defineModel()
 const { mobile } = useDisplay()
-const isHovered = ref(false)
 const isFocused = ref(false)
-
-const shouldShowCloseIcon = computed(() => {
-  return model.value && (mobile.value || isHovered.value || isFocused.value)
-})
-
-const shouldShowPasteIcon = computed(() => {
-  return !model.value && (mobile.value || isHovered.value || isFocused.value)
-})
 
 const rules = [
   (v) =>
     v?.length > 0 && v?.length < props.minLength ? `Не менше ${props.minLength} символів` : true,
   (v) => (v?.length > props.maxLength ? `Не більше ${props.maxLength} символів` : true)
 ]
-
-function setHover(state) {
-  isHovered.value = state
-}
 
 async function pasteFromClipboard() {
   try {
@@ -71,6 +58,10 @@ function blurHandle(text) {
 function clear() {
   model.value = null
 }
+
+const shouldShowIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
 </script>
 
 <template>
@@ -84,18 +75,18 @@ function clear() {
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
+    class="field-hover-handle"
     v-model="model"
     :rules="rules"
     validate-on="blur"
     @blur="blurHandle(model)"
     @focus="isFocused = true"
-    @mouseenter="setHover(true)"
-    @mouseleave="setHover(false)"
   >
     <template #append-inner>
-      <v-icon v-if="shouldShowCloseIcon" @click.stop="clear" icon="mdi-close" />
+      <v-icon v-if="model" :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`" @click.stop="clear" icon="mdi-close" />
       <v-icon
-        v-else-if="shouldShowPasteIcon"
+        v-else
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : '' }`"
         @click.stop="pasteFromClipboard"
         icon="mdi-clipboard-arrow-down-outline"
       />
