@@ -35,8 +35,7 @@ export const EmojisRemoveExample = {
 export const EmojisReplaceExample = {
     render: (args) => ({
       setup() {
-        const result = replaceEmojis(args.text, args.replacement)
-        return { args, result }
+        return { args, replaceEmojis }
       },
       template: `
             <div>
@@ -44,7 +43,7 @@ export const EmojisReplaceExample = {
                 <p style="white-space: pre-line;">{{args.text}}</p>
                 <br />
                 <p>Результат:</p>
-                <p style="white-space: pre-line;">{{result}}</p>
+                <p style="white-space: pre-line;">{{replaceEmojis(args.text, args.replacement)}}</p>
             <div>
         `
     }),
