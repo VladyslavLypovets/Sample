@@ -1,11 +1,11 @@
 <script setup>
-import {replaceEmojis} from 'shared/emojis'
+import { replaceEmojis } from 'shared/emojis'
 
 const replacement = {
-    "🚀": "ракета",
-    "🔥": "ВОГОНЬ",
-    "☀": "Сонце️",
-    "⚽": "Футбольний Мяч"
+  '🚀': 'ракета',
+  '🔥': 'ВОГОНЬ',
+  '☀': 'Сонце️',
+  '⚽': 'Футбольний Мяч'
 }
 
 const text = `Привіт! 😊😊😊
@@ -14,11 +14,11 @@ const text = `Привіт! 😊😊😊
 </script>
 
 <template>
-    <p class="pre-line">{{replaceEmojis(text, replacement)}}</p>
+  <p class="pre-line">{{ replaceEmojis(text, replacement) }}</p>
 </template>
 
-<style>
+<style scoped>
 .pre-line {
-    white-space: pre-line;
+  white-space: pre-line;
 }
 </style>
