@@ -29,7 +29,7 @@ export default defineConfig({
         filename: 're.js',
         exposes: {
           './SharedView': './src/views/SharedView.vue',
-          
+
           './AudioPlayer': './src/components/AudioPlayer.vue',
           './CallsHistoryWidget': './src/components/CallsHistoryWidget.vue',
           './ConfirmDialog': './src/components/ConfirmDialog.vue',
@@ -72,7 +72,6 @@ export default defineConfig({
           './timeAgo': './src/utils/timeAgo.js',
           './keywordChecker': './src/utils/keywordChecker.js',
           './emojis': './src/utils/emojis.js'
-
         },
         shared: ['vue', 'vuetify', '@vueuse/core']
       }),
