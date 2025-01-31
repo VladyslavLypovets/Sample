@@ -6,7 +6,7 @@ export default {
     title: 'SLON/FUNCTIONS/emojis',
 }
 
-export const RemoveEmojis = {
+export const EmojisRemove = {
     render: (args) => ({
       setup() {
         return { args, removeEmojis }
@@ -32,7 +32,7 @@ export const RemoveEmojis = {
     }
 }
 
-export const ReplaceEmojis = {
+export const EmojisReplace = {
     render: (args) => ({
       setup() {
         const result = replaceEmojis(args.text, args.replacement)
