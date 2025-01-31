@@ -292,6 +292,7 @@ const menu = ref(false)
   margin-top: 8px;
   width: 70px;
   @media (max-width: 767px) {
+    margin-top: 0;
     width: 48px;
   }
 }

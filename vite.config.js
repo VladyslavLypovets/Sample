@@ -71,6 +71,8 @@ export default defineConfig({
           './highlightHtml': './src/utils/highlightHtml.js',
           './timeAgo': './src/utils/timeAgo.js',
           './keywordChecker': './src/utils/keywordChecker.js',
+          './emojis': './src/utils/emojis.js'
+
         },
         shared: ['vue', 'vuetify', '@vueuse/core']
       }),
