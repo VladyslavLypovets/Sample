@@ -62,12 +62,15 @@ export default defineConfig({
           './WeatherCharts': './src/components/WeatherCharts.vue',
           './WeatherContent': './src/components/WeatherContent.vue',
 
+          // Composables
+          './useAvailableHeight': './src/composables/useAvailableHeight.js',
+          './useVirtualKeyboard': './src/composables/useVirtualKeyboard.js',
+
           // Utils
           './callDuration': './src/utils/callDuration.js',
           './highlightHtml': './src/utils/highlightHtml.js',
           './timeAgo': './src/utils/timeAgo.js',
           './keywordChecker': './src/utils/keywordChecker.js',
-
         },
         shared: ['vue', 'vuetify', '@vueuse/core']
       }),
