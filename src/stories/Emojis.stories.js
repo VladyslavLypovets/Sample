@@ -1,36 +1,36 @@
-import {removeEmojis, replaceEmojis} from '@/utils/emojis'
-import EmojisRemove from './examples/EmojisRemove.vue?raw'
+import {replaceEmojis} from '@/utils/emojis'
+// import EmojisRemove from './examples/EmojisRemove.vue?raw'
 import EmojisReplace from './examples/EmojisReplace.vue?raw'
 
 export default {
     title: 'SLON/FUNCTIONS/emojis',
 }
 
-export const EmojisRemoveExample = {
-    render: (args) => ({
-      setup() {
-        return { args, removeEmojis }
-      },
-      template: `
-            <div>
-                <p>Текст:</p>
-                <p>{{args.text}}</p>
-                <br />
-                <p>Результат:</p>
-                <p>{{removeEmojis(args.text)}}</p>
-            <div>
-        `
-    }),
-    name: 'RemoveEmojis',
-    args: {
-        text: `Привіт! 😊😊😊 Це тестовий текст з використанням emoji 🚀.
- Ми перевіряємо, як працює функція по видаленню emoji з текста 🔥🚀☀️🍕🎉😍💡📅✈️⚽🐱❤️😂🔥`
-    },
-    parameters: {
-      docs: { source: { code: EmojisRemove, format: true, language: 'html' } },
-      viewport: { defaultViewport: 'responsive' }
-    }
-}
+// export const EmojisRemoveExample = {
+//     render: (args) => ({
+//       setup() {
+//         return { args, removeEmojis }
+//       },
+//       template: `
+//             <div>
+//                 <p>Текст:</p>
+//                 <p>{{args.text}}</p>
+//                 <br />
+//                 <p>Результат:</p>
+//                 <p>{{removeEmojis(args.text)}}</p>
+//             <div>
+//         `
+//     }),
+//     name: 'RemoveEmojis',
+//     args: {
+//         text: `Привіт! 😊😊😊 Це тестовий текст з використанням emoji 🚀.
+//  Ми перевіряємо, як працює функція по видаленню emoji з текста 🔥🚀☀️🍕🎉😍💡📅✈️⚽🐱❤️😂🔥`
+//     },
+//     parameters: {
+//       docs: { source: { code: EmojisRemove, format: true, language: 'html' } },
+//       viewport: { defaultViewport: 'responsive' }
+//     }
+// }
 
 export const EmojisReplaceExample = {
     render: (args) => ({
