@@ -9,8 +9,7 @@ export default {
 export const RemoveEmojis = {
     render: (args) => ({
       setup() {
-        const result = removeEmojis(args.text) // Викликаємо всередині setup()
-        return { args, result }
+        return { args, removeEmojis }
       },
       template: `
             <div>
@@ -18,7 +17,7 @@ export const RemoveEmojis = {
                 <p>{{args.text}}</p>
                 <br />
                 <p>Результат:</p>
-                <p>{{result}}</p> <!-- Використовуємо реактивну змінну -->
+                <p>{{removeEmojis(args.text)}}</p>
             <div>
         `
     }),
