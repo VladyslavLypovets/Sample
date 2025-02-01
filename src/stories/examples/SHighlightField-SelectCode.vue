@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref } from 'vue'
 import highlightHtml from 'shared/highlightHtml'
 
@@ -61,9 +62,12 @@ const items = ref([
 const isFocused = ref(false)
 const model = ref('ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ')
 const highlightField = ref(null)
+
 </script>
 
+
 <template>
+
   <div class="highlight-field">
     <v-select
       ref="highlightField"
@@ -82,4 +86,5 @@ const highlightField = ref(null)
       </template>
     </v-select>
   </div>
+  
 </template>

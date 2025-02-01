@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref } from 'vue'
 import highlightHtml from '@/utils/highlightHtml'
 
@@ -62,9 +63,12 @@ const isFocused = ref(false)
 const model = ref('ААА ББ ВВВ ГГ ҐҐҐ ДД ЕЕЕ ЄЄ')
 const highlightField = ref(null)
 const maxWidth = '36ch;'
+
 </script>
 
+
 <template>
+
   <div class="highlight-field" :style="`max-width: ${maxWidth}`">
     <v-select
       ref="highlightField"
@@ -83,4 +87,5 @@ const maxWidth = '36ch;'
       </template>
     </v-select>
   </div>
+
 </template>

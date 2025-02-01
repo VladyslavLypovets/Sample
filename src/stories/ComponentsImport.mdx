@@ -16,6 +16,7 @@ import { useDisplay } from 'vuetify'
 import { useElementHover } from '@vueuse/core'
 import { useTitle } from '@vueuse/core'
 import ErrorBoundary from '@/components/ErrorBoundary.vue'
+import SlonLogo from 'shared/SlonLogo'
 import AudioPlayer from 'shared/AudioPlayer'
 import ConfirmDialog from 'shared/ConfirmDialog'
 import SSnackbarQueue from 'shared/SSnackbarQueue'
@@ -43,6 +44,7 @@ function notify(msg) {
 }
 provide('notify', notify)
 ```
+
 #### інтерфейсна реалізація сервісів (в app.vue, у v-app, у v-main):
 ```js
 <AudioPlayer ref="audio-player" />
@@ -50,11 +52,16 @@ provide('notify', notify)
 <SSnackbarQueue v-model="messages" />
 ```
 
+#### імпорт методів та сервісів (на сторінках, у script):
+```js
+import { ref, provide, inject, computed, onMounted, onUnmounted, onBeforeUnmount, onBeforeMount, nextTick, useTemplateRef } from 'vue'
+import { useTitle, useElementHover } from '@vueuse/core'
+import { useDisplay } from 'vuetify'
+import ErrorBoundary from '@/components/ErrorBoundary.vue'
+```
 
-<br />
 #### імпорт усіх кастомних компонентів з спільної бібліотеки:
 ```js
-
 // shared components
 import ConfirmDialog from 'shared/ConfirmDialog'
 import ExchangeRates from 'shared/ExchangeRates' //проблема cors
@@ -84,10 +91,9 @@ import { useAvailableHeight } from 'shared/useAvailableHeight'
 import { useVirtualKeyboard } from 'shared/useVirtualKeyboard'
 
 // shared utils
+import highlightHtml from 'shared/highlightHtml'
 import { callDuration } from 'shared/callDuration'
-import { highlightHtml } from 'shared/highlightHtml'
 import { keywordChecker } from 'shared/keywordChecker'
 import { removeEmojis, replaceEmojis } from 'shared/emojis'
 import { timeAgo } from 'shared/timeAgo'
-
 ```

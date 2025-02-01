@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref } from 'vue'
 import highlightHtml from 'shared/highlightHtml'
 
@@ -57,9 +58,12 @@ function focusOnField() {
   isFocused.value = true
   highlightField.value.focus()
 }
+
 </script>
 
+
 <template>
+
   <div class="highlight-field">
     <v-text-field
       ref="highlightField"
@@ -83,4 +87,5 @@ function focusOnField() {
       <component :is="highlightHtml(model, highlightRules)" />
     </div>
   </div>
+
 </template>

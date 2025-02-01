@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref } from 'vue'
 import highlightHtml from '@/utils/highlightHtml'
 
@@ -59,8 +60,12 @@ function focusOnField() {
   isFocused.value = true
   highlightFieldRef.value.focus()
 }
+
 </script>
+
+
 <template>
+
   <div class="highlight-field">
     <v-textarea
       ref="highlightField"
@@ -86,4 +91,5 @@ function focusOnField() {
       <component :is="highlightHtml(model, highlightRules, 'text-area')" />
     </div>
   </div>
+  
 </template>
