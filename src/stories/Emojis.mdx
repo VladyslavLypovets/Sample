@@ -3,6 +3,24 @@ import * as Emojis from './Emojis.stories.js'
 
 <Meta name='Docs' of={Emojis} />
 
-<Canvas of={Emojis.EmojisRemoveExample} />
+# emojis (робота з емоджі)
+Функція **removeEmojis** **видаляє** усі **emoji-символи** з вхідного тексту.  <br />
+Функція **replaceEmojis** призначена для **заміни** певного символа **emoji** на відповідний **текст** у рядку.  <br />
 
+---
+---
+<br />
+
+```js
+import { removeEmojis, replaceEmojis } from 'shared/emojis'
+```
+
+## removeEmojis
+### приклад видалення емоджі з текста
+<Canvas of={Emojis.EmojisRemoveExample} />
+<br />
+
+## replaceEmojis
+### приклад заміни емоджі на текст
 <Canvas of={Emojis.EmojisReplaceExample} />
+<br />

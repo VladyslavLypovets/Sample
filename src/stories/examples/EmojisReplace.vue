@@ -1,4 +1,5 @@
 <script setup>
+
 import { replaceEmojis } from 'shared/emojis'
 
 const replacement = {
@@ -13,12 +14,18 @@ const text = `Привіт! 😊😊😊
         `
 </script>
 
+
 <template>
+
   <p class="pre-line">{{ replaceEmojis(text, replacement) }}</p>
+
 </template>
 
+
 <style scoped>
+
 .pre-line {
   white-space: pre-line;
 }
+
 </style>

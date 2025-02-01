@@ -55,7 +55,7 @@ provide('notify', notify)
 #### імпорт усіх кастомних компонентів з спільної бібліотеки:
 ```js
 
-// Shared components
+// shared components
 import ConfirmDialog from 'shared/ConfirmDialog'
 import ExchangeRates from 'shared/ExchangeRates' //проблема cors
 import LanguageSwitch from 'shared/LanguageSwitch'
@@ -79,10 +79,15 @@ import STimeField from 'shared/STimeField'
 import UaCompanyNameField from 'shared/UaCompanyNameField'
 import Weather from 'shared/Weather'
 
-// Shared utils
+// shared composables
+import { useAvailableHeight } from 'shared/useAvailableHeight'
+import { useVirtualKeyboard } from 'shared/useVirtualKeyboard'
+
+// shared utils
 import { callDuration } from 'shared/callDuration'
 import { highlightHtml } from 'shared/highlightHtml'
 import { keywordChecker } from 'shared/keywordChecker'
-import { timeAgo } from 'shared/timeAgo'
 import { removeEmojis, replaceEmojis } from 'shared/emojis'
+import { timeAgo } from 'shared/timeAgo'
+
 ```
