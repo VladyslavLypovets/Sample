@@ -13,11 +13,12 @@ export const EmojisRemoveExample = {
     },
     template: `
       <div>
-          <p>Текст:</p>
-          <p>{{args.text}}</p>
+          <p>ТЕКСТ:</p>
+          <p style="white-space: pre-line;">{{args.text}}</p>
           <br />
-          <p>Результат:</p>
-          <p>{{removeEmojis(args.text)}}</p>
+          <br />
+          <p>РЕЗУЛЬТАТ:</p>
+          <p style="white-space: pre-line;">{{removeEmojis(args.text)}}</p>
       </div>
     `
   }),
@@ -39,10 +40,11 @@ export const EmojisReplaceExample = {
     },
     template: `
       <div>
-          <p>Текст:</p>
+          <p>ТЕКСТ:</p>
           <p style="white-space: pre-line;">{{args.text}}</p>
           <br />
-          <p>Результат:</p>
+          <br />
+          <p>РЕЗУЛЬТАТ:</p>
           <p style="white-space: pre-line;">{{replaceEmojis(args.text, args.replacement)}}</p>
       </div>
     `

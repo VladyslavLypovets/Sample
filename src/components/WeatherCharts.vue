@@ -3,9 +3,7 @@ import { onMounted, ref, defineProps, computed } from 'vue'
 import { use } from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
 import {
-  TitleComponent,
   TooltipComponent,
-  LegendComponent,
 } from 'echarts/components';
 import VChart from 'vue-echarts';
 import * as echarts from 'echarts';
@@ -245,9 +243,9 @@ const optionsWind = ref({
 
 <template>
     <VContainer height="200" class="py-1">
-        <VChart v-if="activeChart === 'weather'" :option="optionsTemperature" autoresize />
-        <VChart v-if="activeChart === 'precipitation'" :option="optionsPrecipitation" autoresize />
-        <VChart v-if="activeChart === 'wind'" :option="optionsWind" autoresize />
+        <v-chart v-if="activeChart === 'weather'" :option="optionsTemperature" autoresize />
+        <v-chart v-if="activeChart === 'precipitation'" :option="optionsPrecipitation" autoresize />
+        <v-chart v-if="activeChart === 'wind'" :option="optionsWind" autoresize />
     </VContainer>
     <div class="d-flex justify-space-around flex-wrap">
         <div class="d-flex align-center text-subtitle-2 cursor-pointer" @click="activeChart = 'weather'">

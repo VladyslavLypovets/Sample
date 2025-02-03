@@ -68,10 +68,10 @@ export default defineConfig({
 
           // Utils
           './callDuration': './src/utils/callDuration.js',
+          './emojis': './src/utils/emojis.js',
           './highlightHtml': './src/utils/highlightHtml.js',
-          './timeAgo': './src/utils/timeAgo.js',
           './keywordChecker': './src/utils/keywordChecker.js',
-          './emojis': './src/utils/emojis.js'
+          './timeAgo': './src/utils/timeAgo.js',
         },
         shared: ['vue', 'vuetify', '@vueuse/core']
       }),

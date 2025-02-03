@@ -1,9 +1,13 @@
 <script setup>
+
 import {ref} from 'vue'
+
 const sBtnListModel = ref({icon: 'mdi-numeric-1-box-outline'})
 
 </script>
+
 <template>
+
     <s-btn-list 
         v-model="sBtnListModel"
         :hide-selected="false"
@@ -36,4 +40,5 @@ const sBtnListModel = ref({icon: 'mdi-numeric-1-box-outline'})
             ]
         "
     />
+    
 </template>
