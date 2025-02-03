@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, defineProps, computed } from 'vue'
+import { onMounted, ref, defineProps, computed, shallowRef } from 'vue'
 import { use } from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
 import {
@@ -39,7 +39,7 @@ const chartsValues = computed(() => {
     }
 })
 
-const optionsTemperature = ref({
+const optionsTemperature = shallowRef({
     grid: {
         top: 10,
         bottom: 30,
@@ -112,7 +112,7 @@ const optionsTemperature = ref({
     }
 });
 
-const optionsPrecipitation = ref({
+const optionsPrecipitation = shallowRef({
     grid: {
         top: 10,
         bottom: 30,
@@ -175,7 +175,7 @@ const optionsPrecipitation = ref({
     }
 });
 
-const optionsWind = ref({
+const optionsWind = shallowRef({
     grid: {
         top: 10,
         bottom: 30,
