@@ -2,7 +2,9 @@
 import WeatherCharts from './WeatherCharts.vue'
 import {precipitationText, hotDayText, coldDayText} from '@/utils/weatherTexts.js'
 import { format } from 'date-fns'
-import { computed, inject } from 'vue'
+import { computed, inject, ref } from 'vue'
+import VueApexCharts from 'vue3-apexcharts'
+
 const props = defineProps({
     data: Object,
     temperatureNow: Object,
@@ -73,11 +75,26 @@ function clickOnWeatherDay(data) {
             })
         })
 }
+const options = ref({
+    chart: {
+        id: 'vuechart-example'
+    },
+    xaxis: {
+        categories: [1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998]
+    }
+})
+const series = ref([{
+    name: 'series-1',
+    data: [30, 40, 45, 50, 49, 60, 70, 91]
+}])
 </script>
 
 
 <template>
     <VCard :width="width" max-width="100%" class="py-4 px-1 px-sm-3 card" v-if="data">
+        <div>
+            <VueApexCharts width="400" type="line" :options="options" :series="series"></VueApexCharts>
+        </div>
         <div class="d-flex justify-space-between align-center px-2 flex-wrap">
             <div
                 class="d-flex justify-center align-center sunrise-sunset"
