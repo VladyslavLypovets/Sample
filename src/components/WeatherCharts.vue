@@ -6,7 +6,6 @@ import {
   TooltipComponent,
 } from 'echarts/components';
 import VChart from 'vue-echarts';
-import * as echarts from 'echarts';
 import { useDisplay } from 'vuetify'
 
 const hour = 1000 * 60 * 60
