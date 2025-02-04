@@ -8,6 +8,7 @@ import {
 import VChart from 'vue-echarts';
 import * as echarts from 'echarts';
 import { useDisplay } from 'vuetify'
+import VueApexCharts from 'vue3-apexcharts'
 
 const hour = 1000 * 60 * 60
 const { mobile } = useDisplay()
@@ -26,6 +27,7 @@ use([
 
 const activeChart = ref(props.defaultActiveChart)
 
+
 const chartsValues = computed(() => {
     if(props.data) {
         const now = +new Date() - hour
@@ -39,6 +41,84 @@ const chartsValues = computed(() => {
         }))
     }
 })
+
+const options = ref({
+    chart: {
+        type: 'line',
+        toolbar: {
+            show: false
+        },
+        zoom: {
+            enabled: false
+        }
+    },
+    tooltip: {
+        y: {
+            formatter: (value) => {
+                return (value > 0 ? '+' : '') + value.toFixed(1) + '°C'
+            },
+            title: {
+                formatter: (seriesName) => '',
+            }
+        },
+    },
+    stroke: {
+        curve: 'smooth',
+    },
+    yaxis: {
+        labels: {
+            formatter: (value) => {
+                if (Number.isInteger(+value.toFixed(1))) {
+                    return (value > 0 ? '+' : '') + value.toFixed(0) + '°C'
+                }
+            }
+        }
+    },
+    xaxis: {
+        categories: chartsValues.value.map(function (item) {
+            return item.time;
+        }),
+    },
+    plotOptions: {
+        line: {
+            colors: {
+                threshold: 0,
+                colorAboveThreshold: '#99CC33',
+                colorBelowThreshold: '#48D7E7',
+            },
+        },
+    },
+    colors: ['#99CC33', '#48D7E7']
+    // colors: chartsValues.value.map((item) => {
+    //     const value = item.temperature;
+    //     if (value < -7) return '#0097FF';
+    //     if (value < 0) return '#48D7E7';
+    //     if (value < 24) return '#99CC33';
+    //     if (value < 28) return '#FCC204';
+    //     return '#FF6633';
+    // }).map(value => {console.log(value); return value}),
+    // fill: {
+    //     type: 'gradient',
+    //     gradient: {
+    //         shadeIntensity: 1,
+    //         colors: undefined,
+    //         type: "vertical",
+    //         gradientToColors: chartsValues.value.map((item) => {
+    //             const value = item.temperature;
+    //             if (value < -7) return '#0097FF';
+    //             if (value < 0) return '#48D7E7';
+    //             if (value < 24) return '#99CC33';
+    //             if (value < 28) return '#FCC204';
+    //             return '#FF6633';
+    //         }).map(value => {console.log(value); return value}),
+    //         stops: [0, 25, 50, 75, 100]
+    //     }
+    // }
+})
+const series = ref([{
+            name: 'Sales',
+            data: [4, 3, 10, 9, 29, 19, 22, 9, 12, 7, 19, 5, 13, 9, 17, 2, 7, 5]
+          }])
 
 const optionsTemperature = shallowRef({
     grid: {
@@ -242,8 +322,9 @@ const optionsWind = shallowRef({
 </script>
 
 <template>
+    <VueApexCharts v-if="activeChart === 'weather'" type="line" :options="options" :series="series" />
     <VContainer height="200" class="py-1">
-        <v-chart v-if="activeChart === 'weather'" :option="optionsTemperature" autoresize />
+        <v-chart v-if="activeChart === 'weather'" height="200px" :option="optionsTemperature" autoresize />
         <v-chart v-if="activeChart === 'precipitation'" :option="optionsPrecipitation" autoresize />
         <v-chart v-if="activeChart === 'wind'" :option="optionsWind" autoresize />
     </VContainer>
@@ -285,5 +366,9 @@ const optionsWind = shallowRef({
     &.indicator-wind {
         background: #00E5FF;
     }
+}
+
+.apexcharts-xaxis .apexcharts-text:nth-child(even) {
+    display: none;
 }
 </style>
