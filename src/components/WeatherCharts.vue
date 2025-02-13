@@ -42,6 +42,44 @@ const chartsValues = computed(() => {
     }
 })
 
+const chartsYValues = computed(() => {
+    return chartsValues.value.map(function (item) {
+        return item.temperature;
+    })
+})
+
+const getColorOffsets = function (temperatures, pointMin, pointMax) {
+    let minTemp = Math.min(...temperatures);
+    let maxTemp = Math.max(...temperatures);
+    let totalRange = maxTemp - minTemp;
+    
+    if (totalRange === 0) {
+        return [];
+    }
+    
+    let rangeStart = Math.max(pointMin, minTemp);
+    let rangeEnd = Math.min(pointMax, maxTemp);
+    
+    let startPercentage = ((rangeStart - minTemp) / totalRange) * 100;
+    let endPercentage = ((rangeEnd - minTemp) / totalRange) * 100;
+
+    startPercentage = startPercentage < 0 ? 0 : startPercentage > 100 ? 100 : startPercentage
+    endPercentage = endPercentage < 0 ? 0 : endPercentage > 100 ? 100 : endPercentage
+
+    let start = 100 - endPercentage
+    let end = 100 - startPercentage
+
+    if (start === end) {
+        return []
+    }
+
+    // smartGradient
+    start = start !== 0 ? start + 6 : start
+    end = end !== 100 ? end - 6 : end
+    
+    return [start, end]
+}
+
 const options = ref({
     chart: {
         type: 'line',
@@ -50,7 +88,7 @@ const options = ref({
         },
         zoom: {
             enabled: false
-        }
+        },
     },
     tooltip: {
         y: {
@@ -79,46 +117,48 @@ const options = ref({
             return item.time;
         }),
     },
-    plotOptions: {
-        line: {
-            colors: {
-                threshold: 0,
-                colorAboveThreshold: '#99CC33',
-                colorBelowThreshold: '#48D7E7',
-            },
-        },
-    },
-    colors: ['#99CC33', '#48D7E7']
-    // colors: chartsValues.value.map((item) => {
-    //     const value = item.temperature;
-    //     if (value < -7) return '#0097FF';
-    //     if (value < 0) return '#48D7E7';
-    //     if (value < 24) return '#99CC33';
-    //     if (value < 28) return '#FCC204';
-    //     return '#FF6633';
-    // }).map(value => {console.log(value); return value}),
-    // fill: {
-    //     type: 'gradient',
-    //     gradient: {
-    //         shadeIntensity: 1,
-    //         colors: undefined,
-    //         type: "vertical",
-    //         gradientToColors: chartsValues.value.map((item) => {
-    //             const value = item.temperature;
-    //             if (value < -7) return '#0097FF';
-    //             if (value < 0) return '#48D7E7';
-    //             if (value < 24) return '#99CC33';
-    //             if (value < 28) return '#FCC204';
-    //             return '#FF6633';
-    //         }).map(value => {console.log(value); return value}),
-    //         stops: [0, 25, 50, 75, 100]
-    //     }
-    // }
+
+    fill: {
+        type: "gradient",
+        gradient: {
+            type: "vertical",
+            colorStops: [
+                ...getColorOffsets(chartsYValues.value, 28, 100).map(offset => ({
+                    offset,
+                    color: "#FF6633",
+                    opacity: 1
+                })),
+
+                ...getColorOffsets(chartsYValues.value, 24, 27.9).map(offset => ({
+                    offset,
+                    color: "#FCC204",
+                    opacity: 1
+                })),
+
+                ...getColorOffsets(chartsYValues.value, 23.9, 0).map(offset => ({
+                    offset,
+                    color: "#99CC33",
+                    opacity: 1
+                })),
+
+                ...getColorOffsets(chartsYValues.value, -7, -0.1).map(offset => ({
+                    offset,
+                    color: "#48D7E7",
+                    opacity: 1
+                })),
+
+                ...getColorOffsets(chartsYValues.value, -100, -7.1).map(offset => ({
+                    offset,
+                    color: "#0097FF",
+                    opacity: 1
+                }))
+            ]
+        }
+    }
 })
 const series = ref([{
-            name: 'Sales',
-            data: [4, 3, 10, 9, 29, 19, 22, 9, 12, 7, 19, 5, 13, 9, 17, 2, 7, 5]
-          }])
+    data: chartsYValues,
+}])
 
 const optionsTemperature = shallowRef({
     grid: {
