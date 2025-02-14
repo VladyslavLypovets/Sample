@@ -2,7 +2,7 @@
 import WeatherCharts from './WeatherCharts.vue'
 import {precipitationText, hotDayText, coldDayText} from '@/utils/weatherTexts.js'
 import { format } from 'date-fns'
-import { computed, inject, ref } from 'vue'
+import { computed, inject } from 'vue'
 
 const props = defineProps({
     data: Object,
