@@ -10,6 +10,21 @@ import * as echarts from 'echarts';
 import { useDisplay } from 'vuetify'
 import VueApexCharts from 'vue3-apexcharts'
 
+const optionTemplate = {
+    chart: {
+        type: 'line',
+        toolbar: {
+            show: false
+        },
+        zoom: {
+            enabled: false
+        },
+    },
+    stroke: {
+        curve: 'smooth',
+    },
+}
+
 const hour = 1000 * 60 * 60
 const { mobile } = useDisplay()
 const props = defineProps({
@@ -44,7 +59,13 @@ const chartsValues = computed(() => {
 
 const chartsYValues = computed(() => {
     return chartsValues.value.map(function (item) {
-        return item.temperature;
+        if (activeChart.value === 'weather') {
+            return item.temperature;
+        }
+        if  (activeChart.value === 'wind') {
+            return item.windSpeed;
+        }
+        return item.precipitationProbability
     })
 })
 
@@ -80,16 +101,12 @@ const getColorOffsets = function (temperatures, pointMin, pointMax) {
     return [start, end]
 }
 
-const options = ref({
-    chart: {
-        type: 'line',
-        toolbar: {
-            show: false
-        },
-        zoom: {
-            enabled: false
-        },
-    },
+const series = ref([{
+    data: chartsYValues,
+}])
+
+const optionsTemperature = computed(() => ({
+    ...optionTemplate,
     tooltip: {
         y: {
             formatter: (value) => {
@@ -99,9 +116,6 @@ const options = ref({
                 formatter: (seriesName) => '',
             }
         },
-    },
-    stroke: {
-        curve: 'smooth',
     },
     yaxis: {
         labels: {
@@ -155,218 +169,121 @@ const options = ref({
             ]
         }
     }
-})
-const series = ref([{
-    data: chartsYValues,
-}])
+}))
 
-const optionsTemperature = shallowRef({
-    grid: {
-        top: 10,
-        bottom: 30,
-        left: mobile.value ? 35 : 50,
-        right: mobile.value ? 10 : 0
+
+const optionsPrecipitation = computed(() => ({
+    ...optionTemplate,
+    tooltip: {
+        y: {
+            formatter: (value) => {
+                return value.toFixed(0) + '%'
+            },
+            title: {
+                formatter: (seriesName) => '',
+            }
+        },
     },
-    xAxis: {
-        data: chartsValues.value.map(function (item) {
-            return item.time;
-        })
-    },
-    yAxis: {
-        type: 'value',
-        axisLabel: {
-            formatter: value => {
-                if (Number.isInteger(value)) {
-                    return (value > 0 ? '+' : '') + value + '°C'
+    yaxis: {
+        labels: {
+            formatter: (value) => {
+                if (Number.isInteger(+value.toFixed(1))) {
+                    return value.toFixed(0) + '%'
                 }
             }
         }
     },
-    tooltip: {
-        trigger: 'axis',
-        formatter: function (params) {
-            let result = `${params[0].axisValue} `; // Відображення значення осі
-            params.forEach(item => {
-                result += ' <b  class="ml-1">' + (item.value > 0 ? '+' : '') + item.value.toFixed(1) + '°C</b>';
-            });
-            return result;
-        }
-    },
-    visualMap: {
-        show: false,
-        pieces: [
-            {
-                lte: -7,
-                color: '#0097FF'
-            },
-            {
-                gt: -7,
-                lte: 0,
-                color: '#48D7E7'
-            },
-            {
-                gt: 0,
-                lte: 24,
-                color: '#99CC33'
-            },
-            {
-                gt: 24,
-                lte: 28,
-                color: '#FCC204'
-            },
-            {
-                gt: 28,
-                color: '#FF6633'
-            }
-        ],
-    },
-    series: {
-        type: 'line',
-        smooth: true,
-        symbol: 'none',
-        lineStyle: {
-            width: 4 // Збільшення товщини лінії
-        },
-        data: chartsValues.value.map(function (item) {
-            return item.temperature;
-        }),
-    }
-});
-
-const optionsPrecipitation = shallowRef({
-    grid: {
-        top: 10,
-        bottom: 30,
-        left: 50,
-        right: 0
-    },
-    xAxis: {
-        data: chartsValues.value.map(function (item) {
+    xaxis: {
+        categories: chartsValues.value.map(function (item) {
             return item.time;
-        })
+        }),
     },
-    yAxis: {
-        type: 'value',
-        axisLabel: {
-            formatter: value => {
-                if (Number.isInteger(value)) {
-                    return value + '%'
+    fill: {
+        type: "gradient",
+        gradient: {
+            type: "vertical",
+            colorStops: [
+                ...getColorOffsets(chartsYValues.value, 70.1, 100).map(offset => ({
+                    offset,
+                    color: "#FF00D4",
+                    opacity: 1
+                })),
+                ...getColorOffsets(chartsYValues.value, 60, 70).map(offset => ({
+                    offset,
+                    color: "#B2339D",
+                    opacity: 1
+                })),
+                ...getColorOffsets(chartsYValues.value, 0, 59.9).map(offset => ({
+                    offset,
+                    color: "#6587C1",
+                    opacity: 1
+                })),
+            ]
+        }
+    }
+}))
+
+
+
+const optionsWind = computed(() => ({
+    ...optionTemplate,
+    tooltip: {
+        y: {
+            formatter: (value) => {
+                return value.toFixed(0) + 'м/с'
+            },
+            title: {
+                formatter: (seriesName) => '',
+            }
+        },
+    },
+    yaxis: {
+        labels: {
+            formatter: (value) => {
+                if (Number.isInteger(+value.toFixed(1))) {
+                    return value.toFixed(0) + 'м/с'
                 }
             }
         }
     },
-    tooltip: {
-        trigger: 'axis',
-        formatter: function (params) {
-            let result = params[0].axisValue; // Відображення значення осі
-            params.forEach(item => {
-                result += ' <b class="ml-1">' + item.value.toFixed(0) + '%</b>';
-            });
-            return result;
-        }
-    },
-    visualMap: {
-        show: false,
-        pieces: [
-            {
-                lte: 60,
-                color: '#6587C1'
-            },
-            {
-                gt: 60,
-                lte: 70,
-                color: '#B2339D'
-            },
-            {
-                gt: 70,
-                color: '#FF00D4'
-            }
-        ],
-    },
-    series: {
-        type: 'line',
-        smooth: true,
-        symbol: 'none',
-        lineStyle: {
-            width: 4 // Збільшення товщини лінії
-        },
-        data: chartsValues.value.map(function (item) {
-            return item.precipitationProbability;
-        }),
-    }
-});
-
-const optionsWind = shallowRef({
-    grid: {
-        top: 10,
-        bottom: 30,
-        left: 50,
-        right: 0
-    },
-    xAxis: {
-        data: chartsValues.value.map(function (item) {
+    xaxis: {
+        categories: chartsValues.value.map(function (item) {
             return item.time;
-        })
-    },
-    yAxis: {
-        type: 'value',
-        axisLabel: {
-            formatter: value => {
-                if (Number.isInteger(value)) {
-                    return value + 'м/с'
-                }
-            }
-        }
-    },
-    tooltip: {
-        trigger: 'axis',
-        formatter: function (params) {
-            let result = params[0].axisValue // Відображення значення осі
-            params.forEach(item => {
-                result += ' <b class="ml-1">' + item.value.toFixed(0) + 'м/с</b>'
-            });
-            return result;
-        }
-    },
-    visualMap: {
-        show: false,
-        pieces: [
-            {
-                lte: 7,
-                color: '#A9A9A9 '
-            },
-            {
-                gt: 7,
-                lte: 10,
-                color: '#6AD1DD'
-            },
-            {
-                gt: 10,
-                color: '#00E5FF'
-            }
-        ],
-    },
-    series: {
-        type: 'line',
-        smooth: true,
-        symbol: 'none',
-        lineStyle: {
-            width: 4 // Збільшення товщини лінії
-        },
-        data: chartsValues.value.map(function (item) {
-            return item.windSpeed;
         }),
+    },
+    fill: {
+        type: "gradient",
+        gradient: {
+            type: "vertical",
+            colorStops: [
+                ...getColorOffsets(chartsYValues.value, 10, 100).map(offset => ({
+                    offset,
+                    color: "#00E5FF",
+                    opacity: 1
+                })),
+                ...getColorOffsets(chartsYValues.value, 7, 9.9).map(offset => ({
+                    offset,
+                    color: "#6AD1DD",
+                    opacity: 1
+                })),
+                ...getColorOffsets(chartsYValues.value, 0, 6.9).map(offset => ({
+                    offset,
+                    color: "#A9A9A9",
+                    opacity: 1
+                })),
+            ]
+        }
     }
-});
+}))
 
 </script>
 
 <template>
-    <VueApexCharts v-if="activeChart === 'weather'" type="line" :options="options" :series="series" />
-    <VContainer height="200" class="py-1">
-        <v-chart v-if="activeChart === 'weather'" height="200px" :option="optionsTemperature" autoresize />
-        <v-chart v-if="activeChart === 'precipitation'" :option="optionsPrecipitation" autoresize />
-        <v-chart v-if="activeChart === 'wind'" :option="optionsWind" autoresize />
+    
+    <VContainer height="250" class="py-1 px-0">
+        <VueApexCharts v-if="activeChart === 'weather'" height="250px" type="line" :options="optionsTemperature" :series="series" />
+        <VueApexCharts v-if="activeChart === 'precipitation'" height="250px" type="line" :options="optionsPrecipitation" :series="series" />
+        <VueApexCharts v-if="activeChart === 'wind'" height="250px" type="line" :options="optionsWind" :series="series" />
     </VContainer>
     <div class="d-flex justify-space-around flex-wrap">
         <div class="d-flex align-center text-subtitle-2 cursor-pointer" @click="activeChart = 'weather'">
@@ -408,7 +325,23 @@ const optionsWind = shallowRef({
     }
 }
 
-.apexcharts-xaxis .apexcharts-text:nth-child(even) {
+.apexcharts-xaxis .apexcharts-text:nth-child(even), 
+span.apexcharts-tooltip-marker {
     display: none;
+}
+
+@media(max-width: 450px) {
+    .apexcharts-xaxis .apexcharts-text:nth-child(even) {
+        display: block;
+    }
+
+    .apexcharts-xaxis .apexcharts-text:nth-child(3n),
+    .apexcharts-xaxis .apexcharts-text:nth-child(3n - 1) {
+        display: none;
+    }
+}
+
+span.apexcharts-tooltip-text-y-value {
+    margin-left: 0;
 }
 </style>
