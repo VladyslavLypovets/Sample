@@ -73,7 +73,7 @@ export default defineConfig({
           './keywordChecker': './src/utils/keywordChecker.js',
           './timeAgo': './src/utils/timeAgo.js',
         },
-        shared: ['vue', 'vuetify', '@vueuse/core', 'vue-echarts', 'echarts']
+        shared: ['vue', 'vuetify', '@vueuse/core']
       }),
     !process.env.STORYBOOKBUILD &&
       topLevelAwait({
