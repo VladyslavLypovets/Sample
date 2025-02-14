@@ -1,12 +1,5 @@
 <script setup>
 import { onMounted, ref, defineProps, computed, shallowRef } from 'vue'
-import { use } from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
-import {
-  TooltipComponent,
-} from 'echarts/components';
-import VChart from 'vue-echarts';
-import * as echarts from 'echarts';
 import { useDisplay } from 'vuetify'
 import VueApexCharts from 'vue3-apexcharts'
 
@@ -34,11 +27,6 @@ const props = defineProps({
         default: 'weather'
     }
 })
-
-use([
-  CanvasRenderer,
-  TooltipComponent,
-]);
 
 const activeChart = ref(props.defaultActiveChart)
 
