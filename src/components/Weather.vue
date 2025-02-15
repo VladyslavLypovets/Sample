@@ -323,7 +323,7 @@ const menu = ref(false)
   .v-overlay__content,
   .v-overlay-container,
   .v-overlay {
-    position: static;
+    position: static !important;
     max-width: 100% !important;
     max-height: calc(100vh - 48px);
     height: calc(100vh - 48px);
