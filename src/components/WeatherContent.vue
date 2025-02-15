@@ -203,7 +203,7 @@ function clickOnWeatherDay(data) {
     .sunrise-sunset {
         width: 50%;
         order: 2;
-        margin-bottom: 12px;
+        margin-bottom: 9px;
     }
 }
 </style>
