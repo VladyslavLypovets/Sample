@@ -259,7 +259,7 @@ const menu = ref(false)
     </v-menu>
     <div class="fullscreen-menu" v-show="menu && mode === 'menu'">
       <div class="fullscreen-menu-content"></div>
-      <f-btn icon="mdi-close" block style="font-size: 20px" />
+      <f-btn icon="mdi-close" block style="font-size: 20px" height="60px"/>
     </div>
   </template>
 
@@ -324,12 +324,16 @@ const menu = ref(false)
   .v-overlay {
     position: static !important;
     max-width: 100% !important;
-    max-height: calc(100dvh - 48px);
-    height: calc(100dvh - 48px);
+    max-height: calc(100dvh - 60px);
+    height: calc(100dvh - 60px);
 
       div.v-card {
         box-shadow: none;
       }
+  }
+
+  .v-overlay {
+    justify-content: center;
   }
 }
 .v-theme--dark .fullscreen-menu {
