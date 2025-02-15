@@ -303,9 +303,8 @@ const menu = ref(false)
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 999;
   background-color: white;
-  z-index: 1000;
+  z-index: 9999;
   overflow: auto;
   display: none;
   flex-direction: column;
@@ -327,6 +326,10 @@ const menu = ref(false)
     max-width: 100% !important;
     max-height: calc(100vh - 48px);
     height: calc(100vh - 48px);
+
+      div.v-card {
+        box-shadow: none;
+      }
   }
 }
 .v-theme--dark .fullscreen-menu {
