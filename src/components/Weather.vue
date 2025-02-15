@@ -303,6 +303,7 @@ const menu = ref(false)
   left: 0;
   width: 100vw;
   height: 100vh;
+  z-index: 999;
   background-color: white;
   z-index: 1000;
   overflow: auto;
