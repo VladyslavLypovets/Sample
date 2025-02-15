@@ -302,7 +302,7 @@ const menu = ref(false)
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   background-color: white;
   z-index: 9999;
   overflow: auto;
@@ -324,8 +324,8 @@ const menu = ref(false)
   .v-overlay {
     position: static !important;
     max-width: 100% !important;
-    max-height: calc(100vh - 48px);
-    height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    height: calc(100dvh - 48px);
 
       div.v-card {
         box-shadow: none;

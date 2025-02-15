@@ -90,13 +90,13 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
     v-model="model"
     :width="mobile ? '' : width"
     :min-width="mobile ? '' : minWidth"
-    :height="mobile ? '100vh' : convertToUnit(height)"
+    :height="mobile ? '100dvh' : convertToUnit(height)"
     :min-height="minHeight"
     :fullscreen="mobile"
     persistent
   >
     <v-form ref="sform" class="sform d-block" validate-on="submit" @submit.prevent="submit">
-      <v-card :height="mobile ? '100vh' : convertToUnit(height)">
+      <v-card :height="mobile ? '100dvh' : convertToUnit(height)">
         <v-card-title
           v-if="!titleOff && !mobile"
           class="title pr-2 text-uppercase bg-primary d-flex justify-space-between align-center"
