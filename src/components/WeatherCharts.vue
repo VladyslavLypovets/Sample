@@ -270,8 +270,8 @@ const optionsWind = computed(() => ({
     
     <VContainer height="235" class="py-1 px-0">
         <VueApexCharts v-if="activeChart === 'weather'" height="235px" type="line" :options="optionsTemperature" :series="series" />
-        <VueApexCharts v-if="activeChart === 'precipitation'" height="250px" type="line" :options="optionsPrecipitation" :series="series" />
-        <VueApexCharts v-if="activeChart === 'wind'" height="250px" type="line" :options="optionsWind" :series="series" />
+        <VueApexCharts v-if="activeChart === 'precipitation'" height="235px" type="line" :options="optionsPrecipitation" :series="series" />
+        <VueApexCharts v-if="activeChart === 'wind'" height="235px" type="line" :options="optionsWind" :series="series" />
     </VContainer>
     <div class="d-flex justify-space-around flex-wrap">
         <div class="d-flex align-center text-subtitle-2 cursor-pointer" @click="activeChart = 'weather'">
