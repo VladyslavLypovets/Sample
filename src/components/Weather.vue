@@ -326,15 +326,14 @@ const menu = ref(false)
     max-width: 100% !important;
     max-height: calc(100dvh - 60px);
     height: calc(100dvh - 60px);
+    justify-content: center;
+    align-items: center;
 
       div.v-card {
         box-shadow: none;
       }
   }
 
-  .v-overlay {
-    justify-content: center;
-  }
 }
 .v-theme--dark .fullscreen-menu {
   background: #212121;
