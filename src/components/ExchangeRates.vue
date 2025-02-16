@@ -65,7 +65,7 @@ onMounted(fetchRates)
     <div
       v-for="rate in rates"
       :key="rate.ccy"
-      :class="`${textColor} px-3 py-1 cursor-pointer`"
+      :class="`${textColor} px-3 py-1 cursor-pointer text-no-wrap`"
       @click="copyToClipboard(rate)"
     >
       {{ symbols[rate.ccy] }} {{ rate.optimal }}
