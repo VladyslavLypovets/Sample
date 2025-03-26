@@ -2,11 +2,11 @@
     const props = defineProps({
         color: {
             type: String,
-            default: "warning"
+            default: "error"
         },
         icon: {
             type: String,
-            default: "mdi-phone"
+            default: "mdi-trash-can-outline"
         },
         width: {
             type: String,

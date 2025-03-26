@@ -12,27 +12,8 @@ export default {
     subcomponents: { VContainer, VCard, VCardText, VList, VListGroup, VListItem, VIcon }
 }
 
-export const VContainerExample = {
-    render: (args) => ({
-        components: { AbsoluteBtn, VContainer},
-        template:
-            `
-                <v-container width="500px">
-                    <absolute-btn>
-                        <v-container style="background: grey;" height="120" />
-                    </absolute-btn>
-                </v-container>
-            `,
-    }),
-    name: 'VContainerExample',
-    args: {},
-    parameters: {
-        docs: { source: { code: AbsoluteBtnVContainer, format: true, language: 'html' } },
-        viewport: { defaultViewport: 'responsive' }
-    }
-}
 
-export const WithPropsExample = {
+export const Props = {
     render: (args) => ({
         components: { AbsoluteBtn, VCard},
         setup() {
@@ -45,14 +26,34 @@ export const WithPropsExample = {
                 </absolute-btn>
             `,
     }),
-    name: 'WithPropsExample',
+    name: 'Props',
     args: {
         color: 'success',
-        icon: 'mdi-delete',
+        icon: 'mdi-numeric-1-circle',
         width: '80px'
     },
     parameters: {
         docs: { source: { code: AbsoluteBtnWithProps, format: true, language: 'html' } },
+        viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const VContainerExample = {
+    render: (args) => ({
+        components: { AbsoluteBtn, VContainer},
+        template:
+            `
+                <v-container width="500px">
+                    <absolute-btn>
+                        <v-container style="background: grey;" height="120" />
+                    </absolute-btn>
+                </v-container>
+            `,
+    }),
+    name: 'VContainer',
+    args: {},
+    parameters: {
+        docs: { source: { code: AbsoluteBtnVContainer, format: true, language: 'html' } },
         viewport: { defaultViewport: 'responsive' }
     }
 }
@@ -160,7 +161,7 @@ export const ExpansionListExample= {
                 </v-card>
             `,
     }),
-    name: 'ExpansionListExample',
+    name: 'ExpansionList',
     args: {},
     parameters: {
         docs: { source: { code: AbsoluteBtnExpansionList, format: true, language: 'html' } },
@@ -178,7 +179,7 @@ export const VCardExample = {
                 </absolute-btn>
             `,
     }),
-    name: 'VCardExample',
+    name: 'VCard',
     args: {},
     parameters: {
         docs: { source: { code: AbsoluteBtnVCard, format: true, language: 'html' } },

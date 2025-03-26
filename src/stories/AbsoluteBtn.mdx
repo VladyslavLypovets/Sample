@@ -3,10 +3,51 @@ import * as AbsoluteBtnStories from './AbsoluteBtn.stories.js'
 
 <Meta of={AbsoluteBtnStories} />
 
+# absolute-btn (кнопка абсолютного позиціювання)
+Кастомний компонент, який додає **кнопку**, що **з’являється при наведенні** (onHover) на будь-який елемент-контейнер, наприклад, v-container, v-card, v-list-item тощо. <br />
+Компонент дозволяє швидко додавати функціональні кнопки до будь-якого контейнера без зміни його структури. <br />
+
+---
+---
+<br />
+#### популярні властивості та класи:
+- **color** визначає колір кнопки (напр. color="warning");
+- **width** регулює ширину (напр. width="80px"); <br />
+- **icon-size** задає розмір іконки всередині кнопки (напр. icon-size="32"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[buttons](https://vuetifyjs.com/en/components/buttons) <br />
+[v-btn api](https://vuetifyjs.com/en/api/v-btn/) <br />
+[vuetify aliasing](https://vuetifyjs.com/en/features/aliasing/) <br />
+[vuetify blueprints](https://vuetifyjs.com/en/features/blueprints/) <br />
+[sass variables](https://vuetifyjs.com/en/features/sass-variables/) <br />
+
+---
+---
+---
+<br />
+
+
+## Props
+### приклад конфігурації пропсів
+<Canvas of={AbsoluteBtnStories.Props} />
+<br />
+
+## VContainer
+### приклад використання з v-container
 <Canvas of={AbsoluteBtnStories.VContainerExample} />
+<br />
 
-<Canvas of={AbsoluteBtnStories.WithPropsExample} />
-
-<Canvas of={AbsoluteBtnStories.ExpansionListExample} />
-
+## VCard
+### приклад використання з v-card
 <Canvas of={AbsoluteBtnStories.VCardExample} />
+<br />
+
+## VListItem
+### приклад використання з v-list-item
+<Canvas of={AbsoluteBtnStories.ExpansionListExample} />
+<br />
