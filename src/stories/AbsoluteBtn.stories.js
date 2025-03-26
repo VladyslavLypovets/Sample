@@ -12,6 +12,36 @@ export default {
     subcomponents: { VContainer, VCard, VCardText, VList, VListGroup, VListItem, VIcon }
 }
 
+
+export const Props = {
+    render: (args) => ({
+        components: { AbsoluteBtn, VCard},
+        setup() {
+            return { args }
+        },
+        template:
+            `
+                <absolute-btn v-bind="args">
+                    <v-card color="primary" min-height="80">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium eveniet quis mollitia, voluptate repudiandae ad commodi vel tempore quaerat aperiam laborum, nulla, modi cum eius earum obcaecati sed. Voluptate cum nostrum deleniti facere commodi incidunt quis, earum labore qui hic ab quos distinctio laboriosam suscipit dolores sit fugit facilis illum? 
+                    </v-card>
+                </absolute-btn>
+            `,
+    }),
+    name: 'Props',
+    args: {
+        color: 'success',
+        icon: 'mdi-numeric-1-circle',
+        width: '80px',
+        iconSize: '40px',
+        position: 'left'
+    },
+    parameters: {
+        docs: { source: { code: AbsoluteBtnWithProps, format: true, language: 'html' } },
+        viewport: { defaultViewport: 'responsive' }
+    }
+}
+
 export const VContainerExample = {
     render: (args) => ({
         components: { AbsoluteBtn, VContainer},
@@ -24,35 +54,10 @@ export const VContainerExample = {
                 </v-container>
             `,
     }),
-    name: 'VContainerExample',
+    name: 'VContainer',
     args: {},
     parameters: {
         docs: { source: { code: AbsoluteBtnVContainer, format: true, language: 'html' } },
-        viewport: { defaultViewport: 'responsive' }
-    }
-}
-
-export const WithPropsExample = {
-    render: (args) => ({
-        components: { AbsoluteBtn, VCard},
-        setup() {
-            return { args }
-        },
-        template:
-            `
-                <absolute-btn :color="args.color" :icon="args.icon" :width="args.width">
-                    <v-card color="primary" min-height="80" />
-                </absolute-btn>
-            `,
-    }),
-    name: 'WithPropsExample',
-    args: {
-        color: 'success',
-        icon: 'mdi-delete',
-        width: '80px'
-    },
-    parameters: {
-        docs: { source: { code: AbsoluteBtnWithProps, format: true, language: 'html' } },
         viewport: { defaultViewport: 'responsive' }
     }
 }
@@ -160,7 +165,7 @@ export const ExpansionListExample= {
                 </v-card>
             `,
     }),
-    name: 'ExpansionListExample',
+    name: 'ExpansionList',
     args: {},
     parameters: {
         docs: { source: { code: AbsoluteBtnExpansionList, format: true, language: 'html' } },
@@ -178,7 +183,7 @@ export const VCardExample = {
                 </absolute-btn>
             `,
     }),
-    name: 'VCardExample',
+    name: 'VCard',
     args: {},
     parameters: {
         docs: { source: { code: AbsoluteBtnVCard, format: true, language: 'html' } },
