@@ -11,6 +11,14 @@
         width: {
             type: String,
             default: "48px"
+        },
+        iconSize: {
+            type: String,
+            default: "24px"
+        },
+        position: {
+            type: String,
+            default: 'right'
         }
     })
     const emit = defineEmits(['click'])
@@ -20,12 +28,15 @@
     <div class="wrapper">
         <slot />
         <v-btn
-            :icon="props.icon"
+            icon
             :color="props.color"
             :width="props.width"
             class="absolute-btn"
+            :class="{'absolute-btn-left': props.position === 'left'}"
             @click="emit('submit')"
-        ></v-btn>
+        >
+            <v-icon :size="props.iconSize">{{props.icon}}</v-icon>
+        </v-btn>
     </div>
 </template>
 <style lang="scss">
@@ -42,6 +53,12 @@
             opacity: 0;
             transform: translateX(60%);
             transition: all 0.3s ease-in-out;
+
+            &-left {
+                right: unset;
+                transform: translateX(-60%);
+                left: 0;
+            }
         }
 
         &:hover .absolute-btn {
@@ -49,12 +66,11 @@
             opacity: 1;
 
             i {
-                font-size: 24px;
                 transition: all 0.2s;
+                transform: scale(1);
             }
 
             &:hover i {
-                font-size: 26px;
                 transform: scale(1.2);
             }
         }
