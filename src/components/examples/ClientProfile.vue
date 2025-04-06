@@ -331,9 +331,8 @@ function editEmail() {
                         @contextmenu.prevent="openAbsoluteMenu($event, 'phone', phone)"
                         >
                         <template #prepend>
-                            <svg v-if="phoneList.length > 1" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 6H22V10H18V6ZM26 6H30V10H26V6ZM18 14H22V18H18V14ZM26 14H30V18H26V14ZM18 22H22V26H18V22ZM26 22H30V26H26V22ZM18 30H22V34H18V30ZM26 30H30V34H26V30ZM18 38H22V42H18V38ZM26 38H30V42H26V38Z" fill="black" fill-opacity="0.6"/>
-                            </svg>
+
+                            <v-icon v-if="phoneList.length > 1" size="32">mdi-drag</v-icon>
                         </template>
                     </v-list-item>
                 </VueDraggable>
@@ -359,9 +358,7 @@ function editEmail() {
                         @contextmenu.prevent="openAbsoluteMenu($event, 'email', email)"
                     >
                         <template #prepend>
-                            <svg v-if="emailList.length > 1" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 6H22V10H18V6ZM26 6H30V10H26V6ZM18 14H22V18H18V14ZM26 14H30V18H26V14ZM18 22H22V26H18V22ZM26 22H30V26H26V22ZM18 30H22V34H18V30ZM26 30H30V34H26V30ZM18 38H22V42H18V38ZM26 38H30V42H26V38Z" fill="black" fill-opacity="0.6"/>
-                            </svg>
+                            <v-icon v-if="emailList.length > 1" size="32">mdi-drag</v-icon>
                         </template>
                     </v-list-item>
                 </VueDraggable>
