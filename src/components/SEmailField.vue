@@ -2,6 +2,12 @@
 import { ref, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 
+const props = defineProps({
+  additionalRules: {
+    type: Array,
+    default: []
+  }
+})
 const model = defineModel()
 const { mobile } = useDisplay()
 const isFocused = ref(false)
@@ -17,7 +23,8 @@ const rules = [
   (v) =>
     v?.length > 256 && v?.length > 0
       ? 'Електронна пошта повинна містити не більше 256 символів'
-      : true
+      : true,
+    ...props.additionalRules
 ]
 
 function focusHandle() {
