@@ -307,9 +307,7 @@ function addKeywords() {
     <s-form class="mx-4" width="420" variant="edit" titleOff cardTextClass="pa-0" height="600">
         <template #activator="{ props }">
             <s-btn v-bind="props" width="160">
-                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M44 6H4C1.82 6.08 0.08 7.82 0 10V38C0.08 40.18 1.82 41.92 4 42H44C46.18 41.92 47.92 40.18 48 38V10C47.92 7.82 46.18 6.08 44 6ZM44 38H4V10H44V38ZM28 34V31.5C28 28.18 21.32 26.5 18 26.5C14.68 26.5 8 28.18 8 31.5V34H28ZM18 14C16.6739 14 15.4021 14.5268 14.4645 15.4645C13.5268 16.4021 13 17.6739 13 19C13 19.6566 13.1293 20.3068 13.3806 20.9134C13.6319 21.52 14.0002 22.0712 14.4645 22.5355C15.4021 23.4732 16.6739 24 18 24C18.6566 24 19.3068 23.8707 19.9134 23.6194C20.52 23.3681 21.0712 22.9998 21.5355 22.5355C21.9998 22.0712 22.3681 21.52 22.6194 20.9134C22.8707 20.3068 23 19.6566 23 19C23 18.3434 22.8707 17.6932 22.6194 17.0866C22.3681 16.48 21.9998 15.9288 21.5355 15.4645C21.0712 15.0002 20.52 14.6319 19.9134 14.3806C19.3068 14.1293 18.6566 14 18 14ZM28 14V16H40V14H28ZM28 18V20H40V18H28ZM28 22V24H36V22H28Z" fill="black" fill-opacity="0.6"/>
-                </svg>
+                <v-icon>mdi-card-account-details-outline</v-icon>
             </s-btn>
         </template>
         <v-list class="s-list profile-list" :selectable="false" v-model:opened="vListModel">
@@ -372,6 +370,7 @@ function addKeywords() {
                         v-for="email in emailList"
                         :key="email.id"
                         :title="email.text"
+                        active-class="not-selected"
                         @contextmenu.prevent="openAbsoluteMenu($event, 'email', email)"
                     >
                         <template #prepend>
@@ -473,7 +472,7 @@ function addKeywords() {
                 <s-combobox
                     label="КЛЮЧОВІ СЛОВА"
                     optionField="title"
-                    class="my-3"
+                    class="my-3 keyword-field"
                     :rows="5"
                     :closable="true"
                     :draggable="true"
@@ -557,7 +556,7 @@ function addKeywords() {
        overflow: auto; 
 
         @media (max-width: 767px) {
-            max-height: calc(100vh - 214px);
+            max-height: calc(100dvh - 214px);
         }
     }
 }
@@ -578,5 +577,13 @@ function addKeywords() {
 .sortable-drag {
   opacity: 0 !important;
 }
-        
+   
+@media(max-width: 767px) {
+    .keyword-field {
+        .v-field__input {
+            height: calc(100dvh - 155px);
+            min-height: calc(100dvh - 155px);
+        }
+    }
+}
 </style>
