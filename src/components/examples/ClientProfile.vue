@@ -5,6 +5,7 @@ import SCombobox from '../SCombobox.vue'
 import SPhoneField from '../SPhoneField.vue'
 import SEmailField from '../SEmailField.vue'
 import { VueDraggable } from 'vue-draggable-plus'
+import {formatPhonePretty} from '@/utils/phoneFormat'
 
 const phoneCopyMessage = 'телефон скопійовано до буферу обміну'
 const emailCopyMessage = 'електронну пошту скопійовано до буферу обміну'
@@ -12,43 +13,43 @@ const emailCopyMessage = 'електронну пошту скопійовано
 const phoneList = ref([
     {
         id: 0,
-        text: '+38 (097) 111 11 11'
+        text: '+380971111111'
     },
     {
         id: 1,
-        text: '+38 (097) 222 22 22'
+        text: '+380972222222'
     },
     {
         id: 2,
-        text: '+38 (097) 333 33 33'
+        text: '+380973333333'
     },
     {
         id: 3,
-        text: '+38 (097) 444 44 44'
+        text: '+380974444444'
     },
     {
         id: 4,
-        text: '+38 (097) 555 55 55'
+        text: '+380975555555'
     },
     {
         id: 5,
-        text: '+38 (097) 666 66 66'
+        text: '+380976666666'
     },
     {
         id: 6,
-        text: '+38 (097) 777 77 77'
+        text: '+380977777777'
     },
     {
         id: 7,
-        text: '+38 (097) 888 88 88'
+        text: '+380978888888'
     },
     {
         id: 8,
-        text: '+38 (097) 999 99 99'
+        text: '+380979999999'
     },
     {
         id: 9,
-        text: '+38 (097) 121 21 21'
+        text: '+380971212121'
     },
 ])
 
@@ -168,14 +169,7 @@ watch(vListModel, (newValue, oldValue) => {
         const opened = newValue.filter(item => item !== oldValue?.[0])[0]
         if (canOpen(opened)) {
             vListModel.value = [opened]
-        } else {
-            trigger(opened)
-            vListModel.value = [oldValue[0]]
         }
-    }
-    else if (newValue.length === 0) {
-        vListModel.value = [oldValue[0]]
-        trigger(oldValue[0])
     }
 })
 
@@ -192,28 +186,28 @@ function canOpen(value) {
 }
 
 function trigger(value) {
-    console.log('trigger - ' + value)
-    if (value === 'keywords') {
-        editKeywordsVisible.value = true
-    }
     if(value === 'phones') {
         addPhoneVisible.value = true
     }
     if(value === 'emails') {
         addEmailVisible.value = true
     }
+    if (value === 'keywords') {
+        keywordEditValue.value = [...keyWords.value]
+        editKeywordsVisible.value = true
+    }
 }
 
 function copy(phone, message) {
     navigator.clipboard.writeText(phone.text).then(() => {
-    notify({
-      text: message,
-      color: 'primary',
-      timeout: 1500,
-      lowercase: true,
-      width: 400
+        notify({
+        text: message,
+        color: 'primary',
+        timeout: 1500,
+        lowercase: true,
+        width: 400
+        })
     })
-  })
 }
 
 async function deletePhone (phone) {
@@ -226,14 +220,6 @@ async function deletePhone (phone) {
 
   if (confirm) {
     phoneList.value = phoneList.value.filter(ph => ph.id !== phone.id)
-  } else {
-    notify({
-      text: 'доданий номер телефону вже використовується!',
-      color: 'warning',
-      timeout: 1500,
-      lowercase: true,
-      width: 400
-    })
   }
 }
 
@@ -263,6 +249,17 @@ const newPhoneRules = [
     }
 ]
 function addPhone() {
+    const isAlreadyExist = !!phoneList.value.find(phone => phone.text === newPhone.value)
+    if (isAlreadyExist) {
+        notify({
+          text: 'доданий номер телефону вже використовується!',
+          color: 'warning',
+          timeout: 1500,
+          lowercase: true,
+          width: 400
+        })
+        return false
+    }
     phoneList.value = [...phoneList.value, {
         id: +new Date(),
         text: newPhone.value
@@ -299,6 +296,12 @@ function editEmail() {
 
 }
 
+const keywordEditValue = ref([])
+function addKeywords() {
+    keyWords.value = [...keywordEditValue.value]
+    keywordEditValue.value = []
+}
+
 </script>
 <template>
     <s-form class="mx-4" width="420" variant="edit" titleOff cardTextClass="pa-0" height="600">
@@ -309,30 +312,37 @@ function editEmail() {
                 </svg>
             </s-btn>
         </template>
-        <v-list class="s-list profile-list" v-model:opened="vListModel">
+        <v-list class="s-list profile-list" :selectable="false" v-model:opened="vListModel">
             <v-list-group
                 value="phones"
                 class="border-b"
-                collapse-icon="mdi-plus"
-                :expand-icon="phoneList.length ? 'mdi-chevron-down' : 'mdi-plus'"
+                collapse-icon=""
+                expand-icon=""
             >
                 <template v-slot:activator="{ props }">
-                    <v-list-item v-bind="props" title="ТЕЛЕФОНИ">
+                    <v-list-item v-bind="props">
                         <template #prepend>
                             <v-icon size="32">mdi-phone</v-icon>
                         </template>
+                        <div class="d-flex justify-space-between align-center">
+                            <h4 class="text-subtitle-1">ТЕЛЕФОНИ</h4>
+                            <v-icon size="24" class="list-icon" v-if="phoneList.length && !vListModel.find(val => val === 'phones')">
+                                mdi-chevron-down
+                            </v-icon>
+                            <v-icon v-else size="24" class="list-icon" @click.stop="trigger('phones')">mdi-plus</v-icon>
+                        </div>
                     </v-list-item>
                 </template>
-                <VueDraggable v-model="phoneList">
+                <VueDraggable v-model="phoneList" handle=".drag-icon">
                     <v-list-item
                         v-for="phone in phoneList"
                         :key="phone.id"
-                        :title="phone.text"
+                        active-class="not-selected"
+                        :title="formatPhonePretty(phone.text)"
                         @contextmenu.prevent="openAbsoluteMenu($event, 'phone', phone)"
                         >
                         <template #prepend>
-
-                            <v-icon v-if="phoneList.length > 1" size="32">mdi-drag</v-icon>
+                            <v-icon class="drag-icon" v-if="phoneList.length > 1" size="32">mdi-drag-vertical</v-icon>
                         </template>
                     </v-list-item>
                 </VueDraggable>
@@ -340,17 +350,24 @@ function editEmail() {
             <v-list-group
                 value="emails"
                 class="border-b"
-                collapse-icon="mdi-plus"
-                :expand-icon="emailList.length ? 'mdi-chevron-down' : 'mdi-plus'"
+                collapse-icon=""
+                expand-icon=""
             >
                 <template v-slot:activator="{ props }">
-                    <v-list-item v-bind="props" title="ЕЛЕКТРОННІ ПОШТИ">
+                    <v-list-item v-bind="props">
                         <template #prepend>
-                        <v-icon size="32">mdi-email</v-icon>
+                            <v-icon size="32">mdi-email</v-icon>
                         </template>
+                        <div class="d-flex justify-space-between align-center">
+                            <h4 class="text-subtitle-1">ЕЛЕКТРОННІ ПОШТИ</h4>
+                            <v-icon size="24" class="list-icon" v-if="emailList.length && !vListModel.find(val => val === 'emails')">
+                                mdi-chevron-down
+                            </v-icon>
+                            <v-icon v-else size="24" class="list-icon" @click.stop="trigger('emails')">mdi-plus</v-icon>
+                        </div>
                     </v-list-item>
                 </template>
-                <VueDraggable v-model="emailList">
+                <VueDraggable v-model="emailList" handle=".drag-icon">
                     <v-list-item
                         v-for="email in emailList"
                         :key="email.id"
@@ -358,7 +375,7 @@ function editEmail() {
                         @contextmenu.prevent="openAbsoluteMenu($event, 'email', email)"
                     >
                         <template #prepend>
-                            <v-icon v-if="emailList.length > 1" size="32">mdi-drag</v-icon>
+                            <v-icon class="drag-icon" v-if="emailList.length > 1" size="32">mdi-drag-vertical</v-icon>
                         </template>
                     </v-list-item>
                 </VueDraggable>
@@ -366,18 +383,25 @@ function editEmail() {
 
             <v-list-group
                 value="keywords"
-                class="border-b"
-                collapse-icon="mdi-plus"
-                :expand-icon="keyWords.length ? 'mdi-chevron-down' : 'mdi-plus'"
+                class=""
+                collapse-icon=""
+                expand-icon=""
             >
                 <template v-slot:activator="{ props }">
-                    <v-list-item v-bind="props" title="КЛЮЧОВІ СЛОВА">
+                    <v-list-item v-bind="props" >
                         <template #prepend>
                             <v-icon size="32">mdi-tag-multiple</v-icon>
                         </template>
+                        <div class="d-flex justify-space-between align-center">
+                            <h4 class="text-subtitle-1">КЛЮЧОВІ СЛОВА</h4>
+                            <v-icon size="24" class="list-icon" v-if="keyWords.length && !vListModel.find(val => val === 'keywords')">
+                                mdi-chevron-down
+                            </v-icon>
+                            <v-icon v-else size="24" class="list-icon" @click.stop="trigger('keywords')">mdi-plus</v-icon>
+                        </div>
                     </v-list-item>
                 </template>
-                <div class="px-3">
+                <div class="px-3 py-2">
                     <v-chip-group
                         class="s-chips"
                         multiple
@@ -436,17 +460,28 @@ function editEmail() {
                 </v-list>
             </v-card>
         </v-menu>
-        <s-form title="КЛЮЧОВІ СЛОВА" cardTextClass="pa-2 ma-2" width="890" height="auto" variant="save" v-model="editKeywordsVisible">
+        <s-form
+            title="КЛЮЧОВІ СЛОВА"
+            cardTextClass="pa-2 ma-2"
+            width="890"
+            height="auto"
+            variant="save"
+            v-model="editKeywordsVisible"
+            @submit="addKeywords"
+            >
             <div class="keyword-edit">
                 <s-combobox
                     label="КЛЮЧОВІ СЛОВА"
                     optionField="title"
+                    class="my-3"
+                    :rows="5"
                     :closable="true"
                     :draggable="true"
                     :selectable="false"
                     :keywords="true"
-                    v-model="keyWords"
+                    v-model="keywordEditValue"
                     :items="keyWords"
+                    @keydown.enter.prevent
                 />
             </div>
         </s-form>
@@ -509,6 +544,14 @@ function editEmail() {
     .v-chip-group .key-word-chip.v-chip.v-chip--selected:not(.v-chip--disabled) .v-chip__overlay {
         opacity: 0;
     }
+    .v-list-item.v-list-item--active.not-selected {
+        background-color: transparent !important;
+        color: inherit !important;
+
+        .v-list-item__overlay {
+            opacity: 0;
+        }
+    }
     .v-list-group__items {
        max-height: calc(600px - 213px);
        overflow: auto; 
@@ -524,8 +567,16 @@ function editEmail() {
     }
 }
 
+.list-icon {
+    opacity: var(--v-medium-emphasis-opacity);
+}
+
 .s-combobox-filter .v-overlay__content.v-combobox__content {
     display: none;
+}
+
+.sortable-drag {
+  opacity: 0 !important;
 }
         
 </style>
