@@ -568,6 +568,7 @@ function addKeywords() {
 
 .list-icon {
     opacity: var(--v-medium-emphasis-opacity);
+    color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
 }
 
 .s-combobox-filter .v-overlay__content.v-combobox__content {
