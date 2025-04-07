@@ -71,7 +71,7 @@ watch(menu, (nv) => {
   }
 })
 
-const selected = ref([])
+const selected = ref(model.value ? model.value : [])
 function selectItem(item) {
   clearFiltered()
 

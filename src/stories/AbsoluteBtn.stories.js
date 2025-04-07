@@ -22,7 +22,7 @@ export const Props = {
         template:
             `
                 <absolute-btn v-bind="args">
-                    <v-card color="primary" min-height="80">
+                    <v-card color="grey" min-height="80">
                         Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium eveniet quis mollitia, voluptate repudiandae ad commodi vel tempore quaerat aperiam laborum, nulla, modi cum eius earum obcaecati sed. Voluptate cum nostrum deleniti facere commodi incidunt quis, earum labore qui hic ab quos distinctio laboriosam suscipit dolores sit fugit facilis illum? 
                     </v-card>
                 </absolute-btn>
@@ -33,8 +33,8 @@ export const Props = {
         color: 'success',
         icon: 'mdi-numeric-1-circle',
         width: '80px',
-        iconSize: '40px',
-        position: 'left'
+        iconSize: '36px',
+        position: 'right'
     },
     parameters: {
         docs: { source: { code: AbsoluteBtnWithProps, format: true, language: 'html' } },

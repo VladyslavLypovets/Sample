@@ -25,6 +25,10 @@ const props = defineProps({
   /** Ширина поля бажано задавати в ch */
   maxWidth: {
     type: [String, Number]
+  },
+  rules: {
+    type: Array,
+    default: []
   }
 })
 
@@ -98,6 +102,7 @@ const shouldShowIcon = computed(() => {
     @paste.stop="pasteFromClipboard"
     @focus="isFocused = true"
     @blur="isFocused = false"
+    :rules="rules"
   >
     <template v-if="$slots['prepend-inner']" #prepend-inner>
       <slot name="prepend-inner" />

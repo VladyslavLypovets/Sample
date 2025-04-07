@@ -6,7 +6,8 @@ import { VueDraggable } from 'vue-draggable-plus'
 const model = defineModel()
 const props = defineProps({
   closable: {
-    type: Boolean
+    type: Boolean,
+    default: false
   },
   textField: {
     type: String,
@@ -28,10 +29,12 @@ const props = defineProps({
     default: false
   },
   readonly: {
-    type: Boolean
+    type: Boolean,
+    default: false
   },
   force: {
-    type: Boolean
+    type: Boolean,
+    default: false
   }
 })
 
