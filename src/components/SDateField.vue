@@ -102,18 +102,22 @@ watch(
   { immediate: true }
 )
 
-watch(model, (value) => {
-  if (!value || typeof value !== 'string') return
+watch(
+  model,
+  (value) => {
+    if (!value || typeof value !== 'string') return
 
-  var parsedDate = parse(value, 'dd.MM.yyyy', new Date())
-  var isDateValid = isValid(parsedDate)
+    var parsedDate = parse(value, 'dd.MM.yyyy', new Date())
+    var isDateValid = isValid(parsedDate)
 
-  if (isDateValid) {
-    date.value = parsedDate
-  } else {
-    console.warn('Некоректна дата: ', value)
-  }
-})
+    if (isDateValid) {
+      date.value = parsedDate
+    } else {
+      console.warn('Некоректна дата: ', value)
+    }
+  },
+  { immediate: true }
+)
 
 const dateField = ref()
 const isHovered = ref(false)
