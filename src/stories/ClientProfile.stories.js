@@ -1,8 +1,8 @@
-import ClientProfile from '@/components/examples/ClientProfile.vue'
-import ClientProfileExample from '@/components/examples/ClientProfile.vue?raw'
+import ClientProfile from './examples/ClientProfile.vue'
+import ClientProfileExample from './examples/ClientProfile.vue?raw'
 
 export default {
-    title: 'SLON/EXAMPLES/client-profile',
+    title: 'SLON/EXAMPLES/clientProfile',
     component: ClientProfile,
 }
 
@@ -13,7 +13,7 @@ export const Example = {render: (args) => ({
         },
         template:
             `
-                <client-profile />
+              <client-profile />
             `,
     }),
     name: 'Example',
