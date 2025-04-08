@@ -68,7 +68,11 @@ const props = defineProps({
   multiple: [Number, Boolean, String],
   allowedDates: [Array],
   min: [String],
-  max: [String]
+  max: [String],
+  rules: {
+    type: Array,
+    default: () => []
+  }
 })
 
 const { mobile } = useDisplay()
@@ -186,6 +190,7 @@ const fieldWidth = computed(() => {
         :width="fieldWidth"
         :disabled="disabled"
         :suffix="fieldSufix"
+        :rules="rules"
         readonly
         @click="activator(activatorFn)"
         @focus="setActive(true)"
