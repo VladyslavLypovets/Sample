@@ -53,16 +53,6 @@ async function pasteFromClipboard() {
   }
 }
 
-async function pasteHandler(event) {
-  try {
-    model.value = event.clipboardData.getData('text/plain')
-    await nextTick()
-    geolocationField.value?.$el?.blur()
-  } catch (error) {
-    console.error('Помилка обробки вставки:', error)
-  }
-}
-
 // Очищення зайвих пробілів у тексті
 function cleanString(input) {
   return input.replace(/\s+/g, ' ').trim()
@@ -190,7 +180,7 @@ const shouldShowIcon = computed(() => {
     :prepend-inner-icon="prependInnerIcon"
     @focus="isFocused = true"
     @blur="inputFormat"
-    @paste="pasteHandler"
+    @paste.prevent.stop="pasteFromClipboard"
     @click:prepend-inner="prependInnerOnClick"
   >
     <template #append-inner>

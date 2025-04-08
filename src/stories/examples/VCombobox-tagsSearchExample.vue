@@ -47,7 +47,7 @@ const initialItems = [
 ];
 const items = ref(JSON.parse(JSON.stringify(initialItems)))
 const menu = ref(false)
-const model = ref('')
+const model = ref(null)
 const shouldRerenderCombobox = ref(false)
 
 function searchByTag(tag) {
