@@ -1,14 +1,14 @@
 <script setup>
 import {ref, watch, inject} from 'vue'
-import SForm from '../SForm.vue'
-import SCombobox from '../SCombobox.vue' 
-import SPhoneField from '../SPhoneField.vue'
-import SEmailField from '../SEmailField.vue'
+import SForm from '@/components/SForm.vue'
+import SCombobox from '@/components/SCombobox.vue' 
+import SPhoneField from '@/components/SPhoneField.vue'
+import SEmailField from '@/components/SEmailField.vue'
 import { VueDraggable } from 'vue-draggable-plus'
 import {formatPhonePretty} from '@/utils/phoneFormat'
 
-const phoneCopyMessage = 'телефон скопійовано до буферу обміну'
-const emailCopyMessage = 'електронну пошту скопійовано до буферу обміну'
+const phoneCopyMessage = 'Телефон скопійовано до буферу обміну'
+const emailCopyMessage = 'Електронну пошту скопійовано до буферу обміну'
 
 const phoneList = ref([
     {
@@ -47,17 +47,29 @@ const phoneList = ref([
         id: 8,
         text: '+380979999999'
     },
-    {
-        id: 9,
-        text: '+380971212121'
-    },
 ])
 
 const emailList = ref([
     {
         id: 0,
         text: 'email_111@ukr.net',
-    }
+    },
+    {
+        id: 1,
+        text: 'email_222@ukr.net',
+    },
+    {
+        id: 2,
+        text: 'email_333@ukr.net',
+    },
+    {
+        id: 3,
+        text: 'email_444@ukr.net',
+    },
+    {
+        id: 4,
+        text: 'email_555@ukr.net',
+    },
 ])
 
 const keyWords = ref([
@@ -213,7 +225,7 @@ function copy(phone, message) {
 async function deletePhone (phone) {
     let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити ТЕЛЕФОН?',
+    message: 'Ви впевнені що хочете видалити Телефон?',
     width: 600,
     height: 'auto'
   })
@@ -226,7 +238,7 @@ async function deletePhone (phone) {
 async function deleteEmail (email) {
     let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити ПОШТУ?',
+    message: 'Ви впевнені що хочете видалити Пошту?',
     width: 600,
     height: 'auto'
   })
@@ -424,13 +436,13 @@ function addKeywords() {
                         <template #prepend>
                             <v-icon>mdi-content-copy</v-icon>
                         </template>
-                        СКОПІЮВАТИ
+                        Скопіювати
                     </v-list-item>
                     <v-list-item v-if="phoneList.length > 1" @click="deletePhone(phoneMenu.active)">
                         <template #prepend>
                             <v-icon>mdi-trash-can-outline</v-icon>
                         </template>
-                        ВИДАЛИТИ
+                        Видалити
                     </v-list-item>
                 </v-list>
             </v-card>
@@ -442,25 +454,25 @@ function addKeywords() {
                         <template #prepend>
                             <v-icon>mdi-pencil</v-icon>
                         </template>
-                        РЕДАГУВАТИ
+                        Редагувати
                     </v-list-item>
                     <v-list-item @click="copy(emailMenu.active, emailCopyMessage)">
                         <template #prepend>
                             <v-icon>mdi-content-copy</v-icon>
                         </template>
-                        СКОПІЮВАТИ
+                        Скопіювати
                     </v-list-item>
                     <v-list-item @click="deleteEmail(emailMenu.active)">
                         <template #prepend>
                             <v-icon>mdi-trash-can-outline</v-icon>
                         </template>
-                        ВИДАЛИТИ
+                        Видалити
                     </v-list-item>
                 </v-list>
             </v-card>
         </v-menu>
         <s-form
-            title="КЛЮЧОВІ СЛОВА"
+            title="Ключові Слова"
             cardTextClass="pa-2 ma-2"
             width="890"
             height="auto"
@@ -470,7 +482,7 @@ function addKeywords() {
             >
             <div class="keyword-edit">
                 <s-combobox
-                    label="КЛЮЧОВІ СЛОВА"
+                    label="Ключові Слова"
                     optionField="title"
                     class="my-3 keyword-field"
                     :rows="5"
@@ -485,7 +497,7 @@ function addKeywords() {
             </div>
         </s-form>
         <s-form
-            title="ТЕЛЕФОН"
+            title="Телефон"
             cardTextClass="pa-2 ma-2"
             width="484" height="auto"
             variant="add"
@@ -505,7 +517,7 @@ function addKeywords() {
             </div>
         </s-form>
         <s-form
-            title="ЕЛЕКТРОННА ПОШТА"
+            title="Електронна Пошта"
             cardTextClass="pa-2 ma-2"
             width="484" height="auto"
             variant="add"
@@ -521,7 +533,7 @@ function addKeywords() {
         </s-form>
 
         <s-form
-            title="ЕЛЕКТРОННА ПОШТА"
+            title="Електронна Пошта"
             cardTextClass="pa-2 ma-2"
             width="484" height="auto"
             variant="save"
