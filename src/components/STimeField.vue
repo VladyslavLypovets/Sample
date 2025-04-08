@@ -17,6 +17,10 @@ defineProps({
   disabled: {
     type: Boolean,
     default: false
+  },
+  rules: {
+    type: Array,
+    default: () => []
   }
 })
 
@@ -76,7 +80,6 @@ const shouldShowCloseIcon = computed(() => {
 
   return ''
 })
-
 </script>
 
 <template>
@@ -88,9 +91,20 @@ const shouldShowCloseIcon = computed(() => {
     :allowedMinutes="allowedMinutes"
   >
     <template #activator="{ props: { onClick: activatorFn } }">
-      <v-text-field class="s-time-field" v-model="time" label="Час" width="8.2ch" :disabled="disabled" readonly
-        @click="activator(activatorFn)" @focus="setActive(true)" @blur="setActive(false)" @mouseenter="setHover(true)"
-        @mouseleave="setHover(false)">
+      <v-text-field
+        class="s-time-field"
+        v-model="time"
+        label="Час"
+        width="8.2ch"
+        :disabled="disabled"
+        :rules="rules"
+        readonly
+        @click="activator(activatorFn)"
+        @focus="setActive(true)"
+        @blur="setActive(false)"
+        @mouseenter="setHover(true)"
+        @mouseleave="setHover(false)"
+      >
         <template #append-inner>
           <v-icon v-if="time != null" @click.stop="clearField" :icon="shouldShowCloseIcon" />
           <v-icon v-else>mdi-clock-outline</v-icon>
