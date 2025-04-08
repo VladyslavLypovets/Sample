@@ -2,7 +2,7 @@
 import { ref, watch, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import SDatePicker from './SDatePicker.vue'
-import { format } from 'date-fns'
+import { format, parse, isValid } from 'date-fns'
 import { uk, ru } from 'date-fns/locale'
 
 const model = defineModel()
@@ -101,6 +101,19 @@ watch(
   },
   { immediate: true }
 )
+
+watch(model, (value) => {
+  if (!value || typeof value !== 'string') return
+
+  var parsedDate = parse(value, 'dd.MM.yyyy', new Date())
+  var isDateValid = isValid(parsedDate)
+
+  if (isDateValid) {
+    date.value = parsedDate
+  } else {
+    console.warn('Некоректна дата: ', value)
+  }
+})
 
 const dateField = ref()
 const isHovered = ref(false)
