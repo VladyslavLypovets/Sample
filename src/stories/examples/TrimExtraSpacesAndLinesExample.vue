@@ -24,7 +24,7 @@ function btnClickHandle() {
 <template>
 
 <div class="d-flex align-center">
-    <v-btn icon="mdi-vacuum" variant="plain" class="mr-4" @click="btnClickHandle"></v-btn>
+    <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
     <v-textarea
         v-model="text"
         rows="10"
