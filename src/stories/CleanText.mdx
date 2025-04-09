@@ -3,6 +3,28 @@ import * as CleanText from './CleanText.stories.js'
 
 <Meta name='Docs' of={CleanText} />
 
-<Canvas of={CleanText.TrimExtraSpacesAndLinesCode} />
+# Сlean Text Functions (функції очищення тексту)
 
+**trimExtraSpacesAndLines** (очищення від зайвих пробілів та переносів) <br />
+Функція призначена для **очищення** тексту від **зайвих пробілів** на початку та в кінці кожного рядка, а також **видалення непотрібних переносів** рядків (якщо рядок порожній або містить лише пробіли). <br />
+
+---
+
+**removeExtraSpaces** (очищення від зайвих пробілів) <br />
+Функція призначена для **очищення** тексту від **зайвих пробілів**. <br />
+Вона заміняє послідовності з двох і більше пробілів на один пробіл та прибирає зайві пробіли на початку та в кінці тексту. <br />
+
+
+
+---
+---
+<br />
+
+## trimExtraSpacesAndLines
+### очистка тексту від зайвих пробілів та переносів строки
+<Canvas of={CleanText.TrimExtraSpacesAndLinesCode} />
+<br />
+
+## removeExtraSpaces
+### очистка тексту від зайвих та задубльованих пробілів
 <Canvas of={CleanText.RemoveExtraSpacesCode} />

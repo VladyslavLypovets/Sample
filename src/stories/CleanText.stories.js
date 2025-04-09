@@ -25,24 +25,25 @@ export const TrimExtraSpacesAndLinesCode = {
         <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
         <v-textarea
             v-model="text"
+            label="Приклад"
+            max-width="50ch"
             rows="10"
         >
         </v-textarea>
     </div>
     `
   }),
-  name: 'TrimExtraSpacesAndLines',
+  name: 'trimExtraSpacesAndLines',
   args: {
     text: `
-Lorem ipsum dolor sit amet,    
+приклад очистки тексту    
 
-   Lorem ipsum dolor sit amet,     
-    
-Lorem ipsum dolor sit amet,
-    
+         від зайвих пробілів та переносів строки     
     
 
-
+    натисни на пилосмок   
+               
+      
     `
   },
   parameters: {
@@ -67,6 +68,9 @@ export const RemoveExtraSpacesCode = {
           <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
           <v-textarea
               v-model="text"
+              label="Приклад"
+              max-width="50ch"
+              rows="10"
           >
           </v-textarea>
       </div>
@@ -74,7 +78,16 @@ export const RemoveExtraSpacesCode = {
     }),
     name: 'removeExtraSpaces',
     args: {
-      text: `          Lorem   ipsum dolor            sit amet,        consectetur  adipiscing    elit, sed     do eiusmod tempor      `
+      text: `
+      приклад       очистки тексту    
+      
+               від       зайвих  та задубльованих   пробілів     
+          
+      
+          натисни   на    пилосмок   
+                     
+            
+          `
     },
     parameters: {
       docs: { source: { code: RemoveExtraSpacesCodeExample, format: true, language: 'html' } },
