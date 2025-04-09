@@ -1,6 +1,7 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 const model = defineModel()
+const selected = ref()
 const props = defineProps({
   items: {
     type: Array,
@@ -49,11 +50,16 @@ const props = defineProps({
   readOnly: {
     type: Boolean,
     default: false
+  },
+  returnObject: {
+    type: Boolean,
+    default: false
   }
 })
 
 onMounted(() => {
   const defaultItem = props.items[0]
+
   if (!model.value && defaultItem) {
     selectItem(defaultItem, true)
   }
@@ -61,10 +67,8 @@ onMounted(() => {
 
 function selectItem(item, onMounted = false) {
   if (onMounted || !props.readOnly) {
-    model.value = {
-      icon: item.icon,
-      color: item.color
-    }
+    selected.value = item
+    model.value = props.returnObject ? item : item.value
   }
 }
 </script>
@@ -74,8 +78,8 @@ function selectItem(item, onMounted = false) {
     <template v-slot:activator="{ props }">
       <s-btn
         v-bind="props"
-        :icon="model.icon"
-        :color="model.color"
+        :icon="selected.icon"
+        :color="selected.color"
         :block="block"
         :width="width"
         :max-width="maxWidth"
@@ -90,7 +94,7 @@ function selectItem(item, onMounted = false) {
     <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="140">
       <template v-for="(item, index) in items" :key="index">
         <v-list-item
-          v-if="!hideSelected || model.icon + model.color !== item.icon + item.color"
+          v-if="!hideSelected || selected.icon + selected.color !== item.icon + item.color"
           :value="index"
           @click="selectItem(item)"
         >
