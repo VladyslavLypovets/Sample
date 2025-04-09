@@ -71,7 +71,7 @@ onMounted(() => {
 
   if (model.value && !props.returnObject) {
     const item = props.items.find(v => v.value == model.value)
-    selectItem(item, true)
+    selectItem(item ? item : defaultItem, true)
   }
 })
 
