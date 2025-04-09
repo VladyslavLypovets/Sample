@@ -62,6 +62,16 @@ onMounted(() => {
 
   if (!model.value && defaultItem) {
     selectItem(defaultItem, true)
+    return
+  }
+
+  if (model.value && props.returnObject) {
+    selectItem(model.value, true)
+  }
+
+  if (model.value && !props.returnObject) {
+    const item = props.items.find(v => v.value == model.value)
+    selectItem(item, true)
   }
 })
 
@@ -78,8 +88,8 @@ function selectItem(item, onMounted = false) {
     <template v-slot:activator="{ props }">
       <s-btn
         v-bind="props"
-        :icon="selected.icon"
-        :color="selected.color"
+        :icon="selected?.icon"
+        :color="selected?.color"
         :block="block"
         :width="width"
         :max-width="maxWidth"
