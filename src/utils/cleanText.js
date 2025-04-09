@@ -1,5 +1,4 @@
 export function trimExtraSpacesAndLines(text) {
-    console.log('triggered')
     return text.split('\n')
     .map(line => line.trim())
     .filter(line => line.length > 0)
