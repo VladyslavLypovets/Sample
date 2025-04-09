@@ -1,5 +1,5 @@
 <script setup>
-import { cleanText } from 'shared/cleanText'
+import { trimExtraSpacesAndLines } from 'shared/cleanText'
 import { ref } from 'vue'
 
 const text = ref(`
@@ -15,7 +15,7 @@ Lorem ipsum dolor sit amet,
     `)
 
 function btnClickHandle() {
-    text.value = cleanText(text.value)
+    text.value = trimExtraSpacesAndLines(text.value)
 }
 
 </script>

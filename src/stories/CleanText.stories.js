@@ -1,7 +1,7 @@
 import { trimExtraSpacesAndLines, removeExtraSpaces } from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
-import CleanTextExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
+import RemoveExtraSpacesCodeExample from './examples/RemoveExtraSpacesCodeExample.vue?raw'
 import { VTextarea } from 'vuetify/lib/components/index.mjs'
 
 export default {
@@ -51,7 +51,7 @@ Lorem ipsum dolor sit amet,
   }
 }
 
-export const removeExtraSpacesCode = {
+export const RemoveExtraSpacesCode = {
     render: (args) => ({
       components: {VTextarea},
       setup() {
@@ -77,7 +77,7 @@ export const removeExtraSpacesCode = {
       text: `          Lorem   ipsum dolor            sit amet,        consectetur  adipiscing    elit, sed     do eiusmod tempor      `
     },
     parameters: {
-      docs: { source: { code: CleanTextExample, format: true, language: 'html' } },
+      docs: { source: { code: RemoveExtraSpacesCodeExample, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
   }
