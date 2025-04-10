@@ -6,5 +6,7 @@ export function trimExtraSpacesAndLines(text) {
 }
 
 export function removeExtraSpaces(text) {
-    return text.trim().replace(/\s+/g, ' ');
+    return text.split('\n')
+    .map(line => line.trim().replace(/\s+/g, ' '))
+    .join('\n');
 }
