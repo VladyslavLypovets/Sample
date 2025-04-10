@@ -4,7 +4,7 @@ import SBtnList from '@/components/SBtnList.vue'
 
 export default {
   title: 'SLON/BUTTONS/s-btn-list',
-  component: SBtnList
+  component: SBtnList,
 }
 
 export const Example = {
@@ -53,7 +53,9 @@ export const Example = {
       }
     ],
     readOnly: false,
-    disabled: false
+    disabled: false,
+    menuWidth: '140px',
+    menuMaxHeight: '384px'
   },
   parameters: {
     docs: { source: { code: SBtnListCode, format: true, language: 'html' } },
@@ -112,7 +114,9 @@ export const ReturnObject = {
     ],
     readOnly: false,
     disabled: false,
-    returnObject: true
+    returnObject: true,
+    menuWidth: '140px',
+    menuMaxHeight: '384px'
   },
   parameters: {
     docs: { source: { code: SBtnListReturnObjectCode, format: true, language: 'html' } },
