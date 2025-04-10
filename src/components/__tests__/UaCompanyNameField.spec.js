@@ -3,7 +3,6 @@ import { mount } from '@vue/test-utils'
 import { ref, nextTick } from 'vue'
 import Vuetify from '@/plugins/vuetify'
 
-import { VTextField } from 'vuetify/lib/components/index.mjs'
 import UaCompanyNameField from '../UaCompanyNameField.vue'
 
 describe('UaCompanyNameField', () => {
