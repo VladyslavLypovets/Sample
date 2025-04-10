@@ -20,7 +20,7 @@ export default defineConfig({
         labs: true
       },
       styles: {
-        configFile: 'src/styles/vuetify/settings.scss'
+        configFile: 'node_modules/@slonbeton/slon-ui-blueprint-styles/src/styles/settings.scss'
       }
     }),
     !process.env.STORYBOOKBUILD &&
@@ -72,7 +72,7 @@ export default defineConfig({
           './highlightHtml': './src/utils/highlightHtml.js',
           './keywordChecker': './src/utils/keywordChecker.js',
           './timeAgo': './src/utils/timeAgo.js',
-          './cleanText': './src/utils/cleanText.js',
+          './cleanText': './src/utils/cleanText.js'
         },
         shared: ['vue', 'vuetify', '@vueuse/core', 'vue3-apexcharts']
       }),
