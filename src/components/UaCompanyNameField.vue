@@ -10,7 +10,7 @@ const isFocused = ref(false)
 
 const autoFormat = ref(true)
 const prependInnerIcon = computed(() => {
-  return autoFormat.value ? 'mdi-domain' : 'mdi-lock-outline'
+  return autoFormat.value ? 'mdi-domain' : 'mdi-hand-back-left-outline'
 })
 
 function toggleAutoFormat() {
