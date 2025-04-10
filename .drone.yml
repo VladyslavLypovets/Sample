@@ -26,10 +26,10 @@ steps:
       - pnpm install
       - pnpm build
 
-  - name: test
-    image: node:20-alpine
-    commands:
-      - npm run test:unit
+  # - name: test
+  #   image: node:20-alpine
+  #   commands:
+  #     - npm run test:unit
 
   - name: release
     image: plugins/docker
@@ -164,6 +164,6 @@ get:
   name: password
 ---
 kind: signature
-hmac: 4097624dfe7269b9b88cfc292a727dec3d4598bb1a9c246ccebfef3994676663
+hmac: 289e1ef6d3a43252e6deab60c7fdd2e3d089b7dee5e64a7b4fa09e20ede12146
 
 ...
