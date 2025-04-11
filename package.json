@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@originjs/vite-plugin-federation": "^1.4.0",
-    "@slonbeton/slon-ui-blueprint-styles": "^0.0.4",
+    "@slonbeton/slon-ui-blueprint-styles": "^0.0.5",
     "@storybook/addon-essentials": "^8.6.12",
     "@storybook/addon-interactions": "^8.6.12",
     "@storybook/addon-links": "^8.6.12",
