@@ -3,13 +3,12 @@ export function keywordChecker(text, keywords) {
     if (!Array.isArray(keywords) || keywords.length === 0) {
       return false;
     }
-  
-    // Обробка тексту
-    const clearTextArr = String(text || '')
-      .replaceAll(/[,\.!?]/g, ' ')
-      .split(/\s+/)
-      .filter(word => word);
+    
+    const textLower = text.toLowerCase()
   
     // Перевірка наявності хоча б одного ключового слова
-    return keywords.some(word => clearTextArr.includes(word));
+    return keywords.some(word => {
+      const wordLower = word.toLowerCase()
+      return textLower.includes(wordLower)
+    });
   }
