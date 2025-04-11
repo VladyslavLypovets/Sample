@@ -1,0 +1,1 @@
+<s-lead-name-field v-model="model"/>
