@@ -44,6 +44,7 @@ export default defineConfig({
           './SDateField': './src/components/SDateField.vue',
           './SDatePicker': './src/components/SDatePicker.vue',
           './SEmailField': './src/components/SEmailField.vue',
+          './SLeadNameField': './src/components/SLeadNameField.vue',
           './SForm': './src/components/SForm.vue',
           './SGeolocationField': './src/components/SGeolocationField.vue',
           './SlonLogo': './src/components/SlonLogo.vue',
