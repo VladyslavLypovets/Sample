@@ -41,11 +41,16 @@ const model = defineModel()
 const { mobile } = useDisplay()
 const isFocused = ref(false)
 const notify = inject('notify')
+const formatEnabled = ref(props.autoFormat)
 
 const menu = ref(false)
 const x = ref(0)
 const y = ref(0)
 function openAbsoluteMenu(event) {
+  if(!model.value) {
+    formatEnabled.value = !formatEnabled.value
+    return
+  }
   x.value = event.clientX
   y.value = event.clientY
   menu.value = true
@@ -127,7 +132,7 @@ function formatLeadName(text) {
 
 function blurHandle(text) {
   let clearText = text.trim();
-  if(props.autoFormat) {
+  if(formatEnabled.value) {
     clearText = formatLeadName(clearText)
   }
 
@@ -190,12 +195,18 @@ function copyToClipboard() {
     <template #prepend-inner>
       <v-icon @click="openAbsoluteMenu">
         {{
-          props.autoFormat ? 'mdi-account-tag' : 'mdi-hand-back-left-outline'
+          formatEnabled ? 'mdi-account-tag' : 'mdi-hand-back-left-outline'
         }}
       </v-icon>
       <v-menu v-model="menu" :target="[x, y]">
-        <v-card width="200">
+        <v-card width="310">
           <v-list class="s-list cursor-pointer text-uppercase">
+            <v-list-item @click="formatEnabled = !formatEnabled">
+                <template #prepend>
+                  <v-icon>{{formatEnabled ? 'mdi-hand-back-left-outline' : 'mdi-account-tag'}}</v-icon>
+                </template>
+                {{formatEnabled ? 'РУЧНЕ ФОРМАТУВАННЯ' : 'АВТОМАТИЧНЕ ФОРМАТУВАННЯ'}}
+            </v-list-item>
             <v-list-item @click="copyToClipboard()">
                 <template #prepend>
                   <v-icon >mdi-content-copy</v-icon>
