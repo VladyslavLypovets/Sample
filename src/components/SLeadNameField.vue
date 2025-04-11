@@ -30,7 +30,7 @@ const props = defineProps({
   skipWords: {
     type: Array,
     default: [
-      "клн", "прб", "пср", "рз", "бух", "увага", "тхн", "тхн.",
+      "клн", "прб", "пср", "рз", "бух", "УВАГА", "тхн", "тхн.",
       "зав", "сип", "збв", "фем", "стн",    "мтл", "пил", "фібра",
       "оплбк", "пстч", "вод", "вод2", "вод3", "грж", "грж2",
       "водстж", "водчж", "слон", "слон.", "слон..", "стж", "зпч", "рмн", "пслг", "прд"
@@ -100,10 +100,13 @@ function shouldFormat(words) {
 }
 
 function formatLeadName(text) {
-  let words = text.split(' ').map(word => ({
-    text: word,
-    skip: props.skipWords.includes(word.toLowerCase())
-  }))
+  let words = text.split(' ').map(word => {
+    const skipWord = props.skipWords.find(skipWord => skipWord.toLowerCase() ===  word.toLowerCase())
+    return {
+      skip: !!skipWord,
+      text: skipWord ? skipWord : word
+    }
+  })
 
   if (shouldFormat(words)) {
     words = words.map(word => {
