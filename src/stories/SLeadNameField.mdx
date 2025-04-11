@@ -4,6 +4,38 @@ import * as SLeadNameField from './SLeadNameField.stories.js'
 
 <Meta of={SLeadNameField} />
 
+# s-lead-name-field (ім’я потенційного клієнта)
+Спеціалізоване поле, призначене для **відображення**, **редагування** та **форматування клієнтських імен**. <br />
+Поле **підтримує** певне **форматування** згідно узгоджених корпоративних правил іменування. <br />
 
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="58ch"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+[autocapitalize](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize) (**форматування**, варіанти: off (усі малі), sentences (речення з великої), words (слова з великої), characters (усі великі)) <br />
+
+
+---
+---
+---
+<br />
+
+```js
+import SLeadNameField from 'shared/SLeadNameField'
+```
+## Example
+### базовий приклад поля
 <Canvas of={SLeadNameField.Desktop} />
 
