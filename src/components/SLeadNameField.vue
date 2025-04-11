@@ -21,7 +21,7 @@ const props = defineProps({
   },
   maxWidth: {
     type: String,
-    default: "50ch"
+    default: "58ch"
   },
   autoFormat: {
     type: Boolean,
@@ -172,11 +172,12 @@ function copyToClipboard() {
   <v-text-field
     :label="props.label"
     type="text"
-    autocapitalize="off"
-    spellcheck="false"
-    autocorrect="off"
+    maxlength="60"
     class="field-hover-handle"
+    autocapitalize="off"
+    autocorrect="off"
     autocomplete="false"
+    spellcheck="false"
     :max-width="props.maxWidth"
     :hint="props.hint"
     v-model="model"
