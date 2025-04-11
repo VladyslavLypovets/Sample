@@ -1,24 +1,34 @@
 import { removeEmojis, replaceEmojis } from '@/utils/emojis'
 import EmojisRemove from './examples/EmojisRemove.vue?raw'
 import EmojisReplace from './examples/EmojisReplace.vue?raw'
+import { VTextarea } from 'vuetify/lib/components/index.mjs'
+import {ref} from 'vue'
 
 export default {
-  title: 'SLON/FUNCTIONS/emojis'
+  title: 'SLON/FUNCTIONS/emojis',
+  subcomponents: {VTextarea}
 }
 
 export const EmojisRemoveExample = {
   render: (args) => ({
+    components: {VTextarea},
     setup() {
-      return { args, removeEmojis }
+      const text = ref(args.text)
+      function btnClickHandle() {
+          text.value = removeEmojis(text.value)
+      }
+      return { text, btnClickHandle }
     },
     template: `
-      <div>
-          <p>ТЕКСТ:</p>
-          <p style="white-space: pre-line;">{{args.text}}</p>
-          <br />
-          <br />
-          <p>РЕЗУЛЬТАТ:</p>
-          <p style="white-space: pre-line;">{{removeEmojis(args.text)}}</p>
+      <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="7"
+        >
+        </v-textarea>
       </div>
     `
   }),
@@ -35,17 +45,25 @@ export const EmojisRemoveExample = {
 
 export const EmojisReplaceExample = {
   render: (args) => ({
+    components: {VTextarea},
     setup() {
-      return { args, replaceEmojis }
+      const text = ref(args.text)
+      const replacement = ref(args.replacement)
+      function btnClickHandle() {
+          text.value = replaceEmojis(args.text, args.replacement)
+      }
+      return { text, btnClickHandle }
     },
     template: `
-      <div>
-          <p>ТЕКСТ:</p>
-          <p style="white-space: pre-line;">{{args.text}}</p>
-          <br />
-          <br />
-          <p>РЕЗУЛЬТАТ:</p>
-          <p style="white-space: pre-line;">{{replaceEmojis(args.text, args.replacement)}}</p>
+      <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="7"
+        >
+        </v-textarea>
       </div>
     `
   }),
