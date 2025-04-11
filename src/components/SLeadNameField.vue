@@ -123,7 +123,6 @@ function formatLeadName(text) {
 }
 
 function blurHandle(text) {
-    // Todo add logic
   let clearText = text.trim();
   if(props.autoFormat) {
     clearText = formatLeadName(clearText)
