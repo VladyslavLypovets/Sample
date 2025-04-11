@@ -18,7 +18,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: '',
+    modelValue: 'ПрБ Савицький Андріан Іск Киевщина ПромБудИнвест АгроРитмПлюс',
     label: 'МОЖЛИВЕ ІМ’Я',
     maxLength: 60,
     hint: 'підпишіть: прізвище, ім\'я, по батькові, компанія',
