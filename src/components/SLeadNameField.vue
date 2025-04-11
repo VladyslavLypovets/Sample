@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, inject } from 'vue'
 import { useDisplay } from 'vuetify'
+import { removeExtraSpaces } from '@/utils/cleanText'
 
 const props = defineProps({
   label: {
@@ -133,7 +134,7 @@ function formatLeadName(text) {
 function blurHandle(text) {
   let clearText = text.trim();
   if(formatEnabled.value) {
-    clearText = formatLeadName(clearText)
+    clearText = removeExtraSpaces(formatLeadName(clearText))
   }
 
   model.value = clearText
