@@ -1,0 +1,220 @@
+<script setup>
+import { ref, computed, inject } from 'vue'
+import { useDisplay } from 'vuetify'
+
+const props = defineProps({
+  label: {
+    type: String,
+    default: 'МОЖЛИВЕ ІМ’Я'
+  },
+  maxLength: {
+    type: Number,
+    default: 60
+  },
+  additionalRules: {
+    type: Array,
+    default: []
+  },
+  hint: {
+    type: String,
+    default: "підпишіть: прізвище, ім'я, по батькові, компанія"
+  },
+  maxWidth: {
+    type: String,
+    default: "50ch"
+  },
+  autoFormat: {
+    type: Boolean,
+    default: true
+  },
+  skipWords: {
+    type: Array,
+    default: [
+      "клн", "прб", "пср", "рз", "бух", "увага", "тхн", "тхн.",
+      "зав", "сип", "збв", "фем", "стн",    "мтл", "пил", "фібра",
+      "оплбк", "пстч", "вод", "вод2", "вод3", "грж", "грж2",
+      "водстж", "водчж", "слон", "слон.", "слон..", "стж", "зпч", "рмн", "пслг", "прд"
+    ]
+  }
+})
+const model = defineModel()
+const { mobile } = useDisplay()
+const isFocused = ref(false)
+const notify = inject('notify')
+
+const menu = ref(false)
+const x = ref(0)
+const y = ref(0)
+function openAbsoluteMenu(event) {
+  x.value = event.clientX
+  y.value = event.clientY
+  menu.value = true
+}
+
+const rules = [
+  (v) =>
+    v?.length > 0 && (v?.length < 2 || v?.length > props.maxLength)
+      ? `Введіть від 2 до ${props.maxLength} симв.`
+      : true,
+    ...props.additionalRules
+]
+
+function focusHandle() {
+  isFocused.value = true
+}
+
+async function pasteFromClipboard() {
+  const text = await navigator.clipboard.readText()
+  blurHandle(text)
+}
+
+function capitalize(word) {
+  if (!word) return '';
+  return word[0].toUpperCase() + word.slice(1).toLowerCase();
+}
+
+function checkCase(word) {
+  if (!word) return 'empty';
+  if (word === word.toUpperCase() && word !== word.toLowerCase()) {
+    return 'upper';
+  }
+  if (word === word.toLowerCase() && word !== word.toUpperCase()) {
+    return 'lower';
+  }
+  return 'mixed';
+}
+
+function shouldFormat(words) {
+  let lookingWordCount = 0;
+  words.forEach(word => {
+    if (
+      !word.skip && (
+        checkCase(word.text) === 'upper'
+        || checkCase(word.text) === 'lower'
+      )
+    ) {
+      lookingWordCount += 1
+    }
+  })
+  return lookingWordCount >= 2
+}
+
+function formatLeadName(text) {
+  let words = text.split(' ').map(word => ({
+    text: word,
+    skip: props.skipWords.includes(word.toLowerCase())
+  }))
+
+  if (shouldFormat(words)) {
+    words = words.map(word => {
+      if (word.skip) {
+        return word.text
+      }
+      if (checkCase(word.text) === 'upper' || checkCase(word.text) === 'lower') {
+        return capitalize(word.text)
+      }
+      return word.text
+    })
+  } else {
+    words = words.map(word => word.text)
+  }
+
+  return words.join(' ')
+}
+
+function blurHandle(text) {
+  let clearText = text.trim();
+  if(props.autoFormat) {
+    clearText = formatLeadName(clearText)
+  }
+
+  model.value = clearText
+  isFocused.value = false
+}
+
+const shouldShowIcon = computed(() => {
+  return mobile.value || isFocused.value
+})
+
+function clear() {
+  model.value = ''
+}
+
+function copyToClipboard() {
+  navigator.clipboard
+    .writeText(model.value)
+    .then(() => {
+      notify({
+        text: 'ім’я скопійовано до буферу обміну',
+        color: 'primary',
+        timeout: 3000,
+        lowercase: true,
+        width: 320
+      })
+    })
+    .catch((error) => {
+      console.error('Не вдалося скопіювати текст: ', error)
+      notify({
+        text: 'Не вдалося скопіювати ім’я',
+        color: 'warning',
+        timeout: 3000,
+        lowercase: true,
+        width: 320
+      })
+    })
+}
+</script>
+
+<template>
+  <v-text-field
+    :label="props.label"
+    type="text"
+    autocapitalize="off"
+    spellcheck="false"
+    autocorrect="off"
+    class="field-hover-handle"
+    autocomplete="false"
+    :max-width="props.maxWidth"
+    :hint="props.hint"
+    v-model="model"
+    :rules="rules"
+    validate-on="blur"
+    @blur="blurHandle(model)"
+    @focus="focusHandle()"
+    @paste.prevent.stop="pasteFromClipboard"
+  >
+    <template #prepend-inner>
+      <v-icon @click="openAbsoluteMenu">
+        {{
+          props.autoFormat ? 'mdi-account-tag' : 'mdi-hand-back-left-outline'
+        }}
+      </v-icon>
+      <v-menu v-model="menu" :target="[x, y]">
+        <v-card width="200">
+          <v-list class="s-list cursor-pointer text-uppercase">
+            <v-list-item @click="copyToClipboard()">
+                <template #prepend>
+                  <v-icon >mdi-content-copy</v-icon>
+                </template>
+                СКОПІЮВАТИ ІМ’Я
+            </v-list-item>
+          </v-list>
+        </v-card>
+      </v-menu>
+    </template>
+    <template #append-inner>
+      <v-icon
+        v-if="model"
+        @click.stop="clear"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : ''}`"
+        icon="mdi-close"
+      />
+      <v-icon
+        v-else
+        @click.stop="pasteFromClipboard"
+        :class="`field-hover-icon ${shouldShowIcon ? 'd-block' : ''}`"
+        icon="mdi-clipboard-arrow-down-outline"
+      />
+    </template>
+  </v-text-field>
+</template>
