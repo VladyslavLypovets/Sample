@@ -1,0 +1,42 @@
+import { Meta, Markdown } from '@storybook/blocks'
+
+<Meta title="SLON/STYLES/Global" />
+
+# Global styles
+
+Ми використовуємо NPM пакет [@slonbeton/slon-ui-blueprint-styles](https://www.npmjs.com/package/@slonbeton/slon-ui-blueprint-styles) для конфігурування **Vuetify**.
+Даний пакет містить themes, blueprint, global.scss, settings.scss спільний для усіх проектів slon24.<br />
+
+Якщо потрібно внести зміни в **Global CSS** або [Vuetify SASS variables](https://vuetifyjs.com/en/features/sass-variables/), або [Slon Blueprints](https://vuetifyjs.com/en/features/blueprints/#usage),
+то зробіть **pull request** для **repo** [@slonbeton/slon-ui-blueprint-styles](https://github.com/dmytro-balytskyi/slon-ui-blueprint-styles).<br />
+
+**Пам'ятайте, що після внесення змін в npm пакет усі проекти мають оновити пакет @slonbeton/slon-ui-blueprint-styles до останньої версії та їх необхідно перезібрати re-build.**<br />
+
+Якщо ваша сторінка додає певні стилі в global css, то додайте для вашої сторінки та компоненту **унікальний class** або ідентифікатор **id**, наприклад .slon-sub-project:
+
+```html
+<script setup>
+  import { useTitle } from '@vueuse/core'
+
+  useTitle('Slon Sub Project')
+</script>
+
+<template>
+  <v-container
+    class="slon-sub-project d-flex flex-column justify-center align-center fill-height"
+    fluid
+  >
+    <p class="text-body-2 text-disabled mb-4">Slon Sub Project</p>
+  </v-container>
+</template>
+
+<style lang="scss">
+  .slon-sub-project {
+    .some-other-project-class {
+      padding: 0;
+    }
+  }
+</style>
+```
+
+Те саме зауваження стосується будь-яких компонентів, необхідно обережно оновлювати global css, по можливості завжди використовуйте [scoped styles](https://vuejs.org/api/sfc-css-features).
