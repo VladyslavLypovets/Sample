@@ -489,7 +489,7 @@ function openMenu(e) {
         <template v-slot:prepend>
           <v-icon size="32" icon="mdi-content-copy"></v-icon>
         </template>
-        <v-list-item-title> Скопіювати номер </v-list-item-title>
+        <v-list-item-title> Скопіювати </v-list-item-title>
       </v-list-item>
     </v-list>
   </v-menu>
