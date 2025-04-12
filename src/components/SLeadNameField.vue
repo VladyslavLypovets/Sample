@@ -200,19 +200,19 @@ function copyToClipboard() {
         }}
       </v-icon>
       <v-menu v-model="menu" :target="[x, y]">
-        <v-card width="310">
+        <v-card width="220">
           <v-list class="s-list cursor-pointer text-uppercase">
             <v-list-item @click="formatEnabled = !formatEnabled">
                 <template #prepend>
                   <v-icon>{{formatEnabled ? 'mdi-hand-back-left-outline' : 'mdi-account-tag'}}</v-icon>
                 </template>
-                {{formatEnabled ? 'РУЧНЕ ФОРМАТУВАННЯ' : 'АВТОМАТИЧНЕ ФОРМАТУВАННЯ'}}
+                {{formatEnabled ? 'НЕ ФОРМАТУВАТИ' : 'ФОРМАТУВАТИ'}}
             </v-list-item>
             <v-list-item @click="copyToClipboard()">
                 <template #prepend>
                   <v-icon >mdi-content-copy</v-icon>
                 </template>
-                СКОПІЮВАТИ ІМ’Я
+                СКОПІЮВАТИ
             </v-list-item>
           </v-list>
         </v-card>
