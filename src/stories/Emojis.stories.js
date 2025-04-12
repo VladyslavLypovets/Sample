@@ -25,17 +25,17 @@ export const EmojisRemoveExample = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="50ch"
-            rows="7"
+            max-width="60ch"
+            rows="4"
         >
         </v-textarea>
       </div>
     `
   }),
-  name: 'RemoveEmojis',
+  name: 'removeEmojis',
   args: {
     text: `Привіт! 😊😊😊 Це тестовий текст з використанням emoji 🚀.
- Ми перевіряємо, як працює функція по видаленню emoji з текста 🔥🚀☀️🍕🎉😍💡📅✈️⚽🐱❤️😂🔥`
+Ми перевіряємо, як працює функція по видаленню emoji з текста 🔥🚀☀️🍕🎉😍💡📅✈️⚽🐱❤️😂🔥`
   },
   parameters: {
     docs: { source: { code: EmojisRemove, format: true, language: 'html' } },
@@ -60,14 +60,14 @@ export const EmojisReplaceExample = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="50ch"
-            rows="7"
+            max-width="60ch"
+            rows="4"
         >
         </v-textarea>
       </div>
     `
   }),
-  name: 'ReplaceEmojis',
+  name: 'replaceEmojis',
   args: {
     replacement: {
       '🚀': 'ракета',
@@ -75,7 +75,7 @@ export const EmojisReplaceExample = {
       '☀': 'Сонце️',
       '⚽': 'Футбольний Мяч'
     },
-    text: `Привіт! 😊😊😊 \n Це 🚀, а це 🔥, а це ☀️, а це ⚽!`
+    text: `Привіт! 😊😊😊 \nЦе 🚀, а це 🔥, а це ☀️, а це ⚽!`
   },
   parameters: {
     docs: { source: { code: EmojisReplace, format: true, language: 'html' } },
