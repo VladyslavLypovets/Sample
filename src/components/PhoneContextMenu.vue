@@ -339,12 +339,6 @@ function openMenu(e) {
         </template>
         <v-list-item-title> Подзвонити </v-list-item-title>
       </v-list-item>
-      <v-list-item @click="copyToClipboard">
-        <template v-slot:prepend>
-          <v-icon size="32" icon="mdi-content-copy"></v-icon>
-        </template>
-        <v-list-item-title> Скопіювати номер </v-list-item-title>
-      </v-list-item>
       <v-list-item @click="telegramCall">
         <template v-slot:prepend>
           <v-icon class="opacity-100" size="32">
@@ -490,6 +484,12 @@ function openMenu(e) {
           </v-icon>
         </template>
         <v-list-item-title> Шукати у Google </v-list-item-title>
+      </v-list-item>
+      <v-list-item @click="copyToClipboard">
+        <template v-slot:prepend>
+          <v-icon size="32" icon="mdi-content-copy"></v-icon>
+        </template>
+        <v-list-item-title> Скопіювати номер </v-list-item-title>
       </v-list-item>
     </v-list>
   </v-menu>
