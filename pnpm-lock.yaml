@@ -52,8 +52,8 @@ importers:
         version: 3.8.1(typescript@5.8.3)(vite-plugin-vuetify@2.1.1)(vue@3.5.13(typescript@5.8.3))
     devDependencies:
       '@originjs/vite-plugin-federation':
-        specifier: ^1.4.0
-        version: 1.4.0
+        specifier: ^1.4.1
+        version: 1.4.1
       '@slonbeton/slon-ui-blueprint-styles':
         specifier: ^0.0.5
         version: 0.0.5(typescript@5.8.3)(vite-plugin-vuetify@2.1.1)(vue@3.5.13(typescript@5.8.3))
@@ -504,8 +504,8 @@ packages:
     resolution: {integrity: sha512-R9iYVRBs/0vq+iLRA0/quvcnuCsLp8DLsaMF2i6dhkc/C6jJ5RbV3al0bt4gfhwi1R76crDd9nnw6b9x2V1yeg==}
     engines: {node: '>=12.0'}
 
-  '@originjs/vite-plugin-federation@1.4.0':
-    resolution: {integrity: sha512-QvrU2mQ4t1dHr7M47CPATMjELHkBPqM9WKXsdvoy98EQ9lV9d6vRDhRpcpfH5utrB/375S7xtTdNCDH8UuZDBA==}
+  '@originjs/vite-plugin-federation@1.4.1':
+    resolution: {integrity: sha512-Uo08jW5pj1t58OUKuZNkmzcfTN2pqeVuAWCCiKf/75/oll4Efq4cHOqSE1FXMlvwZNGDziNdDyBbQ5IANem3CQ==}
     engines: {node: '>=14.0.0', pnpm: '>=7.0.1'}
 
   '@parcel/watcher-android-arm64@2.5.1':
@@ -2990,7 +2990,7 @@ snapshots:
     dependencies:
       flatbuffers: 25.2.10
 
-  '@originjs/vite-plugin-federation@1.4.0':
+  '@originjs/vite-plugin-federation@1.4.1':
     dependencies:
       estree-walker: 3.0.3
       magic-string: 0.27.0
