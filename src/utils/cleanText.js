@@ -10,3 +10,132 @@ export function removeExtraSpaces(text) {
     .map(line => line.trim().replace(/\s+/g, ' '))
     .join('\n');
 }
+
+
+
+export function normalizeQuotes(text) {
+    let standardized = text
+        .replace(/[„“”]/g, '"')
+        .replace(/[‘’‚‹›]/g, "'")
+        .replace(/''/g, '"')
+        .replace(/""/g, '"');
+
+    let result = '';
+    let quoteStack = [];
+
+    for (let i = 0; i < standardized.length; i++) {
+        const char = standardized[i];
+
+        if (char === '"') {
+            if (quoteStack.length % 2 === 0) {
+                result += quoteStack.length === 0 ? '«' : '„';
+            } else {
+                result += quoteStack.length === 1 ? '»' : '“';
+            }
+            quoteStack.push('"');
+        } else if (char === "'") {
+            result += '’';
+        } else {
+            result += char;
+        }
+
+        if (quoteStack.length >= 2 && quoteStack[quoteStack.length - 1] === '"' && quoteStack[quoteStack.length - 2] === '"') {
+            quoteStack.pop();
+            quoteStack.pop();
+        }
+    }
+
+    return result;
+  }
+
+export function normalizeApostrophes(text) {
+    const apostropheRegex = /([а-яіїєґА-ЯІЇЄҐ])([ʼ‘’`'])([яюєїЯЮЄЇ])/g;
+    const correctedText = text.replace(apostropheRegex, '$1\'$3');
+    
+    return correctedText;
+}
+
+export function replaceDashesInWords(text) {
+    const EM_DASH = '\u2014'; 
+    const EN_DASH = '\u2013'; 
+    const HORIZONTAL_BAR = '\u2015'; 
+    const HYPHEN = '\u002D'; 
+
+    // Замінимо всі тире в середині слів на нормальний дефіс
+    return text.replace(
+        new RegExp(
+            `(?<=[\\p{L}\\p{N}])(?:${EM_DASH}|${EN_DASH}|${HORIZONTAL_BAR})(?=[\\p{L}\\p{N}])`,
+            'gu'
+        ),
+        HYPHEN
+    );
+}
+
+export function replaceSimilarChars(text, direction = 'auto') {
+    const cyrillicToLatinMap = {
+        'а': 'a',
+        'е': 'e',
+        'і': 'i',
+        'у': 'y',
+        'о': 'o',
+        'р': 'p',
+        'с': 'c',
+        'х': 'x',
+        'А': 'A',
+        'В': 'B',
+        'Е': 'E',
+        'І': 'I',
+        'К': 'K',
+        'М': 'M',
+        'Н': 'H',
+        'О': 'O',
+        'Р': 'P',
+        'С': 'C',
+        'Т': 'T',
+        'Х': 'X',
+        'У': 'Y'
+    };
+    const latinToCyrillicMap = {
+        'a': 'а',
+        'e': 'е',
+        'i': 'і',
+        'y': 'у',
+        'o': 'о',
+        'p': 'р',
+        'c': 'с',
+        'x': 'х',
+        'A': 'А',
+        'B': 'В',
+        'E': 'Е',
+        'I': 'І',
+        'K': 'К',
+        'M': 'М',
+        'H': 'Н',
+        'O': 'О',
+        'P': 'Р',
+        'C': 'С',
+        'T': 'Т',
+        'X': 'Х',
+        'Y': 'У'
+    };
+
+    if (!text)
+        return '';
+    let result = '';
+    let mapToUse;
+
+    if (direction === 'auto') {
+        const hasCyrillic = /[а-яА-ЯіІїЇєЄґҐ]/.test(text);
+        mapToUse = hasCyrillic ?  latinToCyrillicMap : cyrillicToLatinMap;
+    } else {
+        mapToUse = direction === 'toLatin' ? cyrillicToLatinMap : latinToCyrillicMap;
+    }
+
+    for (let char of text) {
+        result += mapToUse[char] || char;
+    }
+    return result;
+}
+
+
+  

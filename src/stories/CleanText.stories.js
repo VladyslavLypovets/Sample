@@ -1,4 +1,11 @@
-import { trimExtraSpacesAndLines, removeExtraSpaces } from '@/utils/cleanText'
+import {
+  trimExtraSpacesAndLines,
+  removeExtraSpaces,
+  normalizeQuotes,
+  normalizeApostrophes,
+  replaceDashesInWords,
+  replaceSimilarChars
+} from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
 import RemoveExtraSpacesCodeExample from './examples/RemoveExtraSpacesCodeExample.vue?raw'
@@ -93,4 +100,158 @@ export const RemoveExtraSpacesCode = {
       docs: { source: { code: RemoveExtraSpacesCodeExample, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
+}
+
+export const NormalizeQuotesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = normalizeQuotes(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="10"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'normalizeQuotes',
+  args: {
+    text: `Він сказав: "Це тестовий текст" і додав: 'Перевірка лапок'
+„Німецькі лапки“ та “американські” не відповідають нашим стандартам
+Книга містить ''цитати'' з різними форматами лапок, наприклад «основний»
+Це "змішаний" випадок: ‘одинарні’, „різні“ лапки
+`
+  },
+  parameters: {
+    docs: { source: { code: 'normalizeQuotes(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
   }
+}
+
+export const NormalizeApostrophesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = normalizeApostrophes(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="10"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'normalizeApostrophes',
+  args: {
+    text: `Це текст з різними апострофами:
+зʼєднання
+п‘ять
+обʼєкт
+в'їзд
+кілька' хвилин
+`
+  },
+  parameters: {
+    docs: { source: { code: 'normalizeApostrophes(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const ReplaceDashesInWordsCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = replaceDashesInWords(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="10"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'replaceDashesInWords',
+  args: {
+    text: `Слово‑з‑тире — а це окремий випадок.
+HTML‑CSS, 1990‑ті, південно‑західний.
+Текст з різними — тире, але слово–начебто залишиться.
+Довге―слово, але не між словами ― ось так.
+Французький‑мова, пісня‑хіт — а це вже інше.
+`
+  },
+  parameters: {
+    docs: { source: { code: 'replaceDashesInWords(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const ReplaceSimilarCharsCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = replaceSimilarChars(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="10"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'replaceSimilarChars',
+  args: {
+    text: `Cлава Yкрaїні! Герoям слава! 
+Ми пeреможемо, бо нe мoжемo інакше.
+Наша країна — це Kpaїна сильних,
+і жoднa Pашa нe зупинить нaш рух уперед!`
+  },
+  parameters: {
+    docs: { source: { code: 'replaceSimilarChars(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
