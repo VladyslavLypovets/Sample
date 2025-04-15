@@ -137,5 +137,11 @@ export function replaceSimilarChars(text, direction = 'auto') {
     return result;
 }
 
-
+export function fixSpaces(text) {
+    return text
+        .replace(/([(\[«„“"»])\s+/g, '$1')
+        .replace(/\s+([)\]»„“"»])/g, '$1')
+        .replace(/([,.:;!?])(?=\S)/g, '$1 ')
+        .replace(/\s+([,.:;!?])/g, '$1');
+}
   
