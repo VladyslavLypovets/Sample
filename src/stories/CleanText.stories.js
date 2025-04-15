@@ -4,7 +4,8 @@ import {
   normalizeQuotes,
   normalizeApostrophes,
   replaceDashesInWords,
-  replaceSimilarChars
+  replaceSimilarChars,
+  fixSpaces
 } from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
@@ -138,6 +139,45 @@ export const NormalizeQuotesCode = {
   }
 }
 
+export const FixSpacesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = fixSpaces(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="72ch"
+            rows="5"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'fixSpaces',
+  args: {
+    text: `Це речення ( з зайвими пробілами ) ,і кома без пробілу після
+Він сказав » привіт » .А потім пішов
+Помилки тут :не лише один ;а багато !
+Список ( яблуко , груша ;апельсин ) :все » неправильно
+
+`
+  },
+  parameters: {
+    docs: { source: { code: 'fixSpaces(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
 export const NormalizeApostrophesCode = {
   render: (args) => ({
     components: {VTextarea},
@@ -253,3 +293,5 @@ export const ReplaceSimilarCharsCode = {
     viewport: { defaultViewport: 'responsive' }
   }
 }
+
+
