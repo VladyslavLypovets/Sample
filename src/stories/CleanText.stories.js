@@ -16,6 +16,47 @@ export default {
   subcomponents: {VTextarea}
 }
 
+export const RemoveExtraSpacesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = removeExtraSpaces(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="8"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'removeExtraSpaces',
+  args: {
+    text: `
+    приклад       очистки тексту    
+    
+             від       зайвих  та задубльованих   пробілів     
+        
+    
+        натисни   на    пилосмок   
+        `
+  },
+  parameters: {
+    docs: { source: { code: RemoveExtraSpacesCodeExample, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
 export const TrimExtraSpacesAndLinesCode = {
   render: (args) => ({
     components: {VTextarea},
@@ -59,49 +100,6 @@ export const TrimExtraSpacesAndLinesCode = {
   }
 }
 
-export const RemoveExtraSpacesCode = {
-    render: (args) => ({
-      components: {VTextarea},
-      setup() {
-          const text = ref(args.text)
-          function btnClickHandle() {
-              text.value = removeExtraSpaces(text.value)
-          }
-  
-          return { args, text, btnClickHandle }
-      },
-      template: `
-      <div class="d-flex align-center">
-          <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
-          <v-textarea
-              v-model="text"
-              label="Приклад"
-              max-width="50ch"
-              rows="10"
-          >
-          </v-textarea>
-      </div>
-      `
-    }),
-    name: 'removeExtraSpaces',
-    args: {
-      text: `
-      приклад       очистки тексту    
-      
-               від       зайвих  та задубльованих   пробілів     
-          
-      
-          натисни   на    пилосмок   
-                     
-            
-          `
-    },
-    parameters: {
-      docs: { source: { code: RemoveExtraSpacesCodeExample, format: true, language: 'html' } },
-      viewport: { defaultViewport: 'responsive' }
-    }
-}
-
 export const NormalizeQuotesCode = {
   render: (args) => ({
     components: {VTextarea},
@@ -119,8 +117,8 @@ export const NormalizeQuotesCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="50ch"
-            rows="10"
+            max-width="72ch"
+            rows="5"
         >
         </v-textarea>
     </div>
@@ -157,8 +155,8 @@ export const NormalizeApostrophesCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="50ch"
-            rows="10"
+            max-width="40ch"
+            rows="7"
         >
         </v-textarea>
     </div>
@@ -197,8 +195,8 @@ export const ReplaceDashesInWordsCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="50ch"
-            rows="10"
+            max-width="56ch"
+            rows="6"
         >
         </v-textarea>
     </div>
@@ -236,8 +234,8 @@ export const ReplaceSimilarCharsCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="50ch"
-            rows="10"
+            max-width="48ch"
+            rows="5"
         >
         </v-textarea>
     </div>
