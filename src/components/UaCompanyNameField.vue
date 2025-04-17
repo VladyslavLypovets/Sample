@@ -2,6 +2,13 @@
 import { ref, computed, nextTick } from 'vue'
 import { useDisplay } from 'vuetify'
 
+const props = defineProps({
+  additionalRules: {
+    type: Array,
+    default: []
+  },
+})
+
 const model = defineModel()
 const { mobile } = useDisplay()
 
@@ -4713,6 +4720,7 @@ const shouldShowIcon = computed(() => {
     @click:appendInner="appendInnerHandler"
     @focus="setActive(true)"
     @blur="setActive(false)"
+    :rules="additionalRules"
   >
     <template #append-inner>
       <v-icon
