@@ -73,7 +73,8 @@ export default defineConfig({
           './highlightHtml': './src/utils/highlightHtml.js',
           './keywordChecker': './src/utils/keywordChecker.js',
           './timeAgo': './src/utils/timeAgo.js',
-          './cleanText': './src/utils/cleanText.js'
+          './cleanText': './src/utils/cleanText.js',
+          './phoneFormat': './src/utils/phoneFormat.js'
         },
         shared: ['vue', 'vuetify', '@vueuse/core', 'vue3-apexcharts']
       }),
