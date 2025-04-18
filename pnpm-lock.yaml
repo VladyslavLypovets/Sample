@@ -55,8 +55,8 @@ importers:
         specifier: ^1.4.1
         version: 1.4.1
       '@slonbeton/slon-ui-blueprint-styles':
-        specifier: ^0.0.5
-        version: 0.0.5(typescript@5.8.3)(vite-plugin-vuetify@2.1.1)(vue@3.5.13(typescript@5.8.3))
+        specifier: ^0.0.7
+        version: 0.0.7(typescript@5.8.3)(vite-plugin-vuetify@2.1.1)(vue@3.5.13(typescript@5.8.3))
       '@storybook/addon-essentials':
         specifier: ^8.6.12
         version: 8.6.12(@types/react@18.3.11)(storybook@8.6.12(prettier@3.5.3))
@@ -686,8 +686,8 @@ packages:
   '@sinclair/typebox@0.27.8':
     resolution: {integrity: sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==}
 
-  '@slonbeton/slon-ui-blueprint-styles@0.0.5':
-    resolution: {integrity: sha512-O8M0Y3pk2TOyzvR9RhkLitp1aVMN9YCnmkpZOPvyoMzFxXctOYUbX0qOxQ89tQU3T0MCBwSP1NGHDfcYUab/Tg==}
+  '@slonbeton/slon-ui-blueprint-styles@0.0.7':
+    resolution: {integrity: sha512-rp/psy4s6qoFs1Q26OQBujnnb5V6Re8PdbAc+4Cc7VAxi6j8KNyLBakDTKc8mcV2v9fyFs2SQh0uOWTufWlhxg==}
 
   '@storybook/addon-actions@8.6.12':
     resolution: {integrity: sha512-B5kfiRvi35oJ0NIo53CGH66H471A3XTzrfaa6SxXEJsgxxSeKScG5YeXcCvLiZfvANRQ7QDsmzPUgg0o3hdMXw==}
@@ -3113,7 +3113,7 @@ snapshots:
 
   '@sinclair/typebox@0.27.8': {}
 
-  '@slonbeton/slon-ui-blueprint-styles@0.0.5(typescript@5.8.3)(vite-plugin-vuetify@2.1.1)(vue@3.5.13(typescript@5.8.3))':
+  '@slonbeton/slon-ui-blueprint-styles@0.0.7(typescript@5.8.3)(vite-plugin-vuetify@2.1.1)(vue@3.5.13(typescript@5.8.3))':
     dependencies:
       vuetify: 3.8.1(typescript@5.8.3)(vite-plugin-vuetify@2.1.1)(vue@3.5.13(typescript@5.8.3))
     transitivePeerDependencies:
