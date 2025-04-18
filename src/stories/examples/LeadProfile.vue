@@ -6,6 +6,7 @@ import SEmailField from '@/components/SEmailField.vue'
 import SLeadNameField from '@/components/SLeadNameField.vue'
 import UaCompanyNameField from '@/components/UaCompanyNameField.vue'
 import SSiteField from '@/components/SSiteField.vue'
+import SNumericField from '@/components/SNumericField.vue'
 import { VueDraggable } from 'vue-draggable-plus'
 import { formatPhonePretty } from '@/utils/phoneFormat'
 
@@ -65,7 +66,8 @@ function trigger(value) {
         addSiteVisible.value = true
     }
     if(value === 'sources') {
-        addSourceVisible.value = true
+        editSourceVisible.value = true
+        editSourceValue.value = sourceList.value[0]?.text || ''
     }
 }
 
@@ -212,28 +214,23 @@ function openAbsoluteMenuSite(event, element) {
 
 
 const sourceCopyMessage = 'джерело скопійовано до буферу обміну'
-const addSourceVisible = ref(false)
+const editSourceVisible = ref(false)
 const sourceMenu = ref({
   status: false,
   active: null
 })
 const sourceList = ref([
-    {
-        id: 0,
-        text: 'перше джерело'
-    },
 ])
 const sourceItems = ref(['перше джерело', 'друге джерело', '3 джерело'])
-const newSource = ref('')
-function addSource() {
+const editSourceValue = ref('')
+function editSource() {
     sourceList.value = [
-    ...sourceList.value,
     {
       id: +new Date(),
-      text: newSource.value
+      text: editSourceValue.value
     }
   ]
-  newSource.value = ''
+  editSourceValue.value = ''
 }
 const newSourceRules = [
   (value) => {
@@ -718,6 +715,9 @@ const priority = ref()
               >
                 mdi-chevron-down
               </v-icon>
+              <v-icon v-else-if="sourceList.length === 1" size="24" class="list-icon" @click.stop="trigger('sources')"
+                >mdi-pencil</v-icon
+              >
               <v-icon v-else size="24" class="list-icon" @click.stop="trigger('sources')"
                 >mdi-plus</v-icon
               >
@@ -857,7 +857,7 @@ const priority = ref()
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="openURL(siteMenu.active.text)">
             <template #prepend>
-              <v-icon>mdi-content-copy</v-icon>
+              <v-icon>mdi-open-in-new</v-icon>
             </template>
             ВІДКРИТИ ПОСИЛАННЯ
           </v-list-item>
@@ -879,17 +879,11 @@ const priority = ref()
     <v-menu v-model="sourceMenu.status" :target="[x, y]">
       <v-card width="240">
         <v-list class="s-list cursor-pointer text-uppercase">
-          <v-list-item @click="copy(sourceMenu.active.text, sourceCopyMessage)">
-            <template #prepend>
-              <v-icon>mdi-content-copy</v-icon>
-            </template>
-            Скопіювати
-          </v-list-item>
-          <v-list-item @click="deleteSource(sourceMenu.active)">
-            <template #prepend>
-              <v-icon>mdi-trash-can-outline</v-icon>
-            </template>
-            Видалити
+            <v-list-item @click="trigger('sources')">
+                <template #prepend>
+                    <v-icon>mdi-pencil</v-icon>
+                </template>
+                Редагувати
           </v-list-item>
         </v-list>
       </v-card>
@@ -902,6 +896,7 @@ const priority = ref()
       variant="add"
       v-model="addPhoneVisible"
       @submit="addPhone"
+      @cancel="newPhone = ''"
     >
       <div>
         <div class="d-flex justify-center">
@@ -910,7 +905,6 @@ const priority = ref()
         </div>
       </div>
     </s-form>
-    
     <s-form
       title="МОЖЛИВЕ ІМ’Я"
       cardTextClass="pa-2 ma-2"
@@ -919,6 +913,7 @@ const priority = ref()
       variant="add"
       v-model="editNameVisible"
       @submit="editName"
+      @cancel="editNameValue.text = ''"
     >
       <div>
         <div class="d-flex justify-center">
@@ -935,14 +930,15 @@ const priority = ref()
       variant="add"
       v-model="addCompanyVisible"
       @submit="addCompany"
+      @cancel="newCompany.name = ''; newCompany.edrpu = ''"
     >
       <div>
         <v-row no-gutters>
-            <v-col>
+            <v-col md="8" cols="12">
                 <ua-company-name-field v-model="newCompany.name" :rules="newCompanyRules"/>
             </v-col>
-            <v-col cols="4">
-                <v-text-field  v-model="newCompany.edrpu" :rules="newCompanyRules"/> 
+            <v-col md="4" cols="12">
+                <s-numeric-field v-model="newCompany.edrpu" label="ЄДРПОУ" :minLength="8" :maxLength="10"></s-numeric-field>
             </v-col>
         </v-row>
       </div>
@@ -955,10 +951,11 @@ const priority = ref()
       variant="add"
       v-model="addNameVisible"
       @submit="addName"
+      @cancel="newName = ''"
     >
       <div>
         <div class="d-flex justify-center">
-          <s-lead-name-field v-model="newName" clipboard clearable :rules="newNameRules">
+          <s-lead-name-field v-model="newName" clipboard :rules="newNameRules">
           </s-lead-name-field>
         </div>
       </div>
@@ -971,6 +968,7 @@ const priority = ref()
       variant="add"
       v-model="addEmailVisible"
       @submit="addEmail"
+      @cancel="newEmail = ''"
     >
       <div>
         <s-email-field v-model="newEmail" :additional-rules="emailRules" />
@@ -984,6 +982,7 @@ const priority = ref()
       variant="add"
       v-model="addSiteVisible"
       @submit="addSite"
+      @cancel="newSite = ''"
     >
       <div>
         <s-site-field v-model="newSite" max-width="56ch" />
@@ -995,14 +994,14 @@ const priority = ref()
       width="484"
       height="auto"
       variant="add"
-      v-model="addSourceVisible"
-      @submit="addSource"
+      v-model="editSourceVisible"
+      @submit="editSource"
+      @cancel="editSourceValue = ''"
     >
       <div>
-        <v-select :items="sourceItems" v-model="newSource" :rules="newSourceRules"></v-select>
+        <v-combobox :items="sourceItems" v-model="editSourceValue" :rules="newSourceRules"></v-combobox>
       </div>
     </s-form>
-
     <s-form
       title="Електронна Пошта"
       cardTextClass="pa-2 ma-2"
@@ -1011,6 +1010,7 @@ const priority = ref()
       variant="save"
       v-model="editEmailVisible"
       @submit="editEmail"
+      @cancel="editEmailValue.text = ''"
     >
       <div>
         <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" />
