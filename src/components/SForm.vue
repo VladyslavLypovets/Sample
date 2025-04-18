@@ -60,6 +60,10 @@ defineProps({
   },
   cardTextClass: {
     type: String
+  },
+  manualClose: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -74,7 +78,10 @@ async function submit() {
   if (!valid) return
 
   emit('submit')
-  close()
+
+  if (!manualClose) {
+    close()
+  }
 }
 
 function close() {
