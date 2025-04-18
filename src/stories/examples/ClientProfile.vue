@@ -504,6 +504,7 @@ function addKeywords() {
       variant="add"
       v-model="addPhoneVisible"
       @submit="addPhone"
+      @cancel="newPhone = ''"
     >
       <div class="phone-add">
         <div class="d-flex justify-center">
@@ -520,6 +521,7 @@ function addKeywords() {
       variant="add"
       v-model="addEmailVisible"
       @submit="addEmail"
+      @cancel="newEmail = ''"
     >
       <div class="phone-add">
         <s-email-field v-model="newEmail" :additional-rules="emailRules" />
@@ -534,6 +536,7 @@ function addKeywords() {
       variant="save"
       v-model="editEmailVisible"
       @submit="editEmail"
+      @cancel="editEmailValue.text = ''"
     >
       <div class="phone-add">
         <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" />

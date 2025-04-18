@@ -51,6 +51,7 @@ const { mobile } = useDisplay()
 
 <style lang="scss">
 .s-snackbar {
+  max-width: 100vw;
   .v-snackbar__content {
     width: 100%;
   }
