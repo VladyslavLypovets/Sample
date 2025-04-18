@@ -8,7 +8,7 @@ import { useVirtualKeyboard } from '@/composables/useVirtualKeyboard'
 const model = defineModel()
 const emit = defineEmits(['submit', 'cancel'])
 
-defineProps({
+const props = defineProps({
   class: [String, Array, Object],
   style: {
     type: [String, Array, Object],
@@ -79,7 +79,7 @@ async function submit() {
 
   emit('submit')
 
-  if (!manualClose) {
+  if (!props.manualClose) {
     close()
   }
 }
