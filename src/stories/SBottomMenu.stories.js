@@ -17,7 +17,7 @@ export const Default = {
       return { args }
     },
     template: `
-      <v-navigation-drawer location="bottom" permanent>
+      <v-navigation-drawer location="bottom" style="height: auto;" permanent>
         <s-btn id="menu" height="60px" prepend-icon="mdi-menu" block>
           <s-bottom-menu activator="#menu">
             <v-list-item title="Текст" append-icon="mdi-chevron-right">

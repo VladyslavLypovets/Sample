@@ -92,7 +92,7 @@ import { useAvailableHeight } from 'shared/useAvailableHeight'
 import { useVirtualKeyboard } from 'shared/useVirtualKeyboard'
 
 // shared utils
-import { trimExtraSpacesAndLines, removeExtraSpaces } from 'shared/cleanText'
+import { removeExtraSpaces, trimExtraSpacesAndLines, fixSpaces, normalizeQuotes, normalizeApostrophes, replaceDashesInWords, replaceSimilarChars } from 'shared/cleanText'
 import { removeEmojis, replaceEmojis } from 'shared/emojis'
 import { keywordChecker } from 'shared/keywordChecker'
 import { timeAgo } from 'shared/timeAgo'

@@ -33,7 +33,7 @@
     "vuetify": "^3.8.1"
   },
   "devDependencies": {
-    "@originjs/vite-plugin-federation": "^1.4.0",
+    "@originjs/vite-plugin-federation": "^1.4.1",
     "@slonbeton/slon-ui-blueprint-styles": "^0.0.5",
     "@storybook/addon-essentials": "^8.6.12",
     "@storybook/addon-interactions": "^8.6.12",

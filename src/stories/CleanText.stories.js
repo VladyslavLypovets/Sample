@@ -1,4 +1,12 @@
-import { trimExtraSpacesAndLines, removeExtraSpaces } from '@/utils/cleanText'
+import {
+  trimExtraSpacesAndLines,
+  removeExtraSpaces,
+  normalizeQuotes,
+  normalizeApostrophes,
+  replaceDashesInWords,
+  replaceSimilarChars,
+  fixSpaces
+} from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
 import RemoveExtraSpacesCodeExample from './examples/RemoveExtraSpacesCodeExample.vue?raw'
@@ -7,6 +15,47 @@ import { VTextarea } from 'vuetify/lib/components/index.mjs'
 export default {
   title: 'SLON/FUNCTIONS/cleanText',
   subcomponents: {VTextarea}
+}
+
+export const RemoveExtraSpacesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = removeExtraSpaces(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="50ch"
+            rows="8"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'removeExtraSpaces',
+  args: {
+    text: `
+    приклад       очистки тексту    
+    
+             від       зайвих  та задубльованих   пробілів     
+        
+    
+        натисни   на    пилосмок   
+        `
+  },
+  parameters: {
+    docs: { source: { code: RemoveExtraSpacesCodeExample, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
 }
 
 export const TrimExtraSpacesAndLinesCode = {
@@ -52,45 +101,197 @@ export const TrimExtraSpacesAndLinesCode = {
   }
 }
 
-export const RemoveExtraSpacesCode = {
-    render: (args) => ({
-      components: {VTextarea},
-      setup() {
-          const text = ref(args.text)
-          function btnClickHandle() {
-              text.value = removeExtraSpaces(text.value)
-          }
-  
-          return { args, text, btnClickHandle }
-      },
-      template: `
-      <div class="d-flex align-center">
-          <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
-          <v-textarea
-              v-model="text"
-              label="Приклад"
-              max-width="50ch"
-              rows="10"
-          >
-          </v-textarea>
-      </div>
-      `
-    }),
-    name: 'removeExtraSpaces',
-    args: {
-      text: `
-      приклад       очистки тексту    
-      
-               від       зайвих  та задубльованих   пробілів     
-          
-      
-          натисни   на    пилосмок   
-                     
-            
-          `
+export const NormalizeQuotesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = normalizeQuotes(text.value)
+        }
+
+        return { args, text, btnClickHandle }
     },
-    parameters: {
-      docs: { source: { code: RemoveExtraSpacesCodeExample, format: true, language: 'html' } },
-      viewport: { defaultViewport: 'responsive' }
-    }
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="72ch"
+            rows="5"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'normalizeQuotes',
+  args: {
+    text: `Він сказав: "Це тестовий текст" і додав: 'Перевірка лапок'
+„Німецькі лапки“ та “американські” не відповідають нашим стандартам
+Книга містить ''цитати'' з різними форматами лапок, наприклад «основний»
+Це "змішаний" випадок: ‘одинарні’, „різні“ лапки
+`
+  },
+  parameters: {
+    docs: { source: { code: 'normalizeQuotes(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
   }
+}
+
+export const FixSpacesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = fixSpaces(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="72ch"
+            rows="5"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'fixSpaces',
+  args: {
+    text: `Це речення ( з зайвими пробілами ) ,і кома без пробілу після
+Він сказав » привіт » .А потім пішов
+Помилки тут :не лише один ;а багато !
+Список ( яблуко , груша ;апельсин ) :все » неправильно
+
+`
+  },
+  parameters: {
+    docs: { source: { code: 'fixSpaces(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const NormalizeApostrophesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = normalizeApostrophes(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="40ch"
+            rows="7"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'normalizeApostrophes',
+  args: {
+    text: `Це текст з різними апострофами:
+зʼєднання
+п‘ять
+обʼєкт
+в'їзд
+кілька' хвилин
+`
+  },
+  parameters: {
+    docs: { source: { code: 'normalizeApostrophes(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const ReplaceDashesInWordsCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = replaceDashesInWords(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="56ch"
+            rows="6"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'replaceDashesInWords',
+  args: {
+    text: `Слово‑з‑тире — а це окремий випадок.
+HTML‑CSS, 1990‑ті, південно‑західний.
+Текст з різними — тире, але слово–начебто залишиться.
+Довге―слово, але не між словами ― ось так.
+Французький‑мова, пісня‑хіт — а це вже інше.
+`
+  },
+  parameters: {
+    docs: { source: { code: 'replaceDashesInWords(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const ReplaceSimilarCharsCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = replaceSimilarChars(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="48ch"
+            rows="5"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'replaceSimilarChars',
+  args: {
+    text: `Cлава Yкрaїні! Герoям слава! 
+Ми пeреможемо, бо нe мoжемo інакше.
+Наша країна — це Kpaїна сильних,
+і жoднa Pашa нe зупинить нaш рух уперед!`
+  },
+  parameters: {
+    docs: { source: { code: 'replaceSimilarChars(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+
