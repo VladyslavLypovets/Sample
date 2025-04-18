@@ -289,7 +289,7 @@ function setDate(selectedDate) {
     date.value = range
     return
   }
-  
+
   date.value = selectedDate
 }
 
@@ -356,8 +356,13 @@ const tooltip = computed(() => {
 watch(model, (newVal, oldValue) => {
   if (newVal == null) {
     date.value = null
+    return
   }
-})
+
+  if (newVal) {
+    date.value = newVal
+  }
+}, { immediate: true })
 
 function getDateRange(startDate, endDate) {
   const dateArray = []
@@ -378,30 +383,11 @@ function getDateRange(startDate, endDate) {
 </script>
 
 <template>
-  <s-form
-    v-model="selectDialog"
-    variant="date"
-    :width="!mobile ? 320 : 'w-100'"
-    card-text-class="ma-0 pa-0"
-    min-height="464px"
-    height="fit-content"
-    title-off
-    @submit="updateModelValue()"
-  >
+  <s-form v-model="selectDialog" variant="date" :width="!mobile ? 320 : 'w-100'" card-text-class="ma-0 pa-0"
+    min-height="464px" height="fit-content" title-off @submit="updateModelValue()">
     <div class="s-date-picker h-100 d-flex align-end">
-      <v-date-picker
-        v-model="date"
-        color="primary"
-        width="100%"
-        height="'revert-layer'"
-        title=""
-        rounded="0"
-        :show-adjacent-months="false"
-        :multiple="multiple"
-        :allowedDates="allowedDates"
-        :min="min"
-        :max="max"
-      >
+      <v-date-picker v-model="date" color="primary" width="100%" height="'revert-layer'" title="" rounded="0"
+        :show-adjacent-months="false" :multiple="multiple" :allowedDates="allowedDates" :min="min" :max="max">
         <template #header>
           <div class="d-flex justify-space-between align-center px-3 h-100 text-uppercase">
             <v-tooltip location="top" :disabled="!date || props.multiple == true">
@@ -410,8 +396,7 @@ function getDateRange(startDate, endDate) {
                   {{ headerDate }}
                 </div>
               </template>
-              <span class="text-uppercase">{{ tooltip }}</span></v-tooltip
-            >
+              <span class="text-uppercase">{{ tooltip }}</span></v-tooltip>
             <template v-if="mobile">
               <s-bottom-menu>
                 <template #activator="{ props }">
@@ -419,32 +404,19 @@ function getDateRange(startDate, endDate) {
                 </template>
                 <template v-if="multiple">
                   <template v-for="quick in quickMultipleMenuItems()">
-                    <v-list-item
-                      class="text-uppercase"
-                      v-if="!quick?.submenu"
-                      :key="quick.id"
-                      @click="() => setDate(quick.handler())"
-                      >{{ quick.title }}</v-list-item
-                    >
+                    <v-list-item class="text-uppercase" v-if="!quick?.submenu" :key="quick.id"
+                      @click="() => setDate(quick.handler())">{{ quick.title }}</v-list-item>
                     <v-list-item v-else :title="quick.title.toUpperCase()" append-icon="mdi-chevron-right">
                       <s-bottom-menu activator="parent" submenu>
-                        <v-list-item
-                          v-for="item in quick.submenu"
-                          :key="item.id"
-                          @click="() => setDate(item.handler())"
-                          >{{ item.title.toUpperCase() }}</v-list-item
-                        >
+                        <v-list-item v-for="item in quick.submenu" :key="item.id"
+                          @click="() => setDate(item.handler())">{{ item.title.toUpperCase() }}</v-list-item>
                       </s-bottom-menu>
                     </v-list-item>
                   </template>
                 </template>
                 <template v-else>
-                  <v-list-item
-                    class="text-uppercase"
-                    v-for="quick in quickMenuItems()"
-                    :key="quick.id"
-                    @click="() => setDate(quick.handler())"
-                    >{{ quick.title }}
+                  <v-list-item class="text-uppercase" v-for="quick in quickMenuItems()" :key="quick.id"
+                    @click="() => setDate(quick.handler())">{{ quick.title }}
                   </v-list-item>
                 </template>
               </s-bottom-menu>
@@ -457,32 +429,21 @@ function getDateRange(startDate, endDate) {
                 <v-list class="s-list cursor-pointer text-uppercase">
                   <template v-if="multiple">
                     <template v-for="quick in quickMultipleMenuItems()">
-                      <v-list-item
-                        v-if="!quick?.submenu"
-                        :key="quick.id"
-                        @click="() => setDate(quick.handler())"
-                        >{{ quick.title.toUpperCase() }}</v-list-item
-                      >
+                      <v-list-item v-if="!quick?.submenu" :key="quick.id" @click="() => setDate(quick.handler())">{{
+                        quick.title.toUpperCase() }}</v-list-item>
                       <v-list-item v-else :title="quick.title.toUpperCase()" append-icon="mdi-chevron-right">
                         <v-menu activator="parent" width="232" open-on-click submenu>
                           <v-list class="s-list cursor-pointer text-uppercase">
-                            <v-list-item
-                              v-for="item in quick.submenu"
-                              :key="item.id"
-                              @click="() => setDate(item.handler())"
-                              >{{ item.title }}</v-list-item
-                            >
+                            <v-list-item v-for="item in quick.submenu" :key="item.id"
+                              @click="() => setDate(item.handler())">{{ item.title }}</v-list-item>
                           </v-list>
                         </v-menu>
                       </v-list-item>
                     </template>
                   </template>
                   <template v-else>
-                    <v-list-item
-                      v-for="quick in quickMenuItems()"
-                      :key="quick.id"
-                      @click="() => setDate(quick.handler())"
-                      >{{ quick.title }}
+                    <v-list-item v-for="quick in quickMenuItems()" :key="quick.id"
+                      @click="() => setDate(quick.handler())">{{ quick.title }}
                     </v-list-item>
                   </template>
                 </v-list>
@@ -501,16 +462,20 @@ function getDateRange(startDate, endDate) {
   button {
     border-radius: 0 !important;
   }
+
   .v-picker-title {
     display: none;
   }
+
   .v-picker__header {
     height: 60px;
   }
+
   .v-date-picker-years {
     height: 'revert-layer' !important;
     scrollbar-width: thin;
   }
+
   .v-date-picker-years__content .v-btn,
   .v-date-picker-months__content .v-btn {
     border-radius: 0;
