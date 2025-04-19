@@ -90,18 +90,6 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  build: {
-    modulePreload: false,
-    minify: false,
-    cssCodeSplit: true,
-    sourcemap: true,
-    brotliSize: false,
-    rollupOptions: {
-      output: {
-        minifyInternalExports: false
-      }
-    }
-  },
   test: {
     globals: true,
     environment: 'jsdom',
@@ -117,9 +105,22 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        api: 'modern-compiler',
-        quietDeps: true,
-        precision: 8
+        api: 'modern-compiler'
+      },
+      sass: {
+        api: 'modern-compiler'
+      }
+    }
+  },
+  build: {
+    modulePreload: false,
+    minify: false,
+    cssCodeSplit: true,
+    sourcemap: true,
+    brotliSize: false,
+    rollupOptions: {
+      output: {
+        minifyInternalExports: false
       }
     }
   }
