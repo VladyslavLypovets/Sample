@@ -21,6 +21,8 @@ watch(vListModel, (newValue, oldValue) => {
     const opened = newValue.filter((item) => item !== oldValue?.[0])[0]
     if (canOpen(opened)) {
       vListModel.value = [opened]
+    } else {
+      vListModel.value = []
     }
   }
 })
