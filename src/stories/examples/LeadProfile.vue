@@ -762,7 +762,7 @@ const priority = ref()
           </v-list-item>
       </v-list-group>
     </v-list>
-    <v-menu v-model="phoneMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="phoneMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="copy(phoneMenu.active.text, phoneCopyMessage)">
@@ -780,7 +780,7 @@ const priority = ref()
         </v-list>
       </v-card>
     </v-menu>
-    <v-menu v-model="emailMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="emailMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="openEditEmail(emailMenu.active)">
@@ -804,7 +804,7 @@ const priority = ref()
         </v-list>
       </v-card>
     </v-menu>
-    <v-menu v-model="nameMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="nameMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="openEditName(nameMenu.active)">
@@ -828,7 +828,7 @@ const priority = ref()
         </v-list>
       </v-card>
     </v-menu>
-    <v-menu v-model="companyMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="companyMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="240">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="copy(companyMenu.active.name, companyNameCopyMessage)">
@@ -852,7 +852,7 @@ const priority = ref()
         </v-list>
       </v-card>
     </v-menu>
-    <v-menu v-model="siteMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="siteMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="240">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="openURL(siteMenu.active.text)">
@@ -876,7 +876,7 @@ const priority = ref()
         </v-list>
       </v-card>
     </v-menu>
-    <v-menu v-model="sourceMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="sourceMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="240">
         <v-list class="s-list cursor-pointer text-uppercase">
             <v-list-item @click="trigger('sources')">
