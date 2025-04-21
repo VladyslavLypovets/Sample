@@ -166,6 +166,19 @@ function openMenu(e) {
 
   toggle.value = true
 }
+
+function share() {
+  if (navigator.share) {
+    console.log(`tel:${props.phone}`)
+    navigator.share({
+      title: props.phone
+    })
+    .then(() => console.log('Успіх'))
+    .catch((err) => console.error(err));
+  } else {
+    alert('Поділитися неможливо: браузер не підтримує Web Share API');
+  }
+}
 </script>
 
 <template>
@@ -484,6 +497,12 @@ function openMenu(e) {
           </v-icon>
         </template>
         <v-list-item-title> Шукати у Google </v-list-item-title>
+      </v-list-item>
+      <v-list-item @click="share">
+        <template v-slot:prepend>
+          <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+        </template>
+        <v-list-item-title> Поширити </v-list-item-title>
       </v-list-item>
       <v-list-item @click="copyToClipboard">
         <template v-slot:prepend>
