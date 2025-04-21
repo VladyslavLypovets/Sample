@@ -169,7 +169,6 @@ function openMenu(e) {
 
 function share() {
   if (navigator.share) {
-    console.log(`tel:${props.phone}`)
     navigator.share({
       title: props.phone
     })
