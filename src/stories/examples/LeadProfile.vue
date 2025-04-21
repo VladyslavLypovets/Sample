@@ -1036,7 +1036,7 @@ const priority = ref()
     max-height: 195px;
     overflow: auto;
 
-    @media (max-width: 767px) {
+    @media (max-width: 960px) {
       max-height: calc(100dvh - 405px);
     }
   }
@@ -1053,5 +1053,11 @@ const priority = ref()
 
 .sortable-drag {
   opacity: 0 !important;
+}
+@media (max-width: 960px) {
+  .v-input {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
 }
 </style>

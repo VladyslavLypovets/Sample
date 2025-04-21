@@ -562,7 +562,7 @@ function addKeywords() {
     max-height: calc(600px - 213px);
     overflow: auto;
 
-    @media (max-width: 767px) {
+    @media (max-width: 960px) {
       max-height: calc(100dvh - 214px);
     }
   }
@@ -586,12 +586,16 @@ function addKeywords() {
   opacity: 0 !important;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 960px) {
   .keyword-field {
     .v-field__input {
       height: calc(100dvh - 155px);
       min-height: calc(100dvh - 155px);
     }
+  }
+  .v-input {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }
 </style>
