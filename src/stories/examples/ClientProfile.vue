@@ -429,7 +429,7 @@ function addKeywords() {
         </div>
       </v-list-group>
     </v-list>
-    <v-menu v-model="phoneMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="phoneMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="copy(phoneMenu.active, phoneCopyMessage)">
@@ -447,7 +447,7 @@ function addKeywords() {
         </v-list>
       </v-card>
     </v-menu>
-    <v-menu v-model="emailMenu.status" :target="[x, y]" z-index="2005">
+    <v-menu v-model="emailMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="openEditEmail(emailMenu.active)">
