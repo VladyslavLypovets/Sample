@@ -122,7 +122,7 @@ function copyToClipboard() {
     .writeText(`https://${model.value}`)
     .then(() => {
       notify({
-        text: 'URL скопійовано до буферу обміну',
+        text: 'Посилання скопійовано до буферу обміну',
         color: 'primary',
         timeout: 3000,
         lowercase: true,
