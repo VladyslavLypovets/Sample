@@ -892,7 +892,7 @@ const priority = ref()
     <s-form
       title="Телефон"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="440"
       height="auto"
       variant="add"
       v-model="addPhoneVisible"
@@ -926,7 +926,7 @@ const priority = ref()
     <s-form
       title="Компанія"
       cardTextClass="pa-2 ma-2"
-      width="590"
+      width="520"
       height="auto"
       variant="add"
       v-model="addCompanyVisible"
@@ -936,10 +936,10 @@ const priority = ref()
       <div>
         <v-row no-gutters>
             <v-col md="8" cols="12">
-                <ua-company-name-field v-model="newCompany.name" :rules="newCompanyRules"/>
+                <ua-company-name-field maxWidth="50ch" v-model="newCompany.name" :rules="newCompanyRules"/>
             </v-col>
             <v-col md="4" cols="12" class="d-flex justify-end">
-                <s-numeric-field v-model="newCompany.edrpu" label="ЄДРПОУ" :minLength="8" :maxLength="10" maxWidth="22ch"></s-numeric-field>
+                <s-numeric-field v-model="newCompany.edrpu" label="ЄДРПОУ" prependInnerIcon="mdi-pound" :minLength="8" :maxLength="10" maxWidth="19ch"></s-numeric-field>
             </v-col>
         </v-row>
       </div>

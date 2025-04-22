@@ -501,7 +501,7 @@ function addKeywords() {
     <s-form
       title="Телефон"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="440"
       height="auto"
       variant="add"
       v-model="addPhoneVisible"
