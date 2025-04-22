@@ -187,13 +187,7 @@ function share() {
         <template v-slot:prepend>
           <v-icon size="32" icon="mdi-phone"></v-icon>
         </template>
-        <v-list-item-title> Подзвонити </v-list-item-title>
-      </v-list-item>
-      <v-list-item @click="copyToClipboard">
-        <template v-slot:prepend>
-          <v-icon size="32" icon="mdi-content-copy"></v-icon>
-        </template>
-        <v-list-item-title> Скопіювати номер </v-list-item-title>
+        <v-list-item-title> ПОДЗВОНИТИ </v-list-item-title>
       </v-list-item>
       <v-list-item @click="telegramCall">
         <template v-slot:prepend>
@@ -231,7 +225,7 @@ function share() {
             </svg>
           </v-icon>
         </template>
-        <v-list-item-title> Відкрити у Telegram </v-list-item-title>
+        <v-list-item-title> ВІДКРИТИ У TELEGRAM </v-list-item-title>
       </v-list-item>
       <v-list-item @click="viberCall">
         <template v-slot:prepend>
@@ -269,7 +263,7 @@ function share() {
             </svg>
           </v-icon>
         </template>
-        <v-list-item-title> Відкрити у Viber </v-list-item-title>
+        <v-list-item-title> ВІДКРИТИ У VIBER </v-list-item-title>
       </v-list-item>
       <v-list-item @click="whatsAppCall">
         <template v-slot:prepend>
@@ -307,7 +301,7 @@ function share() {
             </svg>
           </v-icon>
         </template>
-        <v-list-item-title> Відкрити у WhatsApp </v-list-item-title>
+        <v-list-item-title> ВІДКРИТИ У WHATSAPP </v-list-item-title>
       </v-list-item>
       <v-list-item @click="googlePhoneNumber">
         <template v-slot:prepend>
@@ -339,7 +333,19 @@ function share() {
             </svg>
           </v-icon>
         </template>
-        <v-list-item-title> Шукати у Google </v-list-item-title>
+        <v-list-item-title> ШУКАТИ У GOOGLE </v-list-item-title>
+      </v-list-item>
+      <v-list-item @click="share">
+        <template v-slot:prepend>
+          <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+        </template>
+        <v-list-item-title> ПОШИРИТИ </v-list-item-title>
+      </v-list-item>
+      <v-list-item @click="copyToClipboard">
+        <template v-slot:prepend>
+          <v-icon size="32" icon="mdi-content-copy"></v-icon>
+        </template>
+        <v-list-item-title> СКОПІЮВАТИ </v-list-item-title>
       </v-list-item>
     </v-list>
   </s-bottom-menu>
