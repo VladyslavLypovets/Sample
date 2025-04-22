@@ -878,7 +878,7 @@ const priority = ref()
       </v-card>
     </v-menu>
     <v-menu v-model="sourceMenu.status" :target="[x, y]" z-index="2401">
-      <v-card width="240">
+      <v-card width="200">
         <v-list class="s-list cursor-pointer text-uppercase">
             <v-list-item @click="trigger('sources')">
                 <template #prepend>
