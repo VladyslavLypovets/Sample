@@ -86,7 +86,7 @@ function copy(text, message) {
 }
 
 
-const nameCopyMessage = 'ім’я скопійовано до буферу обміну'
+const nameCopyMessage = 'Ім’я скопійовано до буферу обміну'
 const addNameVisible = ref(false)
 const editNameVisible = ref(false)
 const nameMenu = ref({
@@ -155,7 +155,7 @@ function openAbsoluteMenuName(event, element) {
     }
 }
 
-const siteCopyMessage = 'URL скопійовано до буферу обміну'
+const siteCopyMessage = 'Посилання скопійовано до буферу обміну'
 const addSiteVisible = ref(false)
 const siteMenu = ref({
   status: false,
@@ -215,7 +215,7 @@ function openAbsoluteMenuSite(event, element) {
 }
 
 
-const sourceCopyMessage = 'джерело скопійовано до буферу обміну'
+const sourceCopyMessage = 'Джерело скопійовано до буферу обміну'
 const editSourceVisible = ref(false)
 const sourceMenu = ref({
   status: false,
@@ -261,8 +261,7 @@ function openAbsoluteMenuSource(event, element) {
     }
 }
 
-
-const companyNameCopyMessage = 'ім’я компанії скопійовано до буферу обміну'
+const companyNameCopyMessage = 'Ім’я компанії скопійовано до буферу обміну'
 const companyEDRPUCopyMessage = 'ЄДРПОУ скопійовано до буферу обміну'
 const addCompanyVisible = ref(false)
 const companyMenu = ref({
@@ -311,7 +310,7 @@ function addCompany() {
 async function deleteCompany(company) {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити ЦЮ Компанію?',
+    message: 'Ви впевнені що хочете видалити ЦЮ КОМПАНІЮ?',
     width: 600,
     height: 'auto'
   })
@@ -410,7 +409,7 @@ function addPhone() {
 async function deletePhone(phone) {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити Телефон?',
+    message: 'Ви впевнені що хочете видалити ТЕЛЕФОН?',
     width: 600,
     height: 'auto'
   })
@@ -479,7 +478,7 @@ function addEmail() {
 async function deleteEmail(email) {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити Пошту?',
+    message: 'Ви впевнені що хочете видалити ПОШТУ?',
     width: 600,
     height: 'auto'
   })
@@ -861,7 +860,7 @@ const priority = ref()
             <template #prepend>
               <v-icon>mdi-open-in-new</v-icon>
             </template>
-            ВІДКРИТИ ПОСИЛАННЯ
+            Відкрити
           </v-list-item>
           <v-list-item @click="copy(siteMenu.active.text, siteCopyMessage)">
             <template #prepend>
@@ -908,7 +907,7 @@ const priority = ref()
       </div>
     </s-form>
     <s-form
-      title="МОЖЛИВЕ ІМ’Я"
+      title="Можливе Ім'я"
       cardTextClass="pa-2 ma-2"
       width="484"
       height="auto"
@@ -946,7 +945,7 @@ const priority = ref()
       </div>
     </s-form>
     <s-form
-      title="МОЖЛИВЕ ІМ’Я"
+      title="Можливе Ім'я"
       cardTextClass="pa-2 ma-2"
       width="484"
       height="auto"
