@@ -255,13 +255,13 @@ function share() {
                   </svg>
                 </v-icon>
               </template>
-              <v-list-item-title> Шукати у Google </v-list-item-title>
+              <v-list-item-title> ШУКАТИ У GOOGLE </v-list-item-title>
             </v-list-item>
             <v-list-item @click="share">
               <template v-slot:prepend>
                 <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
               </template>
-              <v-list-item-title> Поширити </v-list-item-title>
+              <v-list-item-title> ПОШИРИТИ </v-list-item-title>
             </v-list-item>
             <v-list-item @click="copyToClipboard()">
                 <template #prepend>
