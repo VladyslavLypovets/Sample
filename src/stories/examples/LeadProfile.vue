@@ -85,6 +85,20 @@ function copy(text, message) {
   })
 }
 
+function share({title, text, url}) {
+  if (navigator.share) {
+    navigator.share({
+      title,
+      text,
+      url
+    })
+    .then(() => console.log('Успіх'))
+    .catch((err) => console.error(err));
+  } else {
+    alert('Поділитися неможливо: браузер не підтримує Web Share API');
+  }
+}
+
 
 const nameCopyMessage = 'Ім’я скопійовано до буферу обміну'
 const addNameVisible = ref(false)
@@ -766,6 +780,12 @@ const priority = ref()
     <v-menu v-model="phoneMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
+          <v-list-item @click="share({title: phoneMenu.active.text})">
+            <template v-slot:prepend>
+              <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+            </template>
+            <v-list-item-title> ПОШИРИТИ </v-list-item-title>
+          </v-list-item>
           <v-list-item @click="copy(phoneMenu.active.text, phoneCopyMessage)">
             <template #prepend>
               <v-icon>mdi-content-copy</v-icon>
@@ -789,6 +809,12 @@ const priority = ref()
               <v-icon>mdi-pencil</v-icon>
             </template>
             Редагувати
+          </v-list-item>
+          <v-list-item @click="share({title: emailMenu.active.text})">
+            <template v-slot:prepend>
+              <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+            </template>
+            <v-list-item-title> ПОШИРИТИ </v-list-item-title>
           </v-list-item>
           <v-list-item @click="copy(emailMenu.active.text, emailCopyMessage)">
             <template #prepend>
@@ -861,6 +887,12 @@ const priority = ref()
               <v-icon>mdi-open-in-new</v-icon>
             </template>
             Відкрити
+          </v-list-item>
+          <v-list-item @click="share({url: `https://siteMenu.active.text`})">
+            <template v-slot:prepend>
+              <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+            </template>
+            <v-list-item-title> ПОШИРИТИ </v-list-item-title>
           </v-list-item>
           <v-list-item @click="copy(siteMenu.active.text, siteCopyMessage)">
             <template #prepend>

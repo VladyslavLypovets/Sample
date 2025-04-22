@@ -67,4 +67,14 @@ const { mobile } = useDisplay()
     opacity: unset !important;
   }
 }
+
+@media (max-width: 960px) {
+  .v-snackbar--bottom {
+    --v-layout-bottom: 60px !important;
+  }
+
+  .v-overlay__content.v-snackbar__wrapper {
+    min-width: 100vw !important;
+  }
+}
 </style>
