@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 
 const props = defineProps({
@@ -11,6 +11,7 @@ const props = defineProps({
 const model = defineModel()
 const { mobile } = useDisplay()
 const isFocused = ref(false)
+const notify = inject('notify')
 
 const validRegex = /^(?!.*\.\.)([a-zA-Z0-9._%+-]+)@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/
 
@@ -57,12 +58,64 @@ const shouldShowIcon = computed(() => {
 function clear() {
   model.value = ''
 }
+
+const menu = ref(false)
+const x = ref(0)
+const y = ref(0)
+function openAbsoluteMenu(event) {
+  if(!model.value) {
+    return
+  }
+  x.value = event.clientX
+  y.value = event.clientY
+  menu.value = true
+}
+
+function searchInGoogle() {
+  const url = `https://www.google.com/search?q=${model.value}`
+  window.open(url, '_blank')
+}
+
+function share() {
+  if (navigator.share) {
+    navigator.share({
+      title: model.value
+    })
+    .then(() => console.log('Успіх'))
+    .catch((err) => console.error(err));
+  } else {
+    alert('Поділитися неможливо: браузер не підтримує Web Share API');
+  }
+}
+
+function copyToClipboard() {
+  navigator.clipboard
+    .writeText(model.value)
+    .then(() => {
+      notify({
+        text: 'Електронна пошта скопійована до буферу обміну',
+        color: 'primary',
+        timeout: 3000,
+        lowercase: true,
+        width: 320
+      })
+    })
+    .catch((error) => {
+      console.error('Не вдалося скопіювати текст: ', error)
+      notify({
+        text: 'Не вдалося скопіювати Електронну пошту',
+        color: 'warning',
+        timeout: 3000,
+        lowercase: true,
+        width: 320
+      })
+    })
+}
 </script>
 
 <template>
   <v-text-field
     label="Електронна пошта"
-    prepend-inner-icon="mdi-email-outline"
     type="email"
     autocapitalize="off"
     spellcheck="false"
@@ -76,6 +129,35 @@ function clear() {
     @blur="blurHandle(model)"
     @focus="focusHandle()"
   >
+    <template #prepend-inner>
+      <v-icon @click="openAbsoluteMenu">
+        mdi-web
+      </v-icon>
+      <v-menu v-model="menu" :target="[x, y]">
+        <v-card width="220">
+          <v-list class="s-list cursor-pointer text-uppercase">
+            <v-list-item @click="searchInGoogle()">
+                <template #prepend>
+                  <v-icon>mdi-email-outline</v-icon>
+                </template>
+                ШУКАТИ У GOOGLE
+            </v-list-item>
+            <v-list-item @click="share">
+              <template v-slot:prepend>
+                <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+              </template>
+              <v-list-item-title> ПОШИРИТИ </v-list-item-title>
+            </v-list-item>
+            <v-list-item @click="copyToClipboard()">
+                <template #prepend>
+                  <v-icon >mdi-content-copy</v-icon>
+                </template>
+                СКОПІЮВАТИ
+            </v-list-item>
+          </v-list>
+        </v-card>
+      </v-menu>
+    </template>
     <template #append-inner>
       <v-icon
         v-if="model"

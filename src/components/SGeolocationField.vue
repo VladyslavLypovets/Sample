@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, nextTick, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { toLatLon } from '@/utils/utm.js'
@@ -25,11 +25,19 @@ const geolocationField = ref(null)
 
 const { mobile } = useDisplay()
 const isFocused = ref(false)
+const notify = inject('notify')
 
-// Логіка для іконки перед текстовим полем
-const prependInnerIcon = computed(() => {
-  return model.value ? 'mdi-open-in-new' : 'mdi-map-marker-outline'
-})
+const menu = ref(false)
+const x = ref(0)
+const y = ref(0)
+function openAbsoluteMenu(event) {
+  if(!model.value) {
+    return
+  }
+  x.value = event.clientX
+  y.value = event.clientY
+  menu.value = true
+}
 
 // Відкриття посилання у новій вкладці
 function prependInnerOnClick() {
@@ -158,10 +166,45 @@ function formatURL(input) {
   return url.href
 }
 
-
 const shouldShowIcon = computed(() => {
   return (mobile.value  || isFocused.value)
 })
+
+function share() {
+  if (navigator.share) {
+    navigator.share({
+      url: model.value
+    })
+    .then(() => console.log('Успіх'))
+    .catch((err) => console.error(err));
+  } else {
+    alert('Поділитися неможливо: браузер не підтримує Web Share API');
+  }
+}
+
+function copyToClipboard() {
+  navigator.clipboard
+    .writeText(model.value)
+    .then(() => {
+      notify({
+        text: 'локація скопійована до буферу обміну',
+        color: 'primary',
+        timeout: 3000,
+        lowercase: true,
+        width: 320
+      })
+    })
+    .catch((error) => {
+      console.error('Не вдалося скопіювати текст: ', error)
+      notify({
+        text: 'Не вдалося скопіювати локацію',
+        color: 'warning',
+        timeout: 3000,
+        lowercase: true,
+        width: 320
+      })
+    })
+}
 </script>
 
 <template>
@@ -177,12 +220,40 @@ const shouldShowIcon = computed(() => {
     :label="props.label"
     :maxlength="props.maxlength"
     :max-width="convertToUnit(props.maxWidth)"
-    :prepend-inner-icon="prependInnerIcon"
     @focus="isFocused = true"
     @blur="inputFormat"
     @paste.prevent.stop="pasteFromClipboard"
     @click:prepend-inner="prependInnerOnClick"
   >
+    <template #prepend-inner>
+      <v-icon @click="openAbsoluteMenu">
+        mdi-map-marker-outline
+      </v-icon>
+      <v-menu v-model="menu" :target="[x, y]">
+        <v-card width="220">
+          <v-list class="s-list cursor-pointer text-uppercase">
+            <v-list-item @click="prependInnerOnClick()">
+                <template #prepend>
+                  <v-icon>mdi-open-in-new</v-icon>
+                </template>
+                ВІДКРИТИ
+            </v-list-item>
+            <v-list-item @click="share">
+              <template v-slot:prepend>
+                <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+              </template>
+              <v-list-item-title> ПОШИРИТИ </v-list-item-title>
+            </v-list-item>
+            <v-list-item @click="copyToClipboard()">
+                <template #prepend>
+                  <v-icon >mdi-content-copy</v-icon>
+                </template>
+                СКОПІЮВАТИ
+            </v-list-item>
+          </v-list>
+        </v-card>
+      </v-menu>
+    </template>
     <template #append-inner>
       <v-icon
         v-if="model"
