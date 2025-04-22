@@ -21,6 +21,8 @@ watch(vListModel, (newValue, oldValue) => {
     const opened = newValue.filter((item) => item !== oldValue?.[0])[0]
     if (canOpen(opened)) {
       vListModel.value = [opened]
+    } else {
+      vListModel.value = []
     }
   }
 })
@@ -84,7 +86,7 @@ function copy(text, message) {
 }
 
 
-const nameCopyMessage = 'ім’я скопійовано до буферу обміну'
+const nameCopyMessage = 'Ім’я скопійовано до буферу обміну'
 const addNameVisible = ref(false)
 const editNameVisible = ref(false)
 const nameMenu = ref({
@@ -153,7 +155,7 @@ function openAbsoluteMenuName(event, element) {
     }
 }
 
-const siteCopyMessage = 'URL скопійовано до буферу обміну'
+const siteCopyMessage = 'Посилання скопійовано до буферу обміну'
 const addSiteVisible = ref(false)
 const siteMenu = ref({
   status: false,
@@ -213,7 +215,7 @@ function openAbsoluteMenuSite(event, element) {
 }
 
 
-const sourceCopyMessage = 'джерело скопійовано до буферу обміну'
+const sourceCopyMessage = 'Джерело скопійовано до буферу обміну'
 const editSourceVisible = ref(false)
 const sourceMenu = ref({
   status: false,
@@ -259,8 +261,7 @@ function openAbsoluteMenuSource(event, element) {
     }
 }
 
-
-const companyNameCopyMessage = 'ім’я компанії скопійовано до буферу обміну'
+const companyNameCopyMessage = 'Ім’я компанії скопійовано до буферу обміну'
 const companyEDRPUCopyMessage = 'ЄДРПОУ скопійовано до буферу обміну'
 const addCompanyVisible = ref(false)
 const companyMenu = ref({
@@ -309,7 +310,7 @@ function addCompany() {
 async function deleteCompany(company) {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити ЦЮ Компанію?',
+    message: 'Ви впевнені що хочете видалити ЦЮ КОМПАНІЮ?',
     width: 600,
     height: 'auto'
   })
@@ -408,7 +409,7 @@ function addPhone() {
 async function deletePhone(phone) {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити Телефон?',
+    message: 'Ви впевнені що хочете видалити ТЕЛЕФОН?',
     width: 600,
     height: 'auto'
   })
@@ -477,7 +478,7 @@ function addEmail() {
 async function deleteEmail(email) {
   let confirm = await confirmDialog({
     title: 'Підтвердіть видалення',
-    message: 'Ви впевнені що хочете видалити Пошту?',
+    message: 'Ви впевнені що хочете видалити ПОШТУ?',
     width: 600,
     height: 'auto'
   })
@@ -859,7 +860,7 @@ const priority = ref()
             <template #prepend>
               <v-icon>mdi-open-in-new</v-icon>
             </template>
-            ВІДКРИТИ ПОСИЛАННЯ
+            Відкрити
           </v-list-item>
           <v-list-item @click="copy(siteMenu.active.text, siteCopyMessage)">
             <template #prepend>
@@ -877,7 +878,7 @@ const priority = ref()
       </v-card>
     </v-menu>
     <v-menu v-model="sourceMenu.status" :target="[x, y]" z-index="2401">
-      <v-card width="240">
+      <v-card width="200">
         <v-list class="s-list cursor-pointer text-uppercase">
             <v-list-item @click="trigger('sources')">
                 <template #prepend>
@@ -891,7 +892,7 @@ const priority = ref()
     <s-form
       title="Телефон"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="440"
       height="auto"
       variant="add"
       v-model="addPhoneVisible"
@@ -906,7 +907,7 @@ const priority = ref()
       </div>
     </s-form>
     <s-form
-      title="МОЖЛИВЕ ІМ’Я"
+      title="Можливе Ім'я"
       cardTextClass="pa-2 ma-2"
       width="484"
       height="auto"
@@ -925,7 +926,7 @@ const priority = ref()
     <s-form
       title="Компанія"
       cardTextClass="pa-2 ma-2"
-      width="590"
+      width="520"
       height="auto"
       variant="add"
       v-model="addCompanyVisible"
@@ -935,16 +936,16 @@ const priority = ref()
       <div>
         <v-row no-gutters>
             <v-col md="8" cols="12">
-                <ua-company-name-field v-model="newCompany.name" :rules="newCompanyRules"/>
+                <ua-company-name-field maxWidth="50ch" v-model="newCompany.name" :rules="newCompanyRules"/>
             </v-col>
             <v-col md="4" cols="12" class="d-flex justify-end">
-                <s-numeric-field v-model="newCompany.edrpu" label="ЄДРПОУ" :minLength="8" :maxLength="10" maxWidth="22ch"></s-numeric-field>
+                <s-numeric-field v-model="newCompany.edrpu" label="ЄДРПОУ" prependInnerIcon="mdi-pound" :minLength="8" :maxLength="10" maxWidth="19ch"></s-numeric-field>
             </v-col>
         </v-row>
       </div>
     </s-form>
     <s-form
-      title="МОЖЛИВЕ ІМ’Я"
+      title="Можливе Ім'я"
       cardTextClass="pa-2 ma-2"
       width="484"
       height="auto"
@@ -1036,7 +1037,7 @@ const priority = ref()
     max-height: 195px;
     overflow: auto;
 
-    @media (max-width: 767px) {
+    @media (max-width: 960px) {
       max-height: calc(100dvh - 405px);
     }
   }
@@ -1053,5 +1054,11 @@ const priority = ref()
 
 .sortable-drag {
   opacity: 0 !important;
+}
+@media (max-width: 960px) {
+  .v-input {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
 }
 </style>

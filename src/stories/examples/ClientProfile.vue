@@ -180,6 +180,8 @@ watch(vListModel, (newValue, oldValue) => {
     const opened = newValue.filter((item) => item !== oldValue?.[0])[0]
     if (canOpen(opened)) {
       vListModel.value = [opened]
+    } else {
+      vListModel.value = []
     }
   }
 })
@@ -499,7 +501,7 @@ function addKeywords() {
     <s-form
       title="Телефон"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="440"
       height="auto"
       variant="add"
       v-model="addPhoneVisible"
@@ -562,7 +564,7 @@ function addKeywords() {
     max-height: calc(600px - 213px);
     overflow: auto;
 
-    @media (max-width: 767px) {
+    @media (max-width: 960px) {
       max-height: calc(100dvh - 214px);
     }
   }
@@ -586,12 +588,16 @@ function addKeywords() {
   opacity: 0 !important;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 960px) {
   .keyword-field {
     .v-field__input {
       height: calc(100dvh - 155px);
       min-height: calc(100dvh - 155px);
     }
+  }
+  .v-input {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }
 </style>
