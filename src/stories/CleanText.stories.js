@@ -289,7 +289,12 @@ export const ReplaceSimilarCharsCode = {
 і жoднa Pашa нe зупинить нaш рух уперед!`
   },
   parameters: {
-    docs: { source: { code: 'replaceSimilarChars(text)', format: true, language: 'html' } },
+    docs: { source: {
+      code: `replaceSimilarChars(text) - latin to cyrillic
+      replaceSimilarChars(text, 'toLatin') - cyrillic to latin
+      replaceSimilarChars(text, 'auto') - latin to cyrillic
+      `,
+      format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
