@@ -1,16 +1,74 @@
 import { inject, ref } from 'vue'
-import {VTextField, VIcon} from 'vuetify/lib/components/index.mjs'
+import {VTextarea} from 'vuetify/lib/components/index.mjs'
 
 export default {
   title: 'SLON/FUNCTIONS/actions',
-  subcomponents: [VTextField, VIcon]
+  subcomponents: [VTextarea]
+}
+
+export const ShareExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const model = ref('')
+            function share({title, text, url}) {
+                if (navigator.share) {
+                  navigator.share({
+                    title,
+                    text,
+                    url
+                  })
+                  .then(() => console.log('Успіх'))
+                  .catch((err) => console.error(err));
+                } else {
+                  alert('Поділитися неможливо: браузер не підтримує Web Share API');
+                }
+            }
+            return { args, share, model }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-share-variant-outline" @click="share({text: model})" />
+                <v-textarea
+                    label="Приклад"
+                    v-model="model"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    name: 'ShareExample',
+    parameters: {
+      docs: { source: { code: `
+        <script setup>
+            function share({title, text, url}) {
+                if (navigator.share) {
+                  navigator.share({
+                    title,
+                    text,
+                    url
+                  })
+                  .then(() => console.log('Успіх'))
+                  .catch((err) => console.error(err));
+                } else {
+                  alert('Поділитися неможливо: браузер не підтримує Web Share API');
+                }
+            }
+        </script>
+
+        Приклади виклику
+        share({title: 'Google', text: 'Google - site for search', url: 'https://google.com'})
+        share({title: 'John Dou', text: '+30994567382'})
+      `, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
 }
 
 export const CopyExample = {
   render: (args) => ({
+    components: {VTextarea},
     setup() {
         const notify = inject('notify')
-        const text = 'Lorem ipsum dolor sit amet.'
+        const model = ref('Lorem ipsum dolor sit amet.')
         const message = 'Текст скопійовано'
         function copy(text, message) {
             navigator.clipboard.writeText(text).then(() => {
@@ -23,11 +81,16 @@ export const CopyExample = {
                 })
                 })
         }
-      return { args, copy, text, message }
+      return { args, copy, model, message }
     },
     template: `
-        <p class="text-subtitle-2">{{text}}</p>
-        <s-btn @click="copy(text, message)">Скопіювати текст</s-btn>
+        <div class="d-flex align-center">
+            <s-btn icon="mdi-content-copy" @click="copy(model, message)" />
+            <v-textarea
+                label="Приклад"
+                v-model="model"
+            ></v-textarea>
+        </div>
     `
   }),
   name: 'CopyExample',
@@ -51,6 +114,9 @@ export const CopyExample = {
                 })
             }
         </script>
+
+        Приклад виклику
+        copy('текст', 'повідомлення про успіх')
     `, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
@@ -58,7 +124,7 @@ export const CopyExample = {
 
 export const PasteExample = {
     render: (args) => ({
-        components: {VTextField, VIcon},
+        components: {VTextarea},
         setup() {
             const model = ref('')
             async function paste() {
@@ -67,18 +133,13 @@ export const PasteExample = {
             return { args, paste, model }
         },
         template: `
-            <v-text-field
-                label="Текст"
-                type="text"
-                v-model="model"
-            >
-                <template #append-inner>
-                    <v-icon
-                        @click.stop="paste"
-                        icon="mdi-clipboard-arrow-down-outline"
-                    />
-                </template>
-            </v-text-field>
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-briefcase-download-outline" @click="paste()" />
+                <v-textarea
+                    label="Приклад"
+                    v-model="model"
+                ></v-textarea>
+            </div>
         `
     }),
     name: 'PasteExample',
@@ -89,59 +150,9 @@ export const PasteExample = {
                 model.value = await navigator.clipboard.readText()
             }
         </script>
-      `, format: true, language: 'html' } },
-      viewport: { defaultViewport: 'responsive' }
-    }
-}
 
-export const ShareExample = {
-    render: (args) => ({
-        components: {VTextField, VIcon},
-        setup() {
-            const model = ref('')
-            function share({title, text, url}) {
-                if (navigator.share) {
-                  navigator.share({
-                    title,
-                    text,
-                    url
-                  })
-                  .then(() => console.log('Успіх'))
-                  .catch((err) => console.error(err));
-                } else {
-                  alert('Поділитися неможливо: браузер не підтримує Web Share API');
-                }
-            }
-            return { args, share, model }
-        },
-        template: `
-            <v-text-field
-                label="Ведіть текст"
-                type="text"
-                v-model="model"
-            >
-            </v-text-field>
-            <s-btn @click="share({text: model})">Поширити текст</s-btn>
-        `
-    }),
-    name: 'ShareExample',
-    parameters: {
-      docs: { source: { code: `
-        <script setup>
-            function share({title, text, url}) {
-                if (navigator.share) {
-                  navigator.share({
-                    title,
-                    text,
-                    url
-                  })
-                  .then(() => console.log('Успіх'))
-                  .catch((err) => console.error(err));
-                } else {
-                  alert('Поділитися неможливо: браузер не підтримує Web Share API');
-                }
-            }
-        </script>
+        Приклад виклику
+        paste()
       `, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
