@@ -1,10 +1,11 @@
-import { VIcon } from 'vuetify/lib/components/index.mjs'
+import { VIcon, VRow, VCol } from 'vuetify/lib/components/index.mjs'
 import TimeAgoCode from './examples/TimeAgo.vue?raw'
-import { timeAgo } from '@/utils/timeAgo';
+import CallDurationCode from './examples/CallDuration.vue?raw'
+import { timeAgo, callDuration } from '@/utils/time';
 import { format } from 'date-fns'
 
 export default {
-  title: 'SLON/FUNCTIONS/timeAgo',
+  title: 'SLON/FUNCTIONS/time',
   component: VIcon,
   subcomponents: { }
 }
@@ -18,7 +19,7 @@ const month = day * 31;
 const year = month * 12;
 
 
-export const Example = {
+export const TimeAgoExample = {
   render: (args) => ({
     components: { VIcon },
     setup() {
@@ -83,9 +84,74 @@ export const Example = {
       </div>
     `
   }),
-  name: 'Example',
+  name: 'TimeAgo',
   parameters: {
     docs: { source: { code: TimeAgoCode, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+
+export const CallDurationExample = {
+  render: (args) => ({
+    components: { VIcon, VRow, VCol },
+    setup() {
+      return { args }
+    },
+    template: `
+      <VRow>
+        <VCol
+          sm="2"
+        >
+          <span class="opacity-60">45000мск</span>
+        </VCol>
+        <VCol
+          sm="4"
+        >
+          <span>${callDuration(45000)}</span>
+        </VCol>
+      </VRow>
+      <VRow>
+        <VCol
+          sm="2"
+        >
+          <span class="opacity-60">120000мск</span>
+        </VCol>
+        <VCol
+          sm="4"
+        >
+          <span>${callDuration(120000)}</span>
+        </VCol>
+      </VRow>
+      <VRow>
+        <VCol
+          sm="2"
+        >
+          <span class="opacity-60">7200000мск</span>
+        </VCol>
+        <VCol
+          sm="4"
+        >
+          <span>${callDuration(7200000)}</span>
+        </VCol>
+      </VRow>
+      <VRow>
+        <VCol
+          sm="2"
+        >
+          <span class="opacity-60">90000000мск</span>
+        </VCol>
+        <VCol
+          sm="4"
+        >
+          <span>${callDuration(90000000)}</span>
+        </VCol>
+      </VRow>
+    `
+  }),
+  name: 'CallDurationExample',
+  parameters: {
+    docs: { source: { code: CallDurationCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
