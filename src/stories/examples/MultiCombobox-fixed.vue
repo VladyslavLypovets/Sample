@@ -2,6 +2,7 @@
 
 import { ref } from 'vue'
 
+const menu = ref(false)
 const items = ref([
   'Морква',
   'Картопля',
@@ -52,6 +53,8 @@ const items = ref([
         chips
         closable-chips
         multiple
+        v-model:menu="menu"
+        @update:modelValue="menu = false"
     >
         <template #prepend>
             <v-icon class="cursor-pointer">mdi-help-box</v-icon>

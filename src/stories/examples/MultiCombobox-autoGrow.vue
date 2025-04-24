@@ -37,6 +37,7 @@ const items = ref([
   'Мідії',
   'Кальмари'
 ])
+const menu = ref(false)
 
 </script>
 
@@ -52,6 +53,8 @@ const items = ref([
         chips
         closable-chips
         multiple
+        v-model:menu="menu"
+        @update:modelValue="menu = false"
     >
         <template #prepend>
             <v-icon class="cursor-pointer">mdi-help-box</v-icon>

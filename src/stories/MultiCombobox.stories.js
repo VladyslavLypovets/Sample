@@ -15,6 +15,7 @@ export const Fixed = {
   render: (args) => ({
     components: { VCombobox, VIcon },
     setup() {
+      const menu = ref(false)
       const items = ref([
         'Морква',
         'Картопля',
@@ -51,7 +52,7 @@ export const Fixed = {
         'Кальмари'
       ])
 
-      return { items }
+      return { items, menu }
     },
     template: `
       <v-combobox 
@@ -64,6 +65,8 @@ export const Fixed = {
         chips
         closable-chips
         multiple
+        v-model:menu="menu"
+        @update:modelValue="menu = false"
       >
         <template #prepend>
           <v-icon class="cursor-pointer">mdi-help-box</v-icon>
@@ -82,6 +85,7 @@ export const AutoGrow = {
   render: (args) => ({
     components: { VCombobox, VIcon },
     setup() {
+      const menu = ref(false)
       const items = ref([
         'Морква',
         'Картопля',
@@ -118,7 +122,7 @@ export const AutoGrow = {
         'Кальмари'
       ])
 
-      return { items }
+      return { items, menu }
     },
     template: `
       <v-combobox 
@@ -131,6 +135,8 @@ export const AutoGrow = {
         chips
         closable-chips
         multiple
+        v-model:menu="menu"
+        @update:modelValue="menu = false"
       >
         <template #prepend>
           <v-icon class="cursor-pointer">mdi-help-box</v-icon>
