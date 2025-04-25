@@ -84,7 +84,7 @@ export const TimeAgoExample = {
       </div>
     `
   }),
-  name: 'TimeAgo',
+  name: 'timeAgo',
   parameters: {
     docs: { source: { code: TimeAgoCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
@@ -149,7 +149,7 @@ export const CallDurationExample = {
       </VRow>
     `
   }),
-  name: 'CallDurationExample',
+  name: 'callDuration',
   parameters: {
     docs: { source: { code: CallDurationCode, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
