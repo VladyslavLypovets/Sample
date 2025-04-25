@@ -30,13 +30,13 @@ export const ShareExample = {
             <div class="d-flex align-center">
                 <s-btn icon="mdi-share-variant-outline" @click="share({text: model})" />
                 <v-textarea
-                    label="Приклад"
+                    label="Приклад share"
                     v-model="model"
                 ></v-textarea>
             </div>
         `
     }),
-    name: 'ShareExample',
+    name: 'share',
     parameters: {
       docs: { source: { code: `
         <script setup>
@@ -55,7 +55,7 @@ export const ShareExample = {
             }
         </script>
 
-        Приклади виклику
+        //приклади виклику
         share({title: 'Google', text: 'Google - site for search', url: 'https://google.com'})
         share({title: 'John Dou', text: '+30994567382'})
       `, format: true, language: 'html' } },
@@ -69,31 +69,31 @@ export const CopyExample = {
     setup() {
         const notify = inject('notify')
         const model = ref('Lorem ipsum dolor sit amet.')
-        const message = 'Текст скопійовано'
-        function copy(text, message) {
+        const message = 'Текст скопійовано до буферу обміну'
+        function copyToClipboard(text, message) {
             navigator.clipboard.writeText(text).then(() => {
                 notify({
                     text: message,
                     color: 'primary',
                     timeout: 1500,
                     lowercase: true,
-                    width: 400
+                    width: 300
                 })
                 })
         }
-      return { args, copy, model, message }
+      return { args, copyToClipboard, model, message }
     },
     template: `
         <div class="d-flex align-center">
-            <s-btn icon="mdi-content-copy" @click="copy(model, message)" />
+            <s-btn icon="mdi-content-copy" @click="copyToClipboard(model, message)" />
             <v-textarea
-                label="Приклад"
+                label="Приклад copy"
                 v-model="model"
             ></v-textarea>
         </div>
     `
   }),
-  name: 'CopyExample',
+  name: 'copyToClipboard',
   parameters: {
     docs: { source: { code: `
         <script setup>
@@ -101,22 +101,21 @@ export const CopyExample = {
 
             const notify = inject('notify')
             const text = 'Lorem ipsum dolor sit amet.'
-            const message = 'Текст скопійовано'
-            function copy(text, message) {
+            const message = 'ТЕКСТ скопійовано до буферу обміну'
+            function copyToClipboard(text, message) {
                 navigator.clipboard.writeText(text).then(() => {
                     notify({
                         text: message,
                         color: 'primary',
                         timeout: 1500,
                         lowercase: true,
-                        width: 400
+                        width: 300
                     })
                 })
             }
         </script>
 
-        Приклад виклику
-        copy('текст', 'повідомлення про успіх')
+        copyToClipboard('текст', 'повідомлення про успіх') // приклад виклику
     `, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
@@ -127,32 +126,31 @@ export const PasteExample = {
         components: {VTextarea},
         setup() {
             const model = ref('')
-            async function paste() {
+            async function pasteFromClipboard() {
                 model.value = await navigator.clipboard.readText()
             }
-            return { args, paste, model }
+            return { args, pasteFromClipboard, model }
         },
         template: `
             <div class="d-flex align-center">
-                <s-btn icon="mdi-briefcase-download-outline" @click="paste()" />
+                <s-btn icon="mdi-briefcase-download-outline" @click="pasteFromClipboard()" />
                 <v-textarea
-                    label="Приклад"
+                    label="Приклад paste"
                     v-model="model"
                 ></v-textarea>
             </div>
         `
     }),
-    name: 'PasteExample',
+    name: 'pasteFromClipboard',
     parameters: {
       docs: { source: { code: `
         <script setup>
-            async function paste() {
+            async function pasteFromClipboard() {
                 model.value = await navigator.clipboard.readText()
             }
         </script>
 
-        Приклад виклику
-        paste()
+        pasteFromClipboard() // приклад виклику
       `, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
