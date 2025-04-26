@@ -222,7 +222,10 @@ function highlightResult(text) {
 
     <template v-if="appendIcon" #append>
       <v-icon  @click.stop="showFilterMenu">{{ props.appendIcon }} </v-icon>
-      <v-menu v-model="filterMenu" :target="menuPosition">
+      <v-menu
+        v-model="filterMenu"
+        :target="menuPosition"
+      >
         <v-list class="s-list">
           <v-list-item
             v-for="filter in props.filters"
@@ -247,7 +250,7 @@ function highlightResult(text) {
       :close-on-content-click="false"
       max-height="192"
       content-class="v-combobox__content"
-      transition="fade-transition"
+      :transition="false"
       >
       <v-list class="ma-0" color="success" select-strategy="independent" selectable>
         <v-list-item
