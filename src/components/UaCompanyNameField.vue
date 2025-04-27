@@ -4775,7 +4775,7 @@ function share() {
     <template #prepend-inner>
       <v-icon @click="openAbsoluteMenu">
         {{
-          autoFormat ? 'mdi-domain' : 'mdi-hand-back-left-outline'
+          autoFormat ? 'mdi-office-building-outline' : 'mdi-hand-back-left-outline'
         }}
       </v-icon>
       <v-menu v-model="menu" :target="[x, y]">
@@ -4783,7 +4783,7 @@ function share() {
           <v-list class="s-list cursor-pointer text-uppercase">
             <v-list-item @click="autoFormat = !autoFormat">
                 <template #prepend>
-                  <v-icon>{{autoFormat ? 'mdi-hand-back-left-outline' : 'mdi-domain'}}</v-icon>
+                  <v-icon>{{autoFormat ? 'mdi-hand-back-left-outline' : 'mdi-office-building-outline'}}</v-icon>
                 </template>
                 {{autoFormat ? 'НЕ ФОРМАТУВАТИ' : 'ФОРМАТУВАТИ'}}
             </v-list-item>
