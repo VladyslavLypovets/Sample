@@ -1,4 +1,4 @@
-<v-bottom-navigation>
+<v-bottom-navigation class="d-block d-md-none">
 
     <v-btn value="first">
       <v-icon>mdi-numeric-1-circle-outline</v-icon>
