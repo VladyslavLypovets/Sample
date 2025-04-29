@@ -1,0 +1,16 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as AddressStories from './Address.stories.js'
+
+<Meta of={AddressStories} />
+
+<Canvas of={AddressStories.resolveMSLetterAmbiguityExample} />
+
+<Canvas of={AddressStories.resolveVULetterAmbiguityExample} />
+
+<Canvas of={AddressStories.formatBuildingLettersExample} />
+
+<Canvas of={AddressStories.normalizeBuildingLetterExample} />
+
+<Canvas of={AddressStories.removePrepositionsExample} />
+
+<Canvas of={AddressStories.abbreviateAddressExample} />
