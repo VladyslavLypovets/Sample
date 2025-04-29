@@ -73,7 +73,8 @@ export default defineConfig({
           './keywordChecker': './src/utils/keywordChecker.js',
           './time': './src/utils/time.js',
           './cleanText': './src/utils/cleanText.js',
-          './phoneFormat': './src/utils/phoneFormat.js'
+          './phoneFormat': './src/utils/phoneFormat.js',
+          './address': './src/utils/address'
         },
         shared: ['vue', 'vuetify', '@vueuse/core', 'vue3-apexcharts']
       }),
