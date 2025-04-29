@@ -1,20 +1,11 @@
 <script setup>
 import { useTheme } from 'vuetify'
 import {ref, computed} from 'vue'
-import {getFormattedDate} from '@/utils/date'
-import {getDayHintHelper} from '@/utils/getDateHint'
 import Weather from '@/components/Weather.vue'
 import ExchangeRates from '@/components/ExchangeRates.vue'
 import SlonLogo from '@/components/SlonLogo.vue'
 
 const theme = useTheme()
-const searchDate = ref(getFormattedDate(new Date(), 'DD.MM.yyyy'));
-const message = computed(() => {
-  if (searchDate.value) {
-    return getDayHintHelper(searchDate.value)
-  }
-  return { color: '', text: '' }
-})
 
 function toggleTheme() {
   theme.global.name.value = theme.global.current.value.dark ? 'light' : 'dark'
@@ -23,7 +14,7 @@ function toggleTheme() {
 <template>
     <v-app-bar name="app-bar" app>
       <template #prepend>
-        <slon-logo class="pr-1 pr-md-4"/>
+        <slon-logo class="pr-3 pr-md-4"/>
       </template>
 
       <v-container fluid class="pa-0 h-100">
@@ -36,17 +27,34 @@ function toggleTheme() {
                   <s-btn
                     v-bind="props"
                     class="page-action-btn"
-                    icon="mdi-autorenew"
+                    icon="mdi-numeric-1-box-outline"
                   />
                 </template>
-                <span>Оновити</span>
+                <span>Підказка 1</span>
+              </v-tooltip>
+              <v-tooltip>
+                <template #activator="{ props }">
+                  <s-btn
+                    v-bind="props"
+                    class="page-action-btn"
+                    icon="mdi-numeric-2-box-outline"
+                  />
+                </template>
+                <span>Підказка 2</span>
+              </v-tooltip>
+              <v-tooltip>
+                <template #activator="{ props }">
+                  <s-btn
+                    v-bind="props"
+                    class="page-action-btn"
+                    icon="mdi-numeric-3-box-outline"
+                  />
+                </template>
+                <span>Підказка 3</span>
               </v-tooltip>
             </v-btn-group>
             <div class="d-flex d-md-none flex-column">
-              <span>{{searchDate}}</span>
-              <span :class="'text-' + message.color">
-                {{message.text}}
-              </span>
+              <span class="opacity-70">01.01.2022</span>
             </div>
           </div>
 
@@ -57,9 +65,9 @@ function toggleTheme() {
             <v-btn-group divided class="d-none d-md-block border-s border-e h-auto ml-2">
               <v-tooltip>
                 <template #activator="{ props }">
-                  <s-btn v-bind="props" class="page-action-btn" icon="mdi-cog"></s-btn>
+                  <s-btn v-bind="props" class="page-action-btn" icon="mdi-numeric-4-box-outline"></s-btn>
                 </template>
-                <span>Налаштування</span>
+                <span>Підказка 4</span>
               </v-tooltip>
             </v-btn-group>
           </div>
