@@ -14,7 +14,7 @@ function toggleTheme() {
 <template>
     <v-app-bar name="app-bar" app>
       <template #prepend>
-        <slon-logo class="pr-3 pr-md-4"/>
+        <slon-logo class="pr-2 pr-md-4"/>
       </template>
 
       <v-container fluid class="pa-0 h-100">
