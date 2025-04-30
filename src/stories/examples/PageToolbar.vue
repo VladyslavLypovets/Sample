@@ -60,7 +60,7 @@ function toggleTheme() {
               </v-tooltip>
             </v-btn-group>
             <div class="d-flex d-md-none flex-column">
-              <span class="opacity-70">01.01.2022</span>
+              <span class="text-med-emphasis">01.01.2022</span>
             </div>
           </div>
 
