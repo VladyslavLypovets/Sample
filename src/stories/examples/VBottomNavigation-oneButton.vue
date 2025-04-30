@@ -1,4 +1,13 @@
-<v-bottom-navigation class="d-block d-md-none">
+<script setup>
+
+import { useDisplay } from 'vuetify'
+
+const { mobile } = useDisplay()
+
+</script>
+
+
+<v-bottom-navigation v-if="mobile">
   <v-btn value="single" class="max-width-100">
     <v-icon>mdi-numeric-1-circle-outline</v-icon>
   </v-btn>
