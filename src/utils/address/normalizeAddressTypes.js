@@ -252,14 +252,26 @@ export function normalizeAddressTypes(address) {
         'тц'
     ];
 
-    return address.split(' ').map(word => {
-        const lower = word.toLowerCase();
-        const withoutEndSymbol = lower.replace(/[.,:;!?…]$/, "")
-        if (typesWithDot.includes(withoutEndSymbol)) {
-            return withoutEndSymbol + '.'
-        } else if (typesWithoutDot.includes(withoutEndSymbol)) {
-            return withoutEndSymbol
-        }
-        return word
-    }).join(' ')
+    return address.split(' ')
+        // додаєм пробіл в таких випадках р-н.Галицький і жк.Заріччя
+        .map(word => {
+            const founded = [...typesWithDot, ...typesWithoutDot].find(type => word.toLocaleLowerCase().startsWith(type + '.'))
+            if(!founded) {
+                return word
+            }
+            const length = founded.length + 1
+            return `${founded}. ${word.slice(length, word.length)}`
+        })
+        .join(' ')
+        .split(' ')
+        .map(word => {
+            const lower = word.toLowerCase();
+            const withoutEndSymbol = lower.replace(/[.,:;!?…]$/, "")
+            if (typesWithDot.includes(withoutEndSymbol)) {
+                return withoutEndSymbol + '.'
+            } else if (typesWithoutDot.includes(withoutEndSymbol)) {
+                return withoutEndSymbol
+            }
+            return word
+        }).join(' ')
 }
