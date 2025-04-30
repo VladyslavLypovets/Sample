@@ -1,17 +1,23 @@
 <script setup>
-import { useTheme } from 'vuetify'
+
+import { useTheme, useDisplay } from 'vuetify'
 import {ref, computed} from 'vue'
 import Weather from '@/components/Weather.vue'
 import ExchangeRates from '@/components/ExchangeRates.vue'
 import SlonLogo from '@/components/SlonLogo.vue'
 
 const theme = useTheme()
+const { mobile } = useDisplay()
 
 function toggleTheme() {
   theme.global.name.value = theme.global.current.value.dark ? 'light' : 'dark'
 }
+
 </script>
+
+
 <template>
+
     <v-app-bar name="app-bar" app>
       <template #prepend>
         <slon-logo class="pr-2 pr-md-4"/>
@@ -21,7 +27,7 @@ function toggleTheme() {
         <div class="d-flex justify-space-between align-center h-100">
           <!-- все що зліва -->
           <div class="pa-0 d-flex align-center">
-            <v-btn-group divided class="d-none d-md-block border-s border-e h-auto">
+            <v-btn-group v-if="!mobile" divided class="border-s border-e h-auto">
               <v-tooltip>
                 <template #activator="{ props }">
                   <s-btn
