@@ -58,8 +58,8 @@ importers:
         specifier: ^1.4.1
         version: 1.4.1
       '@slonbeton/slon-ui-blueprint-styles':
-        specifier: ^0.0.18
-        version: 0.0.18
+        specifier: ^0.0.19
+        version: 0.0.19
       '@storybook/addon-essentials':
         specifier: ^8.6.12
         version: 8.6.12(@types/react@19.1.2)(storybook@8.6.12(prettier@3.5.3))
@@ -629,8 +629,8 @@ packages:
   '@sinclair/typebox@0.27.8':
     resolution: {integrity: sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==}
 
-  '@slonbeton/slon-ui-blueprint-styles@0.0.18':
-    resolution: {integrity: sha512-RLFJi8XP4VPUCwHtmsK/2TSoLpYpycpxAxQ17PdoYGlAG6lUvRYui0cm6ClSzUHWd42LxUu/bBjnvJ3yZfwJOw==}
+  '@slonbeton/slon-ui-blueprint-styles@0.0.19':
+    resolution: {integrity: sha512-kSC9pD8K1Dw7CClbIqoO0e9FVjTrCTXuu3ebZLpnXgT6Hpz8hW9kniQBvTsfv96NelFXcV9bW6HGngcKPMohXQ==}
 
   '@storybook/addon-actions@8.6.12':
     resolution: {integrity: sha512-B5kfiRvi35oJ0NIo53CGH66H471A3XTzrfaa6SxXEJsgxxSeKScG5YeXcCvLiZfvANRQ7QDsmzPUgg0o3hdMXw==}
@@ -2852,7 +2852,7 @@ snapshots:
 
   '@sinclair/typebox@0.27.8': {}
 
-  '@slonbeton/slon-ui-blueprint-styles@0.0.18': {}
+  '@slonbeton/slon-ui-blueprint-styles@0.0.19': {}
 
   '@storybook/addon-actions@8.6.12(storybook@8.6.12(prettier@3.5.3))':
     dependencies:
