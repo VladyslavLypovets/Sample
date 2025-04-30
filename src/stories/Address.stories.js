@@ -6,7 +6,8 @@ import {
     formatBuildingLetters,
     normalizeBuildingLetter,
     removePrepositions,
-    abbreviateAddress
+    abbreviateAddress,
+    normalizeAddressTypes
 } from '@/utils/address'
 
 export default {
@@ -190,6 +191,43 @@ export const abbreviateAddressExample = {
     name: 'abbreviateAddress',
     parameters: {
       docs: { source: { code: `abbreviateAddress(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizeAddressTypesExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text) 
+            const func = () => {
+                text.value = normalizeAddressTypes(text.value)
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeAddressTypes"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+        // text: 'Вул. жк. обл Р-Н ВУЛ ВУЛ. Р-Н.'
+         text: `Вул. Шевченка, буд 5, м Київ, обл Київська, с Петрівка, жк. Заріччя, просп Перемоги, р-н. Шевченківський, смт. Коцюбинське, авт ст Львівська
+М Кременчук, С.Новоселиця, Полтавський Р-Н, Бульв Лесі Українки, ТЦ.Епіцентр, Дит Сад Сонечко
+Обл Львівська, смт Винники, кв.123, км.12, с-ще.Зелене, авт.ст.Київська
+Буд 7А, просп Гагаріна, м.Львів, жк Сонячний, с.Марія, р-н.Галицький
+АвтСт Харківська, дитСад Ромашка, с.Яблунівка, бульв.Тараса Шевченка
+КМ.5, ТЦ Ocean Plaza, С-ЩЕ Лісове, м.Одеса, Одеська обл.
+Просп Науки, буд.12, жк.Зоряний, смт Козин, Києво-Святошинський р-н`
+    },
+    name: 'normalizeAddressTypes',
+    parameters: {
+      docs: { source: { code: `normalizeAddressTypes(address)`, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
 }

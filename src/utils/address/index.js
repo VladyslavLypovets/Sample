@@ -4,6 +4,7 @@ import {formatBuildingLetters} from './formatBuildingLetters'
 import {normalizeBuildingLetter} from './normalizeBuildingLetter'
 import {removePrepositions} from './removePrepositions'
 import {abbreviateAddress} from './abbreviateAddress'
+import {normalizeAddressTypes} from './normalizeAddressTypes'
 
 export {
     resolveMSLetterAmbiguity,
@@ -11,5 +12,6 @@ export {
     formatBuildingLetters,
     normalizeBuildingLetter,
     removePrepositions,
-    abbreviateAddress
+    abbreviateAddress,
+    normalizeAddressTypes
 }
