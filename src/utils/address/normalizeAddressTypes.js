@@ -1,5 +1,5 @@
-export function normalizeAddressTypes(text) {
-    if (!text || typeof text !== 'string') return text;
+export function normalizeAddressTypes(address) {
+    if (!address || typeof address !== 'string') return address;
   
     // Канонічні форми адресних типів
     const typesWithDot = [
@@ -251,31 +251,15 @@ export function normalizeAddressTypes(text) {
         'то',
         'тц'
     ];
-    const typesPattern = [
-        ...typesWithDot,
-        ...typesWithoutDot
-      ].join('|');
-      
-    const regex = new RegExp(`(?<=^|[\\s\\.,;!?])(${typesPattern})(?=[\\s\\.]|$)`, 'gi');
 
-    return text.replace(regex, (match, p1, offset, string) => {
-        const lower = p1.toLowerCase().replace(/\.$/, '');
-        let replacement;
-
-        if (typesWithDot.includes(lower)) {
-            replacement = lower + '.';
-
-            // Додати пробіл, якщо після типу не йде пробіл або кома
-            const nextChar = string.charAt(offset + match.length);
-            if (nextChar && nextChar !== ' ' && nextChar !== ',') {
-            replacement += ' ';
-            }
-        } else if (typesWithoutDot.includes(lower)) {
-            replacement = lower; // без крапки
-        } else {
-            return match; // тип не з нашого списку
+    return address.split(' ').map(word => {
+        const lower = word.toLowerCase();
+        const withoutEndSymbol = lower.replace(/[.,:;!?…]$/, "")
+        if (typesWithDot.includes(withoutEndSymbol)) {
+            return withoutEndSymbol + '.'
+        } else if (typesWithoutDot.includes(withoutEndSymbol)) {
+            return withoutEndSymbol
         }
-
-        return replacement;
-    }).replaceAll(' .', '');
+        return word
+    }).join(' ')
 }
