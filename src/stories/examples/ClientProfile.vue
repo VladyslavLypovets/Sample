@@ -180,6 +180,8 @@ watch(vListModel, (newValue, oldValue) => {
     const opened = newValue.filter((item) => item !== oldValue?.[0])[0]
     if (canOpen(opened)) {
       vListModel.value = [opened]
+    } else {
+      vListModel.value = []
     }
   }
 })
@@ -219,6 +221,20 @@ function copy(phone, message) {
       width: 400
     })
   })
+}
+
+function share({title, text, url}) {
+  if (navigator.share) {
+    navigator.share({
+      title,
+      text,
+      url
+    })
+    .then(() => console.log('Успіх'))
+    .catch((err) => console.error(err));
+  } else {
+    alert('Поділитися неможливо: браузер не підтримує Web Share API');
+  }
 }
 
 async function deletePhone(phone) {
@@ -324,7 +340,7 @@ function addKeywords() {
       </s-btn>
     </template>
     <v-list class="s-list profile-list" :selectable="false" v-model:opened="vListModel">
-      <v-list-group value="phones" class="border-b" collapse-icon="" expand-icon="">
+      <v-list-group value="phones" collapse-icon="" expand-icon="">
         <template v-slot:activator="{ props }">
           <v-list-item v-bind="props">
             <template #prepend>
@@ -345,7 +361,7 @@ function addKeywords() {
             </div>
           </v-list-item>
         </template>
-        <VueDraggable v-model="phoneList" handle=".drag-icon">
+        <VueDraggable v-model="phoneList" handle=".drag-icon" class="border-b">
           <v-list-item
             v-for="phone in phoneList"
             :key="phone.id"
@@ -361,7 +377,7 @@ function addKeywords() {
           </v-list-item>
         </VueDraggable>
       </v-list-group>
-      <v-list-group value="emails" class="border-b" collapse-icon="" expand-icon="">
+      <v-list-group value="emails" collapse-icon="" expand-icon="">
         <template v-slot:activator="{ props }">
           <v-list-item v-bind="props">
             <template #prepend>
@@ -382,7 +398,7 @@ function addKeywords() {
             </div>
           </v-list-item>
         </template>
-        <VueDraggable v-model="emailList" handle=".drag-icon">
+        <VueDraggable v-model="emailList" handle=".drag-icon" class="border-b">
           <v-list-item
             v-for="email in emailList"
             :key="email.id"
@@ -429,9 +445,15 @@ function addKeywords() {
         </div>
       </v-list-group>
     </v-list>
-    <v-menu v-model="phoneMenu.status" :target="[x, y]">
+    <v-menu v-model="phoneMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
+          <v-list-item @click="share({title: phoneMenu.active.text})">
+            <template v-slot:prepend>
+              <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+            </template>
+            <v-list-item-title> ПОШИРИТИ </v-list-item-title>
+          </v-list-item>
           <v-list-item @click="copy(phoneMenu.active, phoneCopyMessage)">
             <template #prepend>
               <v-icon>mdi-content-copy</v-icon>
@@ -447,7 +469,7 @@ function addKeywords() {
         </v-list>
       </v-card>
     </v-menu>
-    <v-menu v-model="emailMenu.status" :target="[x, y]">
+    <v-menu v-model="emailMenu.status" :target="[x, y]" z-index="2401">
       <v-card width="170">
         <v-list class="s-list cursor-pointer text-uppercase">
           <v-list-item @click="openEditEmail(emailMenu.active)">
@@ -455,6 +477,12 @@ function addKeywords() {
               <v-icon>mdi-pencil</v-icon>
             </template>
             Редагувати
+          </v-list-item>
+          <v-list-item @click="share({title: emailMenu.active.text})">
+            <template v-slot:prepend>
+              <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
+            </template>
+            <v-list-item-title> ПОШИРИТИ </v-list-item-title>
           </v-list-item>
           <v-list-item @click="copy(emailMenu.active, emailCopyMessage)">
             <template #prepend>
@@ -499,7 +527,7 @@ function addKeywords() {
     <s-form
       title="Телефон"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="440"
       height="auto"
       variant="add"
       v-model="addPhoneVisible"
@@ -508,7 +536,7 @@ function addKeywords() {
     >
       <div class="phone-add">
         <div class="d-flex justify-center">
-          <s-phone-field v-model="newPhone" clipboard clearable :rules="newPhoneRules">
+          <s-phone-field v-model="newPhone" clipboard :rules="newPhoneRules">
           </s-phone-field>
         </div>
       </div>
@@ -562,7 +590,7 @@ function addKeywords() {
     max-height: calc(600px - 213px);
     overflow: auto;
 
-    @media (max-width: 767px) {
+    @media (max-width: 960px) {
       max-height: calc(100dvh - 214px);
     }
   }
@@ -586,12 +614,16 @@ function addKeywords() {
   opacity: 0 !important;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 960px) {
   .keyword-field {
     .v-field__input {
       height: calc(100dvh - 155px);
       min-height: calc(100dvh - 155px);
     }
+  }
+  .v-input {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }
 </style>

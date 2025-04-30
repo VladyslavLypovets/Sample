@@ -68,13 +68,13 @@ export default defineConfig({
           './useVirtualKeyboard': './src/composables/useVirtualKeyboard.js',
 
           // Utils
-          './callDuration': './src/utils/callDuration.js',
           './emojis': './src/utils/emojis.js',
           './highlightHtml': './src/utils/highlightHtml.js',
           './keywordChecker': './src/utils/keywordChecker.js',
-          './timeAgo': './src/utils/timeAgo.js',
+          './time': './src/utils/time.js',
           './cleanText': './src/utils/cleanText.js',
-          './phoneFormat': './src/utils/phoneFormat.js'
+          './phoneFormat': './src/utils/phoneFormat.js',
+          './address': './src/utils/address'
         },
         shared: ['vue', 'vuetify', '@vueuse/core', 'vue3-apexcharts']
       }),
