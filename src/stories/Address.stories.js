@@ -8,7 +8,8 @@ import {
     removePrepositions,
     abbreviateAddress,
     normalizeAddressTypes,
-    normalizeSTAddressTypes
+    normalizeSTAddressTypes,
+    normalizeHyphenatedPlaceNames
 } from '@/utils/address'
 
 export default {
@@ -256,4 +257,32 @@ export const normalizeSTAddressTypesExample = {
     }
 }
 
-
+export const normalizeHyphenatedPlaceNamesExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizeHyphenatedPlaceNames(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeHyphenatedPlaceNames"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `Хмельницька обл., кам'янця-подільського, просп. Грушевського, 2/7\nХмельницька обл., могилева-подільського р-н, с. Смотрич\nвул. Шевченка, 5 білгорода-дністровського\nкаменя-каширського р-н, вул. Центральна, 10\nновограда-волинського, площа Ринок, 3\nбілгород - дністровський\nКАМЯНЕЦЬ-ПОДІЛЬСЬКИЙ\nкамінькаширський\nмогилів подільський\nновоградволинський\nХмельницька обл., просп. Грушевського, 2/7, м. Кам'янець-Подільський\nс. Смотрич, Кам'янець-Подільський р-н, вул. Героїв Майдану\nвул. Татарська, 8, Кам'янець-Подільський р-н хмельницької області\nпросп. Миру, Білгород-Дністровський р-н, м. Білгород-Дністровський\nКамінь-Каширський р-н, буд. 30, м. Камінь-Каширський\nвул. Татарська, 8 кам'янця-подільського кам’янець-подільського хмельницької області\nновограда-волинського РАЙОН вул. Шевченка\nкамянець-подільський, Хмельницька обл., вул. Гагаріна\nОдеська обл., БІЛГОРОД-ДНІСТРОВСЬКОГО, вул. Пушкіна\nМогилів-Подільський, Вінницька обл., МОГИЛЕВА-ПОДІЛЬСЬКОГО Р-Н`
+    },
+    name: 'normalizeHyphenatedPlaceNames',
+    parameters: {
+      docs: { source: { code: `normalizeHyphenatedPlaceNames(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
