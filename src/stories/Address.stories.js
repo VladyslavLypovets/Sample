@@ -7,7 +7,8 @@ import {
     normalizeBuildingLetter,
     removePrepositions,
     abbreviateAddress,
-    normalizeAddressTypes
+    normalizeAddressTypes,
+    normalizeSTAddressTypes
 } from '@/utils/address'
 
 export default {
@@ -221,6 +222,36 @@ export const normalizeAddressTypesExample = {
     name: 'normalizeAddressTypes',
     parameters: {
       docs: { source: { code: `normalizeAddressTypes(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizeSTAddressTypesExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizeSTAddressTypes(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeSTAddressTypes"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `СТ Весна, ділянка 12\nСТ Сонячне, 5-а лінія, буд. 3\nст. Київ-Пасажирський\nСТ Славутич, поблизу ст. Фастів\nСТ. Дарниця, СТ Надія, ділянка 8\nзупинний пункт ст.Боярка\nст. Одеса-Головна\nСТ.Харків\nмісто Одеса`
+    },
+    name: 'normalizeSTAddressTypes',
+    parameters: {
+      docs: { source: { code: `normalizeSTAddressTypes(address)`, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
 }

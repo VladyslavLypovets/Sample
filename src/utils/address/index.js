@@ -5,6 +5,7 @@ import {normalizeBuildingLetter} from './normalizeBuildingLetter'
 import {removePrepositions} from './removePrepositions'
 import {abbreviateAddress} from './abbreviateAddress'
 import {normalizeAddressTypes} from './normalizeAddressTypes'
+import {normalizeSTAddressTypes} from './normalizeSTAddressTypes'
 
 export {
     resolveMSLetterAmbiguity,
@@ -13,5 +14,6 @@ export {
     normalizeBuildingLetter,
     removePrepositions,
     abbreviateAddress,
-    normalizeAddressTypes
+    normalizeAddressTypes,
+    normalizeSTAddressTypes
 }
