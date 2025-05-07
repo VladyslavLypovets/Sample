@@ -697,22 +697,30 @@ const districts = [
 export function normalizeDistrictNames(address) {
     const parts = address.split(',')
 
-    return parts
+    const processed = parts
         .map( part => {
                 const lower = part.toLowerCase()
                 const except = !!exceptionAddressTypes.find(type => lower.includes(type.name))
                 if (except) {
                     return part
                 }
-                const district = districts.find(district => lower.includes(district.genitiveDistrictName))
+                const district = districts.find(district => lower.includes(district.genitiveDistrictName) || lower.includes(district.nominativeDistrictName))
                 if (district) {
-                    return lower.replace(
+                    const time =  lower.replace(
                         district.genitiveDistrictName,
-                        district.nominativeDistrictName.charAt(0).toUpperCase() + district.nominativeDistrictName.slice(1)
-                    )
+                        district.nominativeDistrictName
+                    ).replace(
+                        district.nominativeDistrictName,
+                        ''
+                    ).replace('р-н', '')
+                    + ` ${district.nominativeDistrictName.charAt(0).toUpperCase()}${district.nominativeDistrictName.slice(1)} р-н`
+                    return time
                 }
                 return part
             }
         )
-        .join(',')
+        const without = processed.filter(part => !part.includes('р-н'))
+        const contain = processed.filter(part => part.includes('р-н'))
+
+        return [...without, ...contain].join(', ').replace(/[\s]{1,}/g, ' ')
 } 
