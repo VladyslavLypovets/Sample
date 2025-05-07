@@ -9,7 +9,15 @@ import {
     abbreviateAddress,
     normalizeAddressTypes,
     normalizeSTAddressTypes,
-    normalizeHyphenatedPlaceNames
+    normalizeHyphenatedPlaceNames,
+    normalizeUnclearPlaceNames,
+    normalizeDistrictNames,
+    normalizeRegionNames,
+    normalizeCityNames,
+    normalizeCountryName,
+    normalizePostalCode,
+    convertMultiLetterUpperCaseToLower,
+    capitalizeLongWords
 } from '@/utils/address'
 
 export default {
@@ -278,11 +286,252 @@ export const normalizeHyphenatedPlaceNamesExample = {
         `
     }),
     args: {
-         text: `Хмельницька обл., кам'янця-подільського, просп. Грушевського, 2/7\nХмельницька обл., могилева-подільського р-н, с. Смотрич\nвул. Шевченка, 5 білгорода-дністровського\nкаменя-каширського р-н, вул. Центральна, 10\nновограда-волинського, площа Ринок, 3\nбілгород - дністровський\nКАМЯНЕЦЬ-ПОДІЛЬСЬКИЙ\nкамінькаширський\nмогилів подільський\nновоградволинський\nХмельницька обл., просп. Грушевського, 2/7, м. Кам'янець-Подільський\nс. Смотрич, Кам'янець-Подільський р-н, вул. Героїв Майдану\nвул. Татарська, 8, Кам'янець-Подільський р-н хмельницької області\nпросп. Миру, Білгород-Дністровський р-н, м. Білгород-Дністровський\nКамінь-Каширський р-н, буд. 30, м. Камінь-Каширський\nвул. Татарська, 8 кам'янця-подільського кам’янець-подільського хмельницької області\nновограда-волинського РАЙОН вул. Шевченка\nкамянець-подільський, Хмельницька обл., вул. Гагаріна\nОдеська обл., БІЛГОРОД-ДНІСТРОВСЬКОГО, вул. Пушкіна\nМогилів-Подільський, Вінницька обл., МОГИЛЕВА-ПОДІЛЬСЬКОГО Р-Н`
+        //  text: `Хмельницька обл., кам'янця-подільського, просп. Грушевського, 2/7\nХмельницька обл., могилева-подільського р-н, с. Смотрич\nвул. Шевченка, 5 білгорода-дністровського\nкаменя-каширського р-н, вул. Центральна, 10\nновограда-волинського, площа Ринок, 3\nвул. Татарська, 8, Кам'янець-Подільський р-н хмельницької області\nпросп. Миру, Білгород-Дністровський р-н, м. Білгород-Дністровський\nКамінь-Каширський р-н, буд. 30, м. Камінь-Каширський\nвул. Татарська, 8 кам'янця-подільського кам’янець-подільського хмельницької області\nновограда-волинського РАЙОН вул. Шевченка\nкамянець-подільський, Хмельницька обл., вул. Гагаріна\nОдеська обл., БІЛГОРОД-ДНІСТРОВСЬКОГО, вул. Пушкіна\nМогилів-Подільський, Вінницька обл., МОГИЛЕВА-ПОДІЛЬСЬКОГО Р-Н`
+         text: `вул. Татарська, 8, кам'янець-подільського, хмельницької області, кам'янця-подільського`
     },
     name: 'normalizeHyphenatedPlaceNames',
     parameters: {
       docs: { source: { code: `normalizeHyphenatedPlaceNames(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizeUnclearPlaceNamesExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizeUnclearPlaceNames(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeUnclearPlaceNames"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `Хмельницька обл., м. хмельницького, вул. Шевченка, 5\nвул. Центральна, 10, кропивницького р-н, Хмельницька обл.`
+    },
+    name: 'normalizeUnclearPlaceNames',
+    parameters: {
+      docs: { source: { code: `normalizeUnclearPlaceNames(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizeDistrictNamesExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizeDistrictNames(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeDistrictNames"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `Київський р-н, просп. Донецький, 45, м. Київ, донецького`
+    },
+    name: 'normalizeDistrictNames',
+    parameters: {
+      docs: { source: { code: `normalizeDistrictNames(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizeRegionNamesExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizeRegionNames(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeRegionNames"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `Україна, 37300, полтавської, Миргородський р-н, м. Гадяч, вул. полтавської битви, будинок 2`
+    },
+    name: 'normalizeRegionNames',
+    parameters: {
+      docs: { source: { code: `normalizeRegionNames(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizeCityNamesExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizeCityNames(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeCityNames"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `Україна, 37300, криворізька обл., м. кривого рогу, Лесі Українки, будинок 2, с. кривого рогу`
+    },
+    name: 'normalizeCityNames',
+    parameters: {
+      docs: { source: { code: `normalizeCityNames(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizeCountryNameExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizeCountryName(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizeCountryName"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `Україна, 37300, криворізька обл., м. кривого рогу, Лесі Українки, будинок 2, с. кривого рогу`
+    },
+    name: 'normalizeCountryName',
+    parameters: {
+      docs: { source: { code: `normalizeCountryName(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const normalizePostalCodeExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => normalizePostalCode(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція normalizePostalCode"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `Україна, 37300, криворізька обл., м. кривого рогу, Лесі Українки, будинок 2, с. кривого рогу`
+    },
+    name: 'normalizePostalCode',
+    parameters: {
+      docs: { source: { code: `normalizePostalCode(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const convertMultiLetterUpperCaseToLowerExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => convertMultiLetterUpperCaseToLower(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція convertMultiLetterUpperCaseToLower"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `УКРАЇНА, 37300, Криворізька оБл., м. кривого рогу, Лесі Українки, БУДИНОК 2, с. кривого рогу`
+    },
+    name: 'convertMultiLetterUpperCaseToLower',
+    parameters: {
+      docs: { source: { code: `convertMultiLetterUpperCaseToLower(address)`, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'responsive' }
+    }
+}
+
+export const capitalizeLongWordsExample = {
+    render: (args) => ({
+        components: {VTextarea},
+        setup() {
+            const text = ref(args.text)
+            const func = () => {
+                text.value = text.value.split('\n').map(str => capitalizeLongWords(str)).join('\n')
+            }
+            return { args, func, text }
+        },
+        template: `
+            <div class="d-flex align-center">
+                <s-btn icon="mdi-pencil-outline" @click="func" />
+                <v-textarea
+                    label="Функція capitalizeLongWords"
+                    v-model="text"
+                ></v-textarea>
+            </div>
+        `
+    }),
+    args: {
+         text: `україна, 37300, Криворізька обл., м. кривого рогу, Лесі Українки, будинок 2, с. кривого рогу`
+    },
+    name: 'capitalizeLongWords',
+    parameters: {
+      docs: { source: { code: `capitalizeLongWords(address)`, format: true, language: 'html' } },
       viewport: { defaultViewport: 'responsive' }
     }
 }
