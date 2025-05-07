@@ -77,18 +77,45 @@ export function normalizeHyphenatedPlaceNames(text) {
           return `${prefix}${replacement}${suffix}`;
         } else if (item.addressType === 'р-н') {
           const hasRn = match.toLowerCase().includes('р-н');
-          const replacement = hasRn ? item.nominativeName : `${item.nominativeName} р-н`;
+          const replacement = hasRn ? item.nominativeName : `${item.nominativeName} р-н,`;
           return `${prefix}${replacement}${suffix}`;
         }
         return match;
       });
     });
+
+
+  // Крок 3: Переміщення міст на початок, районів в кінець
+  const cities = [];
+  const districts = [];
+  const otherParts = [];
   
-    
-    
-    return normalizedText;
-  };
+  // Розділяємо текст на частини по комах
+  const parts = normalizedText.split(',').map(part => part.trim()).filter(part => part);
   
-//   const inputText = "Хмельницька обл., кам'янця-подільського, просп. Грушевського, 2/7";
-//   const normalizedText = normalizeHyphenatedPlaceNames(inputText, hyphenatedPlaceNames);
-//   console.log(normalizedText);
+  parts.forEach(part => {
+    let isCity = false;
+    let isDistrict = false;
+    
+    // Перевіряємо чи це місто
+    if (part.includes('м.')) {
+        cities.push(part);
+        return
+    }
+    if (part.includes('р-н')) {
+        districts.push(part);
+        return
+    }
+    otherParts.push(part);
+    return
+  });
+
+  // Складаємо новий текст
+  let reorderedText = [...cities, ...otherParts, ...districts].join(', ');
+  
+  // Виправляємо подвійні коми
+  reorderedText = reorderedText.replace(/,\s*,/g, ',');
+  
+  return reorderedText;
+  
+};

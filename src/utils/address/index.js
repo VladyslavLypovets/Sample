@@ -7,6 +7,14 @@ import {abbreviateAddress} from './abbreviateAddress'
 import {normalizeAddressTypes} from './normalizeAddressTypes'
 import {normalizeSTAddressTypes} from './normalizeSTAddressTypes'
 import {normalizeHyphenatedPlaceNames} from './normalizeHyphenatedPlaceNames'
+import {normalizeUnclearPlaceNames} from './normalizeUnclearPlaceNames'
+import {normalizeDistrictNames} from './normalizeDistrictNames'
+import {normalizeRegionNames} from './normalizeRegionNames'
+import {normalizeCityNames} from './normalizeCityNames'
+import {normalizeCountryName} from './normalizeCountryName'
+import {normalizePostalCode} from './normalizePostalCode'
+import {convertMultiLetterUpperCaseToLower} from './convertMultiLetterUpperCaseToLower'
+import {capitalizeLongWords} from './capitalizeLongWords'
 
 export {
     resolveMSLetterAmbiguity,
@@ -17,5 +25,13 @@ export {
     abbreviateAddress,
     normalizeAddressTypes,
     normalizeSTAddressTypes,
-    normalizeHyphenatedPlaceNames
+    normalizeHyphenatedPlaceNames,
+    normalizeUnclearPlaceNames,
+    normalizeDistrictNames,
+    normalizeRegionNames,
+    normalizeCityNames,
+    normalizeCountryName,
+    normalizePostalCode,
+    convertMultiLetterUpperCaseToLower,
+    capitalizeLongWords
 }
