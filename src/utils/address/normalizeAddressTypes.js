@@ -252,7 +252,7 @@ export const typesWithoutDot = [
 export function normalizeAddressTypes(address) {
     if (!address || typeof address !== 'string') return address;    
 
-    return address.split(' ')
+    return address.trim().split(/\s+/)
         // додаєм пробіл в таких випадках р-н.Галицький і жк.Заріччя
         .map(word => {
             const founded = [...typesWithDot, ...typesWithoutDot].find(type => word.toLocaleLowerCase().startsWith(type + '.'))
@@ -263,7 +263,7 @@ export function normalizeAddressTypes(address) {
             return `${founded}. ${word.slice(length, word.length)}`
         })
         .join(' ')
-        .split(' ')
+        .split(/\s+/)
         .map(word => {
             const lower = word.toLowerCase();
             const withoutEndSymbol = lower.replace(/[.,:;!?…]$/, "")
