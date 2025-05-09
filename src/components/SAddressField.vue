@@ -126,6 +126,7 @@ function inputFormat(text) {
     result = normalizePostalCode(result)
     result = convertMultiLetterUpperCaseToLower(result)
     result = capitalizeLongWords(result)
+    result = removeExtraSpaces(result)
     return result
 }
 
