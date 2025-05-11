@@ -159,10 +159,11 @@ export function normalizeRegionNames(address) {
                 if (except) {
                     return part
                 }
-                const region = regions.find(region => lower.includes(region.genitiveRegionName))
+                const region = regions.find(region => lower.includes(region.genitiveRegionName) || lower.includes(region.nominativeRegionName))
                 if (region) {
+                    const regex = new RegExp(`(${region.genitiveRegionName}|${region.nominativeRegionName})`, 'gi');
                     const result = lower.replace(
-                        region.genitiveRegionName,
+                      regex,
                         region.nominativeRegionName.charAt(0).toUpperCase() + region.nominativeRegionName.slice(1)
                     ).trim()
                     return result.includes('обл')

@@ -10,7 +10,15 @@ const exceptionAddressTypes = [
     {
         "id": 3,
         "name": "с-ще"
-    }
+    },
+    {
+        "id": 4,
+        "name": "обл."
+    },
+    {
+        "id": 5,
+        "name": "р-н"
+    },
 ]
 const cities = [
     {
@@ -528,11 +536,12 @@ export function normalizeCityNames(address) {
                 if (except) {
                     return part
                 }
-                const city = cities.find(city => lower.includes(city.genitiveCityName.toLowerCase()))
+                const city = cities.find(city => lower.includes(city.genitiveCityName.toLowerCase()) || lower.includes(city.nominativeCityName.toLowerCase()))
                 
                 if (city) {
+                    const regex = new RegExp(`(${city.genitiveCityName.toLowerCase()}|${city.nominativeCityName.toLowerCase()})`, 'gi');
                     const result = lower.replace(
-                        city.genitiveCityName.toLowerCase(),
+                        regex,
                         city.nominativeCityName
                     )
                     return result.includes('м.')
@@ -547,6 +556,6 @@ export function normalizeCityNames(address) {
       const without = processed.filter(part => !part.includes('м.'))
       const contain = processed.filter(part => part.includes('м.'))
 
-      return [...contain, ...without].join(', ')
+      return [...contain, ...without].join(', ').replace(/[\s]{1,}/g, ' ')
 
 }
