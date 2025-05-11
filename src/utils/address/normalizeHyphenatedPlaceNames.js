@@ -138,7 +138,6 @@ export function normalizeHyphenatedPlaceNames(text) {
         const includePlaceMark = lowerMatch.includes('р-н') || lowerMatch.includes('м.')
         if (includePlaceMark) {
           replaceParts.push(`${prefix}${lowerMatch.includes('м.') ? 'м. ' : ''}${item.nominativeName} ${lowerMatch.includes('р-н') ? 'р-н' : ''}${suffix}`)
-          console.log()
           return ''
         }
 
