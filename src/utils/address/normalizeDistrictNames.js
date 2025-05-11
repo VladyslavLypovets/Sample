@@ -722,5 +722,5 @@ export function normalizeDistrictNames(address) {
         const without = processed.filter(part => !part.includes('р-н'))
         const contain = processed.filter(part => part.includes('р-н'))
 
-        return [...without, ...contain].join(', ').replace(/[\s]{1,}/g, ' ')
+        return [...without, ...contain].join(', ').replace(/[\s]{1,}/g, ' ').replaceAll(' ,', ',').replace(/[,]{1,}/g, ',')
 } 

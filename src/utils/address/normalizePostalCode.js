@@ -21,5 +21,5 @@ export function normalizePostalCode(address) {
       .trim();
     
     // Додаємо поштовий код в кінець з комою перед ним
-    return `${newAddress}, ${postalCode}`.replace(/, ,/g, ',');
+    return `${newAddress}, ${postalCode}`.replaceAll(' ,', ',').replace(/[,]{1,}/g, ',').replace(/[\s]{1,}/g, ' ').trim();
   }
