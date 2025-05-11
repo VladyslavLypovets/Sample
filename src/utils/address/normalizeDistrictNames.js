@@ -704,16 +704,16 @@ export function normalizeDistrictNames(address) {
                 if (except) {
                     return part
                 }
-                const district = districts.find(district => lower.includes(district.genitiveDistrictName) || lower.includes(district.nominativeDistrictName))
+                const district = districts.find(district => lower.includes(' ' + district.genitiveDistrictName) || lower.includes(' ' + district.nominativeDistrictName))
                 if (district) {
                     const time =  lower.replace(
-                        district.genitiveDistrictName,
+                         district.genitiveDistrictName,
                         district.nominativeDistrictName
                     ).replace(
                         district.nominativeDistrictName,
                         ''
                     ).replace('р-н', '')
-                    + ` ${district.nominativeDistrictName.charAt(0).toUpperCase()}${district.nominativeDistrictName.slice(1)} р-н`
+                    + `, ${district.nominativeDistrictName.charAt(0).toUpperCase()}${district.nominativeDistrictName.slice(1)} р-н`
                     return time
                 }
                 return part
