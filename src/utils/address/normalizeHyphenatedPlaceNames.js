@@ -162,7 +162,7 @@ export function normalizeHyphenatedPlaceNames(text) {
       })
     });
 
-    let result = normalizedText.replaceAll(' ,', ',').replace(/[,]{1,}/g, ',').trim()
+    let result = normalizedText
     const length = result.length
     if (result[length - 1] === ',') {
       result = result.slice(0, length - 1)
@@ -171,6 +171,6 @@ export function normalizeHyphenatedPlaceNames(text) {
       result = result.slice(1)
     }
   
-  return result;
+  return result.replaceAll(' ,', ',').replace(/[,]{1,}/g, ',').replace(/[\s]{1,}/g, ' ').trim();
   
 };

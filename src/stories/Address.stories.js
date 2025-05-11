@@ -406,7 +406,7 @@ export const normalizeCityNamesExample = {
         `
     }),
     args: {
-         text: `Україна, 37300, криворізька обл., м. кривого рогу, Лесі Українки, будинок 2, с. кривого рогу`
+         text: `вул. Бороховича м. Гадяч Полтавською обл., Миргородський р-н`
     },
     name: 'normalizeCityNames',
     parameters: {
