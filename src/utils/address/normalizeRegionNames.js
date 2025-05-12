@@ -151,31 +151,31 @@ const regions = [
 export function normalizeRegionNames(address) {
     const parts = address.split(',')
       .map(part => part.trim())
+    let region;
 
     const processed = parts
-        .map(part => {
-                const lower = part.toLowerCase()
-                const except = !!exceptionAddressTypes.find(type => lower.includes(type.name))
-                if (except) {
-                    return part
-                }
-                const region = regions.find(region => lower.includes(region.genitiveRegionName) || lower.includes(region.nominativeRegionName))
-                if (region) {
-                    const regex = new RegExp(`(${region.genitiveRegionName}|${region.nominativeRegionName})`, 'gi');
-                    const result = lower.replace(
-                      regex,
-                        region.nominativeRegionName.charAt(0).toUpperCase() + region.nominativeRegionName.slice(1)
-                    ).trim()
-                    return result.includes('обл')
-                        ? result
-                        : result + ' обл.'
-                }
-                return part
+      .map(part => {
+          const lower = part.toLowerCase()
+          const except = !!exceptionAddressTypes.find(type => lower.includes(type.name))
+          if (except) {
+              return part
+          }
+          region = region || regions.find(region => lower.includes(region.genitiveRegionName) || lower.includes(region.nominativeRegionName))
+          if (region) {
+              const regex = new RegExp(`(${region.genitiveRegionName}|${region.nominativeRegionName})`, 'gi');
+              const result = lower.replace(
+                regex,
+                ''
+              )
+              .trim()
+              .replace('обл.', '')
+              return result
             }
+            return part
+          }
         )
-  
-      const without = processed.filter(part => !part.includes('обл.'))
-      const contain = processed.filter(part => part.includes('обл.'))
-
-      return [...without, ...contain].join(', ')
+      if (region) {
+        return processed.join(', ') + `, ${region.nominativeRegionName.charAt(0).toUpperCase()}${region.nominativeRegionName.slice(1)} обл.`
+      }
+      return processed.join(', ')
 }
