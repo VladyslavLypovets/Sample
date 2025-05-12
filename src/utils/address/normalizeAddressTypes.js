@@ -263,6 +263,7 @@ export function normalizeAddressTypes(address) {
             return `${founded}. ${word.slice(length, word.length)}`
         })
         .join(' ')
+        .replaceAll(',', ' ,')
         .split(/\s+/)
         .map(word => {
             const lower = word.toLowerCase();
@@ -274,4 +275,6 @@ export function normalizeAddressTypes(address) {
             }
             return word
         }).join(' ')
+
+        .replaceAll(' ,', ',')
 }

@@ -376,7 +376,7 @@ export const normalizeRegionNamesExample = {
         `
     }),
     args: {
-         text: `Україна, 37300, полтавської, Миргородський р-н, м. Гадяч, вул. полтавської битви, будинок 2`
+         text: `вул. бороховича, м. гадяч, полтавської обл., Миргородський р-н`
     },
     name: 'normalizeRegionNames',
     parameters: {

@@ -4,7 +4,7 @@ export function resolveMSLetterAmbiguity(address) {
   });
 
   address = address.replace(/(^|,\s*|\s)([мсМС])(\s)(?=[^\s])/g, (fullMatch, separator, letter, space) => {
-    return separator + letter.toLowerCase() + '. ';
+    return separator + ', ' + letter.toLowerCase() + '. ';
   });
 
   return address;

@@ -886,15 +886,13 @@ export function normalizeCityNames(address) {
                 if (except) {
                     return part
                 }
-                console.log(lower)
                 city = city || cities.find(city => {
                     const regex = new RegExp(`(${city.genitiveCityName.toLowerCase()}|${city.nominativeCityName.toLowerCase()})(\s|,| |$)`, 'gi')
                     return lower.match(regex)
                 }) 
-                console.log(city)
                 
                 if (city) {
-                    const regex = new RegExp(`(м. )?(${city.genitiveCityName.toLowerCase()}|${city.nominativeCityName.toLowerCase()})`, 'gi');
+                    const regex = new RegExp(`(м. )?(${city.genitiveCityName.toLowerCase()}|${city.nominativeCityName.toLowerCase()})(\s|,| |$)`, 'gi');
                     const result = part.replace(
                         regex,
                         ''
