@@ -5,11 +5,12 @@ import VComboboxPrependIcon from './examples/VCombobox-prependIcon.vue?raw'
 import VComboboxAppendIcon from './examples/VCombobox-appendIcon.vue?raw'
 import VComboboxTagsSearchExample from './examples/VCombobox-tagsSearchExample.vue'
 import VComboboxTagsSearch from './examples/VCombobox-tagsSearch.vue?raw'
+import SForm from '@/components/SForm.vue'
 
 export default {
   title: 'SLON/INPUTS/v-combobox',
   component: VCombobox,
-  subcomponents: { VIcon }
+  subcomponents: { VIcon, SForm }
 }
 
 export const Basic = {
@@ -252,6 +253,35 @@ export const TagsSearch = {
     `
   }),
   name: 'TagsSearch',
+  parameters: {
+    docs: { source: { code: VComboboxTagsSearch, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const TagsSearchInForm = {
+  render: (args) => ({
+    components: { VComboboxTagsSearchExample, SForm },
+    setup() {
+      return { args }
+    },
+    template: `
+      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="save">
+  
+        <!-- шаблон для активатора -->
+        <template #activator="{ props }">
+          <s-btn v-bind="props">Кнопка</s-btn>
+        </template>
+
+        <!--контейнер вмісту форми -->
+        <div>
+          <VComboboxTagsSearchExample v-bind="args"></VComboboxTagsSearchExample>
+        </div>
+
+      </s-form>
+    `
+  }),
+  name: 'TagsSearchInForm',
   parameters: {
     docs: { source: { code: VComboboxTagsSearch, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
