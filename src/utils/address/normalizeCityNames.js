@@ -160,7 +160,7 @@ const cities = [
     },
     {
     "id": 30,
-    "genitiveCityName": "Івано-Франківська",
+    "genitiveCityName": "Івано-Франківськ",
     "nominativeCityName": "Івано-Франківськ"
     },
     {
@@ -238,11 +238,11 @@ const cities = [
     "genitiveCityName": "Єнакієвого",
     "nominativeCityName": "Єнакієве"
     },
-    {
-    "id": 46,
-    "genitiveCityName": "Кам'янця-Подільського",
-    "nominativeCityName": "Кам'янець-Подільський"
-    },
+    // {
+    // "id": 46,
+    // "genitiveCityName": "Кам'янця-Подільського",
+    // "nominativeCityName": "Кам'янець-Подільський"
+    // },
     {
     "id": 47,
     "genitiveCityName": "Костянтинівки",
@@ -488,11 +488,11 @@ const cities = [
     "genitiveCityName": "Фастова",
     "nominativeCityName": "Фастів"
     },
-    {
-    "id": 96,
-    "genitiveCityName": "Білгорода-Дністровського",
-    "nominativeCityName": "Білгород-Дністровський"
-    },
+    // {
+    // "id": 96,
+    // "genitiveCityName": "Білгорода-Дністровського",
+    // "nominativeCityName": "Білгород-Дністровський"
+    // },
     {
     "id": 97,
     "genitiveCityName": "Горішніх Плавнів",
@@ -545,7 +545,7 @@ const cities = [
   { "id": 130, "genitiveCityName": "Вишневого", "nominativeCityName": "Вишневе" },
   { "id": 131, "genitiveCityName": "Нетішина", "nominativeCityName": "Нетішин" },
   { "id": 132, "genitiveCityName": "Славути", "nominativeCityName": "Славута" },
-  { "id": 133, "genitiveCityName": "Могилева-Подільського", "nominativeCityName": "Могилів-Подільський" },
+//   { "id": 133, "genitiveCityName": "Могилева-Подільського", "nominativeCityName": "Могилів-Подільський" },
   { "id": 134, "genitiveCityName": "Обухова", "nominativeCityName": "Обухів" },
   { "id": 135, "genitiveCityName": "Златополя", "nominativeCityName": "Златопіль" },
   { "id": 136, "genitiveCityName": "Куп'янська", "nominativeCityName": "Куп'янськ" },
@@ -765,7 +765,7 @@ const cities = [
   { "id": 350, "genitiveCityName": "Іллінців", "nominativeCityName": "Іллінці" },
   { "id": 351, "genitiveCityName": "Помічної", "nominativeCityName": "Помічна" },
   { "id": 352, "genitiveCityName": "Олевська", "nominativeCityName": "Олевськ" },
-  { "id": 353, "genitiveCityName": "Камня-Каширського", "nominativeCityName": "Камінь-Каширський" },
+//   { "id": 353, "genitiveCityName": "Камня-Каширського", "nominativeCityName": "Камінь-Каширський" },
   { "id": 354, "genitiveCityName": "Татарбунарів", "nominativeCityName": "Татарбунари" },
   { "id": 355, "genitiveCityName": "Погребища", "nominativeCityName": "Погребище" },
   { "id": 356, "genitiveCityName": "Мар'їнки", "nominativeCityName": "Мар'їнка" },
