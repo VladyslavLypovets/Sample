@@ -17,7 +17,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: 'Україна, 76018, Івано-Франківська область, Івано-Франківськ, Вулиця ЄВГЕНА КОНОВАЛЬЦЯ, будинок 132',
+    modelValue: 'могилів-подільського',
     maxWidth: '100%'
   },
   parameters: {

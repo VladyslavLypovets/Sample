@@ -15,6 +15,8 @@ import {normalizeCountryName} from './normalizeCountryName'
 import {normalizePostalCode} from './normalizePostalCode'
 import {convertMultiLetterUpperCaseToLower} from './convertMultiLetterUpperCaseToLower'
 import {capitalizeLongWords} from './capitalizeLongWords'
+import {normalizeKyivDistrictNames} from './normalizeKyivDistrictNames'
+import {capitalizePartAfterDash} from './capitalizePartAfterDash'
 
 export {
     resolveMSLetterAmbiguity,
@@ -33,5 +35,7 @@ export {
     normalizeCountryName,
     normalizePostalCode,
     convertMultiLetterUpperCaseToLower,
-    capitalizeLongWords
+    capitalizeLongWords,
+    normalizeKyivDistrictNames,
+    capitalizePartAfterDash
 }

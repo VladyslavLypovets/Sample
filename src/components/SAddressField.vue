@@ -23,7 +23,9 @@ import {
     normalizeCountryName,
     normalizePostalCode,
     convertMultiLetterUpperCaseToLower,
-    capitalizeLongWords
+    capitalizeLongWords,
+    normalizeKyivDistrictNames,
+    capitalizePartAfterDash
 } from '@/utils/address'
 import { useDisplay } from 'vuetify'
 
@@ -109,7 +111,9 @@ function inputFormat(text) {
     result = normalizeQuotes(result)
     result = normalizeApostrophes(result)
     result = replaceDashesInWords(result)
+    result = result.replaceAll(' - ', '-')
     result = resolveMSLetterAmbiguity(result)
+    result = normalizeKyivDistrictNames(result)
     result = resolveVULetterAmbiguity(result)
     result = formatBuildingLetters(result)
     result = normalizeBuildingLetter(result)
@@ -126,6 +130,7 @@ function inputFormat(text) {
     result = normalizePostalCode(result)
     result = convertMultiLetterUpperCaseToLower(result)
     result = capitalizeLongWords(result)
+    result = capitalizePartAfterDash(result)
     result = removeExtraSpaces(result)
     return result
 }
