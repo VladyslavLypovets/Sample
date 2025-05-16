@@ -14,7 +14,8 @@ import {
   VCardTitle,
   VCardText,
   VListGroup,
-  VBtn
+  VBtn,
+  VMenu
 } from 'vuetify/lib/components/index.mjs'
 import SForm from '@/components/SForm.vue'
 import VListTextTitle from './examples/VList-text-title.vue?raw'
@@ -39,6 +40,8 @@ import VListExpasionGroup from './examples/VList-expasion-group.vue?raw'
 import VListExpasionWithoutCardTitle  from './examples/VList-expasion-withoutcardtitle.vue?raw'
 import VListFormSwitch from './examples/VList-form-switch.vue?raw'
 import VListFormRadio from './examples/VList-form-radio.vue?raw'
+import VListAvatarSwitchTitleSubtitleMenuExample from './examples/VListAvatarSwitchTitleSubtitleMenu.vue?raw'
+import VListAvatarSwitchTitleSubtitleMenu from './examples/VListAvatarSwitchTitleSubtitleMenu.vue'
 
 
 export default {
@@ -55,7 +58,8 @@ export default {
     VRadio,
     VAvatar,
     VImg,
-    VBtn
+    VBtn,
+    VListAvatarSwitchTitleSubtitleMenu
   }
 }
 
@@ -857,6 +861,22 @@ export const AvatarSwitchTitleSubtitle = {
   name: 'avatarList (Switch & Avatar & Title & Subtitle)',
   parameters: {
     docs: { source: { code: VListAvatarSwitchTitleSubtitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const AvatarSwitchTitleSubtitleMenu = {
+  render: (args) => ({
+    components: {
+      VListAvatarSwitchTitleSubtitleMenu
+    },
+    template: `
+        <VListAvatarSwitchTitleSubtitleMenu />
+    `
+  }),
+  name: 'avatarHoverList (Switch & Avatar & Title & Subtitle & Hover menu)',
+  parameters: {
+    docs: { source: { code: VListAvatarSwitchTitleSubtitleMenuExample, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
