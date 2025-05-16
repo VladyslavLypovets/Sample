@@ -42,7 +42,8 @@ function onBlur() {
 
 <template>
   
-  <v-text-field 
+  <v-text-field
+    id="uniqIdHere"
     ref="field"
     v-model="model"
     label="Лейбл"

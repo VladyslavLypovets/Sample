@@ -41,6 +41,7 @@ function onBlur() {
 
   <v-textarea
     ref="field"
+    id="addUniqIdHere"
     v-model="model"
     label="Лейбл"
     hint="Текст підказки"
