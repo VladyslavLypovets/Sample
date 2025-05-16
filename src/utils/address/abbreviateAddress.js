@@ -531,7 +531,7 @@ const addressAbbreviations = {
 export function abbreviateAddress(address) {
     let result = address;
     for (const [fullPhrase, abbreviation] of Object.entries(addressAbbreviations)) {
-        const regex = new RegExp(`([\\.,;!?\\s^]|^)${fullPhrase}([\\.,;!?\\s$]|$)`, 'gi');
+        const regex = new RegExp(`([\\.,;!?\\s^]|^)${fullPhrase}([\\.,;!?\\s)$]|$)`, 'gi');
         result = result.replaceAll(regex, (match, before, after) => {
             return before + abbreviation + after;
           })

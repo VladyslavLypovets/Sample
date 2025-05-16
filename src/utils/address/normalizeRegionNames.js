@@ -149,7 +149,7 @@ const regions = [
 ]
 
 export function normalizeRegionNames(address) {
-    const parts = address.split(',')
+    const parts = address.replace('обл.', 'обл.,').split(',')
       .map(part => part.trim())
     let region;
 
@@ -174,6 +174,7 @@ export function normalizeRegionNames(address) {
             return part
           }
         )
+        .filter(part => !!part)
       if (region) {
         return processed.join(', ') + `, ${region.nominativeRegionName.charAt(0).toUpperCase()}${region.nominativeRegionName.slice(1)} обл.`
       }

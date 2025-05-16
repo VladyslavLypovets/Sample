@@ -138,7 +138,7 @@ export function normalizeHyphenatedPlaceNames(text) {
         const includePlaceMark = lowerMatch.includes('р-н') || lowerMatch.includes('м.')
         if (includePlaceMark) {
           replaceParts.push(`${prefix}${lowerMatch.includes('м.') ? 'м. ' : ''}${item.nominativeName} ${lowerMatch.includes('р-н') ? 'р-н' : ''}${suffix}`)
-          return ''
+          return ','
         }
 
         if (item.addressType === 'м.') {
@@ -150,7 +150,7 @@ export function normalizeHyphenatedPlaceNames(text) {
           const hasRn = match.toLowerCase().includes('р-н');
           const replacement = hasRn ? item.nominativeName : `${item.nominativeName} р-н,`;
           replaceParts.push(`${prefix}${replacement}${suffix}`)
-          return ''
+          return ','
         } else if (item.addressType === null){
           return `${prefix}${item.nominativeName}${suffix}`
         }
