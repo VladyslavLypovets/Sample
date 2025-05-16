@@ -115,7 +115,7 @@ function highlightMatch (item, query) {
   </v-combobox>
 
   <!-- однорівневе меню -->
-  <v-menu activator="#show-tags-menu" location="end">
+  <v-menu activator="#show-tags-menu" location="end" attach>
     <v-list class="text-lowercase s-list cursor-pointer" max-height="384" width="160">
       <v-list-item v-for="(tag, index) in filters" :key="index" @click="searchByTag(tag)">{{ tag }}</v-list-item>
     </v-list>

@@ -258,32 +258,3 @@ export const TagsSearch = {
     viewport: { defaultViewport: 'responsive' }
   }
 }
-
-export const TagsSearchInForm = {
-  render: (args) => ({
-    components: { VComboboxTagsSearchExample, SForm },
-    setup() {
-      return { args }
-    },
-    template: `
-      <s-form title="Тайтл" cardTextClass="pa-2 ma-2" width="600" height="auto" variant="save">
-  
-        <!-- шаблон для активатора -->
-        <template #activator="{ props }">
-          <s-btn v-bind="props">Кнопка</s-btn>
-        </template>
-
-        <!--контейнер вмісту форми -->
-        <div>
-          <VComboboxTagsSearchExample v-bind="args"></VComboboxTagsSearchExample>
-        </div>
-
-      </s-form>
-    `
-  }),
-  name: 'TagsSearchInForm',
-  parameters: {
-    docs: { source: { code: VComboboxTagsSearch, format: true, language: 'html' } },
-    viewport: { defaultViewport: 'responsive' }
-  }
-}
