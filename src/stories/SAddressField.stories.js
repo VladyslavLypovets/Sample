@@ -17,7 +17,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: 'могилів-подільського',
+    modelValue: 'під. №2 вул. Кравчука м. Луцьку',
     maxWidth: '100%'
   },
   parameters: {
