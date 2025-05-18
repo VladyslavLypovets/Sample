@@ -2,7 +2,7 @@
 import {inject} from 'vue'
 
 const notify = inject('notify')
-const copyMessage = 'Текс Успішно скопійовано'
+const copyMessage = 'Текст успішно скопійовано'
 const orderText = 
 `🕒 20.04.2025 09:00 
 смт МАКАРІВ (макарівський р-н)
