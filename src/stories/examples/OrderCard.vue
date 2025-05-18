@@ -4,17 +4,21 @@ import {inject} from 'vue'
 
 const notify = inject('notify')
 const copyMessage = 'Текст успішно скопійовано'
-const orderTime = `🕒 20.04.2025 09:00`
+const orderTime = `🕒 20.04.2025 09:00 НД`
+const timeComment = `🤪 можуть замовити ⚔️ у різних постачальників!`
 const orderText = 
 `с. РУСАКИ (іванківський)
 37м³ B25P4F200W6М10.15(M350) 
 3осн зКОВ по 3753,13/3731,5 бн
 лоток 6м 200грн (4шт) вкл в м3 бн
 +380966275608 прб Андріан Савицький ІскКиївщина ПромБуд
++380961444444 слон Симоненко Саша Аудитор
 ПРИВАТНА БТФ ВАНТАЖБУД 1234567890
 #7286 #7288 #7297 оплачено повністю
 https://google.com/maps?q=50.412889, 30.644694`
-const orderFooter = `🏗️ стовпчастий фундамент, ℹ️ інт. 30хв`
+const orderConstructionAndInterval = `🏗️ стовпчастий фундамент, ℹ️ інт. 30хв`
+const orderComment = `💬 вантажитись на ковальській
+тест переноса строки`
 
 function share({title, text, url}) {
     if (navigator.share) {
@@ -81,6 +85,9 @@ function copyToClipboard(text, message) {
                     class="opacity-60"
                 />
             </div>
+            <span class="font-italic text-caption ml-3 text-medium-emphasis">
+                інтервал, коментар, форма оплати
+            </span>
         </div>
         <div class="menu">
             <s-btn id="parent-menu" icon="mdi-dots-vertical"></s-btn>
@@ -228,9 +235,10 @@ function copyToClipboard(text, message) {
                 </v-menu>
         </div>
         <div class="text-body-2 text-high-emphasis text-pre-wrap">
-            <div class="mb-1">{{ orderTime }}</div>
+            <div class="mb-1">{{ orderTime }}&ensp;{{ timeComment }}</div>
             <div class="mb-1">{{ orderText }}</div>
-            <div>{{ orderFooter }}</div>
+            <div>{{ orderConstructionAndInterval }}</div>
+            <div class="font-italic opacity-80">{{ orderComment }}</div>
         </div>
     </v-card>
 
