@@ -1,16 +1,20 @@
 <script setup>
+
 import {inject} from 'vue'
 
 const notify = inject('notify')
 const copyMessage = 'Текст успішно скопійовано'
+const orderTime = `🕒 20.04.2025 09:00`
 const orderText = 
-`🕒 20.04.2025 09:00 
-смт МАКАРІВ (макарівський р-н)
-31м³ B20P4F200W6(M250) З по 3780 нал
-Стац30м 10500 2г +2000сл.г нал
-Місце для замивки є
-+380982360209
-Загальна 127680грн`
+`с. РУСАКИ (іванківський)
+37м³ B25P4F200W6М10.15(M350) 
+3осн зКОВ по 3753,13/3731,5 бн
+лоток 6м 200грн (4шт) вкл в м3 бн
++380966275608 прб Андріан Савицький ІскКиївщина ПромБуд
+ПРИВАТНА БТФ ВАНТАЖБУД 1234567890
+#7286 #7288 #7297 оплачено повністю
+https://google.com/maps?q=50.412889, 30.644694`
+const orderFooter = `🏗️ стовпчастий фундамент, ℹ️ інт. 30хв`
 
 function share({title, text, url}) {
     if (navigator.share) {
@@ -33,22 +37,26 @@ function copyToClipboard(text, message) {
             color: 'primary',
             timeout: 1500,
             lowercase: true,
-            width: 300
+            width: 260
         })
         })
 }
+
 </script>
+
+
 <template>
+
     <v-card class="order-card order-status-pending">
         <div class="order-header">
-            <v-avatar>
+            <v-avatar class="mr-2" size="18">
                 <v-img
                     src="https://randomuser.me/api/portraits/men/78.jpg"
                     alt="John Leider"
                     class="rounded-pill"
                 ></v-img>
             </v-avatar>
-            <span class="text-caption mr-1 text-high-emphasis">
+            <span class="text-caption mr-1 text-medium-emphasis">
                 щойно
             </span>
             <div class="stickers-list">
@@ -66,6 +74,11 @@ function copyToClipboard(text, message) {
                     icon="mdi-numeric-3-circle-outline"
                     size="18"
                     color="success"
+                />
+                <v-icon
+                    icon="mdi-numeric-4-circle-outline"
+                    size="18"
+                    class="opacity-60"
                 />
             </div>
         </div>
@@ -214,12 +227,17 @@ function copyToClipboard(text, message) {
                     </v-menu>
                 </v-menu>
         </div>
-        <p class="text-pre-wrap text-body-2 text-high-emphasis">
-            {{orderText}}
-        </p>
+        <div class="text-body-2 text-high-emphasis text-pre-wrap">
+            <div class="mb-1">{{ orderTime }}</div>
+            <div class="mb-1">{{ orderText }}</div>
+            <div>{{ orderFooter }}</div>
+        </div>
     </v-card>
+
 </template>
+
 <style lang="scss">
+
 .order-card {
   display: flex !important;
   flex-direction: column !important;
@@ -248,10 +266,6 @@ function copyToClipboard(text, message) {
     align-items: center;
     margin-bottom: 10px;
 
-    .v-avatar {
-      height: 18px;
-      width: 18px;
-      margin-right: 8px;
-    }
 }
+
 </style>
