@@ -1,6 +1,7 @@
 <script setup>
-
 import {inject} from 'vue'
+import {timeAgo} from '@/utils/time'
+import PhoneTextParser from '@/components/PhoneTextParser.vue'
 
 const notify = inject('notify')
 const copyMessage = 'Текст успішно скопійовано'
@@ -39,7 +40,7 @@ function copyToClipboard(text, message) {
         notify({
             text: message,
             color: 'primary',
-            timeout: 1500,
+            timeout: 150000,
             lowercase: true,
             width: 260
         })
@@ -51,8 +52,10 @@ function copyToClipboard(text, message) {
 
 <template>
 
-    <v-card class="order-card order-status-pending">
-        <div class="order-header">
+    <v-card
+        class="order-card-custom-border order-status-pending d-flex flex-column align-start pt-2 pl-2 pb-2 pr-12 position-relative mb-4"
+    >
+        <div class="d-flex align-center mb-3">
             <v-avatar class="mr-2" size="18">
                 <v-img
                     src="https://randomuser.me/api/portraits/men/78.jpg"
@@ -61,9 +64,9 @@ function copyToClipboard(text, message) {
                 ></v-img>
             </v-avatar>
             <span class="text-caption mr-1 text-medium-emphasis">
-                щойно
+                {{timeAgo(+new Date())}}
             </span>
-            <div class="stickers-list">
+            <div>
                 <v-icon
                     icon="mdi-numeric-1-circle-outline"
                     size="18"
@@ -89,7 +92,7 @@ function copyToClipboard(text, message) {
                 інтервал, коментар, форма оплати
             </span>
         </div>
-        <div class="menu">
+        <div class="position-absolute top-0 right-0">
             <s-btn id="parent-menu" icon="mdi-dots-vertical"></s-btn>
             <v-menu activator="#parent-menu" location="end">
                 <v-list class="text-uppercase s-list" max-height="384" width="200">
@@ -238,7 +241,7 @@ function copyToClipboard(text, message) {
             <div>{{ orderTime }}</div>
             <div>{{ timeComment }}</div>
             <div class="mb-1"></div>
-            <div>{{ orderText }}</div>
+            <div><PhoneTextParser :text="orderText"/></div>
             <div class="mb-1"></div>
             <div>{{ orderConstructionAndInterval }}</div>
             <div class="font-italic opacity-80">{{ orderComment }}</div>
@@ -248,35 +251,13 @@ function copyToClipboard(text, message) {
 </template>
 
 <style lang="scss">
-
-.order-card {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  padding: 8px 50px 16px 8px !important;
-  position: relative !important;
-  margin-bottom: 16px !important;
+.order-card-custom-border {
   border-left-width: 11px !important;
   border-left-style: solid !important;
 
-  &.order-status {
-    &-pending {
-      border-left-color: rgb(var(--v-theme-primary));
-    }
+  &.order-status-pending {
+    border-color: rgb(var(--v-border-color));
   }
-
-  .menu {
-    position: absolute;
-    top: 0;
-    right: 0;
-  }
-}
-
-.order-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-
 }
 
 </style>
