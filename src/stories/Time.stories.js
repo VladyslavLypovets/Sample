@@ -44,6 +44,10 @@ export const TimeAgoExample = {
           label: format(new Date() - 10 * hour, dateFormat),
           timeAgo: timeAgo(new Date() - 10 * hour)
         },
+                {
+          label: format(new Date() - 20 * hour, dateFormat),
+          timeAgo: timeAgo(new Date() - 20 * hour)
+        },
         {
           label: format(new Date() - day, dateFormat),
           timeAgo: timeAgo(new Date() - day)

@@ -1,16 +1,25 @@
 <script setup>
 import {inject} from 'vue'
+import {timeAgo} from '@/utils/time'
+import PhoneTextParser from '@/components/PhoneTextParser.vue'
 
 const notify = inject('notify')
-const copyMessage = 'Текс Успішно скопійовано'
+const copyMessage = 'Текст успішно скопійовано'
+const orderTime = `🕒 20.04.2025 НД 09:00`
+const timeComment = `🤪 можуть замовити ⚔️ у різних постачальників!`
 const orderText = 
-`🕒 20.04.2025 09:00 
-смт МАКАРІВ (макарівський р-н)
-31м³ B20P4F200W6(M250) З по 3780 нал
-Стац30м 10500 2г +2000сл.г нал
-Місце для замивки є
-+380982360209
-Загальна 127680грн`
+`с. РУСАКИ (іванківський)
+37м³ B25P4F200W6М10.15(M350) 
+3осн зКОВ по 3753,13/3731,5 бн
+лоток 6м 200грн (4шт) вкл в м3 бн
++380966275608 прб Андріан Савицький ІскКиївщина ПромБуд
++380961444444 слон Симоненко Саша Аудитор
+ПРИВАТНА БТФ ВАНТАЖБУД 1234567890
+#7286 #7288 #7297 оплачено повністю
+https://google.com/maps?q=50.412889, 30.644694`
+const orderConstructionAndInterval = `🏗️ стовпчастий фундамент, ℹ️ інт. 30хв`
+const orderComment = `вантажитись на ковальській
+тест переноса строки`
 
 function share({title, text, url}) {
     if (navigator.share) {
@@ -31,27 +40,33 @@ function copyToClipboard(text, message) {
         notify({
             text: message,
             color: 'primary',
-            timeout: 1500,
+            timeout: 150000,
             lowercase: true,
-            width: 300
+            width: 260
         })
         })
 }
+
 </script>
+
+
 <template>
-    <v-card class="order-card order-status-pending">
-        <div class="order-header">
-            <v-avatar>
+
+    <v-card
+        class="order-card-custom-border order-status-pending d-flex flex-column align-start pt-2 pl-2 pb-2 pr-12 position-relative mb-4"
+    >
+        <div class="d-flex align-center mb-3">
+            <v-avatar class="mr-2" size="18">
                 <v-img
                     src="https://randomuser.me/api/portraits/men/78.jpg"
                     alt="John Leider"
                     class="rounded-pill"
                 ></v-img>
             </v-avatar>
-            <span class="text-caption mr-1 text-high-emphasis">
-                щойно
+            <span class="text-caption mr-1 text-medium-emphasis">
+                {{timeAgo(+new Date())}}
             </span>
-            <div class="stickers-list">
+            <div>
                 <v-icon
                     icon="mdi-numeric-1-circle-outline"
                     size="18"
@@ -67,9 +82,17 @@ function copyToClipboard(text, message) {
                     size="18"
                     color="success"
                 />
+                <v-icon
+                    icon="mdi-numeric-4-circle-outline"
+                    size="18"
+                    class="opacity-60"
+                />
             </div>
+            <span class="font-italic text-caption ml-3 text-medium-emphasis">
+                інтервал, коментар, форма оплати
+            </span>
         </div>
-        <div class="menu">
+        <div class="position-absolute top-0 right-0">
             <s-btn id="parent-menu" icon="mdi-dots-vertical"></s-btn>
             <v-menu activator="#parent-menu" location="end">
                 <v-list class="text-uppercase s-list" max-height="384" width="200">
@@ -214,44 +237,27 @@ function copyToClipboard(text, message) {
                     </v-menu>
                 </v-menu>
         </div>
-        <p class="text-pre-wrap text-body-2 text-high-emphasis">
-            {{orderText}}
-        </p>
+        <div class="text-body-2 text-high-emphasis text-pre-wrap">
+            <div>{{ orderTime }}</div>
+            <div>{{ timeComment }}</div>
+            <div class="mb-1"></div>
+            <div><PhoneTextParser :text="orderText"/></div>
+            <div class="mb-1"></div>
+            <div>{{ orderConstructionAndInterval }}</div>
+            <div class="font-italic opacity-80">{{ orderComment }}</div>
+        </div>
     </v-card>
+
 </template>
+
 <style lang="scss">
-.order-card {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  padding: 8px 50px 16px 8px !important;
-  position: relative !important;
-  margin-bottom: 16px !important;
+.order-card-custom-border {
   border-left-width: 11px !important;
   border-left-style: solid !important;
 
-  &.order-status {
-    &-pending {
-      border-left-color: rgb(var(--v-theme-primary));
-    }
-  }
-
-  .menu {
-    position: absolute;
-    top: 0;
-    right: 0;
+  &.order-status-pending {
+    border-color: rgb(var(--v-border-color));
   }
 }
 
-.order-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-
-    .v-avatar {
-      height: 18px;
-      width: 18px;
-      margin-right: 8px;
-    }
-}
 </style>

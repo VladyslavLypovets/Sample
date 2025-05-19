@@ -38,7 +38,7 @@ provide('confirmDialog', confirmDialog)
   <v-app>
     <v-app-bar name="app-bar" app>
       <template #prepend>
-        <slon-logo />
+        <slon-logo class="pr-2 pr-md-4"/>
       </template>
       
       <!-- Teleport zone "slon-menu-toolbar" -->

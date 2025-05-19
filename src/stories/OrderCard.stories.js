@@ -1,30 +1,28 @@
-import VCardOrder from './examples/VCardOrder.vue'
-import VCardOrderCode from './examples/VCardOrder.vue?raw'
+import OrderCard from './examples/OrderCard.vue'
+import OrderCardCode from './examples/OrderCard.vue?raw'
 import { VContainer } from 'vuetify/lib/components/index.mjs'
 
-
-
 export default {
-  title: 'SLON/DISPLAY/v-card',
-  component: VCardOrder,
+  title: 'SLON/EXAMPLES/order-card',
+  component: OrderCard,
   subcomponents: {VContainer}
 }
 
 export const OrderExample = {
     render: (args) => ({
-        components: { VCardOrder, VContainer },
+        components: { OrderCard, VContainer },
         setup() {
             return {}
         },
         template: `
             <v-container width="500">
-                <v-card-order />
+                <order-card />
             </v-container>
         `
     }),
-    name: 'Order',
+    name: 'OrderCard',
     parameters: {
-        docs: { source: { code: VCardOrderCode, format: true, language: 'html' } },
+        docs: { source: { code: OrderCardCode, format: true, language: 'html' } },
         viewport: { defaultViewport: 'responsive' }
     }
 }

@@ -5,11 +5,12 @@ import VComboboxPrependIcon from './examples/VCombobox-prependIcon.vue?raw'
 import VComboboxAppendIcon from './examples/VCombobox-appendIcon.vue?raw'
 import VComboboxTagsSearchExample from './examples/VCombobox-tagsSearchExample.vue'
 import VComboboxTagsSearch from './examples/VCombobox-tagsSearch.vue?raw'
+import SForm from '@/components/SForm.vue'
 
 export default {
   title: 'SLON/INPUTS/v-combobox',
   component: VCombobox,
-  subcomponents: { VIcon }
+  subcomponents: { VIcon, SForm }
 }
 
 export const Basic = {

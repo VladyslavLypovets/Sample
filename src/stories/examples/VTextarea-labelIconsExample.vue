@@ -41,6 +41,7 @@ function onBlur() {
 
   <v-textarea
     ref="field"
+    id="addUniqIdHere"
     v-model="model"
     label="Лейбл"
     hint="Текст підказки"
@@ -66,7 +67,7 @@ function onBlur() {
           v-show="isHovered || isActive || mobile"
           size="16"
           icon="mdi-numeric-3-circle-outline"
-          @click.stop="showMenu"
+          @click.stop.prevent="showMenu"
         ></v-icon>
         <v-icon
           color="primary"

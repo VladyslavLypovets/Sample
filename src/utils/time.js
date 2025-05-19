@@ -1,3 +1,5 @@
+import { isToday, isYesterday } from 'date-fns';
+
 export function timeAgo(timestamp) {
   const currentDate = new Date();
   const diffInMs = currentDate - new Date(timestamp);
@@ -7,7 +9,7 @@ export function timeAgo(timestamp) {
   const diffInMonths = diffInDays / 30;
   const diffInYears = diffInDays / 365;
 
-  if (diffInDays < 1) { // Це ще поточний день
+  if (isToday(new Date(timestamp))) { // Це ще поточний день
     if (diffInMinutes < 10) {
       return "щойно";
     } else if (diffInMinutes < 60) {
@@ -17,10 +19,10 @@ export function timeAgo(timestamp) {
       const roundedHours = Math.round(diffInHours);
       return `~${roundedHours}год.тому`;
     }
-  } else if (diffInDays >= 1 && diffInDays < 2) { // Вчора
+  } else if (isYesterday(new Date(timestamp))) { // Вчора
     return "вчора";
-  } else if (diffInDays >= 2 && diffInDays < 30) { // Кілька днів тому
-    const roundedDays = Math.round(diffInDays);
+  } else if (diffInDays < 30) { // Кілька днів тому
+    const roundedDays = Math.round(diffInDays) != 1 ? Math.round(diffInDays) : 2;
     return `${roundedDays}дн.тому`;
   } else if (diffInDays >= 30 && diffInDays < 365) { // Кілька місяців тому
     const roundedMonths = Math.floor(diffInMonths);
