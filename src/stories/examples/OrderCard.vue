@@ -4,7 +4,7 @@ import {inject} from 'vue'
 
 const notify = inject('notify')
 const copyMessage = 'Текст успішно скопійовано'
-const orderTime = `🕒 20.04.2025 09:00 НД`
+const orderTime = `🕒 20.04.2025 НД 09:00`
 const timeComment = `🤪 можуть замовити ⚔️ у різних постачальників!`
 const orderText = 
 `с. РУСАКИ (іванківський)
@@ -17,7 +17,7 @@ const orderText =
 #7286 #7288 #7297 оплачено повністю
 https://google.com/maps?q=50.412889, 30.644694`
 const orderConstructionAndInterval = `🏗️ стовпчастий фундамент, ℹ️ інт. 30хв`
-const orderComment = `💬 вантажитись на ковальській
+const orderComment = `вантажитись на ковальській
 тест переноса строки`
 
 function share({title, text, url}) {
@@ -235,8 +235,11 @@ function copyToClipboard(text, message) {
                 </v-menu>
         </div>
         <div class="text-body-2 text-high-emphasis text-pre-wrap">
-            <div class="mb-1">{{ orderTime }}&ensp;{{ timeComment }}</div>
-            <div class="mb-1">{{ orderText }}</div>
+            <div>{{ orderTime }}</div>
+            <div>{{ timeComment }}</div>
+            <div class="mb-1"></div>
+            <div>{{ orderText }}</div>
+            <div class="mb-1"></div>
             <div>{{ orderConstructionAndInterval }}</div>
             <div class="font-italic opacity-80">{{ orderComment }}</div>
         </div>
