@@ -536,5 +536,5 @@ export function abbreviateAddress(address) {
             return before + abbreviation + after;
           })
     }
-    return result;
+    return result.replace(/[.]{1,}/g, '.');
 }

@@ -55,6 +55,17 @@ export function normalizeApostrophes(text) {
     return correctedText;
 }
 
+export function useShortDashesOnly(text) {
+    const EM_DASH = '\u2014'; 
+    const EN_DASH = '\u2013'; 
+    const HORIZONTAL_BAR = '\u2015'; 
+    const HYPHEN = '\u002D'; 
+    return text
+        .replaceAll(EM_DASH, HYPHEN)
+        .replaceAll(EN_DASH, HYPHEN)
+        .replaceAll(HORIZONTAL_BAR, HYPHEN)
+}
+
 export function replaceDashesInWords(text) {
     const EM_DASH = '\u2014'; 
     const EN_DASH = '\u2013'; 

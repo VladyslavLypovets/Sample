@@ -11,6 +11,22 @@ const exceptionAddressTypes = [
         "id": 3,
         "name": "с-ще"
     },
+    {
+        "id": 4,
+        "name": "вул."
+    },
+    {
+        "id": 5,
+        "name": "пл."
+    },
+    {
+        "id": 6,
+        "name": "ал."
+    },
+    {
+        "id": 7,
+        "name": "обл."
+    },
 ]
 const cities = [
     {

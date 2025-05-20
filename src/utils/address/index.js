@@ -17,6 +17,8 @@ import {convertMultiLetterUpperCaseToLower} from './convertMultiLetterUpperCaseT
 import {capitalizeLongWords} from './capitalizeLongWords'
 import {normalizeKyivDistrictNames} from './normalizeKyivDistrictNames'
 import {capitalizePartAfterDash} from './capitalizePartAfterDash'
+import { normalizeWordWithOneLetterBeforeDot } from './normalizeWordWithOneLetterBeforeDot'
+import { addExtraComas } from './addExtraComas'
 
 export {
     resolveMSLetterAmbiguity,
@@ -37,5 +39,7 @@ export {
     convertMultiLetterUpperCaseToLower,
     capitalizeLongWords,
     normalizeKyivDistrictNames,
-    capitalizePartAfterDash
+    capitalizePartAfterDash,
+    normalizeWordWithOneLetterBeforeDot,
+    addExtraComas
 }
