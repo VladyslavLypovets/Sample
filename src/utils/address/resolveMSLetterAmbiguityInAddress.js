@@ -1,5 +1,5 @@
 export function resolveMSLetterAmbiguity(address) {
-  address = address.replace(/(\d{1,3})\s([мсМС])([\.,;!?])?/g, (match, p1, p2, p3) => {
+  address = address.replace(/(\d{1,3})\s([мсМС])([ ])/g, (match, p1, p2, p3) => {
     return p1 + p2.toLowerCase() + (p3 || '');
   });
 

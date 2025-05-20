@@ -17,7 +17,7 @@ export const Desktop = {
   }),
   name: 'Desktop',
   args: {
-    modelValue: 'під. №2 вул. Кравчука м. Луцьку',
+    modelValue: 'Україна, 21021, Вінницька область, місто Вінниця, ВУЛИЦЯ В.ПОРИКА, будинок 8, г.р-н',
     maxWidth: '100%'
   },
   parameters: {

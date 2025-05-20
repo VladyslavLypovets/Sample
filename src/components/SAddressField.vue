@@ -4,7 +4,7 @@ import {
     removeExtraSpaces,
     normalizeQuotes,
     normalizeApostrophes,
-    replaceDashesInWords,
+    useShortDashesOnly,
 } from '@/utils/cleanText'
 import {
     resolveMSLetterAmbiguity,
@@ -25,7 +25,9 @@ import {
     convertMultiLetterUpperCaseToLower,
     capitalizeLongWords,
     normalizeKyivDistrictNames,
-    capitalizePartAfterDash
+    capitalizePartAfterDash,
+    normalizeWordWithOneLetterBeforeDot,
+    addExtraComas
 } from '@/utils/address'
 import { useDisplay } from 'vuetify'
 
@@ -101,6 +103,11 @@ async function pasteFromClipboard() {
   }
 }
 
+function workWithExceptions(address) {
+  return address
+    .replaceAll('Біла церк.', 'Біла Церква')
+}
+
 
 function clear() {
   model.value = null
@@ -110,17 +117,19 @@ function inputFormat(text) {
     let result = removeExtraSpaces(text)
     result = normalizeQuotes(result)
     result = normalizeApostrophes(result)
-    result = replaceDashesInWords(result)
+    result = useShortDashesOnly(result)
     result = result.replaceAll(' - ', '-')
+    result = abbreviateAddress(result)
     result = resolveMSLetterAmbiguity(result)
     result = normalizeKyivDistrictNames(result)
     result = resolveVULetterAmbiguity(result)
     result = formatBuildingLetters(result)
     result = normalizeBuildingLetter(result)
     result = removePrepositions(result)
-    result = abbreviateAddress(result)
+    result = workWithExceptions(result)
     result = normalizeAddressTypes(result)
     result = normalizeSTAddressTypes(result)
+    result = addExtraComas(result)
     result = normalizeHyphenatedPlaceNames(result)
     result = normalizeUnclearPlaceNames(result)
     result = normalizeDistrictNames(result)
@@ -130,9 +139,10 @@ function inputFormat(text) {
     result = normalizePostalCode(result)
     result = convertMultiLetterUpperCaseToLower(result)
     result = capitalizeLongWords(result)
+    result = normalizeWordWithOneLetterBeforeDot(result)
     result = capitalizePartAfterDash(result)
     result = removeExtraSpaces(result)
-    return result
+    return result.replace(/[\s]{1,}/g, ' ').replaceAll(' ,', ',').replace(/[,]{1,}/g, ',')
 }
 
 const shouldShowIcon = computed(() => {
