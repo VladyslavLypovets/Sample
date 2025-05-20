@@ -43,6 +43,8 @@ function phoneToFormat(phoneText) {
       </template>
     </phone-context-menu>
 
-    <template v-else>{{ ' ' + part.text }}</template>
+    <template v-else>
+      <span v-html="' ' + part.text"></span>
+    </template>
   </span>
 </template>
