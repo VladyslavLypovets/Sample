@@ -6,6 +6,10 @@ const props = defineProps({
   text: {
     type: String,
     default: ''
+  },
+  stopPropagation: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -35,7 +39,7 @@ function phoneToFormat(phoneText) {
 
 <template>
   <span v-for="(part, index) in textParts" :key="index">
-    <phone-context-menu :phone="phoneToFormat(part.text)" v-if="part.isPhone">
+    <phone-context-menu :phone="phoneToFormat(part.text)" :stopPropagation="props.stopPropagation" v-if="part.isPhone">
       <template #activator="{ props }">
         <span v-bind="props">
           {{ ' ' + part.text }}

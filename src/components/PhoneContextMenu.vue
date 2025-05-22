@@ -6,6 +6,10 @@ import SBottomMenu from './SBottomMenu.vue'
 const props = defineProps({
   phone: {
     type: String
+  },
+  stopPropagation: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -131,7 +135,6 @@ function searchPhoneVariations(phone) {
 
   const digits = phone.replace(/\D/g, '')
 
-  console.log('digits ', digits)
   if (digits.length !== 10) {
     console.error('Телефонний номер повинен містити 10 цифр без коду країни.')
     return
@@ -158,6 +161,9 @@ function searchPhoneVariations(phone) {
 
 const coordinates = ref([])
 function openMenu(e) {
+  if (props.stopPropagation) {
+    e.stopPropagation()
+  }
   coordinates.value.length = 0
   
   let { x, y, height } = e.target.getBoundingClientRect()
