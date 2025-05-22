@@ -2,5 +2,68 @@ import { Meta, Canvas } from '@storybook/blocks'
 import * as SAddressFieldStories from './SAddressField.stories.js'
 
 <Meta of={SAddressFieldStories} />
+# s-address-field (поле адреси)
+Спеціалізоване поле, призначене для **введення** та **зберігання повної адреси** будь-якого об’єкта. <br />
+Поле підтримує певне форматування, обробляє та скорочує назви адміністративних одиниць у відповідності до стандартів України. <br />
 
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="64ch"); <br />
+
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+---
+---
+---
+<br />
+
+```js
+import SAddressField from 'shared/SAddressField'
+```
+## Example
+### базовий приклад поля
 <Canvas of={SAddressFieldStories.Desktop} />
+<br />
+
+<Canvas of={SAddressFieldStories.resolveMSLetterAmbiguityExample} />
+
+<Canvas of={SAddressFieldStories.resolveVULetterAmbiguityExample} />
+
+<Canvas of={SAddressFieldStories.formatBuildingLettersExample} />
+
+<Canvas of={SAddressFieldStories.normalizeBuildingLetterExample} />
+
+<Canvas of={SAddressFieldStories.removePrepositionsExample} />
+
+<Canvas of={SAddressFieldStories.abbreviateAddressExample} />
+
+<Canvas of={SAddressFieldStories.normalizeAddressTypesExample} />
+
+<Canvas of={SAddressFieldStories.normalizeSTAddressTypesExample} />
+
+<Canvas of={SAddressFieldStories.normalizeHyphenatedPlaceNamesExample} />
+
+<Canvas of={SAddressFieldStories.normalizeUnclearPlaceNamesExample} />
+
+<Canvas of={SAddressFieldStories.normalizeDistrictNamesExample} />
+
+<Canvas of={SAddressFieldStories.normalizeRegionNamesExample} />
+
+<Canvas of={SAddressFieldStories.normalizeCountryNameExample} />
+
+<Canvas of={SAddressFieldStories.normalizePostalCodeExample} />
+
+<Canvas of={SAddressFieldStories.convertMultiLetterUpperCaseToLowerExample} />
+
+<Canvas of={SAddressFieldStories.capitalizeLongWordsExample} />

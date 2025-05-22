@@ -114,35 +114,40 @@ function clear() {
 }
 
 function inputFormat(text) {
-    let result = removeExtraSpaces(text)
-    result = normalizeQuotes(result)
-    result = normalizeApostrophes(result)
-    result = useShortDashesOnly(result)
-    result = result.replaceAll(' - ', '-')
-    result = abbreviateAddress(result)
-    result = resolveMSLetterAmbiguity(result)
-    result = normalizeKyivDistrictNames(result)
-    result = resolveVULetterAmbiguity(result)
-    result = formatBuildingLetters(result)
-    result = normalizeBuildingLetter(result)
-    result = removePrepositions(result)
-    result = workWithExceptions(result)
-    result = normalizeAddressTypes(result)
-    result = normalizeSTAddressTypes(result)
-    result = addExtraComas(result)
-    result = normalizeHyphenatedPlaceNames(result)
-    result = normalizeUnclearPlaceNames(result)
-    result = normalizeDistrictNames(result)
-    result = normalizeRegionNames(result)
-    result = normalizeCityNames(result)
-    result = normalizeCountryName(result)
-    result = normalizePostalCode(result)
-    result = convertMultiLetterUpperCaseToLower(result)
-    result = capitalizeLongWords(result)
-    result = normalizeWordWithOneLetterBeforeDot(result)
-    result = capitalizePartAfterDash(result)
-    result = removeExtraSpaces(result)
-    return result.replace(/[\s]{1,}/g, ' ').replaceAll(' ,', ',').replace(/[,]{1,}/g, ',')
+  const transformations = [
+        removeExtraSpaces,
+        normalizeQuotes,
+        normalizeApostrophes,
+        useShortDashesOnly,
+        text => text.replaceAll(' - ', '-'),
+        abbreviateAddress,
+        resolveMSLetterAmbiguity,
+        normalizeKyivDistrictNames,
+        resolveVULetterAmbiguity,
+        formatBuildingLetters,
+        normalizeBuildingLetter,
+        removePrepositions,
+        workWithExceptions,
+        normalizeAddressTypes,
+        normalizeSTAddressTypes,
+        addExtraComas,
+        normalizeHyphenatedPlaceNames,
+        normalizeUnclearPlaceNames,
+        normalizeDistrictNames,
+        normalizeRegionNames,
+        normalizeCityNames,
+        normalizeCountryName,
+        normalizePostalCode,
+        convertMultiLetterUpperCaseToLower,
+        capitalizeLongWords,
+        normalizeWordWithOneLetterBeforeDot,
+        capitalizePartAfterDash,
+        removeExtraSpaces,
+        text => text.replace(/\s+/g, ' '),
+        text => text.replace(/\s*,/g, ','),
+        text => text.replace(/,+/g, ',')
+    ];
+    return transformations.reduce((acc, fn) => fn(acc), text);
 }
 
 const shouldShowIcon = computed(() => {
