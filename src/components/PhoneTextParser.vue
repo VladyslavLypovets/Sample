@@ -42,13 +42,13 @@ function phoneToFormat(phoneText) {
     <phone-context-menu :phone="phoneToFormat(part.text)" :stopPropagation="props.stopPropagation" v-if="part.isPhone">
       <template #activator="{ props }">
         <span v-bind="props">
-          {{ (index === 0 ? ' ' : '') + part.text }}
+          {{ part.text + ' ' }}
         </span>
       </template>
     </phone-context-menu>
 
     <template v-else>
-      <span v-html="(index === 0 ? ' ' : '') + part.text"></span>
+      <span v-html="part.text + ' '"></span>
     </template>
   </span>
 </template>
