@@ -18,7 +18,7 @@ export const Example = {
     }),
     name: 'Example',
     args: {
-        text: 'Lorem ipsum dolor 380776548234, sit amet consectetur 0667643123 adipisicing elit. Itaque eos ab +38(066)32-32-132 vitae dolorem. Aperiam autem eaque facere, ab rerum doloribus.'
+        text: 'Lorem ipsum dolor +380776548234 sit amet consectetur 0667643123 adipisicing elit. Itaque eos ab +38(066)32-32-132 vitae dolorem. Aperiam autem eaque facere, ab rerum doloribus.'
     },
     parameters: {
       docs: { source: { code: PhoneTextParserExample, format: true, language: 'html' } },
