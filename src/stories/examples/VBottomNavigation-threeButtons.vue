@@ -21,7 +21,7 @@ const { mobile } = useDisplay()
 
     <v-divider vertical/>
 
-    <v-btn value="third">
+    <v-btn value="third" :active="false">
       <v-icon>mdi-numeric-3-circle-outline</v-icon>
     </v-btn>
     

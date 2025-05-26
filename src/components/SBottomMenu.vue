@@ -9,7 +9,8 @@ const props = defineProps({
   ...makeActivatorProps(),
   submenu: Boolean,
   disabled: Boolean,
-  _disableGlobalStack: Boolean
+  _disableGlobalStack: Boolean,
+  withoutSelection: Boolean
 })
 
 const isActive = computed({
@@ -52,7 +53,7 @@ function collapseListHandler() {
 
 <template>
   <v-bottom-sheet ref="contentEl" class="s-bottom-menu" v-model="model" persistent>
-    <v-list ref="sBottomMenu" class="s-list cursor-pointer" slim @click="collapseListHandler">
+    <v-list ref="sBottomMenu" class="s-list cursor-pointer" :class="{'without-selection': props.withoutSelection}" slim @click="collapseListHandler">
       <slot />
     </v-list>
     <v-btn class="border-t" height="60px" block @click.stop="collapse()" flat>
