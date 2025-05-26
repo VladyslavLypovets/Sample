@@ -1,31 +1,24 @@
 const config = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx|vue)'],
-  // refs: (config, { configType }) => {
-  //   if (configType === 'DEVELOPMENT') {
-  //     return {
-  //       'calls-history': {
-  //         title: 'Проект Calls History',
-  //         url: 'http://localhost:6007',
-  //         expanded: false
-  //       }
-  //     }
-  //   }
+  refs: (config, { configType }) => {
+    if (configType != 'DEVELOPMENT') {
+      return {
+        clientpicker: {
+          title: 'Віджет ClientPickerWidget',
+          url: 'https://dev.taxi-beton.ua/storybook-clientpicker'
+        }
+      }
+    }
 
-  //   return {
-  //     'calls-history': {
-  //       title: 'Calls History',
-  //       url: 'https://dev.taxi-beton.ua/storybook/calls-history',
-  //       expanded: false
-  //     }
-  //   }
-  // },
+    return {}
+  },
   addons: [
     '@storybook/addon-essentials',
     '@storybook/addon-interactions',
     '@storybook/addon-links',
     '@storybook/addon-viewport',
     'storybook-addon-vue-mdx',
-    'storybook-vue-addon',
+    'storybook-vue-addon'
   ],
   framework: {
     name: '@storybook/vue3-vite',
@@ -36,9 +29,7 @@ const config = {
   core: {
     disableTelemetry: true
   },
-  docs: {
-    autodocs: 'tag'
-  }
+  docs: {}
 }
 
 export default config
