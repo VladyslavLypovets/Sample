@@ -328,7 +328,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
         >
           <template v-if="variant == 'submit'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-check"
@@ -340,7 +340,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'add'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-plus"
@@ -348,7 +348,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 icon-size="32"
               />
-              <f-btn
+              <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
                 width="50%"
@@ -360,7 +360,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'save'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-content-save"
@@ -368,7 +368,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 icon-size="32"
               />
-              <f-btn
+              <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
                 width="50%"
@@ -380,7 +380,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'close'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-close"
@@ -392,7 +392,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'send'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-send"
@@ -401,7 +401,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon-size="32"
               />
 
-              <f-btn
+              <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
                 width="50%"
@@ -413,7 +413,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'edit'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-content-save"
@@ -425,7 +425,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'confirm'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-trash-can"
@@ -433,7 +433,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon-size="32"
                 style="font-size: 20px"
               />
-              <f-btn
+              <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
                 width="50%"
@@ -445,7 +445,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'warning'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-check"
@@ -457,7 +457,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'time'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-clock-outline"
@@ -469,7 +469,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else-if="variant == 'date'">
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-calendar-check"
@@ -481,7 +481,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
           </template>
           <template v-else>
             <v-btn-group class="w-100 border-t fill-height" divided>
-              <f-btn
+              <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
                 width="50%"
@@ -489,7 +489,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 icon-size="32"
               />
-              <f-btn
+              <s-btn
                 :height="mobileBtnHeight"
                 width="50%"
                 icon="mdi-close"
