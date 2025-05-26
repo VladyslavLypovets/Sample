@@ -84,6 +84,27 @@ export const TextTitle = {
     viewport: { defaultViewport: 'responsive' }
   }
 }
+export const TextTitleWithoutSelection = {
+  render: (args) => ({
+    components: { VCard, VList, VListItem, VListItemSubtitle },
+    template: `
+
+        <!-- однорядний список (тайтл) -->
+        <v-card class="ma-2" width="120" height="fit-content">
+          <v-list class="text-uppercase s-list without-selection">
+            <v-list-item>Тайтл 1</v-list-item>
+            <v-list-item>Тайтл 2</v-list-item>
+            <v-list-item>Тайтл 3</v-list-item>
+          </v-list>
+        </v-card>
+    `
+  }),
+  name: 'textList (Title) - without selection',
+  parameters: {
+    docs: { source: { code: VListTextTitle, format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
 
 export const TextTitleSubtitle = {
   render: (args) => ({
