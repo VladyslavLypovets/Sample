@@ -21,7 +21,7 @@ export const OneButton = {
           <v-btn value="first" class="max-width-100">
             <v-icon>mdi-numeric-1-circle-outline</v-icon>
           </v-btn>
-          
+           
       </v-bottom-navigation>
       
     `
@@ -84,7 +84,7 @@ export const ThreeButtons = {
 
           <v-divider vertical/>
 
-          <v-btn value="third">
+          <v-btn value="third" :active="false">
             <v-icon>mdi-numeric-3-circle-outline</v-icon>
           </v-btn>
 
@@ -92,7 +92,7 @@ export const ThreeButtons = {
       
     `
   }),
-  name: '3 Buttons',
+  name: '3 Buttons Last not active',
   parameters: {
     docs: { source: { code: VBottomNavigationThreeButtons, format: true, language: 'html' } },
     viewport: { defaultViewport: 'mobile1' }
