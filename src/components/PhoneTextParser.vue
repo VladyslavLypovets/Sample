@@ -17,9 +17,9 @@ const textParts = computed(() => {
   // Регулярний вираз для пошуку телефонних номерів
   const regex = /(\+?\d[\d\s\-\(\)]{8,}\d)/g
   return props.text.split(regex).map((part) => ({
-    text: part.trim(),
+    text: part,
     isPhone: regex.test(part)
-  }))
+  })).map(item => {console.log(item); return item})
 })
 
 function phoneToFormat(phoneText) {
@@ -42,13 +42,13 @@ function phoneToFormat(phoneText) {
     <phone-context-menu :phone="phoneToFormat(part.text)" :stopPropagation="props.stopPropagation" v-if="part.isPhone">
       <template #activator="{ props }">
         <span v-bind="props">
-          {{ part.text + ' ' }}
+          {{ part.text }}
         </span>
       </template>
     </phone-context-menu>
 
     <template v-else>
-      <span v-html="part.text + ' '"></span>
+      <span v-html="part.text"></span>
     </template>
   </span>
 </template>
