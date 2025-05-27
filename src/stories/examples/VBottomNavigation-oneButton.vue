@@ -8,7 +8,7 @@ const { mobile } = useDisplay()
 
 
 <v-bottom-navigation v-if="mobile">
-  <v-btn value="single" class="max-width-100">
+  <v-btn value="single" :active="false" class="max-width-100">
     <v-icon>mdi-numeric-1-circle-outline</v-icon>
   </v-btn>
 </v-bottom-navigation>
