@@ -513,6 +513,12 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
   }
   .s-form-body {
     scrollbar-width: thin;
+    max-height: calc(100dvh - 168px);
+    min-height: 100px;
+    @media (max-width: 960px) {
+      max-height: unset;
+      min-height: unset;
+    }
   }
 }
 </style>

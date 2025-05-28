@@ -18,7 +18,7 @@ export const OneButton = {
     template: `
       <v-bottom-navigation>
 
-          <v-btn value="first" class="max-width-100">
+          <v-btn value="first" :active="false" class="max-width-100">
             <v-icon>mdi-numeric-1-circle-outline</v-icon>
           </v-btn>
            
@@ -42,13 +42,13 @@ export const TwoButtons = {
     template: `
       <v-bottom-navigation>
 
-          <v-btn value="first">
+          <v-btn value="first" :active="false">
             <v-icon>mdi-numeric-1-circle-outline</v-icon>
           </v-btn>
 
           <v-divider vertical/>
 
-          <v-btn value="second">
+          <v-btn value="second" :active="false">
             <v-icon>mdi-numeric-2-circle-outline</v-icon>
           </v-btn>
           
@@ -72,13 +72,13 @@ export const ThreeButtons = {
     template: `
       <v-bottom-navigation>
 
-          <v-btn value="first">
+          <v-btn value="first" :active="false">
             <v-icon>mdi-numeric-1-circle-outline</v-icon>
           </v-btn>
 
           <v-divider vertical/>
 
-          <v-btn value="second">
+          <v-btn value="second" :active="false">
             <v-icon>mdi-numeric-2-circle-outline</v-icon>
           </v-btn>
 
@@ -92,7 +92,7 @@ export const ThreeButtons = {
       
     `
   }),
-  name: '3 Buttons Last not active',
+  name: '3 Buttons',
   parameters: {
     docs: { source: { code: VBottomNavigationThreeButtons, format: true, language: 'html' } },
     viewport: { defaultViewport: 'mobile1' }

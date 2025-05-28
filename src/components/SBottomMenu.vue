@@ -56,7 +56,7 @@ function collapseListHandler() {
     <v-list ref="sBottomMenu" class="s-list cursor-pointer" :class="{'without-selection': props.withoutSelection}" slim @click="collapseListHandler">
       <slot />
     </v-list>
-    <v-btn class="border-t" height="60px" block @click.stop="collapse()" flat>
+    <v-btn class="border-t" height="60px" :active="false" block @click.stop="collapse()" flat>
       <v-icon v-if="submenu" size="32">mdi-arrow-left</v-icon>
       <v-icon v-else size="32">mdi-backburger</v-icon>
     </v-btn>

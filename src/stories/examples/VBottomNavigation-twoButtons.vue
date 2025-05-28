@@ -9,13 +9,13 @@ const { mobile } = useDisplay()
 
 <v-bottom-navigation v-if="mobile">
 
-  <v-btn value="first">
+  <v-btn value="first" :active="false">
     <v-icon>mdi-numeric-1-circle-outline</v-icon>
   </v-btn>
 
   <v-divider vertical/>
 
-  <v-btn value="second">
+  <v-btn value="second" :active="false">
     <v-icon>mdi-numeric-2-circle-outline</v-icon>
   </v-btn>
     
