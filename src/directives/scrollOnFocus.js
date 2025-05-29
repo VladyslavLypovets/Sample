@@ -30,17 +30,17 @@ export default {
 
       inputs.forEach(input => {
         const onFocus = () => {
-          const offsetTop =
-            scrollContainer === window
-              ? input.getBoundingClientRect().top + window.scrollY
-              : getOffsetTopRelativeToContainer(input, scrollContainer);
-
           setTimeout(() => {
+            const offsetTop =
+              scrollContainer === window
+                ? input.getBoundingClientRect().top + window.scrollY
+                : getOffsetTopRelativeToContainer(input, scrollContainer);
+          
             scrollContainer.scrollTo({
               top: offsetTop - 20,
               behavior: 'smooth',
             });
-          }, 700)
+          }, 300)
         };
           input.addEventListener('focus', onFocus);
           listeners.push(() => input.removeEventListener('focus', onFocus));
