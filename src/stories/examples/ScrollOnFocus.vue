@@ -33,7 +33,14 @@ const items = [
 </script>
 
 <template>
-     <v-card v-scroll-on-focus="mobile">
+     <v-card
+        v-scroll-on-focus="{
+            mobile: mobile,
+            scrollContainerSelector: '#scroll-container'
+        }"
+        maxHeight="500px"
+        class="overflow-y-auto"
+        id="scroll-container">
           <v-container height="200"/>
           <v-text-field
               label="Текст філд"

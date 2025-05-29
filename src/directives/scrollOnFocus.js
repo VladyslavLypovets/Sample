@@ -1,38 +1,58 @@
 import { nextTick, unref } from 'vue';
 
+function getOffsetTopRelativeToContainer(el, container) {
+  let offsetTop = 0;
+  let node = el;
+
+  while (node && node !== container && node.offsetParent) {
+    offsetTop += node.offsetTop;
+    node = node.offsetParent;
+  }
+
+  return offsetTop;
+}
 
 export default {
-  mounted(el, mobile, scrollContainer = window) {
+  mounted(el, binding) {
+    const { scrollContainerSelector, mobile } = binding.value;
+    const scrollContainer = scrollContainerSelector
+      ? document.querySelector(scrollContainerSelector)
+      : window;
+
+    const isMobile = unref(mobile);
+    if (!isMobile) return;
+
     nextTick(() => {
       const inputs = el.querySelectorAll('input, textarea');
-      const isMobile = unref(mobile.value);
-      if (!inputs.length || !isMobile) return;
+      if (!inputs.length) return;
 
+      const listeners = [];
 
-      const onFocus = (input) => {
-        const offsetTop = input.getBoundingClientRect().top + scrollContainer.scrollY;
-        const scrollTo = offsetTop - 20;
-
-        scrollContainer.scrollTo({
-          top: scrollTo,
-          behavior: 'smooth',
-        });
-      };
       inputs.forEach(input => {
-        input.addEventListener('focus', () => onFocus(input));
-      })
+        const onFocus = () => {
+          const offsetTop =
+            scrollContainer === window
+              ? input.getBoundingClientRect().top + window.scrollY
+              : getOffsetTopRelativeToContainer(input, scrollContainer);
 
-      // Збереження для unmounted
+          scrollContainer.scrollTo({
+            top: offsetTop - 20,
+            behavior: 'smooth',
+          });
+        };
+
+        input.addEventListener('focus', onFocus);
+        listeners.push(() => input.removeEventListener('focus', onFocus));
+      });
+
       el.__scrollOnFocusCleanup__ = () => {
-        input.removeEventListener('focus', onFocus);
+        listeners.forEach(fn => fn());
       };
     });
   },
 
   unmounted(el) {
-    if (el.__scrollOnFocusCleanup__) {
-      el.__scrollOnFocusCleanup__();
-      delete el.__scrollOnFocusCleanup__;
-    }
+    el.__scrollOnFocusCleanup__?.();
+    delete el.__scrollOnFocusCleanup__;
   }
 };
