@@ -37,7 +37,7 @@ export default {
                 : getOffsetTopRelativeToContainer(input, scrollContainer);
           
             scrollContainer.scrollTo({
-              top: offsetTop - 20,
+              top: offsetTop - 40,
               behavior: 'smooth',
             });
           }, 300)
