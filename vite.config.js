@@ -74,7 +74,10 @@ export default defineConfig({
           './time': './src/utils/time.js',
           './cleanText': './src/utils/cleanText.js',
           './phoneFormat': './src/utils/phoneFormat.js',
-          './address': './src/utils/address'
+          './address': './src/utils/address',
+
+          // Directives
+          './scrollOnFocus': './src/directives/scrollOnFocus'
         },
         shared: ['vue', 'vuetify', '@vueuse/core', 'vue3-apexcharts']
       }),
