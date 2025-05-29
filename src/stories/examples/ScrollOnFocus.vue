@@ -33,7 +33,14 @@ const items = [
 </script>
 
 <template>
-     <v-card v-scroll-on-focus="mobile">
+     <v-card
+        v-scroll-on-focus="{
+            mobile: mobile,
+            scrollContainerSelector: '#scroll-container'
+        }"
+        maxHeight="500px"
+        class="overflow-y-auto"
+        id="scroll-container">
           <v-container height="200"/>
           <v-text-field
               label="Текст філд"
@@ -53,8 +60,6 @@ const items = [
           </v-textarea>
           <v-container height="200"/>
           <v-combobox label="Комбобокс" hint="Текст підказки" :items="items"></v-combobox>
-          <v-container height="200"/>
-          <v-select label="Селект" hint="Текст підказки" :items="items"></v-select>
           <v-container height="700"/>
     </v-card>
 </template>
