@@ -1,6 +1,7 @@
 
 <script>
 // change this import to -> import scrollOnFocus from 'shared/scrollOnFocus'
+// can be declared global
 import scrollOnFocus from '@/directives/scrollOnFocus'
 export default {
   directives: {
