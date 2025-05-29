@@ -35,15 +35,15 @@ export default {
               ? input.getBoundingClientRect().top + window.scrollY
               : getOffsetTopRelativeToContainer(input, scrollContainer);
 
-          scrollContainer.scrollTo({
-            top: offsetTop - 20,
-            behavior: 'smooth',
-          });
+          setTimeout(() => {
+            scrollContainer.scrollTo({
+              top: offsetTop - 20,
+              behavior: 'smooth',
+            });
+          }, 700)
         };
-        setTimeout(() => {
           input.addEventListener('focus', onFocus);
           listeners.push(() => input.removeEventListener('focus', onFocus));
-        }, 700)
       });
 
       el.__scrollOnFocusCleanup__ = () => {
