@@ -2,7 +2,7 @@ import { nextTick, unref } from 'vue';
 
 
 export default {
-  mounted(el, mobile) {
+  mounted(el, mobile, scrollContainer = window) {
     nextTick(() => {
       const inputs = el.querySelectorAll('input, textarea');
       const isMobile = unref(mobile.value);
@@ -10,10 +10,10 @@ export default {
 
 
       const onFocus = (input) => {
-        const offsetTop = input.getBoundingClientRect().top + window.scrollY;
+        const offsetTop = input.getBoundingClientRect().top + scrollContainer.scrollY;
         const scrollTo = offsetTop - 20;
 
-        window.scrollTo({
+        scrollContainer.scrollTo({
           top: scrollTo,
           behavior: 'smooth',
         });

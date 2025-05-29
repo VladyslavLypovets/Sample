@@ -22,6 +22,6 @@ export const Example = {
     name: 'Example',
     parameters: {
       docs: { source: { code: ScrollOnFocusCode, format: true, language: 'html' } },
-      viewport: { defaultViewport: 'responsive' }
+      viewport: { defaultViewport: 'mobile1' }
     }
 }

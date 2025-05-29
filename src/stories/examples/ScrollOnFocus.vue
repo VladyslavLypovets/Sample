@@ -53,8 +53,6 @@ const items = [
           </v-textarea>
           <v-container height="200"/>
           <v-combobox label="Комбобокс" hint="Текст підказки" :items="items"></v-combobox>
-          <v-container height="200"/>
-          <v-select label="Селект" hint="Текст підказки" :items="items"></v-select>
           <v-container height="700"/>
     </v-card>
 </template>
