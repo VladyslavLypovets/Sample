@@ -40,9 +40,10 @@ export default {
             behavior: 'smooth',
           });
         };
-
-        input.addEventListener('focus', onFocus);
-        listeners.push(() => input.removeEventListener('focus', onFocus));
+        setTimeout(() => {
+          input.addEventListener('focus', onFocus);
+          listeners.push(() => input.removeEventListener('focus', onFocus));
+        }, 700)
       });
 
       el.__scrollOnFocusCleanup__ = () => {
