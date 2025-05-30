@@ -222,7 +222,6 @@ function updateModelValue() {
     variant="time"
     :width="!mobile ? 320 : 'w-100'"
     height="320"
-    min-height="320"
     title-off
     @submit="updateModelValue()"
   >

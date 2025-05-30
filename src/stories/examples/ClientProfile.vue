@@ -587,11 +587,11 @@ function addKeywords() {
     }
   }
   .v-list-group__items {
-    max-height: calc(600px - 213px);
+    max-height: 195px;
     overflow: auto;
 
     @media (max-width: 960px) {
-      max-height: calc(100dvh - 214px);
+      max-height: calc(100dvh - 238px);
     }
   }
 }
