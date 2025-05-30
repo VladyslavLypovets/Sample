@@ -1,15 +1,7 @@
 import { nextTick, unref } from 'vue';
 
 function getOffsetTopRelativeToContainer(el, container) {
-  let offsetTop = 0;
-  let node = el;
-
-  while (node && node !== container && node.offsetParent) {
-    offsetTop += node.offsetTop;
-    node = node.offsetParent;
-  }
-
-  return offsetTop;
+  return el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
 }
 
 export default {
@@ -30,20 +22,20 @@ export default {
 
       inputs.forEach(input => {
         const onFocus = () => {
-          const offsetTop =
-            scrollContainer === window
-              ? input.getBoundingClientRect().top + window.scrollY
-              : getOffsetTopRelativeToContainer(input, scrollContainer);
+          setTimeout(() => {
+            const offsetTop =
+              scrollContainer === window
+                ? input.getBoundingClientRect().top + window.scrollY
+                : getOffsetTopRelativeToContainer(input, scrollContainer);
 
-          scrollContainer.scrollTo({
-            top: offsetTop - 20,
-            behavior: 'smooth',
-          });
+            scrollContainer.scrollTo({
+              top: offsetTop - 20,
+              behavior: 'smooth',
+            });
+          }, 300)
         };
-        setTimeout(() => {
           input.addEventListener('focus', onFocus);
           listeners.push(() => input.removeEventListener('focus', onFocus));
-        }, 700)
       });
 
       el.__scrollOnFocusCleanup__ = () => {
