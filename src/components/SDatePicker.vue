@@ -384,7 +384,7 @@ function getDateRange(startDate, endDate) {
 
 <template>
   <s-form v-model="selectDialog" variant="date" :width="!mobile ? 320 : 'w-100'" card-text-class="ma-0 pa-0"
-    min-height="464px" height="fit-content" title-off @submit="updateModelValue()">
+     height="fit-content" title-off @submit="updateModelValue()">
     <div class="s-date-picker h-100 d-flex align-end">
       <v-date-picker v-model="date" color="primary" width="100%" height="'revert-layer'" title="" rounded="0"
         :show-adjacent-months="false" :multiple="multiple" :allowedDates="allowedDates" :min="min" :max="max">
