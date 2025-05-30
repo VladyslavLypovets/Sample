@@ -102,7 +102,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
     :fullscreen="mobile"
     persistent
   >
-    <v-form ref="sform" class="sform d-flex" validate-on="submit" @submit.prevent="submit">
+    <v-form ref="sform" class="sform d-block d-md-flex" validate-on="submit" @submit.prevent="submit">
       <v-card :height="mobile ? '100dvh' : convertToUnit(height)">
         <v-card-title
           v-if="!titleOff && !mobile"
