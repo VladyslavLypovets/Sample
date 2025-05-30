@@ -113,7 +113,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
         </v-card-title>
         <v-card-text
           class="overflow-y-auto s-form-body"
-          :class="cardTextClass ? cardTextClass : 'pa-3'"
+          :class="(cardTextClass ? cardTextClass : 'pa-3') + (titleOff ? ' s-form-body--without-title' : '')"
         >
           <slot />
         </v-card-text>
@@ -515,6 +515,9 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
     scrollbar-width: thin;
     max-height: calc(100dvh - 168px);
     min-height: 50px;
+    &--without-title {
+      max-height: calc(100dvh - 108px);
+    }
     @media (max-width: 960px) {
       max-height: unset;
       min-height: unset;
