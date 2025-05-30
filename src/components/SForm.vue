@@ -102,7 +102,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
     :fullscreen="mobile"
     persistent
   >
-    <v-form ref="sform" class="sform d-block" validate-on="submit" @submit.prevent="submit">
+    <v-form ref="sform" class="sform d-flex" validate-on="submit" @submit.prevent="submit">
       <v-card :height="mobile ? '100dvh' : convertToUnit(height)">
         <v-card-title
           v-if="!titleOff && !mobile"
@@ -513,8 +513,8 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
   }
   .s-form-body {
     scrollbar-width: thin;
-    max-height: calc(100dvh - 144px);
-    min-height: 100px;
+    max-height: calc(100dvh - 168px);
+    min-height: 50px;
     @media (max-width: 960px) {
       max-height: unset;
       min-height: unset;
