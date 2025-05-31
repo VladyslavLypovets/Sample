@@ -12,22 +12,6 @@ export default {
 import { useDisplay } from 'vuetify'
 
 const { mobile } = useDisplay()
-const items = [
-    'Морква',
-    'Картопля',
-    'Огірок',
-    'Помідор',
-    "Кабачок",
-    'Цибуля',
-    'Перець',
-    'Баклажан',
-    'Буряк',
-    'Капуста',
-    'Яблуко',
-    'Банан',
-    'Апельсин',
-    'Груша',
-]
 </script>
 
 <template>
@@ -36,10 +20,8 @@ const items = [
             mobile: mobile,
             scrollContainerSelector: '#scroll-container'
         }"
-        maxHeight="500px"
-        class="overflow-y-auto"
         id="scroll-container">
-          <v-container height="200"/>
+
           <v-text-field
               label="Текст філд"
               max-width="24ch" 
@@ -47,17 +29,6 @@ const items = [
               clearable
           >
           </v-text-field>
-          <v-container height="200"/>
-          <v-textarea
-              label="Текстарія"
-              hint="Текст підказки"
-              max-width="40ch"
-              rows="7"
-              maxlength="1000"
-          >
-          </v-textarea>
-          <v-container height="200"/>
-          <v-combobox label="Комбобокс" hint="Текст підказки" :items="items"></v-combobox>
-          <v-container height="700"/>
+
     </v-card>
 </template>
