@@ -1,5 +1,5 @@
 import ScrollOnFocus from './examples/ScrollOnFocus.vue'
-import ScrollOnFocusCode from './examples/ScrollOnFocus.vue?raw'
+import ScrollOnFocusCode from './examples/ScrollOnFocusCode.vue?raw'
 
 
 export default {
@@ -19,7 +19,7 @@ export const Example = {
         <scroll-on-focus />
       `
     }),
-    name: 'Example',
+    name: 'Mobile',
     parameters: {
       docs: { source: { code: ScrollOnFocusCode, format: true, language: 'html' } },
       viewport: { defaultViewport: 'mobile1' }
