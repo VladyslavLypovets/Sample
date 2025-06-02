@@ -3,5 +3,20 @@ import * as ScrollOnFocus from './ScrollOnFocus.stories.js'
 
 <Meta of={ScrollOnFocus} />
 
-<Canvas of={ScrollOnFocus.Example} />
+# ScrollOnFocus (автоматичний сколлінг при фокусі на полі)
+Директива автоматично **прокручує сторінку** або **контейнер** **до поля введення** (input/textarea) **при фокусі на ньому** на мобільних пристроях. <br />
+Покращує UX на мобільних пристроях, гарантуючи що клавіатура не закриває поле введення. <br />
+
+<br />
+
+```js
+import ScrollOnFocus from 'shared/ScrollOnFocus'
+```
+## Field
+### приклад використання директиви на певному полі
+<Canvas of={ScrollOnFocus.Field} />
+
+## Container
+### приклад використання директиви на контейнері
+<Canvas of={ScrollOnFocus.Container} />
 

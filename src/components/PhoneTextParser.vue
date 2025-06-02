@@ -19,7 +19,7 @@ const textParts = computed(() => {
   return props.text.split(regex).map((part) => ({
     text: part,
     isPhone: regex.test(part)
-  })).map(item => {console.log(item); return item})
+  }))
 })
 
 function phoneToFormat(phoneText) {

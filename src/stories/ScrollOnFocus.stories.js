@@ -1,5 +1,6 @@
-import ScrollOnFocus from './examples/ScrollOnFocus.vue'
-import ScrollOnFocusCode from './examples/ScrollOnFocus.vue?raw'
+import ScrollOnFocus from './examples/ScrollOnFocus-field.vue'
+import ScrollOnFocusFieldCode from './examples/ScrollOnFocus-fieldCode.vue?raw'
+import ScrollOnFocusContainerCode from './examples/ScrollOnFocus-containerCode.vue?raw'
 
 
 export default {
@@ -7,7 +8,7 @@ export default {
   component: ScrollOnFocus
 }
 
-export const Example = {
+export const Field = {
     render: (args) => ({
       components: {
         ScrollOnFocus
@@ -19,9 +20,28 @@ export const Example = {
         <scroll-on-focus />
       `
     }),
-    name: 'Example',
+    name: 'Field',
     parameters: {
-      docs: { source: { code: ScrollOnFocusCode, format: true, language: 'html' } },
+      docs: { source: { code: ScrollOnFocusFieldCode, format: true, language: 'html' } },
+      viewport: { defaultViewport: 'mobile1' }
+    }
+}
+
+export const Container = {
+    render: (args) => ({
+      components: {
+        ScrollOnFocus
+      },
+      setup() {
+        return { args }
+      },
+      template: `
+        <scroll-on-focus />
+      `
+    }),
+    name: 'Container',
+    parameters: {
+      docs: { source: { code: ScrollOnFocusContainerCode, format: true, language: 'html' } },
       viewport: { defaultViewport: 'mobile1' }
     }
 }

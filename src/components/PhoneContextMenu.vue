@@ -188,7 +188,7 @@ function share() {
 
 <template>
   <s-bottom-menu v-if="mobile" v-model="toggle">
-    <v-list class="s-list">
+    <v-list class="s-list phone-menu">
       <v-list-item v-if="mobile" @click="makeCall">
         <template v-slot:prepend>
           <v-icon size="32" icon="mdi-phone"></v-icon>
@@ -530,6 +530,11 @@ function share() {
 .phone-menu {
   .v-list-item-title {
     text-transform: uppercase;
+  }
+  @media(max-width: 960px) {
+    .v-list-item {
+      height: 60px;
+    }
   }
 }
 </style>
