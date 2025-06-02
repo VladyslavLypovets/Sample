@@ -259,7 +259,10 @@ const menu = ref(false)
     </v-menu>
     <div class="fullscreen-menu" v-show="menu && mode === 'menu'">
       <div class="fullscreen-menu-content"></div>
-      <f-btn icon="mdi-close" block style="font-size: 20px" height="60px"/>
+      <f-btn v-if="!mobile" class="test1" icon="mdi-close" block style="font-size: 20px" height="60px"/>
+      <v-btn-group v-else  class="w-100 border-t fill-height" divided>
+      <s-btn icon="mdi-close" class="test" block style="font-size: 20px" height="60px"/>
+      </v-btn-group>
     </div>
   </template>
 

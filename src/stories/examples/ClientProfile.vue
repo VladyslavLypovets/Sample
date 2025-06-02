@@ -270,7 +270,6 @@ const newPhoneRules = [
     return 'заповніть'
   },
   (value) => {
-    console.log(value.length)
     if (value.length === 19) return true
     return 'Введіть номер повністю'
   }
