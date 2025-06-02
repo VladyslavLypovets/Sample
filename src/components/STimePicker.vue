@@ -263,7 +263,6 @@ function updateModelValue() {
     variant="close"
     :width="!mobile ? 320 : 'w-100'"
     height="372"
-    min-height="372"
     title-off
   >
     <div class="h-100 d-flex align-end">
@@ -289,7 +288,6 @@ function updateModelValue() {
     variant="close"
     :width="!mobile ? 320 : 'w-100'"
     height="320"
-    min-height="320"
     title-off
   >
     <div class="h-100 d-flex align-end">

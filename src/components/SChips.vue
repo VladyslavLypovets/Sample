@@ -65,7 +65,6 @@ function updateChip(index) {
 }
 
 function deleteChip(chip) {
-  console.log(chip)
   model.value = model.value.filter((v) => v.id != chip.id)
 }
 
