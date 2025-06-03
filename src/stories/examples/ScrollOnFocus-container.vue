@@ -18,11 +18,11 @@ const { mobile } = useDisplay()
      <v-card
         v-scroll-on-focus="{
             mobile: mobile,
-            scrollContainerSelector: '#scroll-container'
+            scrollContainerSelector: '#scroll-container1'
         }"
         maxHeight="500px"
         class="overflow-y-auto"
-        id="scroll-container">
+        id="scroll-container1">
 
 
         <v-container height="200"/>
