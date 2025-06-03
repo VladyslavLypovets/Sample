@@ -1,6 +1,6 @@
 
 <script>
-import ScrollOnFocus from 'shared/ScrollOnFocus'
+import scrollOnFocus from 'shared/ScrollOnFocus'
 export default {
   directives: {
     scrollOnFocus
@@ -16,10 +16,6 @@ const { mobile } = useDisplay()
 
 <template>
      <v-card
-        v-scroll-on-focus="{
-            mobile: mobile,
-            scrollContainerSelector: '#scroll-container'
-        }"
         id="scroll-container">
 
           <v-text-field
@@ -27,6 +23,10 @@ const { mobile } = useDisplay()
               max-width="24ch" 
               maxlength="100"
               clearable
+              v-scroll-on-focus="{
+                  mobile: mobile,
+                  scrollContainerSelector: '#scroll-container'
+              }"
           >
           </v-text-field>
 
