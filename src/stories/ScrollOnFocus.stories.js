@@ -1,4 +1,5 @@
 import ScrollOnFocus from './examples/ScrollOnFocus-field.vue'
+import ScrollOnFocusContainer from './examples/ScrollOnFocus-container.vue'
 import ScrollOnFocusFieldCode from './examples/ScrollOnFocus-fieldCode.vue?raw'
 import ScrollOnFocusContainerCode from './examples/ScrollOnFocus-containerCode.vue?raw'
 
@@ -30,13 +31,13 @@ export const Field = {
 export const Container = {
     render: (args) => ({
       components: {
-        ScrollOnFocus
+        ScrollOnFocusContainer
       },
       setup() {
         return { args }
       },
       template: `
-        <scroll-on-focus />
+        <scroll-on-focus-container />
       `
     }),
     name: 'Container',

@@ -1,6 +1,6 @@
 
 <script>
-import ScrollOnFocus from 'shared/ScrollOnFocus'
+import scrollOnFocus from 'shared/ScrollOnFocus'
 export default {
   directives: {
     scrollOnFocus
@@ -21,7 +21,7 @@ const { mobile } = useDisplay()
             scrollContainerSelector: '#scroll-container'
         }"
         id="scroll-container">
-
+        
           <v-text-field
               label="Текст філд"
               max-width="24ch" 
@@ -30,5 +30,26 @@ const { mobile } = useDisplay()
           >
           </v-text-field>
 
+          <v-textarea
+              label="Текстерія"
+              max-width="24ch" 
+              maxlength="100"
+          >
+          </v-textarea>
+
+          <v-text-field
+              label="Текст філд 2"
+              max-width="24ch" 
+              maxlength="100"
+              clearable
+          >
+          </v-text-field>
+
+          <v-textarea
+              label="Текстерія 2"
+              max-width="24ch" 
+              maxlength="100"
+          >
+          </v-textarea>
     </v-card>
 </template>
