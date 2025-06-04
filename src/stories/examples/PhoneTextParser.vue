@@ -8,6 +8,6 @@ const text = ref('Lorem ipsum dolor 380776548234, sit amet consectetur 066764312
 
 <template>
 
-    <PhoneTextParser :text="text"/>
+    <PhoneTextParser :text="text"></PhoneTextParser>
     
 </template>
