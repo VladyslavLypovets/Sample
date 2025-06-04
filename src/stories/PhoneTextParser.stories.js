@@ -50,7 +50,7 @@ export const ExampleWithTopItemsSlot = {
                 <v-icon size="32" icon="mdi-magnify"></v-icon>
               </template>
               <v-list-item-title> ШУКАТИ ІСТОРІЮ </v-list-item-title>
-            </<v-list-item>
+            </v-list-item>
           </template>
           <template #phone-top-items="{props: {phone} }">
             <v-list-item @click="searchStory(phone)">
