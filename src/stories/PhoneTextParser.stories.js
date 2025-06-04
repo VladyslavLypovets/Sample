@@ -1,5 +1,7 @@
 import PhoneTextParser from '@/components/PhoneTextParser.vue'
 import PhoneTextParserExample from './examples/PhoneTextParser.vue?raw'
+import { VListItem, VIcon, VListItemTitle } from 'vuetify/lib/components/index.mjs'
+
 
 export default {
     title: 'SLON/SERVICES/PhoneTextParser',
@@ -8,12 +10,32 @@ export default {
 
 export const Example = {
     render: (args) => ({
-      components: { PhoneTextParser },
+      components: { PhoneTextParser, VListItem, VIcon, VListItemTitle },
       setup() {
-        return { args }
+        function searchStory(phone) {
+          console.log(phone)
+        }
+        return { args, searchStory }
       },
       template: `
-          <PhoneTextParser v-bind="args" />
+          <phone-text-parser v-bind="args">
+            <template #phone-top-items-mobile="{props: {phone} }">
+              <v-list-item @click="searchStory(phone)">
+                <template v-slot:prepend>
+                  <v-icon size="32" icon="mdi-magnify"></v-icon>
+                </template>
+                <v-list-item-title> ШУКАТИ ІСТОРІЮ </v-list-item-title>
+              </<v-list-item>
+            </template>
+            <template #phone-top-items="{props: {phone} }">
+              <v-list-item @click="searchStory(phone)">
+                <template v-slot:prepend>
+                  <v-icon size="32" icon="mdi-magnify"></v-icon>
+                </template>
+                <v-list-item-title> ШУКАТИ ІСТОРІЮ </v-list-item-title>
+              </v-list-item>
+            </template>
+          </phone-text-parser>
         `
     }),
     name: 'Example',

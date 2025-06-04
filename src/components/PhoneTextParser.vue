@@ -45,6 +45,12 @@ function phoneToFormat(phoneText) {
           {{ part.text }}
         </span>
       </template>
+      <template #top-items="{props: {phone} }" >
+        <slot name="phone-top-items" :props="{ phone }"></slot>
+      </template>
+      <template #top-items-mobile="{props: {phone} }" >
+        <slot name="phone-top-items-mobile" :props="{phone}"></slot>
+      </template>
     </phone-context-menu>
 
     <template v-else>
