@@ -67,10 +67,11 @@ function phoneToFormat(phoneText) {
   return phoneText
 }
 
-function share(e, url) {
+function share(e, text) {
   if (props.stopPropagation) {
     e.stopPropagation()
   }
+  const url = text.startsWith('http') ? text : `https://${text}`
   if (navigator.share) {
     navigator.share({
       url
