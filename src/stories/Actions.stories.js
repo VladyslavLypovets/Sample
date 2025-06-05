@@ -16,7 +16,7 @@ export const ShareExample = {
                   navigator.share({
                     title,
                     text,
-                    url
+                    url: url ? url.startsWith('http') ? url : `https://${url}` : undefined
                   })
                   .then(() => console.log('Успіх'))
                   .catch((err) => console.error(err));
@@ -45,7 +45,7 @@ export const ShareExample = {
                   navigator.share({
                     title,
                     text,
-                    url
+                    url: url ? url.startsWith('http') ? url : \`https://${url}\` : undefined
                   })
                   .then(() => console.log('Успіх'))
                   .catch((err) => console.error(err));
