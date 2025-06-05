@@ -1,7 +1,7 @@
 <script setup>
 import {inject} from 'vue'
 import {timeAgo} from '@/utils/time'
-import PhoneTextParser from '@/components/PhoneTextParser.vue'
+import TextParser from '@/components/TextParser.vue'
 
 const notify = inject('notify')
 const copyMessage = 'Текст успішно скопійовано'
@@ -241,7 +241,7 @@ function copyToClipboard(text, message) {
             <div>{{ orderTime }}</div>
             <div>{{ timeComment }}</div>
             <div class="mb-1"></div>
-            <div><PhoneTextParser :text="orderText"/></div>
+            <div><TextParser :text="orderText"/></div>
             <div class="mb-1"></div>
             <div>{{ orderConstructionAndInterval }}</div>
             <div class="font-italic opacity-80">{{ orderComment }}</div>

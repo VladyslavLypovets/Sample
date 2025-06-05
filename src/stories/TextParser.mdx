@@ -1,9 +1,9 @@
 import { Meta, Canvas } from '@storybook/blocks'
-import * as PhoneTextParser from './PhoneTextParser.stories.js'
+import * as TextParser from './TextParser.stories.js'
 
-<Meta name='Docs' of={PhoneTextParser} />
+<Meta name='Docs' of={TextParser} />
 
-# PhoneTextParser (текстовий парсер телефонів)
+# TextParser (текстовий парсер телефонів)
 Сервіс для відображення тексту, в якому **телефонні номери** автоматично **розпізнаються** та **стають інтерактивними**. <br />
 Аналізує фрагменти тексту на наявність **валідного телефонного номера** та **відображає контекстне меню з діями**, які можна виконати з цим номером. Інші частини тексту залишаються статичними. <br />
 Для відображення контекстного меню використовує PhoneContextMenu. <br />
@@ -56,11 +56,17 @@ import * as PhoneTextParser from './PhoneTextParser.stories.js'
 
 
 ```js
-import PhoneTextParser from 'shared/PhoneTextParser'
+import TextParser from 'shared/TextParser'
 ```
 ## Example
-### приклад парсингу текста
-<Canvas of={PhoneTextParser.Example} />
+### приклад парсингу текста (Links, Phones)
+<Canvas of={TextParser.ExampleBoth} />
+
+### приклад парсингу текста Phones Only
+<Canvas of={TextParser.ExamplePhonesOnly} />
+
+### приклад парсингу текста Links Only
+<Canvas of={TextParser.ExampleLinksOnly} />
 
 ### приклад парсингу текста з додавання екстра пунктів
-<Canvas of={PhoneTextParser.ExampleWithTopItemsSlot} />
+<Canvas of={TextParser.ExampleWithTopItemsSlot} />
