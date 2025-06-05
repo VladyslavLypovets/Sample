@@ -36,7 +36,7 @@ export default defineConfig({
           './ExchangeRates': './src/components/ExchangeRates.vue',
           './LanguageSwitch': './src/components/LanguageSwitch.vue',
           './PhoneContextMenu': './src/components/PhoneContextMenu.vue',
-          './PhoneTextParser': './src/components/PhoneTextParser.vue',
+          './TextParser': './src/components/TextParser.vue',
           './SBottomMenu': './src/components/SBottomMenu.vue',
           './SBtnList': './src/components/SBtnList.vue',
           './SChips': './src/components/SChips.vue',
