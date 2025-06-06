@@ -8,7 +8,7 @@ const text = ref('Lorem ipsum dolor 380776548234, sit amet consectetur 066764312
 
 <template>
 
-    <phone-text-parser :text="text">
+    <text-parser :text="text">
         <template #phone-top-items-mobile="{props: {phone} }">
             <v-list-item @click="searchStory(phone)">
                 <template v-slot:prepend>
@@ -25,6 +25,6 @@ const text = ref('Lorem ipsum dolor 380776548234, sit amet consectetur 066764312
                 <v-list-item-title> ШУКАТИ ІСТОРІЮ </v-list-item-title>
             </v-list-item>
         </template>
-    </phone-text-parser>
+    </text-parser>
     
 </template>
