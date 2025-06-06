@@ -1,6 +1,7 @@
 <script setup>
 import PhoneContextMenu from './PhoneContextMenu.vue'
-import { computed, inject } from 'vue'
+import TextParserLink from './TextParserLink.vue'
+import { computed } from 'vue'
 
 const props = defineProps({
   text: {
@@ -21,13 +22,11 @@ const props = defineProps({
   }
 })
 
-const notify = inject('notify')
 const textParts = computed(() => {
   // Регулярний вираз для пошуку телефонних номерів
   const phoneRegex = /(\+?\d[\d\s\-\(\)]{8,}\d)/g;
   const urlRegex = /((?:(?:https?:\/\/)?(?:www\.)?)?(?:[\w-]+\.)+[\w-]+(?:\:\d+)?(?:\/[\w\-._~:/?#[\]@!$&'()*+,;=%]*)?(?:\?[\w\-._~:/?#[\]@!$&'()*+,;=%]*)?(?:#[\w\-]*)?)/gi;
 
-  // return props.text.split(phoneRegex)
   const test = props.text.split(phoneRegex)
     .map((part) => ({
       text: part,
@@ -67,46 +66,7 @@ function phoneToFormat(phoneText) {
   return phoneText
 }
 
-function share(e, text) {
-  if (props.stopPropagation) {
-    e.stopPropagation()
-  }
-  const url = text.startsWith('http') ? text : `https://${text}`
-  if (navigator.share) {
-    navigator.share({
-      url
-    })
-    .then(() => console.log('Успіх'))
-    .catch((err) => console.error(err));
-  } else {
-    alert('Поділитися неможливо: браузер не підтримує Web Share API');
-  }
-}
-function copy(e, text) {
-  if (props.stopPropagation) {
-    e.stopPropagation()
-  }
-  const message = "url скопійовано до буферу обміну"
-  navigator.clipboard.writeText(text).then(() => {
-    notify({
-        text: message,
-        color: 'primary',
-        timeout: 1500,
-        lowercase: true,
-        width: 300
-    })
-  })
-}
 
-function open(e, text) {
-  if (props.stopPropagation) {
-    e.stopPropagation()
-  }
-  const url = text.startsWith('http') ? text : `https://${text}`
-  try {
-    window.open(url, '_blank')
-  } catch {}
-}
 </script>
 
 <template>
@@ -129,29 +89,7 @@ function open(e, text) {
     </phone-context-menu>
 
     <template v-else-if="part.type === 'url'">
-      <span v-html="part.text" :id="part.id"></span>
-      <v-menu :activator="'#' + part.id" location="end">
-        <v-list class="text-uppercase s-list cursor-pointer" max-height="384" width="180">
-          <v-list-item @click="open($event, part.text)">
-            <template #prepend>
-              <v-icon> mdi-open-in-new </v-icon>
-            </template>
-            ВІДКРИТИ
-          </v-list-item>
-          <v-list-item @click="share($event, part.text)">
-            <template #prepend>
-              <v-icon> mdi-share-variant-outline </v-icon>
-            </template>
-            ПОШИРИТИ
-          </v-list-item>
-          <v-list-item @click="copy($event, part.text)">
-            <template #prepend>
-              <v-icon> mdi-content-copy </v-icon>
-            </template>
-            СКОПІЮВАТИ
-          </v-list-item>
-        </v-list>
-      </v-menu>
+      <text-parser-link :text="part.text" :id="part.id"></text-parser-link>
     </template>
     <template v-else>
       <span v-html="part.text"></span>
