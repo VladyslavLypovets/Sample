@@ -89,7 +89,7 @@ function phoneToFormat(phoneText) {
     </phone-context-menu>
 
     <template v-else-if="part.type === 'url'">
-      <text-parser-link :text="part.text" :id="part.id"></text-parser-link>
+      <text-parser-link :text="part.text" :id="part.id" :stopPropagation="props.stopPropagation"></text-parser-link>
     </template>
     <template v-else>
       <span v-html="part.text"></span>

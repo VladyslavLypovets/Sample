@@ -5,6 +5,7 @@ import SForm from './SForm.vue'
 import SBottomMenu from './SBottomMenu.vue'
 import { format } from 'date-fns'
 import { uk, ru } from 'date-fns/locale'
+import moment from 'moment'
 
 const model = defineModel()
 const props = defineProps({
@@ -58,9 +59,16 @@ const props = defineProps({
     }
   },
   multiple: [Number, Boolean, String],
-  allowedDates: [Array],
+  allowedDates: {
+    type: Array,
+    default: []
+  },
   min: [String],
-  max: [String]
+  max: [String],
+  disabledDates: {
+    type: Array,
+    default: []
+  },
 })
 
 const { mobile } = useDisplay()
@@ -380,6 +388,14 @@ function getDateRange(startDate, endDate) {
 
   return dateArray
 }
+
+function getAllowedDates(date) {
+  const dateInFormat = moment(date).format('YYYY-MM-DD')
+  if (props.allowedDates.length) {
+    return props.allowedDates.includes(dateInFormat) && !props.disabledDates.includes(dateInFormat)
+  }
+  return !props.disabledDates.includes(dateInFormat)
+}
 </script>
 
 <template>
@@ -387,7 +403,7 @@ function getDateRange(startDate, endDate) {
      height="fit-content" title-off @submit="updateModelValue()">
     <div class="s-date-picker h-100 d-flex align-end">
       <v-date-picker v-model="date" color="primary" width="100%" height="'revert-layer'" title="" rounded="0"
-        :show-adjacent-months="false" :multiple="multiple" :allowedDates="allowedDates" :min="min" :max="max">
+        :show-adjacent-months="false" :multiple="multiple" :allowedDates="getAllowedDates" :min="min" :max="max">
         <template #header>
           <div class="d-flex justify-space-between align-center px-3 h-100 text-uppercase">
             <v-tooltip location="top" :disabled="!date || props.multiple == true">
