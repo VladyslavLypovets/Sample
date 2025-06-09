@@ -357,7 +357,7 @@ function share() {
     </v-list>
   </s-bottom-menu>
   <v-menu v-else v-model="toggle" :target="coordinates">
-    <v-list class="phone-menu s-list">
+    <v-list class="phone-menu s-list" width="260">
       <slot name="top-items" :props="{ phone: phone }"></slot>
       <v-list-item v-if="mobile" @click="makeCall">
         <template v-slot:prepend>
