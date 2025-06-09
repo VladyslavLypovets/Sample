@@ -273,8 +273,9 @@ export const AllowedDates = {
       'in-year'
     ],
     min: "2024-09-01",
-    max: "2025-06-15",
-    allowedDates: ['2024-12-16', '2024-12-17' , '2024-12-18', '2024-12-19', '2024-12-20', '2024-12-21', '2024-12-22', '2024-12-23'],
+    max: "2025-07-15",
+    disabledDates: ['2025-06-09', '2025-06-10'],
+    allowedDates: ['2024-12-16', '2024-12-17' , '2024-12-18', '2024-12-19', '2024-12-20', '2024-12-21', '2024-12-22', '2024-12-23', '2025-06-09', '2025-06-10', '2025-06-11', '2025-06-12', '2025-06-13', '2025-06-14', '2025-06-15'],
   },
   argTypes: {
     modelValue: {
@@ -299,6 +300,7 @@ export const AllowedDates = {
       ]
     }
   },
+  name: 'Allowed and Disabled Dates',
   parameters: {
     docs: { source: { code: SDateAllowedDates, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }

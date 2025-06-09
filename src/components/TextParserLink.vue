@@ -11,6 +11,10 @@ const props = defineProps({
   id: {
     type: String,
     default: ''
+  },
+  stopPropagation: {
+    type: Boolean,
+    default: false
   }
 })
 
