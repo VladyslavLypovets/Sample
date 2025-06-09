@@ -65,10 +65,17 @@ function open(e, text) {
   } catch {}
   menu.value = false
 }
+
+function openMenu(e) {
+  if (props.stopPropagation) {
+    e.stopPropagation()
+  }
+  menu.value = true
+}
 </script>
 <template>
     <template v-if="mobile">
-        <span v-html="text" class="cursor-pointer" @click="menu = true"></span>
+        <span v-html="text" class="cursor-pointer" @click="openMenu"></span>
         <s-bottom-menu v-model="menu">
             <v-list class="text-uppercase s-list cursor-pointer">
             <v-list-item @click="open($event, text)">
