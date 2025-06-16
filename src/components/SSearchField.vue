@@ -1,8 +1,10 @@
 <script setup>
 const model = defineModel()
+const emit = defineEmits(['blur', 'focus'])
 
 function formatInput() {
   model.value = model.value.toLocaleLowerCase()
+  emit('blur')
 }
 
 function clear() {
@@ -25,6 +27,7 @@ function clear() {
     autocomplete="false"
     hint="Введіть від 2 до 20 симв."
     @blur="formatInput"
+    @focus="emit('focus')"
   >
     <template #append-inner>
       <v-icon v-if="model" color="deep-orange-darken-4" class="opacity-100" @click.stop="clear">mdi-close</v-icon>
