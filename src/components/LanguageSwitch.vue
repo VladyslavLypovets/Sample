@@ -2,6 +2,8 @@
 import { ref, computed } from 'vue'
 import { useDisplay, useTheme } from 'vuetify'
 
+const emit = defineEmits(['switch'])
+
 const props = defineProps({
   ua: {
     type: String,
@@ -18,10 +20,14 @@ const props = defineProps({
   switchColor: {
     type: String,
     default: 'error'
+  },
+  default: {
+    type: String,
+    default: 'ua'
   }
 })
 
-const toggle = ref(false)
+const toggle = ref(props.default !== 'ua')
 const { mobile } = useDisplay()
 
 const theme = useTheme()
@@ -31,12 +37,17 @@ const iconColor = computed(() => {
   }
   return theme.global.current.value.dark ? '#fff' : '#000'
 })
+
+function updateValueHandle() {
+  emit('switch', toggle.value ? 'ru' : 'ua')
+}
 </script>
 
 <template>
   <div class="s-multilang d-flex flex-column">
     <v-switch
       v-model="toggle"
+      @update:model-value="updateValueHandle"
       :class="{
         'align-self-center': mobile
       }"
