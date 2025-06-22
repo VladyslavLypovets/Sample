@@ -108,6 +108,7 @@ function roundNumber(value, precision) {
     :max="props.max"
     :step="props.step"
     :inputmode="props.inputmode"
+    :rules="props.rules"
     :validate-on="props.validateOn"
   />
   <v-text-field
@@ -119,6 +120,7 @@ function roundNumber(value, precision) {
     :suffix="props.suffix"
     :hint="props.hint"
     :rules="props.rules"
+    :validate-on="props.validateOn"
     @focus="startEdit"
   />
 </template>
