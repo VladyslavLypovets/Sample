@@ -10,16 +10,17 @@ export const Default = {
   render: (args) => ({
     components: { LanguageSwitch },
     setup() {
-      return { ua: args.ua, ru: args.ru, color: args.color }
+      return { ua: args.ua, ru: args.ru, color: args.color, model: args.model }
     },
     template: `
-        <language-switch :ua="ua" :ru="ru" :color="color" />
+        <language-switch :ua="ua" :ru="ru" :color="color" v-mode="model" />
       `
   }),
   name: 'Desktop',
   args: {
     ua: "Повідомлення українською мовою",
     ru: "Сообщение на русском языке",
+    model: true
     //color: "rgb(255,255,255)",
   },
   parameters: {

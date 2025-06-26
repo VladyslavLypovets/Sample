@@ -45,9 +45,9 @@ export const ShareExample = {
                   navigator.share({
                     title,
                     text,
-                    url: url ? url.startsWith('http') ? url : \`https://${url}\` : undefined
+                    url: url ? url.startsWith('http') ? url : \`https://\${url}\` : undefined
                   })
-                  .then(() => console.log('Успіх'))
+                  .then(() => console.log('Успіх'))x
                   .catch((err) => console.error(err));
                 } else {
                   alert('Поділитися неможливо: браузер не підтримує Web Share API');
