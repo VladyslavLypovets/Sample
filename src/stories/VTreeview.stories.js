@@ -2,7 +2,7 @@ import {VIcon, VMenu, VCard, VList, VListItem, VTextField} from 'vuetify/lib/com
 import {VTreeview} from 'vuetify/labs/VTreeview'
 import SForm from '@/components/SForm.vue'
 import {ref, inject} from 'vue'
-import VTreeviewCodeExample from './examples/Vtreeview.vue?raw'
+import VTreeviewCodeExample from './examples/VTreeview.vue?raw'
 
 export default {
     title: 'SLON/MENUS & LISTS/v-treeview',
