@@ -2,6 +2,8 @@
 import SForm from 'shared/SForm'
 import { ref, inject } from 'vue'
 
+const emit = defineEmits(['select'])
+
 const items = ref([
   {
     "id": 1,
@@ -334,22 +336,14 @@ function onRightClick(event, item) {
   activeDirectory.value = JSON.parse(JSON.stringify(item))
 }
 
-function updateTreeItemById(
-  items,
-  id,
-  updater
-) {
-  for (const item of items) {
+function updateTreeItemById(id, updater) {
+  return !!traverseTree(items.value, item => {
     if (item.id === id) {
-      updater(item);
-      return true;
+      updater(item)
+      return true
     }
-    if (item.children) {
-      const updated = updateTreeItemById(item.children, id, updater);
-      if (updated) return true;
-    }
-  }
-  return false;
+    return null
+  })
 }
 
 function addNewCategory() {
@@ -361,7 +355,6 @@ function addNewCategory() {
     children: null
   }
   updateTreeItemById(
-    items.value,
     activeDirectory.value.id,
     (item) => {
       if (item.children) {
@@ -379,7 +372,6 @@ function addNewCategory() {
 const renameCategoryOpen = ref(false)
 function renameCategory() {
   updateTreeItemById(
-    items.value,
     activeDirectory.value.id,
     (item) => {
       item.title = activeDirectory.value.title
@@ -425,31 +417,50 @@ function removeItemById(items, id) {
 const vTreeviewModel = ref([])
 // close all other folders
 function updateVTreeview(event) {
-  vTreeviewModel.value = getPath(event[event.length - 1])
+    const lastId = event[event.length - 1]
+    vTreeviewModel.value = getPath(lastId)
 }
 
 // get path to element by id
 function getPath(id) {
-  function dfs(node, path) {
-    const currentPath = [...path, node.id]
-    if (node.id === id) return currentPath
-
-    if (Array.isArray(node.children)) {
-      for (const child of node.children) {
-        const result = dfs(child, currentPath)
-        if (result) return result
-      }
-    }
-
+  const found = traverseTree(items.value, (item, parents) => {
+    if (item.id === id) return [...parents.map(p => p.id), item.id]
     return null
-  }
+  })
+  return found
+}
 
-  for (const root of items.value) {
-    const result = dfs(root, [])
+
+function getItemById(id) {
+  return traverseTree(items.value, item => item.id === id ? item : null)
+}
+
+function traverseTree(
+  items,
+  onVisit,
+  parents = []
+) {
+  for (const item of items) {
+    const result = onVisit(item, parents)
     if (result) return result
-  }
 
+    if (item.children) {
+      const found = traverseTree(item.children, onVisit, [...parents, item])
+      if (found) return found
+    }
+  }
   return null
+}
+
+function updateActivated(ids) {
+    if(ids.length) {
+        emit('select', getItemById(ids[0]).title)
+        console.log(getItemById(ids[0]).title)
+    }
+}
+
+function clickOpen(item) {
+    emit('select', getItemById(item.id).title)
 }
 </script>
 <template>
@@ -460,6 +471,8 @@ function getPath(id) {
         open-on-click
         v-model:opened="vTreeviewModel"
         @update:opened="updateVTreeview"
+        @click:open="clickOpen"
+        @update:activated="updateActivated"
     >
         <template #prepend="{ item, isOpen }">
             <div
@@ -478,24 +491,24 @@ function getPath(id) {
     <v-menu v-model="contextMenu" :target="[x, y]" attach>
         <v-card width="250">
             <v-list class="s-list cursor-pointer text-uppercase">
-                <v-list-item @click="addCategoryOpen = true">
-                    <template #prepend>
-                    <v-icon >mdi-plus</v-icon>
-                    </template>
-                    ДОДАТИ КАТЕГОРІЮ
-                </v-list-item>
-                <v-list-item @click="renameCategoryOpen = true">
-                    <template #prepend>
-                    <v-icon >mdi-pencil</v-icon>
-                    </template>
-                    ПЕРЕЙМЕНУВАТИ
-                </v-list-item>
-                <v-list-item @click="confirmDelete()">
-                    <template #prepend>
-                    <v-icon >mdi-trash-can</v-icon>
-                    </template>
-                    ВИДАЛИТИ
-                </v-list-item>
+            <v-list-item @click="addCategoryOpen = true">
+                <template #prepend>
+                <v-icon >mdi-plus</v-icon>
+                </template>
+                ДОДАТИ КАТЕГОРІЮ
+            </v-list-item>
+            <v-list-item @click="renameCategoryOpen = true">
+                <template #prepend>
+                <v-icon >mdi-pencil</v-icon>
+                </template>
+                ПЕРЕЙМЕНУВАТИ
+            </v-list-item>
+            <v-list-item @click="confirmDelete()">
+                <template #prepend>
+                <v-icon >mdi-trash-can</v-icon>
+                </template>
+                ВИДАЛИТИ
+            </v-list-item>
             </v-list>
         </v-card>
     </v-menu>
@@ -509,8 +522,24 @@ function getPath(id) {
         @submit="addNewCategory"
         @close="activeDirectory = null"
     >
+            <v-text-field
+                label="Назва категорії"
+                v-model="newCategoryName"
+                :rules="[(v) => !!v || 'Введіть значення',]"
+            ></v-text-field>
+    </s-form>
+    <s-form
+        title="Додати Категорію"
+        width="400px"
+        height="auto"
+        v-model="addCategoryOpen"
+        variant="add"
+        manualClose
+        @submit="addNewCategory"
+        @close="activeDirectory = null"
+    >
         <v-text-field
-            label="Назва категорії"
+            label="Назва"
             v-model="newCategoryName"
             :rules="[(v) => !!v || 'Введіть значення',]"
         ></v-text-field>
@@ -531,9 +560,3 @@ function getPath(id) {
         ></v-text-field>
     </s-form>
 </template>
-<style lang="scss" scoped>
-.custom-containers-height {
-    height: calc(100dvh - 192px);
-    overflow-y: auto;
-}
-</style>
