@@ -421,6 +421,36 @@ function removeItemById(items, id) {
   }
   return false;
 }
+
+const vTreeviewModel = ref([])
+// close all other folders
+function updateVTreeview(event) {
+  vTreeviewModel.value = getPath(event[event.length - 1])
+}
+
+// get path to element by id
+function getPath(id) {
+  function dfs(node, path) {
+    const currentPath = [...path, node.id]
+    if (node.id === id) return currentPath
+
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) {
+        const result = dfs(child, currentPath)
+        if (result) return result
+      }
+    }
+
+    return null
+  }
+
+  for (const root of items.value) {
+    const result = dfs(root, [])
+    if (result) return result
+  }
+
+  return null
+}
 </script>
 <template>
     <v-treeview
@@ -428,13 +458,17 @@ function removeItemById(items, id) {
         item-value="id"
         activatable
         open-on-click
+        v-model:opened="vTreeviewModel"
+        @update:opened="updateVTreeview"
     >
         <template #prepend="{ item, isOpen }">
             <div
                 @contextmenu.prevent="onRightClick($event, item)"
                 style="display: flex; align-items: center"
             >
-                <v-icon :icon="isOpen ? 'mdi-folder-open' : 'mdi-folder'" size="28"></v-icon>
+                <span class="v-list-item__prepend">
+                    <v-icon :icon="isOpen ? 'mdi-folder-open' : 'mdi-folder'" size="28"></v-icon>
+                </span>
                 <span style="margin-left: 8px">{{ item.title }}</span>
             </div>
         </template>
