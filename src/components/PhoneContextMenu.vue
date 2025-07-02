@@ -524,7 +524,7 @@ function share() {
         </template>
         <v-list-item-title> Скопіювати </v-list-item-title>
       </v-list-item>
-      <slot name="bottom-items-mobile" :props="{ phone: phone }"></slot>
+      <slot name="bottom-items" :props="{ phone: phone }"></slot>
     </v-list>
   </v-menu>
   <slot name="activator" :props="{ onClick: openMenu }" />
