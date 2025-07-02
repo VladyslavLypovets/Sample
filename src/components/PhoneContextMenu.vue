@@ -354,6 +354,7 @@ function share() {
         </template>
         <v-list-item-title> СКОПІЮВАТИ </v-list-item-title>
       </v-list-item>
+      <slot name="bottom-items-mobile" :props="{ phone: phone }"></slot>
     </v-list>
   </s-bottom-menu>
   <v-menu v-else v-model="toggle" :target="coordinates">
@@ -523,6 +524,7 @@ function share() {
         </template>
         <v-list-item-title> Скопіювати </v-list-item-title>
       </v-list-item>
+      <slot name="bottom-items-mobile" :props="{ phone: phone }"></slot>
     </v-list>
   </v-menu>
   <slot name="activator" :props="{ onClick: openMenu }" />
