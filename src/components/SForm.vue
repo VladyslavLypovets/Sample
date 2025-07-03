@@ -336,6 +336,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 block
               />
+              <slot name="additional-mobile-btns" />
             </v-btn-group>
           </template>
           <template v-else-if="variant == 'add'">
@@ -348,6 +349,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 icon-size="32"
               />
+              <slot name="additional-mobile-btns" />
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
@@ -368,6 +370,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 icon-size="32"
               />
+              <slot name="additional-mobile-btns" />
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
@@ -388,6 +391,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 block
               />
+              <slot name="additional-mobile-btns" />
             </v-btn-group>
           </template>
           <template v-else-if="variant == 'send'">
@@ -400,7 +404,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 icon-size="32"
               />
-
+              <slot name="additional-mobile-btns" />
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
@@ -421,6 +425,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 block
               />
+              <slot name="additional-mobile-btns" />
             </v-btn-group>
           </template>
           <template v-else-if="variant == 'confirm'">
@@ -433,6 +438,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon-size="32"
                 style="font-size: 20px"
               />
+              <slot name="additional-mobile-btns" />
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
@@ -453,6 +459,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 block
               />
+              <slot name="additional-mobile-btns" />
             </v-btn-group>
           </template>
           <template v-else-if="variant == 'time'">
@@ -465,6 +472,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 block
               />
+              <slot name="additional-mobile-btns" />
             </v-btn-group>
           </template>
           <template v-else-if="variant == 'date'">
@@ -477,6 +485,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 block
               />
+              <slot name="additional-mobile-btns" />
             </v-btn-group>
           </template>
           <template v-else>
@@ -489,6 +498,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 style="font-size: 20px"
                 icon-size="32"
               />
+              <slot name="additional-mobile-btns" />
               <s-btn
                 :height="mobileBtnHeight"
                 width="50%"
