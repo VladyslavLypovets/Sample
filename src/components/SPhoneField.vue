@@ -32,7 +32,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['click:clear'])
+const emit = defineEmits(['click:clear','blur', 'focus'])
 const { mobile } = useDisplay()
 
 const maskedValue = ref('')
@@ -53,6 +53,14 @@ watch(
 watch(unmaskedValue, (newPhone) => {
   if (newPhone?.length === 10 && newPhone !== model.value) {
     model.value = `+38${newPhone}`
+  }
+})
+
+watch(isFocused, value => {
+  if(value) {
+    emit('focus')
+  } else {
+    emit('blur')
   }
 })
 
