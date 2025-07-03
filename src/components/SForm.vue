@@ -334,7 +334,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon="mdi-check"
                 icon-size="32"
                 style="font-size: 20px"
-                block
+                class="flex-grow-1"
               />
               <slot name="additional-mobile-btns" />
             </v-btn-group>
@@ -345,7 +345,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-plus"
-                width="50%"
+                class="flex-grow-1"
                 style="font-size: 20px"
                 icon-size="32"
               />
@@ -353,7 +353,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
-                width="50%"
+                class="flex-grow-1"
                 icon-size="32"
                 style="font-size: 20px"
                 @click.stop="close"
@@ -366,7 +366,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-content-save"
-                width="50%"
+                class="flex-grow-1"
                 style="font-size: 20px"
                 icon-size="32"
               />
@@ -374,7 +374,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
-                width="50%"
+                class="flex-grow-1"
                 icon-size="32"
                 style="font-size: 20px"
                 @click.stop="close"
@@ -389,7 +389,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon="mdi-close"
                 icon-size="32"
                 style="font-size: 20px"
-                block
+                class="flex-grow-1"
               />
               <slot name="additional-mobile-btns" />
             </v-btn-group>
@@ -400,7 +400,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-send"
-                width="50%"
+                class="flex-grow-1"
                 style="font-size: 20px"
                 icon-size="32"
               />
@@ -408,7 +408,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
-                width="50%"
+                class="flex-grow-1"
                 icon-size="32"
                 style="font-size: 20px"
                 @click.stop="close"
@@ -423,7 +423,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon="mdi-content-save"
                 icon-size="32"
                 style="font-size: 20px"
-                block
+                class="flex-grow-1"
               />
               <slot name="additional-mobile-btns" />
             </v-btn-group>
@@ -434,7 +434,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 type="submit"
                 :height="mobileBtnHeight"
                 icon="mdi-trash-can"
-                width="50%"
+                class="flex-grow-1"
                 icon-size="32"
                 style="font-size: 20px"
               />
@@ -442,7 +442,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
               <s-btn
                 :height="mobileBtnHeight"
                 icon="mdi-close"
-                width="50%"
+                class="flex-grow-1"
                 icon-size="32"
                 style="font-size: 20px"
                 @click.stop="close"
@@ -457,7 +457,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon="mdi-check"
                 icon-size="32"
                 style="font-size: 20px"
-                block
+                class="flex-grow-1"
               />
               <slot name="additional-mobile-btns" />
             </v-btn-group>
@@ -470,7 +470,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon="mdi-clock-outline"
                 icon-size="32"
                 style="font-size: 20px"
-                block
+                class="flex-grow-1"
               />
               <slot name="additional-mobile-btns" />
             </v-btn-group>
@@ -483,7 +483,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
                 icon="mdi-calendar-check"
                 icon-size="32"
                 style="font-size: 20px"
-                block
+                class="flex-grow-1"
               />
               <slot name="additional-mobile-btns" />
             </v-btn-group>
@@ -493,7 +493,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
               <s-btn
                 type="submit"
                 :height="mobileBtnHeight"
-                width="50%"
+                class="flex-grow-1"
                 icon="mdi-check"
                 style="font-size: 20px"
                 icon-size="32"
@@ -501,7 +501,7 @@ const { height: virtualKeyboardHeight, visible: virtualKeyboardVisible } = useVi
               <slot name="additional-mobile-btns" />
               <s-btn
                 :height="mobileBtnHeight"
-                width="50%"
+                class="flex-grow-1"
                 icon="mdi-close"
                 icon-size="32"
                 style="font-size: 20px"
