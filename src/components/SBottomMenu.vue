@@ -1,6 +1,5 @@
 <script setup>
 import { ref, computed, toRef, provide, inject, onMounted } from 'vue'
-import { useEventListener } from '@vueuse/core'
 import { makeActivatorProps, useActivator } from 'vuetify/lib/components/VOverlay/useActivator.mjs'
 import { useStack } from 'vuetify/lib/composables/stack.mjs'
 
