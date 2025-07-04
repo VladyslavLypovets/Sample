@@ -516,13 +516,13 @@ function share() {
         <template v-slot:prepend>
           <v-icon size="32" icon="mdi-share-variant-outline"></v-icon>
         </template>
-        <v-list-item-title> Поширити </v-list-item-title>
+        <v-list-item-title> Поділитися номером </v-list-item-title>
       </v-list-item>
       <v-list-item @click="copyToClipboard">
         <template v-slot:prepend>
           <v-icon size="32" icon="mdi-content-copy"></v-icon>
         </template>
-        <v-list-item-title> Скопіювати </v-list-item-title>
+        <v-list-item-title> Скопіювати номер </v-list-item-title>
       </v-list-item>
       <slot name="bottom-items" :props="{ phone: phone }"></slot>
     </v-list>
