@@ -73,6 +73,7 @@ export default defineConfig({
           './keywordChecker': './src/utils/keywordChecker.js',
           './time': './src/utils/time.js',
           './cleanText': './src/utils/cleanText.js',
+          './date': './src/utils/date.js',
           './phoneFormat': './src/utils/phoneFormat.js',
           './address': './src/utils/address',
 
