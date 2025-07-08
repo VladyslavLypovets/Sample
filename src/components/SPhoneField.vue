@@ -45,6 +45,8 @@ watch(
   (newPhone, oldPhone) => {
     if (newPhone?.length === 13 && newPhone !== oldPhone) {
       maskedValue.value = newPhone
+    } else if (!newPhone) {
+      clearField()
     }
   },
   { immediate: true }
