@@ -1,5 +1,5 @@
 <script setup>
-import { ref, useTemplateRef } from 'vue'
+import { ref, useTemplateRef, onMounted } from 'vue'
 import { VBtnGroup } from 'vuetify/lib/components/index.mjs'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { useDisplay } from 'vuetify'
@@ -66,6 +66,10 @@ const props = defineProps({
   manualClose: {
     type: Boolean,
     default: false
+  },
+  autoOpen: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -74,6 +78,12 @@ const sform = useTemplateRef('sform')
 
 const desktopBtnHeight = ref(60)
 const mobileBtnHeight = ref(60)
+
+onMounted(() => {
+  if (props.autoOpen) {
+    model.value = true
+  }
+})
 
 async function submit() {
   const { valid } = await sform.value.validate()
