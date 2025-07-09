@@ -3,7 +3,6 @@ import { VTextField, VBtn } from 'vuetify/lib/components/index.mjs'
 import SFormVariants from './examples/SForm-variants.vue?raw'
 import SFormTitleOff from './examples/SForm-titleoff.vue?raw'
 
-
 export default {
   title: 'SLON/WRAPPERS/s-form',
   component: SForm,
@@ -54,7 +53,9 @@ export const Desktop = {
         'confirm',
         'warning',
         'time',
-        'date'
+        'date',
+        'merge-contacts',
+        'select-actions'
       ]
     }
   },
