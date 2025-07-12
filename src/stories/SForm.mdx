@@ -21,6 +21,11 @@ import * as ConfirmDialogStories from './ConfirmDialog.stories.js'
 - **height**, **max-height**, **min-height** регулюють висоту (напр. height="auto", height="48px", max-height="80px", min-height="40px", height="100%"); <br />
   якщо потрібно щоб форма підлаштовувалась під внутрішній контент, ставимо **height="auto"**
 
+### emits
+- **submit**
+- **cancel**
+
+Якщо prop **manualClose = true**, то форма не буде закриватись при submit event, це корисно для налаштування валідації.
 <br />
 ---
 ---
