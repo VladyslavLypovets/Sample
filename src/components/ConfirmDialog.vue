@@ -24,6 +24,7 @@ const { reveal, confirm } = useConfirmDialog()
 async function show(payload) {
   confirmParams.title = payload?.title ?? defaults.title
   confirmParams.message = payload?.message ?? defaults.message
+  confirmParams.width = payload?.width ?? defaults.width
   confirmParams.height = payload?.height ?? defaults.height
 
   confirmDialog.value = true
