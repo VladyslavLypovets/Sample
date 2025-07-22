@@ -53,9 +53,9 @@ function copyToClipboard(text, message) {
 <template>
 
     <v-card
-        class="order-card-custom-border order-status-pending d-flex flex-column align-start pt-2 pl-2 pb-2 pr-12 position-relative mb-4"
+        class="order-card-custom-border order-status-pending d-flex flex-column align-start pa-2 mx-2 position-relative mb-3"
     >
-        <div class="d-flex align-center mb-3">
+        <div class="d-flex align-center mb-2">
             <v-avatar class="mr-2" size="18">
                 <v-img
                     src="https://randomuser.me/api/portraits/men/78.jpg"
