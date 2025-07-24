@@ -32,7 +32,8 @@ const props = defineProps({
   },
   rows: {
     type: [Number, String],
-    validator: v => !isNaN(parseFloat(v))
+    validator: v => !isNaN(parseFloat(v)),
+    default: 3
   },
   keywords: {
     type: Boolean,
@@ -54,10 +55,6 @@ const props = defineProps({
   selectable: {
     type: Boolean,
     default: true
-  },
-  rows: {
-    type: Number,
-    default: 3
   }
 })
 
