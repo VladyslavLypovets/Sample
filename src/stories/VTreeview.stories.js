@@ -1,5 +1,4 @@
-import {VIcon, VMenu, VCard, VList, VListItem, VTextField} from 'vuetify/lib/components/index.mjs'
-import {VTreeview} from 'vuetify/labs/VTreeview'
+import {VIcon, VMenu, VCard, VList, VListItem, VTextField, VTreeview} from 'vuetify/lib/components/index.mjs'
 import SForm from '@/components/SForm.vue'
 import {ref, inject} from 'vue'
 import VTreeviewCodeExample from './examples/VTreeview.vue?raw'
