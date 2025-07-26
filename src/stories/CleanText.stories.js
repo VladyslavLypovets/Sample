@@ -5,7 +5,8 @@ import {
   normalizeApostrophes,
   replaceDashesInWords,
   replaceSimilarChars,
-  fixSpaces
+  fixSpaces,
+  normalizePhones
 } from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
@@ -295,6 +296,46 @@ export const ReplaceSimilarCharsCode = {
       replaceSimilarChars(text, 'auto') - latin to cyrillic
       `,
       format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const NormalizePhonesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = normalizePhones(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="40ch"
+            rows="7"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'normalizePhones',
+  args: {
+    text: `Lorem ipsum dolor +380776548234
+google.com sit amet 0667643123
+adipisicing elit.
+Itaque eos ab +38(066)32-32-132 vitae
+dolorem. Aperiam
+autem eaque facere, ab rerum doloribus.
+`
+  },
+  parameters: {
+    docs: { source: { code: 'normalizePhones(text)', format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

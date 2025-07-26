@@ -155,4 +155,25 @@ export function fixSpaces(text) {
         .replace(/([,.:;!?])(?=\S)/g, '$1 ')
         .replace(/\s+([,.:;!?])/g, '$1');
 }
+
+export function normalizePhones(text) {
+    const phoneRegex = /(\+?\d[\d\s\-\(\)]{8,}\d)/g;
+
+    const parts = text.split(phoneRegex).map(part => {
+        if (phoneRegex.test(part)) {
+            const clearPhone = part.replace(/\D/g, '')
+            if (clearPhone.startsWith('38')) {
+                return `+${clearPhone}`
+            }
+            if (clearPhone.startsWith('80')) {
+                return `+3${clearPhone}`
+            }
+            if (clearPhone.startsWith('0')) {
+                return `+38${clearPhone}`
+            }
+        }
+        return part
+    })
+    return parts.join('')
+}
   
