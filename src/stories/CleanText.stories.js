@@ -317,7 +317,7 @@ export const NormalizePhonesCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="40ch"
+            max-width="52ch"
             rows="7"
         >
         </v-textarea>
