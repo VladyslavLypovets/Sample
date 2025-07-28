@@ -85,7 +85,7 @@ function telegramCall() {
   if (checkNumber()) {
     return
   }
-
+  
   window.open(`https://t.me/${props.phone}`, '_blank')
 }
 
