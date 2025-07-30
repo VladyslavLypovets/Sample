@@ -1,0 +1,38 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as Date from './Date.stories.js'
+
+<Meta name='Docs' of={Date} />
+
+### Отримання поточної дати
+<Canvas of={Date.GetCurrentDate} />
+<br />
+
+### Форматування дати
+<Canvas of={Date.DateFormat} />
+<br />
+
+
+### Операції з датою
+<Canvas of={Date.OperationWithDate} />
+<br />
+
+### Перевірка, чи дата є сьогодні/вчора/завтра
+<Canvas of={Date.TodayTomorrowYesterday} />
+<br />
+
+
+### Отримання початку/кінця дня, тижня, місяця
+<Canvas of={Date.StartEndOfDateRanges} />
+<br />
+
+### Порівняння дат (чи однакові, чи раніше/пізніше) timestamp
+<Canvas of={Date.CompareDate} />
+<br />
+
+### Порівняння дат (чи однакові, чи раніше/пізніше) date-fns
+<Canvas of={Date.CompareWithDateFns} />
+<br />
+
+### Парсинг дати з рядка
+<Canvas of={Date.ParseDateFromString} />
+<br />
