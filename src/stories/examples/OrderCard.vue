@@ -53,7 +53,9 @@ function copyToClipboard(text, message) {
 <template>
 
     <v-card
-        class="order-card-custom-border order-status-pending d-flex flex-column align-start pa-2 mx-2 position-relative mb-3"
+        class="order-card-custom-border order-status-pending d-flex flex-column align-start pa-2 mx-2 position-relative mb-3 cursor-default"
+        :ripple="false"
+        @click=""
     >
         <div class="d-flex align-center mb-2">
             <v-avatar class="mr-2" size="18">
