@@ -24,6 +24,7 @@ steps:
       - npm i -g pnpm
       - pnpm set registry https://npm.taxi-beton.ua
       - pnpm install
+      - pnpm update @slonbeton/slon-ui-blueprint-styles --latest
       - pnpm build
 
   - name: test
@@ -104,6 +105,7 @@ steps:
       - npm i -g pnpm
       - pnpm set registry https://npm.taxi-beton.ua
       - pnpm install
+      - pnpm update @slonbeton/slon-ui-blueprint-styles --latest
       - pnpm build-storybook
   
   - name: release
@@ -164,6 +166,6 @@ get:
   name: password
 ---
 kind: signature
-hmac: 4097624dfe7269b9b88cfc292a727dec3d4598bb1a9c246ccebfef3994676663
+hmac: 6305b0627b8cfa31cf3e8aadb9811567e0c638803170cf2558781b075123489d
 
 ...
