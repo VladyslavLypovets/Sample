@@ -501,7 +501,7 @@ function addKeywords() {
     <s-form
       title="Ключові Слова"
       cardTextClass="pa-2 ma-2"
-      width="890"
+      width="860"
       height="auto"
       variant="save"
       v-model="editKeywordsVisible"
@@ -526,7 +526,7 @@ function addKeywords() {
     <s-form
       title="Телефон"
       cardTextClass="pa-2 ma-2"
-      width="440"
+      width="460"
       height="auto"
       variant="add"
       v-model="addPhoneVisible"
@@ -543,7 +543,7 @@ function addKeywords() {
     <s-form
       title="Електронна Пошта"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="520"
       height="auto"
       variant="add"
       v-model="addEmailVisible"
@@ -551,14 +551,14 @@ function addKeywords() {
       @cancel="newEmail = ''"
     >
       <div class="phone-add">
-        <s-email-field v-model="newEmail" :additional-rules="emailRules" />
+        <s-email-field v-model="newEmail" :additional-rules="emailRules" class="w-100" />
       </div>
     </s-form>
 
     <s-form
       title="Електронна Пошта"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="520"
       height="auto"
       variant="save"
       v-model="editEmailVisible"
@@ -566,7 +566,7 @@ function addKeywords() {
       @cancel="editEmailValue.text = ''"
     >
       <div class="phone-add">
-        <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" />
+        <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" class="w-100" />
       </div>
     </s-form>
   </s-form>
