@@ -501,7 +501,7 @@ function addKeywords() {
     <s-form
       title="Ключові Слова"
       cardTextClass="pa-2 ma-2"
-      width="890"
+      width="860"
       height="auto"
       variant="save"
       v-model="editKeywordsVisible"
@@ -543,7 +543,7 @@ function addKeywords() {
     <s-form
       title="Електронна Пошта"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="480"
       height="auto"
       variant="add"
       v-model="addEmailVisible"
@@ -558,7 +558,7 @@ function addKeywords() {
     <s-form
       title="Електронна Пошта"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="480"
       height="auto"
       variant="save"
       v-model="editEmailVisible"
