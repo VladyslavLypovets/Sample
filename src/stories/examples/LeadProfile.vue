@@ -924,7 +924,7 @@ const priority = ref()
     <s-form
       title="Телефон"
       cardTextClass="pa-2 ma-2"
-      width="440"
+      width="460"
       height="auto"
       variant="add"
       v-model="addPhoneVisible"
@@ -941,7 +941,7 @@ const priority = ref()
     <s-form
       title="Можливе Ім'я"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="560"
       height="auto"
       variant="add"
       v-model="editNameVisible"
@@ -958,7 +958,7 @@ const priority = ref()
     <s-form
       title="Компанія"
       cardTextClass="pa-2 ma-2"
-      width="520"
+      width="620"
       height="auto"
       variant="add"
       v-model="addCompanyVisible"
@@ -979,7 +979,7 @@ const priority = ref()
     <s-form
       title="Можливе Ім'я"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="560"
       height="auto"
       variant="add"
       v-model="addNameVisible"
@@ -996,7 +996,7 @@ const priority = ref()
     <s-form
       title="Електронна Пошта"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="520"
       height="auto"
       variant="add"
       v-model="addEmailVisible"
@@ -1010,7 +1010,7 @@ const priority = ref()
     <s-form
       title="Сайт"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="520"
       height="auto"
       variant="add"
       v-model="addSiteVisible"
@@ -1024,7 +1024,7 @@ const priority = ref()
     <s-form
       title="Джерело"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="520"
       height="auto"
       variant="add"
       v-model="editSourceVisible"
@@ -1038,7 +1038,7 @@ const priority = ref()
     <s-form
       title="Електронна Пошта"
       cardTextClass="pa-2 ma-2"
-      width="484"
+      width="520"
       height="auto"
       variant="save"
       v-model="editEmailVisible"
