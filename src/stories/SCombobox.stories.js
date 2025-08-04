@@ -25,10 +25,12 @@ export const Desktop = {
     appendIcon: 'mdi-elephant',
     optionField: 'text',
     keywords: false,
+    menuMaxWidth: '70ch',
     draggable: true,
     selectable: true,
     items: [
       { title: 'Морква', text: 'Солодка морква', tags: ['овочі', 'помаранчевий'], id: 1 },
+      { title: 'Морква', text: 'Солодка морква Lorem, ipsum dolor sit amet consectetur adipisicing elit. Alias beatae deleniti cumque distinctio mollitia odit, aut ratione atque enim voluptates.', tags: ['овочі', 'помаранчевий'], id: 42 },
       { title: 'Картопля', text: 'Ніжна картопля', tags: ['овочі', 'коричневий'], selected: true, id: 2 },
       { title: 'Огірок', text: 'Свіжий огірок', tags: ['овочі', 'зелений'], id: 4 },
       { title: 'Помідор', text: 'Соковитий помідор', tags: ['овочі', 'червоний'], id: 5 },

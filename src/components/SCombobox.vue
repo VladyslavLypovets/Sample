@@ -55,6 +55,10 @@ const props = defineProps({
   selectable: {
     type: Boolean,
     default: true
+  },
+  menuMaxWidth: {
+    type: String,
+    default: '100%'
   }
 })
 
@@ -228,8 +232,9 @@ function highlightResult(text) {
             v-for="filter in props.filters"
             :key="filter"
             @click="applyFilter(filter)"
-            >{{ filter }}</v-list-item
-          >
+            >
+              {{ filter }}
+          </v-list-item>
         </v-list>
       </v-menu>
     </template>
@@ -267,7 +272,7 @@ function highlightResult(text) {
             <template #label>
               <div
                 class="title-color text-truncate text-label"
-                style="max-width: 30ch;"
+                :style="`max-width: ${menuMaxWidth};`"
                 v-html="highlightResult(item[props.optionField])"
                 @click="menu=false"></div>
             </template>
