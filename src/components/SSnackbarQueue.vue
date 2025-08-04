@@ -14,6 +14,7 @@ const { mobile } = useDisplay()
     rounded="0"
     multi-line
     closable
+    attach
   >
     <template #text="{ item }">
       <template v-if="item.ua && item.ru">
