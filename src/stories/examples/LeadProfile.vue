@@ -949,10 +949,8 @@ const priority = ref()
       @cancel="editNameValue.text = ''"
     >
       <div>
-        <div class="d-flex justify-center">
-          <s-lead-name-field v-model="editNameValue.text" clipboard :rules="newNameRules">
+          <s-lead-name-field v-model="editNameValue.text" clipboard :rules="newNameRules" max-width="100%">
           </s-lead-name-field>
-        </div>
       </div>
     </s-form>
     <s-form
@@ -1004,7 +1002,7 @@ const priority = ref()
       @cancel="newEmail = ''"
     >
       <div>
-        <s-email-field v-model="newEmail" :additional-rules="emailRules" />
+        <s-email-field v-model="newEmail" :additional-rules="emailRules" max-width="100%" />
       </div>
     </s-form>
     <s-form
@@ -1018,7 +1016,7 @@ const priority = ref()
       @cancel="newSite = ''"
     >
       <div>
-        <s-site-field v-model="newSite" max-width="56ch" />
+        <s-site-field v-model="newSite" max-width="100%" />
       </div>
     </s-form>
     <s-form
@@ -1046,7 +1044,7 @@ const priority = ref()
       @cancel="editEmailValue.text = ''"
     >
       <div>
-        <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" />
+        <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" max-width="100%" />
       </div>
     </s-form>
   </s-form>

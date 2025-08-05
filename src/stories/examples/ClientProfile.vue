@@ -501,7 +501,7 @@ function addKeywords() {
     <s-form
       title="Ключові Слова"
       cardTextClass="pa-2 ma-2"
-      width="860"
+      width="720"
       height="auto"
       variant="save"
       v-model="editKeywordsVisible"
