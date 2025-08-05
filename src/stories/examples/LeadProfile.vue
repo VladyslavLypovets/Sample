@@ -985,10 +985,8 @@ const priority = ref()
       @cancel="newName = ''"
     >
       <div>
-        <div class="d-flex justify-center">
-          <s-lead-name-field v-model="newName" clipboard :rules="newNameRules">
+          <s-lead-name-field v-model="newName" clipboard :rules="newNameRules" max-width="100%">
           </s-lead-name-field>
-        </div>
       </div>
     </s-form>
     <s-form
