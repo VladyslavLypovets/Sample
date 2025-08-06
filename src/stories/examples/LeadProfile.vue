@@ -964,14 +964,12 @@ const priority = ref()
       @cancel="newCompany.name = ''; newCompany.edrpu = ''"
     >
       <div>
-        <v-row no-gutters>
-            <v-col md="8" cols="12">
-                <ua-company-name-field maxWidth="50ch" v-model="newCompany.name" :rules="newCompanyRules"/>
-            </v-col>
-            <v-col md="4" cols="12" class="d-flex justify-end">
-                <s-numeric-field v-model="newCompany.edrpu" label="ЄДРПОУ" prependInnerIcon="mdi-pound" :minLength="8" :maxLength="10" maxWidth="19ch"></s-numeric-field>
-            </v-col>
-        </v-row>
+        <div class="d-md-flex">
+          <div class="pr-md-2 flex-1-0">
+            <ua-company-name-field maxWidth="100%" v-model="newCompany.name" :rules="newCompanyRules"/>
+          </div>
+          <s-numeric-field v-model="newCompany.edrpu" label="ЄДРПОУ" prependInnerIcon="mdi-pound" :minLength="8" :maxLength="10" maxWidth="19ch"></s-numeric-field>
+        </div>
       </div>
     </s-form>
     <s-form
