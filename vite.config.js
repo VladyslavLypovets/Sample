@@ -118,14 +118,25 @@ export default defineConfig({
     }
   },
   build: {
-    modulePreload: false,
-    minify: false,
+    modulePreload: { polyfill: false },
+    minify: 'esbuild',
     cssCodeSplit: true,
-    sourcemap: true,
-    brotliSize: false,
+    target: 'es2020',
+    sourcemap: false,
+    reportCompressedSize: false,
     rollupOptions: {
       output: {
-        minifyInternalExports: false
+        entryFileNames: `[name].[hash].js`,
+        chunkFileNames: `[name].[hash].js`,
+        assetFileNames: `[name].[hash].[ext]`,
+        minifyInternalExports: false,
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('vuetify')) return 'vuetify'
+            if (id.includes('@apollo')) return 'apollo'
+            if (id.includes('vue')) return 'vue-vendor'
+          }
+        }
       }
     }
   }
