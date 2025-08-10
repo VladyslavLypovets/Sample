@@ -126,9 +126,6 @@ export default defineConfig({
     reportCompressedSize: false,
     rollupOptions: {
       output: {
-        entryFileNames: `[name].[hash].js`,
-        chunkFileNames: `[name].[hash].js`,
-        assetFileNames: `[name].[hash].[ext]`,
         minifyInternalExports: false,
         manualChunks(id) {
           if (id.includes('node_modules')) {
