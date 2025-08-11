@@ -38,3 +38,5 @@ firebase*
 
 # Env
 .env*
+*values.yml
+*components.yml
