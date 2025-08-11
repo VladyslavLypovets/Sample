@@ -19,7 +19,7 @@ steps:
     image: node:20
     environment:
       VITE_RESOURCE_URL: dev.taxi-beton.ua/shared/components
-      VITE_STORYBOOK_RESOURCE_URL: dev.taxi-beton.ua/storybook
+      VITE_STORYBOOK_RESOURCE_URL: storybook.taxi-beton.ua
     commands:
       - npm i -g pnpm
       - pnpm set registry https://npm.taxi-beton.ua
@@ -99,7 +99,7 @@ steps:
     image: node:20
     environment:
       VITE_RESOURCE_URL: dev.taxi-beton.ua/shared/components
-      VITE_STORYBOOK_RESOURCE_URL: dev.taxi-beton.ua/storybook
+      VITE_STORYBOOK_RESOURCE_URL: storybook.taxi-beton.ua
       VITE_EXCHAGE_RATES_URL: https://dev.taxi-beton.ua/api/utils/exchange-rates
     commands:
       - npm i -g pnpm
@@ -166,6 +166,6 @@ get:
   name: password
 ---
 kind: signature
-hmac: 055183683c3b283c6472914b9d229ae1346f70322e42955375ee2764b6be086e
+hmac: 76804fdcea32006cc995233bbee5732c73a338ee036f1d811783b6a5bec3f149
 
 ...

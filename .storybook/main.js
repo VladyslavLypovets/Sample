@@ -5,7 +5,7 @@ const config = {
       return {
         clientpicker: {
           title: 'Віджет ClientPickerWidget',
-          url: 'https://dev.taxi-beton.ua/storybook-clientpicker'
+          url: 'https://storybook.taxi-beton.ua/storybook-clientpicker'
         }
       }
     }
