@@ -87,7 +87,7 @@ steps:
     pull: always
     environment:
       DOCKERFILE: Dockerfile.story
-      HASH: d982b63cf78b5b663f4af6945fd958114f6d2f908e4896b89d6c89185b08b5de
+      HASH: b0366e084287e9a085a2eb075de62cfe7143c61998e2b32608c794933f644195
 
   - name: version
     image: registry.taxi-beton.ua/drone-build-tag:latest
@@ -166,6 +166,6 @@ get:
   name: password
 ---
 kind: signature
-hmac: 6305b0627b8cfa31cf3e8aadb9811567e0c638803170cf2558781b075123489d
+hmac: 055183683c3b283c6472914b9d229ae1346f70322e42955375ee2764b6be086e
 
 ...
