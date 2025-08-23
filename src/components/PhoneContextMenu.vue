@@ -131,7 +131,6 @@ function searchPhoneVariations(phone) {
     'XXX YYY ZZ CC',
     'XXXYYYZZCC',
     '+38XXXYYYZZCC'
-
   ]
 
   const digits = phone.replace(/\D/g, '')
