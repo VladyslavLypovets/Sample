@@ -11,6 +11,34 @@ import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 
 const model = defineModel()
 
+const caseSensitiveDomains = [
+  'goo.gl',
+  'google.com',
+  'arcg.is',
+  'arcgis.com',
+  'mapbox.com',
+  'osm.org',
+  'openstreetmap.org',
+  'leaflet.com',
+  'bing.com/maps',
+  'here.com',
+  'bit.ly', 
+  't.co',  
+  'tinyurl.com', 
+  'geoportal.com',
+  'qgis.org',
+  'carto.com',
+  'amzn.to',      
+  'fb.me',           
+  'lnkd.in',         
+  'youtu.be',     
+  't2m.io',          
+  'vm.tiktok.com',
+  'ig.me', 
+  'snip.ly',
+  't.me',
+];
+
 const props = defineProps({
   label: {
     type: String,
@@ -44,12 +72,19 @@ const { mobile } = useDisplay()
 const isFocused = ref(false)
 const notify = inject('notify')
 
+function isIncludeCaseSensitiveDomains(text) {
+  return !!caseSensitiveDomains.find(domain => text.toLowerCase().includes(domain))
+}
+
 function inputFormat() {
   isFocused.value = false
   if (!model.value) return
 
+  if (!isIncludeCaseSensitiveDomains(model.value)) {
+    model.value = model.value?.toLowerCase()
+  }
+
   model.value = model.value
-    ?.toLowerCase()
     .replace('www.', '') // Видаляємо префікс 'www.'
     .replaceAll('https://', '') // Видаляємо протокол 'https://'
     .replaceAll('http://', '') // Видаляємо протокол 'http://'
@@ -61,11 +96,6 @@ function inputFormat() {
 
 function clearField() {
   model.value = null
-}
-
-// функція скидування поля у стані помилки
-function resetValidation() {
-  siteField.value?.resetValidation()
 }
 
 function handleFocus() {
