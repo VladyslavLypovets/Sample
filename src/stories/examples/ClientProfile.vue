@@ -501,7 +501,7 @@ function addKeywords() {
     <s-form
       title="Ключові Слова"
       cardTextClass="pa-2 ma-2"
-      width="860"
+      width="720"
       height="auto"
       variant="save"
       v-model="editKeywordsVisible"
@@ -551,7 +551,7 @@ function addKeywords() {
       @cancel="newEmail = ''"
     >
       <div class="phone-add">
-        <s-email-field v-model="newEmail" :additional-rules="emailRules" class="w-100" />
+        <s-email-field v-model="newEmail" :additional-rules="emailRules" max-width="100%" />
       </div>
     </s-form>
 
@@ -566,7 +566,7 @@ function addKeywords() {
       @cancel="editEmailValue.text = ''"
     >
       <div class="phone-add">
-        <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" class="w-100" />
+        <s-email-field v-model="editEmailValue.text" :additional-rules="emailRules" max-width="100%" />
       </div>
     </s-form>
   </s-form>

@@ -117,20 +117,20 @@ function googlePhoneNumber() {
 function searchPhoneVariations(phone) {
   // Різні формати для перевірки
   const formats = [
-    '+38XXXYYYZZCC',
-    'XXXYYYZZCC',
-    'XXX YYY ZZ CC',
-    'XXX YYY ZZCC',
-    'XXX YYYZZCC',
-    'XXX-YYY-ZZ-CC',
-    'XXX-YYY-ZZCC',
-    'XXX-YYYZZCC',
-    '(XXX) YYY ZZ CC',
-    '(XXX) YYY ZZCC',
-    '(XXX) YYYZZCC',
-    '(XXX)YYYZZCC',
+    '(XXX)YYY-ZZ-CC',
     '(XXX) YYY-ZZ-CC',
-    '(XXX)YYY-ZZ-CC'
+    '(XXX)YYYZZCC',
+    '(XXX) YYYZZCC',
+    '(XXX) YYY ZZCC',
+    '(XXX) YYY ZZ CC',
+    'XXX-YYYZZCC',
+    'XXX-YYY-ZZCC',
+    'XXX-YYY-ZZ-CC',
+    'XXX YYYZZCC',
+    'XXX YYY ZZCC',
+    'XXX YYY ZZ CC',
+    'XXXYYYZZCC',
+    '+38XXXYYYZZCC'
   ]
 
   const digits = phone.replace(/\D/g, '')
