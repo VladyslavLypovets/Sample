@@ -156,24 +156,36 @@ export function fixSpaces(text) {
         .replace(/\s+([,.:;!?])/g, '$1');
 }
 
-export function normalizePhones(text) {
-    const phoneRegex = /(\+?\d[\d\s\-\(\)]{8,}\d)/g;
+function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
-    const parts = text.split(phoneRegex).map(part => {
-        if (phoneRegex.test(part)) {
-            const clearPhone = part.replace(/\D/g, '')
-            if (clearPhone.startsWith('38')) {
-                return `+${clearPhone}`
-            }
-            if (clearPhone.startsWith('80')) {
-                return `+3${clearPhone}`
-            }
-            if (clearPhone.startsWith('0')) {
-                return `+38${clearPhone}`
-            }
+export function normalizePhones (text) {
+    const regex = /(?:\+?\d|\(\d+)(?:[()\s-]*\d){9,11}/g;
+    const phones = text.match(regex)
+
+    const formattedPhones = phones.map(phone => {
+        let clearPhone = phone.replace(/\D/g, '')
+        if (clearPhone.startsWith('38')) {
+            clearPhone = `\+${clearPhone}`
         }
-        return part
+        if (clearPhone.startsWith('80')) {
+            clearPhone = `\+3${clearPhone}`
+        }
+        if (clearPhone.startsWith('0')) {
+            clearPhone = `\+38${clearPhone}`
+        }
+        return {
+            phone,
+            clearPhone: clearPhone.length === 13 ? clearPhone : phone
+        }
     })
-    return parts.join('')
+
+    return formattedPhones.reduce((acc, item) => {
+        if(item.phone.startsWith('+') || item.phone.startsWith('(')) {
+           return  acc.replace(item.phone, item.clearPhone)
+        }
+        return acc.replace(new RegExp(`\\b${escapeRegExp(item.phone)}\\b`, 'g'), item.clearPhone)
+    }, text).replace(/\++/g, '+');
 }
   
