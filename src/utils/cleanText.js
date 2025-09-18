@@ -189,3 +189,13 @@ export function normalizePhones (text) {
     }, text).replace(/\++/g, '+');
 }
   
+export function splitConsecutivePhoneNumbers(text) {
+    const regex = /\+[1-9]\d{6,14}/g;
+
+    const normalizedText = normalizePhones(text)
+
+    return normalizedText.replace(
+      new RegExp(`(${regex.source})([\\s\\W]+)(?=${regex.source})`, "g"),
+      "$1\n"
+    );
+}

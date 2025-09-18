@@ -6,7 +6,8 @@ import {
   replaceDashesInWords,
   replaceSimilarChars,
   fixSpaces,
-  normalizePhones
+  normalizePhones,
+  splitConsecutivePhoneNumbers
 } from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
@@ -334,6 +335,46 @@ dolorem. Aperiam
 +38(066)32-32-132
 38(066)32-32-132 3806684-34-123
  066 32-32-132
+`
+  },
+  parameters: {
+    docs: { source: { code: 'normalizePhones(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const splitConsecutivePhoneNumbersCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = splitConsecutivePhoneNumbers(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="52ch"
+            rows="7"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'splitConsecutivePhoneNumbers',
+  args: {
+    text: `Lorem ipsum dolor +380776548234 +380506674321
++380776548234 some text +380506674321
+dolorem. Aperiam
++380663232232 +380678161012
++380663232182, +380668434123
++380663232932
 `
   },
   parameters: {
