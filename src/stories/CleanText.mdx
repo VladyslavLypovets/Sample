@@ -9,7 +9,7 @@ import * as CleanText from './CleanText.stories.js'
 Вони призначені для **автоматичного виправлення типографічних помилок** у веб-додатках, CMS-системах або текстових редакторах, забезпечуючи **акуратне форматування** цитат **згідно з нормами української мови**, включаючи обробку вкладених цитат та крайових випадків. <br />
 
 ```js
-import { removeExtraSpaces, trimExtraSpacesAndLines, fixSpaces, normalizeQuotes, normalizeApostrophes, replaceDashesInWords, replaceSimilarChars, normalizePhones } from 'shared/cleanText'
+import { removeExtraSpaces, trimExtraSpacesAndLines, fixSpaces, normalizeQuotes, normalizeApostrophes, replaceDashesInWords, replaceSimilarChars, normalizePhones, splitConsecutivePhoneNumbers } from 'shared/cleanText'
 ```
 
 ---
@@ -65,11 +65,13 @@ Directions: auto, toCyrillic, toLatin
 <br />
 
 ## normalizePhones
-### стандартизування телефоних номерів 
+### стандартизування телефоних номерів
+Функція **знаходить** усі потенційні **українські номери телефонів** у тексті, **нормалізує їх** до стандартного формату та повертає текст із зміненими номерами, залишаючи всі інші частини тексту незмінними. <br />
 <Canvas of={CleanText.NormalizePhonesCode} />
 <br />
 
 ## splitConsecutivePhoneNumbers
 ### розділення послідовних телефонних номерів
+Функція автоматично **виявляє послідовні номери** в текстовому полі та **розділяє їх** по окремих рядках. <br />
 <Canvas of={CleanText.splitConsecutivePhoneNumbersCode} />
 <br />
