@@ -215,7 +215,6 @@ function share() {
     validate-on="blur"
     @blur="blurHandle(model)"
     @focus="focusHandle()"
-    @paste.prevent.stop="pasteFromClipboard"
   >
     <template #prepend-inner>
       <v-icon @click="openAbsoluteMenu">
