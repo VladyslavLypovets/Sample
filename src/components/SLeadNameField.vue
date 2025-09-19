@@ -128,6 +128,13 @@ function formatLeadName(text) {
     words = words.map(word => word.text)
   }
 
+  words = words.map(word => {
+    if (word.length >= 5 && checkCase(word) === 'upper') {
+      return capitalize(word)
+    }
+    return word
+  })
+
   return words.join(' ')
 }
 
