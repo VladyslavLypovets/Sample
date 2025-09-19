@@ -69,9 +69,11 @@ watch(isFocused, value => {
 async function pasteFromClipboard() {
   try {
     const text = await navigator.clipboard.readText()
-    maskedValue.value = text
-      ?.replace('+38', '')
-      .replace('380', '0')
+    let time = text?.replace('+38', '')
+    if (time.startsWith('380')) {
+      time = time.replace('380', '0')
+    }
+    maskedValue.value = time
       .replace(/\D/g, "")
       .slice(0, 13)
   } catch (error) {
