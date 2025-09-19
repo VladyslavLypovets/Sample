@@ -92,6 +92,10 @@ function inputFormat() {
     .replace(/\s+/g, ' ') // Замінюємо послідовні пробіли одним пробілом
     .trim() // Видаляємо зайві пробіли та переноси
     .replace(/(\r\n|\n|\r)/gm, '') // Видаляємо символи нового рядка (\r, \n)
+
+    if (model.value.endsWith("/")) {
+      model.value = model.value.slice(0, -1);
+    }
 }
 
 function clearField() {
