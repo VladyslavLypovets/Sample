@@ -93,7 +93,6 @@ function inputFormat() {
     .trim() // Видаляємо зайві пробіли та переноси
     .replace(/(\r\n|\n|\r)/gm, '') // Видаляємо символи нового рядка (\r, \n)
 
-    console.log(model.value)
     if (model.value.endsWith("/")) {
       model.value = model.value.slice(0, -1);
     }
