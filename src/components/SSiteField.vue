@@ -78,13 +78,14 @@ function isIncludeCaseSensitiveDomains(text) {
 
 function inputFormat() {
   isFocused.value = false
-  if (!model.value) return
+  let value = model.value
+  if (!value) return
 
-  if (!isIncludeCaseSensitiveDomains(model.value)) {
-    model.value = model.value?.toLowerCase()
+  if (!isIncludeCaseSensitiveDomains(value)) {
+    value = value.toLowerCase()
   }
 
-  model.value = model.value
+  value = value
     .replace('www.', '') // Видаляємо префікс 'www.'
     .replaceAll('https://', '') // Видаляємо протокол 'https://'
     .replaceAll('http://', '') // Видаляємо протокол 'http://'
@@ -93,9 +94,11 @@ function inputFormat() {
     .trim() // Видаляємо зайві пробіли та переноси
     .replace(/(\r\n|\n|\r)/gm, '') // Видаляємо символи нового рядка (\r, \n)
 
-    if (model.value.endsWith("/")) {
-      model.value = model.value.slice(0, -1);
+    if (value.endsWith("/")) {
+      value = value.slice(0, -1);
     }
+
+    model.value = value
 }
 
 function clearField() {
