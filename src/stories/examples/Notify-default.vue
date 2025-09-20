@@ -9,7 +9,6 @@ function sendMessage() {
     text: 'Текстове сповіщення',
     color: 'primary',
     lowercase: true,
-    width: 400,
     timeout: 4000
   })
 }
