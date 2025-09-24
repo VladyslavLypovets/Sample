@@ -161,7 +161,7 @@ function escapeRegExp(str) {
 }
 
 export function normalizePhones (text) {
-    const regex = /(?:\+?\d|\(\d+)(?:[()\s-]*\d){9,11}/g;
+    const regex = /(?:\+?3\d(?:[()\s-]*\d){10}|\b3\d(?:[()\s-]*\d){10}|\b8\d(?:[()\s-]*\d){9}|\b0\d(?:[()\s-]*\d){8})/g;
     const phones = text.match(regex)
 
     const formattedPhones = phones.map(phone => {
@@ -181,12 +181,14 @@ export function normalizePhones (text) {
         }
     })
 
-    return formattedPhones.reduce((acc, item) => {
+    const result = formattedPhones.reduce((acc, item) => {
         if(item.phone.startsWith('+') || item.phone.startsWith('(')) {
            return  acc.replace(item.phone, item.clearPhone)
         }
         return acc.replace(new RegExp(`\\b${escapeRegExp(item.phone)}\\b`, 'g'), item.clearPhone)
     }, text).replace(/\++/g, '+');
+
+    return result
 }
   
 export function splitConsecutivePhoneNumbers(text) {

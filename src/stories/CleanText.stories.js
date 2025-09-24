@@ -331,6 +331,7 @@ export const NormalizePhonesCode = {
 consectetur 0991112244 adipisicing elit. Itaque eos 
 ab 38(066)11-12-255 vitae dolorem. Aperiam autem eaque facere, 
 ab rerum doloribus.
+0667453932 8050-323-22-11
 Lorem ipsum dolor 099 444 22 11 , sit amet 
 consectetur 099-666-33-55 adipisicing elit. 
 Itaque eos ab 38(099)888-5-577 vitae dolorem. 
@@ -339,7 +340,7 @@ ab rerum 80993339944 doloribus.
 Lorem ipsum dolor sit amet, consectetur 
 adipiscing elit, sed do eiusmod tempor incididunt 
 ut labore et dolore magna aliqua. Ut enim ad 
-minim +28 077 555 11 22 veniam, quis nostrud 
+minim +38 077 555 11 22 veniam, quis nostrud 
 exercitation ullamco laboris nisi ut aliquip ex 
 ea 577 555 11 33 commodo consequat. Duis 777 11 22 aute 
 irure dolor in reprehenderit in voluptate velit esse 
