@@ -8,6 +8,7 @@ export const specialUrlRegex =
 import { ref, computed, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
+import { genUniqueFieldName } from '@/utils/genUniqueFieldName'
 
 const model = defineModel()
 
@@ -194,6 +195,7 @@ function copyToClipboard() {
     :max-width="convertToUnit(props.maxWidth)"
     :rules="props.rules"
     :validate-on="props.validateOn"
+    :name="genUniqueFieldName('site-field')"
     @focus="handleFocus"
     @blur="inputFormat"
   >

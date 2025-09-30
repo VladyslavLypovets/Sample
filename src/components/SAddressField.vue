@@ -30,6 +30,7 @@ import {
     addExtraComas
 } from '@/utils/address'
 import { useDisplay } from 'vuetify'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const props = defineProps({
   label: {
@@ -210,6 +211,7 @@ function share() {
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
+    :name="genUniqueFieldName('address-field')"
     @click:appendInner="appendInnerHandler"
     @focus="setActive(true)"
     @blur="setActive(false)"

@@ -2,6 +2,7 @@
 import { ref, computed, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 import { removeExtraSpaces } from '@/utils/cleanText'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const props = defineProps({
   label: {
@@ -213,6 +214,7 @@ function share() {
     v-model="model"
     :rules="rules"
     validate-on="blur"
+    :name="genUniqueFieldName('leadName-field')"
     @blur="blurHandle(model)"
     @focus="focusHandle()"
   >

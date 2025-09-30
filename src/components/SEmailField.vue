@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, inject } from 'vue'
 import { useDisplay } from 'vuetify'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const props = defineProps({
   additionalRules: {
@@ -126,6 +127,7 @@ function copyToClipboard() {
     v-model="model"
     :rules="rules"
     validate-on="blur"
+    :name="genUniqueFieldName('email-field')"
     @blur="blurHandle(model)"
     @focus="focusHandle()"
   >

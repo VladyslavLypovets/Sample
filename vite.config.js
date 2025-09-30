@@ -77,6 +77,7 @@ export default defineConfig({
           './date': './src/utils/date.js',
           './phoneFormat': './src/utils/phoneFormat.js',
           './address': './src/utils/address',
+          './genUniqueFieldName': './src/utils/genUniqueFieldName.js',
 
           // Directives
           './scrollOnFocus': './src/directives/scrollOnFocus'

@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import STimePicker from './STimePicker.vue'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const time = defineModel()
 defineProps({
@@ -98,6 +99,7 @@ const shouldShowCloseIcon = computed(() => {
         width="8.2ch"
         :disabled="disabled"
         :rules="rules"
+        :name="genUniqueFieldName('time-field')"
         readonly
         @click="activator(activatorFn)"
         @focus="setActive(true)"

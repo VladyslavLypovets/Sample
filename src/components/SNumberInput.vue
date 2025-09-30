@@ -1,5 +1,7 @@
 <script setup>
 import { ref, computed, nextTick } from 'vue'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
+
 const model = defineModel()
 
 const props = defineProps({
@@ -121,6 +123,7 @@ function roundNumber(value, precision) {
     :hint="props.hint"
     :rules="props.rules"
     :validate-on="props.validateOn"
+    :name="genUniqueFieldName('number-field')"
     @focus="startEdit"
   />
 </template>

@@ -1,4 +1,6 @@
 <script setup>
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
+
 const model = defineModel()
 const emit = defineEmits(['blur', 'focus'])
 
@@ -26,6 +28,7 @@ function clear() {
     autocorrect="off"
     autocomplete="false"
     hint="Введіть від 2 до 20 симв."
+    :name="genUniqueFieldName('search-field')"
     @blur="formatInput"
     @focus="emit('focus')"
   >

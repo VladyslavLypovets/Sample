@@ -4,6 +4,7 @@ import { useDisplay } from 'vuetify'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
 import { toLatLon } from '@/utils/utm.js'
 import { convert } from 'geo-coordinates-parser'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const model = defineModel()
 const props = defineProps({
@@ -220,6 +221,7 @@ function copyToClipboard() {
     :label="props.label"
     :maxlength="props.maxlength"
     :max-width="convertToUnit(props.maxWidth)"
+    :name="genUniqueFieldName('geolocation-field')"
     @focus="isFocused = true"
     @blur="inputFormat"
     @paste.prevent.stop="pasteFromClipboard"
