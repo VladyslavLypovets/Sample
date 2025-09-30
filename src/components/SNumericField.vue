@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useDisplay } from 'vuetify'
 import { convertToUnit } from 'vuetify/lib/util/helpers.mjs'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const props = defineProps({
   label: {
@@ -80,6 +81,7 @@ const shouldShowIcon = computed(() => {
     v-model="model"
     :rules="rules"
     validate-on="blur"
+    :name="genUniqueFieldName('numeric-field')"
     @blur="blurHandle(model)"
     @focus="isFocused = true"
   >
