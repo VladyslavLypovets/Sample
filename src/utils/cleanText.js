@@ -163,7 +163,9 @@ function escapeRegExp(str) {
 export function normalizePhones (text) {
     const regex = /(?:\+?3\d(?:[()\s-]*\d){10}|\b3\d(?:[()\s-]*\d){10}|\b8\d(?:[()\s-]*\d){9}|\b0\d(?:[()\s-]*\d){8})/g;
     const phones = text.match(regex)
-
+    if (!phones) {
+        return text
+    }
     const formattedPhones = phones.map(phone => {
         let clearPhone = phone.replace(/\D/g, '')
         if (clearPhone.startsWith('38')) {
