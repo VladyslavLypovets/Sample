@@ -2,7 +2,7 @@
 import { ref, watch, inject } from 'vue'
 import { useDisplay } from 'vuetify'
 import SChips from './SChips.vue'
-
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const notify = inject('notify')
 
@@ -208,6 +208,7 @@ function highlightResult(text) {
     :min-width="props.minWidth"
     :max-width="props.maxWidth"
     density="comfortable"
+    :name="genUniqueFieldName('combobox-field')"
     @update:modelValue="filter"
     @keyup.enter="handleEnter"
     @click="toggleMenu"

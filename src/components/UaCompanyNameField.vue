@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, nextTick, inject } from 'vue'
 import { useDisplay } from 'vuetify'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 
 const props = defineProps({
   additionalRules: {
@@ -4767,6 +4768,7 @@ function share() {
     spellcheck="false"
     autocorrect="off"
     autocomplete="false"
+    :name="genUniqueFieldName('ua-company-name-field')"
     @click:appendInner="appendInnerHandler"
     @focus="setActive(true)"
     @blur="setActive(false)"

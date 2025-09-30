@@ -4,6 +4,8 @@ import { useDisplay } from 'vuetify'
 import SDatePicker from './SDatePicker.vue'
 import { format, parse, isValid } from 'date-fns'
 import { uk, ru } from 'date-fns/locale'
+import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
+
 
 const model = defineModel()
 const props = defineProps({
@@ -191,6 +193,7 @@ const fieldWidth = computed(() => {
         :disabled="disabled"
         :suffix="fieldSufix"
         :rules="rules"
+        :name="genUniqueFieldName('date-field')"
         readonly
         @click="activator(activatorFn)"
         @focus="setActive(true)"
