@@ -11,8 +11,6 @@ export function removeExtraSpaces(text) {
     .join('\n');
 }
 
-
-
 export function normalizeQuotes(text) {
     let standardized = text
         .replace(/[„“”]/g, '"')
@@ -46,7 +44,7 @@ export function normalizeQuotes(text) {
     }
 
     return result;
-  }
+}
 
 export function normalizeApostrophes(text) {
     const apostropheRegex = /([а-яіїєґА-ЯІЇЄҐ])([ʼ‘’`'])([яюєїЯЮЄЇ])/g;
@@ -203,3 +201,35 @@ export function splitConsecutivePhoneNumbers(text) {
       "$1\n"
     );
 }
+
+export function removeQuotes(text) {
+    if (typeof text !== 'string') {
+        return text;
+    }
+    
+    return text.replace(/['"`«»„“”“‘’‹›〝〞〟＂]/g, '');
+}
+
+export function removeLineBreaks(text) {
+    if (!text) return '';
+    return text.replace(/\r?\n|\r/g, ' ').trim();
+}
+
+export function removeBrackets(text) {
+    if (typeof text !== 'string') {
+      return text;
+    }
+    
+    let result = text.replace(/\s*[()\[\]{}<>]\s*/g, ' ');
+    
+    return fixSpaces(result);
+}
+
+export function removePunctuation(text) {
+    if (typeof text !== 'string') {
+      return '';
+    }
+    
+    return fixSpaces(text.replace(/[.,;:!?]/g, ''));
+}
+

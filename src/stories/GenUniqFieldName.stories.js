@@ -2,7 +2,7 @@ import { VTextField } from 'vuetify/lib/components/index.mjs'
 import { genUniqueFieldName } from '@/utils/genUniqueFieldName'
 
 export default {
-    title: 'SLON/FUNCTIONS/gen-uniq-field-name',
+    title: 'SLON/FUNCTIONS/genUniqueFieldName',
     component: VTextField
 }
 
@@ -15,7 +15,8 @@ export const Example = {
       },
       template: `
         <v-text-field
-            :name="uniqName"
+          label="Поле з унікальним іменем"
+          :name="uniqName"
         >
         </v-text-field>
         generated name: {{ uniqName }}

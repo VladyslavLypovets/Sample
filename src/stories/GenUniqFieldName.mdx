@@ -3,7 +3,19 @@ import * as GenUniqFieldNameStories from './GenUniqFieldName.stories.js'
 
 <Meta of={GenUniqFieldNameStories} />
 
+# genUniqueFieldName (генерація унікальних імен для полів)
+Функція **генерує унікальні імена для полів** форм, що ефективно **запобігає автоматичному заповненню полів** браузером Google Chrome (disable autoFill). <br />
+Використовується у випадках коли autocomplete="off" не відпрацьовує. <br />
+
+<br />
+---
+
 ```js
+//@ts-ignore
 import { genUniqueFieldName } from 'shared/genUniqueFieldName'
 ```
+
+## Example
+### базовий приклад використання genUniqueFieldName
 <Canvas of={GenUniqFieldNameStories.Example} />
+<br />
