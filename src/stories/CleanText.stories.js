@@ -7,7 +7,11 @@ import {
   replaceSimilarChars,
   fixSpaces,
   normalizePhones,
-  splitConsecutivePhoneNumbers
+  splitConsecutivePhoneNumbers,
+  removeQuotes,
+  removeLineBreaks,
+  removeBrackets,
+  removePunctuation
 } from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
@@ -392,6 +396,163 @@ dolorem. Aperiam
   },
   parameters: {
     docs: { source: { code: 'normalizePhones(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const RemoveQuotesCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = removeQuotes(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="56ch"
+            rows="6"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'removeQuotes',
+  args: {
+    text: `Цей текст містить різноманітні типи лапок: "подвійні", 'одинарні', «кутові», „німецькі“, “англійські”, \`зворотні\`, ‹внутрішні›, 〝вертикальні〞, ＂повноширинні＂.
+
+- Він сказав: "Це 'чудово'!" 
+- Вона відповіла: «Я згодна!»
+- Книга називається: „Майстер і Маргарита“
+- Код: \`const text = "Hello"\`
+- Цитата: “To be or not to be”
+- Комбінації: "Різні 'типи' лапок" і «ще "варіанти"»
+- Спеціальні: ‘одинарні типографічні’ та “подвійні типографічні”
+`
+  },
+  parameters: {
+    docs: { source: { code: 'removeQuotes(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const RemoveLineBreaksCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = removeLineBreaks(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="56ch"
+            rows="6"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'removeLineBreaks',
+  args: {
+    text: `Це перший рядок тексту.
+Другий рядок має кілька слів.
+Третій рядок!
+
+Четвертий рядок - після порожнього рядка.
+П'ятий рядок: з різними символами, комами, крапками.
+
+Шостий рядок... з трьома крапками.
+Сьомий рядок    з   кількома    пробілами.
+
+Восьмий рядок\nз переносом всередині речення.
+`
+  },
+  parameters: {
+    docs: { source: { code: 'removeLineBreaks(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const RemoveBracketsCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = removeBrackets(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="56ch"
+            rows="6"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'removeBrackets',
+  args: {
+    text: `Це звичайний текст (з круглими дужками), який містить [квадратні дужки], {фігурні дужки} та <кутові дужки>. Також тут є комбінації: (наприклад, [вкладені дужки] різних типів).`
+  },
+  parameters: {
+    docs: { source: { code: 'removeBrackets(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const RemovePunctuationCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = removePunctuation(text.value)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div class="d-flex align-center">
+        <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+        <v-textarea
+            v-model="text"
+            label="Приклад"
+            max-width="56ch"
+            rows="6"
+        >
+        </v-textarea>
+    </div>
+    `
+  }),
+  name: 'removePunctuation',
+  args: {
+    text: `Привіт! Це тестовий текст для перевірки роботи функції. Тут є різні розділові знаки: крапки, коми, крапки з комою; а також знаки оклику та питання? Ось декілька речень. Перше речення має крапку. Друге - кому, третє - крапку з комою; четверте - двокрапку: ось так.
+Спеціальні символи @#$%&*()_+-= повинні зберегтися! Лапки "подвійні" та 'одинарні' теж залишаться.`
+  },
+  parameters: {
+    docs: { source: { code: 'removePunctuation(text)', format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
