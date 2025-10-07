@@ -322,8 +322,8 @@ export const NormalizePhonesCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="52ch"
-            rows="10"
+            max-width="64ch"
+            rows="12"
         >
         </v-textarea>
     </div>
@@ -378,7 +378,7 @@ export const splitConsecutivePhoneNumbersCode = {
             v-model="text"
             label="Приклад"
             max-width="52ch"
-            rows="9"
+            rows="10"
         >
         </v-textarea>
     </div>
@@ -417,8 +417,8 @@ export const RemoveQuotesCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="56ch"
-            rows="6"
+            max-width="62ch"
+            rows="12"
         >
         </v-textarea>
     </div>
@@ -461,7 +461,7 @@ export const RemoveLineBreaksCode = {
             v-model="text"
             label="Приклад"
             max-width="56ch"
-            rows="6"
+            rows="13"
         >
         </v-textarea>
     </div>
@@ -505,8 +505,8 @@ export const RemoveBracketsCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="56ch"
-            rows="6"
+            max-width="60ch"
+            rows="4"
         >
         </v-textarea>
     </div>
@@ -514,7 +514,8 @@ export const RemoveBracketsCode = {
   }),
   name: 'removeBrackets',
   args: {
-    text: `Це звичайний текст (з круглими дужками), який містить [квадратні дужки], {фігурні дужки} та <кутові дужки>. Також тут є комбінації: (наприклад, [вкладені дужки] різних типів).`
+    text: `Це звичайний текст (з круглими дужками), який містить [квадратні дужки], {фігурні дужки} та <кутові дужки>.
+Також тут є комбінації: (наприклад, [вкладені дужки] різних типів).`
   },
   parameters: {
     docs: { source: { code: 'removeBrackets(text)', format: true, language: 'html' } },
@@ -539,8 +540,8 @@ export const RemovePunctuationCode = {
         <v-textarea
             v-model="text"
             label="Приклад"
-            max-width="56ch"
-            rows="6"
+            max-width="64ch"
+            rows="8"
         >
         </v-textarea>
     </div>
@@ -548,8 +549,11 @@ export const RemovePunctuationCode = {
   }),
   name: 'removePunctuation',
   args: {
-    text: `Привіт! Це тестовий текст для перевірки роботи функції. Тут є різні розділові знаки: крапки, коми, крапки з комою; а також знаки оклику та питання? Ось декілька речень. Перше речення має крапку. Друге - кому, третє - крапку з комою; четверте - двокрапку: ось так.
-Спеціальні символи @#$%&*()_+-= повинні зберегтися! Лапки "подвійні" та 'одинарні' теж залишаться.`
+    text: `Привіт! Це тестовий текст для перевірки роботи функції.
+Тут є різні розділові знаки: крапки, коми, крапки з комою; а також знаки оклику та питання?
+Ось декілька речень. Перше речення має крапку. Друге - кому, третє - крапку з комою; четверте - двокрапку: ось так.
+Спеціальні символи @#$%&*()_+-= повинні зберегтися!
+Лапки "подвійні" та 'одинарні' теж залишаться.`
   },
   parameters: {
     docs: { source: { code: 'removePunctuation(text)', format: true, language: 'html' } },
