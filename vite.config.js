@@ -63,6 +63,7 @@ export default defineConfig({
           './WeatherCharts': './src/components/WeatherCharts.vue',
           './WeatherContent': './src/components/WeatherContent.vue',
           './AbsoluteBtn': './src/components/AbsoluteBtn.vue',
+          './SBuildingField': './src/components/SBuildingField.vue',
 
           // Composables
           './useAvailableHeight': './src/composables/useAvailableHeight.js',
