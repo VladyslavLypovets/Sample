@@ -222,7 +222,7 @@ export function removeBrackets(text) {
     
     let result = text.replace(/\s*[()\[\]{}<>]\s*/g, ' ');
     
-    return fixSpaces(result);
+    return removeExtraSpaces(result);
 }
 
 export function removePunctuation(text) {
@@ -230,6 +230,6 @@ export function removePunctuation(text) {
       return '';
     }
     
-    return fixSpaces(text.replace(/[.,;:!?]/g, ''));
+    return removeExtraSpaces(text.replace(/[.,;:!?]/g, ''));
 }
 
