@@ -8,10 +8,14 @@ const props = defineProps({
     type: Array,
     default: []
   },
+  maxWidth: {
+    type: [String, Number]
+  },
 })
 
 const model = defineModel()
 const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '50ch'))
 const notify = inject('notify')
 
 const companyNameField = ref(null)
@@ -4759,7 +4763,7 @@ function share() {
     v-model="model"
     label="Назва компанії"
     ref="companyNameField"
-    max-width="50ch"
+    :max-width="maxWidth"
     maxlength="200"
     type="text"
     inputmode="text"

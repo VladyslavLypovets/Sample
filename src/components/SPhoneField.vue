@@ -34,6 +34,7 @@ const props = defineProps({
 
 const emit = defineEmits(['click:clear','blur', 'focus'])
 const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : props.clearable ? '20.4ch' : '17.4ch'))
 
 const maskedValue = ref('')
 const unmaskedValue = ref('')
@@ -88,11 +89,6 @@ function clearField() {
   emit('click:clear')
 }
 
-const fieldMaxWidth = computed(() => {
-  if (props.clearable) return props.maxWidth || '20.4ch'
-  return props.maxWidth || '17.4ch'
-})
-
 const shouldShowIcon = computed(() => {
   return (mobile.value  || isFocused.value)
 })
@@ -104,7 +100,7 @@ const shouldShowIcon = computed(() => {
     v-model="maskedValue"
     v-maska:unmaskedValue.unmasked="'+38 (###) ### ## ##'"
     :label="props.label"
-    :max-width="convertToUnit(fieldMaxWidth)"
+    :max-width="convertToUnit(maxWidth)"
     type="tel"
     inputmode="tel"
     autocapitalize="off"

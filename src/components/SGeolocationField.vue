@@ -18,13 +18,14 @@ const props = defineProps({
   },
   maxWidth: {
     type: [String, Number],
-    default: '52ch'
   }
 })
 
 const geolocationField = ref(null)
 
+
 const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '52ch'))
 const isFocused = ref(false)
 const notify = inject('notify')
 
@@ -220,7 +221,7 @@ function copyToClipboard() {
     autocomplete="false"
     :label="props.label"
     :maxlength="props.maxlength"
-    :max-width="convertToUnit(props.maxWidth)"
+    :max-width="convertToUnit(maxWidth)"
     :name="genUniqueFieldName('geolocation-field')"
     @focus="isFocused = true"
     @blur="inputFormat"

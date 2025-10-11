@@ -50,8 +50,7 @@ const props = defineProps({
     default: 255
   },
   maxWidth: {
-    type: [String, Number],
-    default: '56ch'
+    type: [String, Number]
   },
   rules: {
     type: Array,
@@ -70,6 +69,7 @@ const props = defineProps({
 })
 
 const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '56ch'))
 const isFocused = ref(false)
 const notify = inject('notify')
 
@@ -192,7 +192,7 @@ function copyToClipboard() {
     autocomplete="false"
     :label="props.label"
     :maxlength="props.maxlength"
-    :max-width="convertToUnit(props.maxWidth)"
+    :max-width="convertToUnit(maxWidth)"
     :rules="props.rules"
     :validate-on="props.validateOn"
     :name="genUniqueFieldName('site-field')"

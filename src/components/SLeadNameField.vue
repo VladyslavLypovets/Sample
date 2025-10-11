@@ -22,8 +22,7 @@ const props = defineProps({
     default: "підпишіть: прізвище, ім'я, по батькові, компанія"
   },
   maxWidth: {
-    type: String,
-    default: "58ch"
+    type: String
   },
   autoFormat: {
     type: Boolean,
@@ -39,8 +38,10 @@ const props = defineProps({
     ]
   }
 })
+
 const model = defineModel()
 const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '58ch'))
 const isFocused = ref(false)
 const notify = inject('notify')
 const formatEnabled = ref(props.autoFormat)
@@ -209,7 +210,7 @@ function share() {
     autocorrect="off"
     autocomplete="false"
     spellcheck="false"
-    :max-width="props.maxWidth"
+    :max-width="maxWidth"
     :hint="props.hint"
     v-model="model"
     :rules="rules"

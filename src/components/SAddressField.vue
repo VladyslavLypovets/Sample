@@ -43,12 +43,12 @@ const props = defineProps({
   },
   maxWidth:{
     type: String,
-    default: '60ch'
   }
 })
 
 const model = defineModel()
 const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '60ch'))
 const notify = inject('notify')
 
 const companyNameField = ref(null)
