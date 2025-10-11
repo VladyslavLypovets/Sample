@@ -27,7 +27,7 @@ const props = defineProps({
 const { mobile } = useDisplay()
 const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '60ch'))
 
-const initialItems = buildingFieldData.map(item => item.name)
+const initialItems = buildingFieldData
 const items = ref(JSON.parse(JSON.stringify(initialItems)))
 const menu = ref(false)
 const formatEnabled = ref(true)
@@ -37,6 +37,7 @@ function switchFormat() {
 }
 
 function blurHandle() {
+    isFocused.value = false
     const text = model.value
     if(formatEnabled && text) {
         if (hasEmoji(text)) {
@@ -75,18 +76,42 @@ function formatText(text) {
             result += `${item.name} `;
         }
     })
-    return result.trim()
+    if (result.length) {
+        return result.trim()
+    } else {
+        return text.trim().replace(/\s+/g, ' ').toLowerCase()
+    }
 }
 
+async function updateHandle(search) {
+  if(search) {
+    items.value = []
+    const result = initialItems.filter(obj => {
+      const searchStr = typeof search === 'string' ? search?.toLowerCase() : search.name.toLowerCase()
+      return (
+        obj.name.toLowerCase().includes(searchStr) ||
+        obj.patterns.some(pattern => pattern.toLowerCase().includes(searchStr))
+      )
+    })
+    items.value = result
+  } else {
+    items.value = JSON.parse(JSON.stringify(initialItems))
+  }
+  menu.value = true
+}
+
+function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 function highlightMatch (item, query) {
-  const text = item.raw
-  if (!query || typeof query !== 'string') return text
-  const regex = new RegExp(`(${query})`, 'gi')
-  return `<span>${text.replace(
-    regex,
-    '<span class="v-combobox__mask">$1</span>'
-  )}</span>`
+    const { name } = item.raw
+    if (!query || typeof query !== 'string') return name
+    const regex = new RegExp(`(${query})`, 'gi')
+    return `<span>${name.replace(
+        regex,
+        '<span class="v-combobox__mask">$1</span>'
+    )}</span>`
 }
 
 function clearField() {
@@ -96,11 +121,16 @@ function clearField() {
 async function pasteFromClipboard() {
   try {
     const text = await navigator.clipboard.readText()
-    model.value = text
+    model.value = escapeRegExp(text)
   } catch (error) {
     console.error('Помилка доступу до буфера обміну:', error)
   }
 }
+
+const isFocused = ref(false)
+const shouldShowIcon = computed(() => {
+  return (mobile.value  || isFocused.value)
+})
 </script>
 
 <template>
@@ -110,6 +140,9 @@ async function pasteFromClipboard() {
         :width="props.width"
         v-model:menu="menu"
         :min-width="props.minWidth"
+        class="field-hover-handle"
+        @update:modelValue="updateHandle"
+        :custom-filter="() => true"
         v-model="model"
         @blur="blurHandle"
         :name="genUniqueFieldName('building-field')"
@@ -117,6 +150,9 @@ async function pasteFromClipboard() {
         :searchable="false"
         return-object
         :items="items"
+        @focus="() => isFocused = true"
+        item-value="name"
+        item-title="name"
     >
         <template #prepend-inner>
             <v-icon @click.stop="switchFormat">
