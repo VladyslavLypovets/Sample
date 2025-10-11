@@ -2,6 +2,36 @@ import { Meta, Canvas } from '@storybook/blocks'
 import * as SBuildingField from './SBuildingField.stories.js'
 
 <Meta of={SBuildingField} />
+# s-building-field (поле споруда)
+Кастомне поле для **вибору або введення споруд** з автоматичним форматуванням тексту. <br />
+Поле ідеально підходить для форм, де потрібен стандартизований **ввід назв споруд** (архітектурні та будівельні об’єкти, конструкції тощо). <br />
 
+---
+---
+<br />
+#### рекомендації та пояснення:
+- **max-width** регулює візуальну довжину поля (напр. max-width="60ch"); <br />
 
+<br />
+---
+---
+
+#### vuetify документація:
+[text-fields](https://vuetifyjs.com/en/components/text-fields/) <br />
+[v-text-field api](https://vuetifyjs.com/en/api/v-text-field/) <br />
+[v-validation api](https://vuetifyjs.com/en/api/v-validation/) <br />
+[text-field slots](https://vuetifyjs.com/en/components/text-fields/#slots) <br />
+[v-messages api](https://vuetifyjs.com/en/api/v-messages/) <br />
+
+---
+---
+---
+<br />
+
+```js
+import SBuildingField from 'shared/SBuildingField'
+```
+## Example
+### базовий приклад поля споруда
 <Canvas of={SBuildingField.Desktop} />
+<br />

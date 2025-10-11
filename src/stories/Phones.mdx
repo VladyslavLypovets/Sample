@@ -1,0 +1,25 @@
+import { Meta, Canvas } from '@storybook/blocks'
+import * as Phones from './Phones.stories.js'
+
+<Meta name='Docs' of={Phones} />
+
+```js
+import { normalizePhones, splitConsecutivePhoneNumbers } from 'shared/phones'
+```
+
+## normalizePhones
+### стандартизування телефоних номерів
+Функція **знаходить** усі потенційні **українські номери телефонів** у тексті, **нормалізує їх** до стандартного формату та повертає текст із зміненими номерами, залишаючи всі інші частини тексту незмінними. <br />
+<Canvas of={Phones.NormalizePhonesCode} />
+<br />
+
+## splitConsecutivePhoneNumbers
+### розділення послідовних телефонних номерів
+Функція автоматично **виявляє послідовні номери** в текстовому полі та **розділяє їх** по окремих рядках. <br />
+<Canvas of={Phones.splitConsecutivePhonesCode} />
+<br />
+
+## getPhones
+### нормалізація телефонних номерів
+Функція знаходить усі потенційні українські номери телефонів у тексті, нормалізує їх до стандартного формату, прибирає дублікати та повертає масив з телефонними номерами у стандартизованому форматі. <br />
+<Canvas of={Phones.getPhonesCode} />
