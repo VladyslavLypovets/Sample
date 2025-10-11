@@ -9,6 +9,6 @@ const site = ref('https://slonbeton.com.ua')
 
 <template>
 
-  <s-site-field v-model="site" max-width="56ch" />
+  <s-site-field v-model="site" />
   
 </template>

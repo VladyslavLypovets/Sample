@@ -9,6 +9,6 @@ const geo = ref('50.412889, 30.644694')
 
 <template>
 
-  <s-geolocation-field v-model="geo" max-width="50ch" />
+  <s-geolocation-field v-model="geo" />
   
 </template>

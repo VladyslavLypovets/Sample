@@ -9,6 +9,6 @@ const company = ref('Товариство З Обмеженою Відповід
 
 <template>
 
-  <ua-company-name-field v-model="company" max-width="50ch" />
+  <ua-company-name-field v-model="company" />
 
 </template>

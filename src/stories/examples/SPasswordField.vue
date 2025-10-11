@@ -9,6 +9,6 @@ const password = ref('')
 
 <template>
 
-  <s-password-field v-model="password" max-width="24ch" />
+  <s-password-field v-model="password" />
   
 </template>
