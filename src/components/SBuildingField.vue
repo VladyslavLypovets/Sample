@@ -38,12 +38,14 @@ function switchFormat() {
 
 function blurHandle() {
     isFocused.value = false
-    const text = model.value
-    if(formatEnabled && text) {
-        if (hasEmoji(text)) {
-            model.value = text.trim().replace(/\s+/g, ' ').toLowerCase()
-        } else {
-            model.value = formatText(text)
+    if (model.value) {
+        const text = typeof model.value === 'string' ? model.value : model.value.name
+        if(formatEnabled.value && text) {
+            if (hasEmoji(text)) {
+                model.value = text.trim().replace(/\s+/g, ' ').toLowerCase()
+            } else {
+                model.value = formatText(text)
+            }
         }
     }
 }
@@ -116,6 +118,7 @@ function highlightMatch (item, query) {
 
 function clearField() {
     model.value = null
+    updateHandle(model.value)
 }
 
 async function pasteFromClipboard() {
