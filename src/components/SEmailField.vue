@@ -7,10 +7,14 @@ const props = defineProps({
   additionalRules: {
     type: Array,
     default: []
-  }
+  },
+  maxWidth: {
+    type: [String, Number]
+  },
 })
 const model = defineModel()
 const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '56ch'))
 const isFocused = ref(false)
 const notify = inject('notify')
 
@@ -123,7 +127,7 @@ function copyToClipboard() {
     autocorrect="off"
     class="field-hover-handle"
     autocomplete="false"
-    max-width="56ch"
+    :max-width="maxWidth"
     v-model="model"
     :rules="rules"
     validate-on="blur"

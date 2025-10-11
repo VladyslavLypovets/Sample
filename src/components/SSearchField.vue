@@ -1,8 +1,19 @@
 <script setup>
 import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
+import { useDisplay } from 'vuetify'
+import { computed } from 'vue'
 
 const model = defineModel()
 const emit = defineEmits(['blur', 'focus'])
+
+const props = defineProps({
+  maxWidth: {
+    type: [String, Number]
+  },
+})
+
+const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '24ch'))
 
 function formatInput() {
   model.value = model.value.toLocaleLowerCase()
@@ -20,7 +31,7 @@ function clear() {
     label="Пошук"
     minlength="2"
     maxlength="20"
-    max-width="24ch"
+    :max-width="maxWidth"
     type="search"
     inputmode="search"
     autocapitalize="off"

@@ -1,9 +1,11 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import {buildingFieldData} from '@/utils/buildingFieldData'
 import {genUniqueFieldName} from '@/utils/genUniqueFieldName'
 import { hasEmoji } from '@/utils/emojis'
+import { useDisplay } from 'vuetify'
 import { removeLineBreaks, removeQuotes, removeBrackets, removePunctuation, normalizeApostrophes, replaceDashesInWords, replaceSimilarChars, removeExtraSpaces } from '@/utils/cleanText'
+
 
 const model = defineModel()
 const props = defineProps({
@@ -21,6 +23,9 @@ const props = defineProps({
     default: "Споруда"
   }
 })
+
+const { mobile } = useDisplay()
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '60ch'))
 
 const initialItems = buildingFieldData.map(item => item.name)
 const items = ref(JSON.parse(JSON.stringify(initialItems)))
