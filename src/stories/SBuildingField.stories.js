@@ -22,7 +22,7 @@ export const Desktop = {
     maxWidth: undefined
   },
   parameters: {
-    docs: { source: { code: `<s-building-field  />`, format: true, language: 'html' } },
+    docs: { source: { code: `<s-building-field />`, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

@@ -9,6 +9,6 @@ const email = ref('slonbeton@ukr.net')
 
 <template>
 
-  <s-email-field v-model="email" max-width="56ch" />
+  <s-email-field v-model="email" />
   
 </template>

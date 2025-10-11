@@ -1,6 +1,5 @@
 <s-phone-field
     modelValue="+380985777777"
-    max-width="20.4ch"
     clipboard
     clearable
     :disabled="false"

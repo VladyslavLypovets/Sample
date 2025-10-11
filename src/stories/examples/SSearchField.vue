@@ -9,6 +9,6 @@ const search = ref('')
 
 <template>
 
-  <s-search-field v-model="search" max-width="24ch"/>
+  <s-search-field v-model="search" />
   
 </template>

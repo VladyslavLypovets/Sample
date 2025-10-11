@@ -9,6 +9,6 @@ const address = ref('Україна, 21021, Вінницька область, �
 
 <template>
 
-  <s-address-field v-model="address" max-width="64ch"/>
+  <s-address-field v-model="address" />
   
 </template>

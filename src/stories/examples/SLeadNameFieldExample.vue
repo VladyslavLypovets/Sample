@@ -9,6 +9,6 @@ const name = ref('Прб ЗЕЛЕНСЬКИЙ ВОЛОДИМИР Олексан�
 
 <template>
 
-<s-lead-name-field v-model="name" max-width="60ch"/>
+<s-lead-name-field v-model="name" />
 
 </template>
