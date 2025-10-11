@@ -22,7 +22,7 @@ export const Desktop = {
     maxWidth: '60ch'
   },
   parameters: {
-    docs: { source: { code: `<s-building-field label="Споруда" maxWidth="60ch" model="model"></s-building-field>`, format: true, language: 'html' } },
+    docs: { source: { code: `<s-building-field :max-width="mobile ? '100%' : '60ch'" />`, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
