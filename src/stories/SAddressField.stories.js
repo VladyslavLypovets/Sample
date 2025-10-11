@@ -35,13 +35,12 @@ export const Desktop = {
       return { args }
     },
     template: `
-      <s-address-field v-bind="args" max-width="64ch" />
+      <s-address-field v-bind="args" />
     `
   }),
   name: 'Desktop',
   args: {
     modelValue: 'Україна, 21021, Вінницька область, місто Вінниця, ВУЛИЦЯ В.ПОРИКА, будинок 8',
-    maxWidth: '100%'
   },
   parameters: {
     docs: { source: { code: SAddressFieldDefault, format: true, language: 'html' } },

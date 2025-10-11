@@ -19,10 +19,10 @@ export const Desktop = {
   args: {
     modelValue: null,
     label: 'Споруда',
-    maxWidth: '60ch'
+    maxWidth: undefined
   },
   parameters: {
-    docs: { source: { code: `<s-building-field :max-width="mobile ? '100%' : '60ch'" />`, format: true, language: 'html' } },
+    docs: { source: { code: `<s-building-field  />`, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }

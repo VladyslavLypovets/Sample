@@ -49,6 +49,7 @@ export function splitConsecutivePhones(text) {
 
 export function getPhones(text) {
     const normalizedText = normalizePhones(text)
-    const regex = /\+[1-9]\d{6,14}/g;
-    return normalizedText.match(regex)
-}
+    const regex = /\+[1-9]\d{6,14}/g
+    const phones = normalizedText.match(regex) || []
+    return [...new Set(phones)]
+  }

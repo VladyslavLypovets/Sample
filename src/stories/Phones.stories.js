@@ -10,8 +10,6 @@ export default {
     title: 'SLON/FUNCTIONS/phones',
     subcomponents: {VTextarea}
 }
-
-
   
 export const NormalizePhonesCode = {
     render: (args) => ({
