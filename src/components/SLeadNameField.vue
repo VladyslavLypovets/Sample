@@ -41,7 +41,7 @@ const props = defineProps({
 
 const model = defineModel()
 const { mobile } = useDisplay()
-const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '58ch'))
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '64ch'))
 const isFocused = ref(false)
 const notify = inject('notify')
 const formatEnabled = ref(props.autoFormat)
