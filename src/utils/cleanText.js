@@ -187,62 +187,6 @@ export function removePunctuation(text) {
     return removeExtraSpaces(text.replace(/[.,;:!?]/g, ''));
 }
 
-// export function normalizeUnits(
-//     text,
-//     spacing= 'keep'
-//   ) {
-//     if (!text || typeof text !== 'string') return text ?? '';
-  
-//     let normalized = text;
-  
-//     // 🔹 Готуємо список одиниць до пошуку
-//     const unitKeys = Object.keys(unitMap)
-//       .sort((a, b) => b.length - a.length)
-//       .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  
-//     // 🔹 Будуємо regex: число + одиниця
-//     // Дозволяє формати: 10, 10.5, 10,5 і складені одиниці типу "м3/см2"
-//     const pattern = new RegExp(
-//       `(?<=\\b\\d+[\\d.,]*)\\s*(${unitKeys.join('|')})(?=\\b|\\.|,|\\s|/|$)`,
-//       'giu'
-//     );
-  
-//     normalized = normalized.replace(pattern, (match) => {
-//       const lower = match.toLowerCase();
-//       const replacement = unitMap[lower];
-//       if (!replacement) return match; // якщо не знайдено — не змінюємо
-  
-//       switch (spacing) {
-//         case 'add':
-//           return ` ${replacement}`;
-//         case 'remove':
-//           return `${replacement}`;
-//         default:
-//           // keep: залишаємо пробіл, якщо був
-//           return match.startsWith(' ') ? ` ${replacement}` : `${replacement}`;
-//       }
-//     });
-  
-//     // 🔹 Другий прохід — окремо для складених одиниць типу "м3/см2"
-//     // Напр., 5м3/см2 → 5 м³/см²
-//     const compoundPattern = new RegExp(
-//       `(?<=\\b\\d+[\\d.,]*)\\s*(${unitKeys.join('|')}(?:\\s*/\\s*${unitKeys.join('|')})+)`,
-//       'giu'
-//     );
-  
-//     normalized = normalized.replace(compoundPattern, (match) => {
-//       // замінюємо кожну одиницю окремо в складеній частині
-//       return match.replace(new RegExp(unitKeys.join('|'), 'giu'), (unit) => {
-//         const lower = unit.toLowerCase();
-//         return unitMap[lower] || unit;
-//       });
-//     });
-  
-//     return normalized;
-//   }
-
-
-
 export function normalizeUnits(input, spacing = 'keep') {
     if (typeof input !== 'string' || !input) return input ?? ''
 
@@ -254,7 +198,6 @@ export function normalizeUnits(input, spacing = 'keep') {
 
     
     const numberRegex = new RegExp(
-        // `(?<=(?:^|\\s)\\d+[\\d.,]*)\\s*(${units})(?=[\\b.,\\s/]|$)`,
         `(?<=(?:^|\\s)\\d+[\\d.,]*)\\s*(${units})(?=\\b|[.,\\s/)\"])`,
         'giu'
         )

@@ -479,10 +479,6 @@ export const NormalizeUnitsCode = {
     },
     template: `
     <div>
-      <p>{{args.text}}</p>
-      <br /> 
-      <br /> 
-      <br /> 
       <div class="d-flex align-center">
           <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
           <v-textarea
