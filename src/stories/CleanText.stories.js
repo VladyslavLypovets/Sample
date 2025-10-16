@@ -9,7 +9,8 @@ import {
   removeQuotes,
   removeLineBreaks,
   removeBrackets,
-  removePunctuation
+  removePunctuation,
+  normalizeUnits
 } from '@/utils/cleanText'
 import {ref} from 'vue'
 import TrimExtraSpacesAndLinesExample from './examples/TrimExtraSpacesAndLinesExample.vue?raw'
@@ -460,6 +461,55 @@ export const RemovePunctuationCode = {
   },
   parameters: {
     docs: { source: { code: 'removePunctuation(text)', format: true, language: 'html' } },
+    viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+
+export const NormalizeUnitsCode = {
+  render: (args) => ({
+    components: {VTextarea},
+    setup() {
+        const text = ref(args.text)
+        function btnClickHandle() {
+            text.value = normalizeUnits(text.value, args.spacing)
+        }
+
+        return { args, text, btnClickHandle }
+    },
+    template: `
+    <div>
+      <div class="d-flex align-center">
+          <s-btn icon="mdi-vacuum" class="mr-4" @click="btnClickHandle"></s-btn>
+          <v-textarea
+              v-model="text"
+              label="Приклад"
+              max-width="64ch"
+              rows="8"
+          >
+          </v-textarea>
+      </div>
+    </div>
+    `
+  }),
+  name: 'normalizeUnits',
+  args: {
+    text: `бетон B25P3 57,6куб.м по 3200,00 грн/м3
+бетононасос 9000гривень за 8годин, наступні по 2000Гривен/час
+щебінь фр.20-40 300tонн (10 рейсів по 30 т/рейс) + 5килоМетров
+пісок річковий (густина 1600 Кілограм/метр Кубічний) 60.5т.
+фем 30,1кв метрів ("лайнстоун 30" 40mm), площадка 6х5метра
+бордюр бр1000.150.300 40штук + 1 штучка радіусного бордюрагазоблок 95м³ та 5 мешков клею до нього
+арматура 12ка 3000 Метрів Погонних
+катанка 3 бухти, дод. 2 бухти на обвязку. 1 бухта. на залишку
+хімія-очисник 2 пЛЯшки по 5,0 літрів (по 6 доларів сша)
+цемент 3+4тонни М500 та на 5м3см2 стінової кладки
+цегла 17400 одиниці +100 одиниць на підрізку (треба площа у см2)
+Роботу виконати за 2 робочих дні, без вих. днів`,
+    spacing: undefined
+  },
+  parameters: {
+    docs: { source: { code: 'normalizeUnits(text)', format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
   }
 }
