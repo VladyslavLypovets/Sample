@@ -109,6 +109,9 @@ function escapeRegExp(str) {
 function highlightMatch (item, query) {
     const { name } = item.raw
     if (!query || typeof query !== 'string') return name
+    if (name.toLowerCase() === query.toLowerCase()) {
+      return name
+    }
     const regex = new RegExp(`(${query})`, 'gi')
     return `<span>${name.replace(
         regex,

@@ -198,11 +198,11 @@ export function normalizeUnits(input, spacing = 'keep') {
 
     
     const numberRegex = new RegExp(
-        `(?<=\\b\\d+[\\d.,]*)\\s*(${units})`,
+        `(?<=(?:^|\\s)\\d+[\\d.,]*)\\s*(${units})(?=\\b|[.,\\s/)\"])`,
         'giu'
-      )
+        )
     const slashRegex = new RegExp(
-        `(?<=/)\\s*(${units})`,
+        `(?<=/)\\s*(${units})(?=[\\b.,\\s/)""]|$)`,
         'giu'
       )
     text = text.replace(numberRegex, (m, unit) => {
@@ -217,5 +217,5 @@ export function normalizeUnits(input, spacing = 'keep') {
         return m.startsWith(' ') ? ` ${mapped}` : mapped
     })
 
-    return text.replaceAll('..', '.')
+    return text
 }
