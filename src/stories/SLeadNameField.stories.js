@@ -22,7 +22,6 @@ export const Desktop = {
     label: 'МОЖЛИВЕ ІМ’Я',
     maxLength: 60,
     hint: 'підпишіть: прізвище, ім\'я, по батькові, компанія',
-    maxWidth: '58ch',
     autoFormat: true,
     skipWords: [
       "клн", "прб", "пср", "рз", "бух", "увага", "тхн", "тхн.",
@@ -34,5 +33,13 @@ export const Desktop = {
   parameters: {
     docs: { source: { code: SLeadNameFieldExample, format: true, language: 'html' } },
     viewport: { defaultViewport: 'responsive' }
+  }
+}
+
+export const Mobile = {
+  ...Desktop,
+  name: 'Mobile',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' }
   }
 }

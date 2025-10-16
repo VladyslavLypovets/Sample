@@ -25,7 +25,7 @@ const geolocationField = ref(null)
 
 
 const { mobile } = useDisplay()
-const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '52ch'))
+const maxWidth = computed(() => props.maxWidth || (mobile.value ? '100%' : '48ch'))
 const isFocused = ref(false)
 const notify = inject('notify')
 

@@ -19,7 +19,6 @@ export const Desktop = {
   name: 'Desktop',
   args: {
     modelValue: 'Товариство З Обмеженою Відповідальністю "СЛОН БЕТОН"',
-    maxWidth: '50ch'
   },
   parameters: {
     docs: { source: { code: UaCompanyNameFieldCode, format: true, language: 'html' } },
