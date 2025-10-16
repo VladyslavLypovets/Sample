@@ -1,3 +1,5 @@
+import { unitMap } from '@/utils/unitMap'
+
 export function trimExtraSpacesAndLines(text) {
     return text.split('\n')
     .map(line => line.trim())
@@ -185,3 +187,35 @@ export function removePunctuation(text) {
     return removeExtraSpaces(text.replace(/[.,;:!?]/g, ''));
 }
 
+export function normalizeUnits(input, spacing = 'keep') {
+    if (typeof input !== 'string' || !input) return input ?? ''
+
+    let text = input
+    const units = Object.keys(unitMap)
+        .sort((a, b) => b.length - a.length)
+        .map(u => u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('|');
+
+    
+    const numberRegex = new RegExp(
+        `(?<=\\b\\d+[\\d.,]*)\\s*(${units})`,
+        'giu'
+      )
+    const slashRegex = new RegExp(
+        `(?<=/)\\s*(${units})`,
+        'giu'
+      )
+    text = text.replace(numberRegex, (m, unit) => {
+        const mapped = unitMap[unit.toLowerCase()]
+        if (!mapped) return m
+        if (spacing === 'add') return ` ${mapped}`
+        if (spacing === 'remove') return mapped
+        return m.startsWith(' ') ? ` ${mapped}` : mapped
+    })
+    text = text.replace(slashRegex, (m, unit) => {
+        const mapped = unitMap[unit.toLowerCase()]
+        return m.startsWith(' ') ? ` ${mapped}` : mapped
+    })
+
+    return text.replaceAll('..', '.')
+}
